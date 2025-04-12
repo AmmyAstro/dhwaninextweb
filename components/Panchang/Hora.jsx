@@ -158,7 +158,7 @@ export default function Hora() {
                                             return (
                                                 <div
                                                     key={`night-${i}`}
-                                                    className={` grid rounded-lg grid-cols-2 w-[80%]  `}
+                                                    className={` grid rounded-lg grid-cols-2 w-[80%] `}
                                                 >
                                                     <p className=" rounded-l-lg px-5 py-1">
 
@@ -170,8 +170,6 @@ export default function Hora() {
                                         })}
                                     </div>
                                 </div>
-
-
                             </div>
                         </section>
                     ))}

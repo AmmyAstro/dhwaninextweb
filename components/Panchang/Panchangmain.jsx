@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { FaLocationDot } from "react-icons/fa6";
 import { BiCurrentLocation } from "react-icons/bi";
-import { FaSun, FaMoon } from "react-icons/fa";
+import { FaSun, FaMoon, FaSearch } from "react-icons/fa";
 import { useState } from "react";
 import FAQue from "../FAQue";
 import Callchatsec from "../CallChatsec/Callchatsec";
@@ -119,7 +119,13 @@ export default function Panchangmain() {
             id: "chaugadiya",
             label: "Chaugadiya Muhurata ",
             src: "/ds-img/kundli.webp",
-            component: <Chaugadiya/>,
+            component: <Chaugadiya />,
+        },
+        {
+            id: "abhijit",
+            label: "Abhijit Muhurata",
+            src: "/ds-img/chdwa-rem.webp",
+            component: <Abhijit />,
         },
         {
             id: "hora",
@@ -133,23 +139,27 @@ export default function Panchangmain() {
             src: "/ds-img/horoscope.webp",
             component: <Planetpanch />,
         },
-        {
-            id: "abhijit",
-            label: "Abhijit Muhurata",
-            src: "/ds-img/chdwa-rem.webp",
-            component: <Abhijit />,
-        },
+
     ];
+
+    const festarr = [
+        {
+            "status": true,
+            "festivals": [
+                "Narada Jayanti,Jyeshtha Begins *North,Ishti"
+            ]
+        }
+    ]
     return (
         <section className="kundli-main-page py-5">
-            <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
-                <div className="kundloi-top flex flex-col">
+            <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
+                <div className="kundloi-top flex flex-col px-3">
                     <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
                         <span className="text-red-500">"Today's Panchang : </span>
                         (AAJ KA PANCHANG)"
                     </h5>
                     <div className="kundli-img-txt flex flex-col items-start ">
-                        <div className="flex items-center justify-between gap-10">
+                        <div className="flex flex-col md:flex-row items-center justify-between gap-10">
                             <Image
                                 alt="ganesh ji image"
                                 className="kundli-imgs hidden md:block w-80 h-50 rounded-lg"
@@ -163,10 +173,8 @@ export default function Panchangmain() {
                                     Today's panchang on anytime astro is based on Vijay Vishwa Panchang, which is the rarestof Panchang, used by Astrologers for hundreds of years. Through Daily Panchang,
                                     you can get all the information about the time, date, and day to determine teh Muhurat for everything. Astrologers suggest people should follow the Day
                                     Panchang while doing new work for performing any auspicious event.</p>
-
                             </div>
                         </div>
-
                     </div>
                 </div>
 
@@ -174,33 +182,36 @@ export default function Panchangmain() {
                     <div className="kundli-side flex flex-col md:grid grid-cols-1 gap-5">
 
                         <div className="kundli-section  flex flex-col gap-5">
-                            <div className="w-[80%]  p-6 bg-[#dfc7fd] shadow-lg self-center place-self-center rounded-lg">
-                                <div className="text-[#000] flex justify-between items-center "><span className="text-base flex gap-1 items-center font-semibold text-[#000]">
-                                    <FaLocationDot />
-                                    <span> New Delhi , NCT, INDIA</span> , <span>June 11 2024</span></span>
-                                    <div className="panchdate flex items-center gap-10">
-                                        <div className="bg-[#fff] px-2 py-1 rounded-md">
-                                            <input type="date" className="form-control" />
+                            <div className="md:w-[80%] w-[90%]  p-6 bg-[#dfc7fd] shadow-lg self-center place-self-center rounded-lg">
+                                <div className="text-[#000] flex flex-col gap-2 md:flex-row justify-between items-center "><span className="text-sm md:text-base flex flex-col md:flex-row gap-1 items-center font-semibold text-[#000]">
+                                 <span className="flex items-center">   <FaLocationDot />
+                                 <span > New Delhi , NCT, INDIA</span></span>  <span>, June 11 2024</span></span>
+                                    <div className="panchdate flex flex-col md:flex-row items-center gap-4">
+                                        <div className="flex flex-col md:flex-row gap-2 text-xs md:text-sm">
+                                            <div className="bg-[#fff] px-2 py-1 rounded-md">
+                                                <input type="date" className="form-control" />
+                                            </div>
+                                            <div className=" flex gap-1 items-center bg-[#fff] px-2 py-1 rounded-lg">
+                                                <input type="text" className="form-control border-none outline-none" />
+                                                <span className=" bg-[#2f1254]  rounded-lg p-1"><BiCurrentLocation className="text-[#fff] " /></span>
+                                            </div>
                                         </div>
-                                        <div className=" flex gap-1 items-center bg-[#fff] px-2 py-1 rounded-lg">
-                                            <input type="text" className="form-control border-none outline-none" />
-                                            <span className=" bg-[#2f1254]  rounded-lg p-1"><BiCurrentLocation className="text-[#fff] " /></span>
-                                        </div>
+                                        <div className="md:p-3 md:rounded-full px-8 py-2 rounded-full bg-[#2f1254]"><FaSearch className="text-[#fff]" /></div>
                                     </div>
                                 </div>
 
                             </div>
                             {pancharr.map((pary, index) => (
-                                <div key={index} className="grid grid-cols-5 text-[#000] gap-5">
+                                <div key={index} className="md:grid md:grid-cols-5  flex flex-col text-[#000] gap-5">
                                     <div className="grid col-span-3">
                                         <div className="flex flex-col rounded-lg border border-purple-200">
                                             <div className="flex items-center justify-center gap-10 p-5">
-                                                <div className="flex flex-col bg-purple-200 rounded-lg px-10 py-4 gap-2">
-                                                    <span className="flex items-center gap-2"><FaSun className="text-yellow-400 text-2xl" /><span className="font-semibold">Sunrise</span></span>
+                                                <div className="flex  text-xs md:text-sm flex-col bg-purple-200 rounded-lg md:px-10 px-5 py-4 gap-2">
+                                                    <span className="flex items-center gap-2"><FaSun className="text-yellow-400 text-2xl" /><span className="font-semibold text-sm">Sunrise</span></span>
                                                     <span>07:05 - 17:26</span>
                                                 </div>
-                                                <div className="flex flex-col bg-purple-200 rounded-lg px-10 py-4 gap-2">
-                                                    <span className="flex items-center gap-2"><FaMoon className="text-black text-2xl" /><span className="font-semibold">Moonrise</span></span>
+                                                <div className="flex flex-col text-xs md:text-sm bg-purple-200 rounded-lg md:px-10 px-5 py-4 gap-2">
+                                                    <span className="flex items-center gap-2"><FaMoon className="text-black text-2xl" /><span className="font-semibold text-sm">Moonrise</span></span>
                                                     <span>07:05 - 17:26</span>
                                                 </div>
                                             </div>
@@ -208,34 +219,34 @@ export default function Panchangmain() {
                                             <div className="panch-table flex flex-col text-sm">
 
 
-                                                <div className="flex flex-col gap-1  px-10 pb-3">
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                <div className="flex flex-col gap-1  px-4 md:px-10 pb-3">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Day</span> <span>{pary.day}</span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Sunrise</span> <span>{pary.sunrise}</span>
-                                                    </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Sunset</span> <span>{pary.sunset}</span>
-                                                    </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Moonrise</span> <span>{pary.moonrise}</span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Moonset</span> <span>{pary.moonset}</span>
                                                     </div>
                                                     <div className="tithi mt-1">
                                                         <h5 className="font-semibold text-center">Tithi Deatils :</h5>
 
                                                         <div className="flex flex-col gap-1  ">
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Tithi Number</span> <span>{pary.tithi.details.tithi_number}</span>
                                                             </div>
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Tithi Number</span> <span>{pary.tithi.details.tithi_name}</span>
                                                             </div>
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Special Tithi</span> <span>{pary.tithi.details.special}</span>
                                                             </div>
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Summary</span> <span>{pary.tithi.details.summary}</span>
                                                             </div>
                                                         </div>
@@ -245,22 +256,22 @@ export default function Panchangmain() {
                                                         <h5 className="font-semibold text-center">Nakshatra Deatils :</h5>
 
                                                         <div className="flex flex-col gap-1  ">
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Nakshatra Number  :</span> <span>{pary.nakshatra.details.nak_number}</span>
                                                             </div>
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Nakshatra Name  :</span> <span>{pary.nakshatra.details.nak_name}</span>
                                                             </div>
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Ruler  :</span> <span>{pary.nakshatra.details.ruler}</span>
                                                             </div>
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Deity  :</span> <span>{pary.nakshatra.details.deity}</span>
                                                             </div>
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Special  :</span> <span>{pary.nakshatra.details.special}</span>
                                                             </div>
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Summary:</span> <span>{pary.nakshatra.details.summary}</span>
                                                             </div>
                                                         </div>
@@ -270,17 +281,17 @@ export default function Panchangmain() {
                                                         <h5 className="font-semibold text-center">Yog Deatils :</h5>
 
                                                         <div className="flex flex-col gap-1  ">
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Yog Number  :</span> <span>{pary.yog.details.yog_number}</span>
                                                             </div>
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Yog Name  :</span> <span>{pary.yog.details.yog_name}</span>
                                                             </div>
 
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Special:</span> <span>{pary.yog.details.special}</span>
                                                             </div>
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Meaning:</span> <span>{pary.yog.details.meaning}</span>
                                                             </div>
                                                         </div>
@@ -291,17 +302,17 @@ export default function Panchangmain() {
                                                     <div className="yog mt-1">
                                                         <h5 className="font-semibold text-center">Karan Deatils :</h5>
                                                         <div className="flex flex-col gap-1  ">
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Yog Number  :</span> <span>{pary.karan.details.karan_number}</span>
                                                             </div>
-                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Karan Name  :</span> <span>{pary.karan.details.karan_name}</span>
                                                             </div>
 
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Special:</span> <span>{pary.karan.details.special}</span>
                                                             </div>
-                                                            <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                            <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                                 <span className="font-semibold">Deity:</span> <span>{pary.karan.details.deity}</span>
                                                             </div>
                                                         </div>
@@ -313,18 +324,18 @@ export default function Panchangmain() {
 
 
                                     <div className="grid col-span-2 ">
-                                        <div className="rounded-lg border border-purple-200 text-sm px-10 p-5">
+                                        <div className="rounded-lg border flex flex-col gap-2 border-purple-200 text-sm px-4 md:px-10 p-5">
                                             <div className="yog mt-1">
                                                 <h5 className="font-semibold text-base text-center">Auspicious Time </h5>
                                                 <div className="flex flex-col gap-1  ">
-                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-10 py-1">
+                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-4 md:px-10 py-1">
                                                         <span className="font-semibold text-center">Abhijit Muhurta  </span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Start Date  :</span> <span>{pary.abhijit_muhurta.start}</span>
                                                     </div>
 
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">End Date:</span> <span>{pary.abhijit_muhurta.end}</span>
                                                     </div>
 
@@ -335,89 +346,105 @@ export default function Panchangmain() {
                                             <div className="yog mt-1">
                                                 <h5 className="font-semibold text-base text-center">Inauspicious Time </h5>
                                                 <div className="flex flex-col gap-1  ">
-                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-10 py-1">
+                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-4 md:px-10 py-1">
                                                         <span className="font-semibold text-center">Rahukaal  </span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Start Date  :</span> <span>{pary.rahukaal.start}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">End Date:</span> <span>{pary.rahukaal.end}</span>
                                                     </div>
                                                 </div>
                                                 <div className="flex flex-col gap-1 mt-1 ">
-                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-10 py-1">
+                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-4 md:px-10 py-1">
                                                         <span className="font-semibold text-center">GuliKaal  </span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Start Date  :</span> <span>{pary.guliKaal.start}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">End Date:</span> <span>{pary.guliKaal.end}</span>
                                                     </div>
                                                 </div>
                                                 <div className="flex flex-col gap-1 mt-1 ">
-                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-10 py-1">
+                                                    <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-4 md:px-10 py-1">
                                                         <span className="font-semibold text-center">Yamghant Kaal  </span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Start Date  :</span> <span>{pary.yamghant_kaal.start}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">End Date:</span> <span>{pary.yamghant_kaal.end}</span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div className="yog mt-1">
-                                                <h5 className="font-semibold text-center">Hindu Maah </h5>
+                                                <h5 className="font-semibold text-center ">Hindu Maah </h5>
 
                                                 <div className="flex flex-col gap-1  ">
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Adhik Status  :</span> <span>{pary.hindu_maah.adhik_status}</span>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Purnimanta  :</span> <span>{pary.hindu_maah.purnimanta}</span>
                                                     </div>
 
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Amanta:</span> <span>{pary.hindu_maah.amanta}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Paksha:</span> <span>{pary.paksha}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Ritu:</span> <span>{pary.ritu}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Sun Sign:</span> <span>{pary.sun_sign}</span>
-                                                    </div> <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div> <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Moon Sign:</span> <span>{pary.moon_sign}</span>
-                                                    </div> <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div> <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Ayana:</span> <span>{pary.ayana}</span>
-                                                    </div> <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div> <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Panchang Yog:</span> <span>{pary.panchang_yog}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Vikram Samvat:</span> <span>{pary.vikram_samvat}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Shaka Samvat:</span> <span>{pary.shaka_samvat}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Shaka Samvat Name:</span> <span>{pary.shaka_samvat_name}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold"> Vkram Samvat Name:</span> <span>{pary.vkram_samvat_name}</span>
                                                     </div>
-                                                    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Disha Shool:</span> <span>{pary.disha_shool}</span>
-                                                    </div>    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div>    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Nak Shool:</span> <span>{pary.nak_shool}</span>
-                                                    </div>    <div className="gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-10 py-1">
+                                                    </div>    <div className="gap-10 md:gap-25 flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
                                                         <span className="font-semibold">Moon Nivas:</span> <span>{pary.moon_nivas}</span>
                                                     </div>
                                                 </div>
                                             </div>
+
+                                            <div>
+                                                <h5 className="font-semibold text-center">Panchang Festival</h5>
+                                                {festarr.map((item, index) => (
+                                                    <div key={index} className="">
+                                                        {item.festivals.map((festList, i) => (
+                                                            <div key={i} className="font-semibold bg-purple-100 flex flex-col gap-1 rounded-lg px-10 py-2">
+                                                                {festList.split(',').map((fest, j) => (
+                                                                    <div key={j} >{fest}</div>
+                                                                ))}
+                                                            </div>
+                                                        ))}
+                                                    </div>
+                                                ))}
+                                            </div>
+
                                         </div>
                                     </div>
                                 </div>
@@ -428,26 +455,26 @@ export default function Panchangmain() {
 
                         <div className="side-sec">
                             <div className="basic-list">
-                                <div className="basic-li flex bg-purple-200 rounded-lg border border-purple-100 py-5 items-center gap-5 justify-center">
+                                <div className="basic-li md:grid md:grid-cols-4 grid  grid-cols-2 bg-purple-200 rounded-lg border border-purple-100 py-5 px-2 items-center gap-5 justify-center">
                                     {pancharray.map((panch) => (
                                         <div
                                             key={panch.id}
                                             onClick={() => setpanchTab(panch.id)}
-                                            className={`cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-1 md:text-base lg:py-1 rounded-lg ${panchTab === panch.id ? "bg-purple-400 text-black" : "text-black"
+                                            className={`panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-1 md:text-base lg:py-1 rounded-lg ${panchTab === panch.id ? "bg-purple-400 text-white " : "text-black"
                                                 }`}                                        >
                                             <Image
                                                 src={panch.src}
                                                 alt="suggestions images"
                                                 height={40}
                                                 width={40}
-                                                className="w-8 md:w-10 h-auto"
+                                                className="w-8 md:w-10 h-auto panch-imgs filter brightness-0 invert-1"
                                             />
                                             <span className="text-center">  {panch.label}</span>
                                         </div>
                                     ))}
                                 </div>
                             </div>
-
+ 
                             <div className="basic-down py-5">
                                 {pancharray.find((panch) => panch.id === panchTab)?.component}
                             </div>
@@ -455,14 +482,14 @@ export default function Panchangmain() {
 
                     </div>
 
-                    <Freereport />
+                    {/* <Freereport /> */}
 
-                    <Recastro />
+                    {/* <Recastro /> */}
                 </div>
             </div>
 
-            <FAQue />
-            <Callchatsec />
+            {/* <FAQue /> */}
+            {/* <Callchatsec /> */}
 
         </section>
     );

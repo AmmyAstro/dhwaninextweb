@@ -1,7 +1,10 @@
 "use client"; // Required for interactive UI in Next.js 13+
 
-import { FaSun, FaMoon } from "react-icons/fa";
+import { FaSun, FaMoon, FaSearch } from "react-icons/fa";
+import { FaLocationDot } from "react-icons/fa6";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
+import { BiCurrentLocation } from "react-icons/bi";
 const chaugarr = [
     {
         chaughadiya: {
@@ -102,7 +105,7 @@ function getCurrentChaughadiya() {
         if (start < end) {
             if (currentSeconds >= start && currentSeconds < end) return muhurta;
         } else {
-         
+
             if (currentSeconds >= start || currentSeconds < end) return muhurta;
         }
     }
@@ -117,13 +120,13 @@ export default function Chaugadiya() {
     const ausMuhurtas = ["Amrit"];
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
+        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     {chaugarr.map((chaur, index) => (
                         <section
                             key={index}
-                            className="basic-details text-[#000] main w-full flex flex-col gap-2 border border-purple-100 rounded-lg px-4 py-2"
+                            className="basic-details text-[#000] main w-full flex flex-col gap-2 border border-purple-100 rounded-lg px-2 md:px-4 py-2"
                         >
                             <div className="flex flex-col gap-2">
                                 <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
@@ -144,15 +147,15 @@ export default function Chaugadiya() {
                                     </span>
                                 </div>
 
-                                <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
+                                <div className="astrology-remedies-section h-[18rem] overflow-hidden rounded-lg flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
                                     <div className="absolute inset-0 flex items-center justify-center">
                                         <div
-                                            className="w-full h-full bg-cover bg-center rounded-lg opacity-100"
+                                            className="w-full h-full  bg-cover bg-center rounded-lg opacity-100"
                                             style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
                                         ></div>
                                     </div>
                                     <div className="w-full remedies-and-query flex flex-col sm:flex-row items-start justify-between gap-5">
-                                        <div className="heading-astro-remed relative flex  justify-around w-full">
+                                        <div className="heading-astro-remed text-xs md:text-sm relative flex flex-col md:flex-row  justify-between w-full gap-1">
                                             <div className="flex rounded-lg px-5 py-2 bg-white">
                                                 <span className="flex gap-2">
                                                     <h5 className="font-semibold">
@@ -162,86 +165,113 @@ export default function Chaugadiya() {
                                                 </span>
                                             </div>
                                             <div className="flex rounded-lg px-5 py-2 bg-white">
-                                                <h5>{Date()} </h5>
+                                                <span>{Date()} </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div className="md:w-[90%] w-[100%] relative  md:p-6 p-1 bg-[#272743b9] shadow-lg self-center place-self-center rounded-lg mt-1 md:mt-4">
+                                        <div className="text-[#000] flex flex-col md:flex-row justify-between items-center gap-2">
+                                            <div className="panchdate flex flex-col md:flex-row items-center md:gap-5 gap-2 text-xs md:text-sm">
+                                                <div className="panchdate flex flex-col md:flex-row items-center gap-4">
+                                                    <div className="flex flex-row md:flex-row gap-2 text-xs md:text-sm">
+                                                        <div className="bg-[#fff] px-2 py-1 rounded-md">
+                                                            <input type="date" className="form-control" />
+                                                        </div>
+                                                        <div className=" flex gap-1 items-center bg-[#fff] px-2 py-1 rounded-lg">
+                                                            <input type="text" className="form-control border-none outline-none" />
+                                                            <span className=" bg-[#2f1254]  rounded-lg p-1"><BiCurrentLocation className="text-[#fff] " /></span>
+                                                        </div>
+                                                    </div>
+                                                    <div className="md:p-3 md:rounded-full px-8 py-2 rounded-full bg-[#2f1254]"><FaSearch className="text-[#fff]" /></div>
+                                                </div>
+                                            </div>
+                                            <div className="flex items-center ">
+                                                <div className="flex items-center gap-1 rounded-l-lg bg-yellow-300 px-3 py-1"><IoIosArrowBack /><h6 className="text-xs md:text-sm">Previous</h6></div>
+                                                <div className="flex items-center gap-1  bg-yellow-300 px-3 py-1"><h6 className="text-xs md:text-sm">Today</h6></div>
+                                                <div className="flex items-center gap-1 rounded-r-lg bg-yellow-300 px-3 py-1"><h6 className="text-xs md:text-sm">Next Day</h6><IoIosArrowForward /></div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
 
-                                <div className="flex flex-col w-[80%] self-center  gap-4">
-                                    <div className="flex items-ceenter justify-around py-2">
-                                        <div className="flex items-center justify-center gap-5  ">
-                                            <span>
-                                                <FaSun className="text-yellow-400 text-2xl" />
-                                            </span>
-                                            <span className="font-semibold">Day Chaugadiya</span>
-                                        </div>
-                                        <div className="flex items-center justify-center gap-5">
-                                            <span>
-                                                <FaMoon className="text-black text-2xl" />
-                                            </span>
-                                            <span className="font-semibold">Night Chaugadiya</span>
-                                        </div>
-                                    </div>
-                                    <div className="grid grid-cols-2 gap-2 ">
-                                        <div className="flex flex-col w-full gap-1">
-                                            {day.map(({ time, muhurta }, i) => {
-                                                const isBad = badMuhurtas.includes(muhurta);
-                                                const isNet = netMuhurtas.includes(muhurta);
-                                                const isAus = ausMuhurtas.includes(muhurta);
+                                <div className="flex flex-col md:w-[80%] w-[100%] self-center  gap-4">
 
-                                                let bgColor = "bg-green-200"; // default
-                                                if (isBad) {
-                                                    bgColor = "bg-red-300";
-                                                } else if (isNet) {
-                                                    bgColor = "bg-violet-300";
-                                                } else if (isAus) {
-                                                    bgColor = "bg-green-600";
-                                                }
+                                    <div className="grid md:grid-cols-2 grid-cols-1 gap-2 text-sm md:text-sm">
+                                        <div className="flex flex-col gap-3">
+                                            <div className="flex items-center  justify-center gap-5  ">
+                                                <span>
+                                                    <FaSun className="text-yellow-400 text-2xl" />
+                                                </span>
+                                                <span className="font-semibold">Day Chaugadiya</span>
+                                            </div>
+                                            <div className="flex flex-col w-full gap-1">
+                                                {day.map(({ time, muhurta }, i) => {
+                                                    const isBad = badMuhurtas.includes(muhurta);
+                                                    const isNet = netMuhurtas.includes(muhurta);
+                                                    const isAus = ausMuhurtas.includes(muhurta);
 
-                                                return (
-                                                    <div
-                                                        key={`day-${i}`}
-                                                        className={` grid grid-cols-2 rounded-lg w-full ${bgColor} `}
-                                                    >
-                                                        <p className=" rounded-l-lg px-5 py-1">
-                                                            {" "}
-                                                            {muhurta}
-                                                        </p>
-                                                        <p className=" rounded-r-lg px-5 py-1"> {time}</p>
-                                                    </div>
-                                                );
-                                            })}
+                                                    let bgColor = "bg-green-200"; // default
+                                                    if (isBad) {
+                                                        bgColor = "bg-red-300";
+                                                    } else if (isNet) {
+                                                        bgColor = "bg-violet-300";
+                                                    } else if (isAus) {
+                                                        bgColor = "bg-green-600";
+                                                    }
+
+                                                    return (
+                                                        <div
+                                                            key={`day-${i}`}
+                                                            className={` grid grid-cols-2 rounded-lg w-full ${bgColor} `}
+                                                        >
+                                                            <p className=" rounded-l-lg px-5 py-1">
+                                                                {" "}
+                                                                {muhurta}
+                                                            </p>
+                                                            <p className=" rounded-r-lg px-5 py-1"> {time}</p>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div></div>
+
+                                        <div className="flex flex-col gap-3">
+                                            <div className="flex items-center  justify-center gap-5  ">
+                                                <span>
+                                                    <FaMoon className="text-gray-500 text-2xl" />
+                                                </span>
+                                                <span className="font-semibold">Night Chaugadiya</span>
+                                            </div>
+                                            <div className="flex flex-col w-full gap-1">
+                                                {night.map(({ time, muhurta }, i) => {
+                                                    const isBad = badMuhurtas.includes(muhurta);
+                                                    const isNet = netMuhurtas.includes(muhurta);
+                                                    const isAus = ausMuhurtas.includes(muhurta);
+
+                                                    let bgColor = "bg-green-200"; // default
+                                                    if (isBad) {
+                                                        bgColor = "bg-red-300";
+                                                    } else if (isNet) {
+                                                        bgColor = "bg-violet-300";
+                                                    } else if (isAus) {
+                                                        bgColor = "bg-green-600";
+                                                    }
+
+                                                    return (
+                                                        <div
+                                                            key={`night-${i}`}
+                                                            className={` grid rounded-lg grid-cols-2 w-full ${bgColor} `}
+                                                        >
+                                                            <p className=" rounded-l-lg px-5 py-1">
+                                                                {" "}
+                                                                {muhurta}
+                                                            </p>
+                                                            <p className=" rounded-r-lg px-5 py-1 "> {time}</p>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
                                         </div>
-                                        <div className="flex flex-col w-full gap-1">
-                                            {night.map(({ time, muhurta }, i) => {
-                                                const isBad = badMuhurtas.includes(muhurta);
-                                                const isNet = netMuhurtas.includes(muhurta);
-                                                const isAus = ausMuhurtas.includes(muhurta);
 
-                                                let bgColor = "bg-green-200"; // default
-                                                if (isBad) {
-                                                    bgColor = "bg-red-300";
-                                                } else if (isNet) {
-                                                    bgColor = "bg-violet-300";
-                                                } else if (isAus) {
-                                                    bgColor = "bg-green-600";
-                                                }
-
-                                                return (
-                                                    <div
-                                                        key={`night-${i}`}
-                                                        className={` grid rounded-lg grid-cols-2 w-full ${bgColor} `}
-                                                    >
-                                                        <p className=" rounded-l-lg px-5 py-1">
-                                                            {" "}
-                                                            {muhurta}
-                                                        </p>
-                                                        <p className=" rounded-r-lg px-5 py-1 "> {time}</p>
-                                                    </div>
-                                                );
-                                            })}
-                                        </div>
                                     </div>
                                     <div className="flex-items-center text-red-400 text-sm">
                                         <span className="font-semibold">Note :</span>
@@ -253,10 +283,10 @@ export default function Chaugadiya() {
                                             Sunrise.
                                         </span>
                                     </div>
-                                    <div className="flex items-center justify-center gap-5">
+                                    <div className="text-xs md:text-sm flex items-center justify-center md:gap-5 gap-2">
                                         <div className="flex gap-2 items-center">
                                             <span className="h-5 w-5 rounded-full bg-red-300"></span>
-                                            <span>Inauspicious </span>
+                                            <span >Inauspicious </span>
                                         </div>
                                         <div className="flex gap-2 items-center">
                                             <span className="h-5 w-5 rounded-full bg-violet-300"></span>
