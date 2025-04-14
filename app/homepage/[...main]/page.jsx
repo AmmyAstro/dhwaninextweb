@@ -10,8 +10,9 @@ import Dhservices from "@/components/Dhservice/Dhservices";
 import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/Blogsec/Blogcomp";
-import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/Matchkuinter";
 import Panchangmain from "@/components/Panchang/Panchangmain";
+import Tarot from "@/components/Tarot/Tarotmain";
+import Tarotpred from "@/components/Tarot/Tarotpred";
 
 
 
@@ -32,10 +33,12 @@ export default function ServicePage() {
         blogComp: <Blogcomp />,
         problemBaseLove: <Lovecat />,
         panchangmain : <Panchangmain/>,
+        tarotmain : <Tarot/>,
     }
 
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
+        tarotpred : <Tarotpred/>,   
     }
 
 
@@ -47,6 +50,8 @@ export default function ServicePage() {
         Componentrender = navmainComponent[path[0]];
     }
     else if (path.length === 2 && path[0] === "inKundli") {
+        Componentrender = getKundlibtn[path[1]];
+    } else if (path.length === 2 && path[0] === "tarotmain") {
         Componentrender = getKundlibtn[path[1]];
     }
  

@@ -182,7 +182,7 @@ export default function Chaugadiya() {
                                                             <span className=" bg-[#2f1254]  rounded-lg p-1"><BiCurrentLocation className="text-[#fff] " /></span>
                                                         </div>
                                                     </div>
-                                                    <div className="md:p-3 md:rounded-full px-8 py-2 rounded-full bg-[#2f1254]"><FaSearch className="text-[#fff]" /></div>
+                                                    <div className="md:p-3 md:rounded-full px-8 py-2 rounded-full bg-[#fff]"><FaSearch className="text-[#2f1254]" /></div>
                                                 </div>
                                             </div>
                                             <div className="flex items-center ">

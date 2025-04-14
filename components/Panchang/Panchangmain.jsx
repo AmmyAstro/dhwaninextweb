@@ -171,7 +171,7 @@ export default function Panchangmain() {
                             <div className="kundli-para flex flex-col text-[#000] text-sm md:text-sm">
                                 <p>Panchang is the Hindu calender followed by Vedic astrology, which provides complete detailson each day's Tithis and auspicious and inauspicious timings.
                                     Today's panchang on anytime astro is based on Vijay Vishwa Panchang, which is the rarestof Panchang, used by Astrologers for hundreds of years. Through Daily Panchang,
-                                    you can get all the information about the time, date, and day to determine teh Muhurat for everything. Astrologers suggest people should follow the Day
+                                    you can get all the information about the time, date, and day to determine the Muhurat for everything. Astrologers suggest people should follow the Day
                                     Panchang while doing new work for performing any auspicious event.</p>
                             </div>
                         </div>
@@ -183,9 +183,9 @@ export default function Panchangmain() {
 
                         <div className="kundli-section  flex flex-col gap-5">
                             <div className="md:w-[80%] w-[90%]  p-6 bg-[#dfc7fd] shadow-lg self-center place-self-center rounded-lg">
-                                <div className="text-[#000] flex flex-col gap-2 md:flex-row justify-between items-center "><span className="text-sm md:text-base flex flex-col md:flex-row gap-1 items-center font-semibold text-[#000]">
-                                 <span className="flex items-center">   <FaLocationDot />
-                                 <span > New Delhi , NCT, INDIA</span></span>  <span>, June 11 2024</span></span>
+                                <div className="text-[#000] flex flex-col gap-2 md:flex-row justify-between items-center "><span className="text-sm md:text-base flex  md:flex-row gap-1 items-center font-semibold text-[#000]">
+                                    <span className="flex items-center">   <FaLocationDot />
+                                        <span > New Delhi , NCT, INDIA</span></span>  <span>, June 11 2024</span></span>
                                     <div className="panchdate flex flex-col md:flex-row items-center gap-4">
                                         <div className="flex flex-col md:flex-row gap-2 text-xs md:text-sm">
                                             <div className="bg-[#fff] px-2 py-1 rounded-md">
@@ -204,7 +204,7 @@ export default function Panchangmain() {
                             {pancharr.map((pary, index) => (
                                 <div key={index} className="md:grid md:grid-cols-5  flex flex-col text-[#000] gap-5">
                                     <div className="grid col-span-3">
-                                        <div className="flex flex-col rounded-lg border border-purple-200">
+                                        <div className="flex flex-col rounded-lg border border-purple-200 w-[95%] md:w-full place-self-center">
                                             <div className="flex items-center justify-center gap-10 p-5">
                                                 <div className="flex  text-xs md:text-sm flex-col bg-purple-200 rounded-lg md:px-10 px-5 py-4 gap-2">
                                                     <span className="flex items-center gap-2"><FaSun className="text-yellow-400 text-2xl" /><span className="font-semibold text-sm">Sunrise</span></span>
@@ -324,7 +324,7 @@ export default function Panchangmain() {
 
 
                                     <div className="grid col-span-2 ">
-                                        <div className="rounded-lg border flex flex-col gap-2 border-purple-200 text-sm px-4 md:px-10 p-5">
+                                        <div className="rounded-lg border flex flex-col gap-2 border-purple-200 text-sm px-4 md:px-10 p-5 w-[95%] md:w-full place-self-center">
                                             <div className="yog mt-1">
                                                 <h5 className="font-semibold text-base text-center">Auspicious Time </h5>
                                                 <div className="flex flex-col gap-1  ">
@@ -454,8 +454,12 @@ export default function Panchangmain() {
                         </div>
 
                         <div className="side-sec">
+                            <h5 className=" text-center md:text-xl text-[#000] font-semibold py-2">
+                                <span className="text-red-500">"Get to know about : </span>
+                                Best Muhurata"
+                            </h5>
                             <div className="basic-list">
-                                <div className="basic-li md:grid md:grid-cols-4 grid  grid-cols-2 bg-purple-200 rounded-lg border border-purple-100 py-5 px-2 items-center gap-5 justify-center">
+                                <div className="basic-li md:grid md:grid-cols-4 grid  grid-cols-2 bg-purple-200 rounded-lg border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
                                     {pancharray.map((panch) => (
                                         <div
                                             key={panch.id}
@@ -474,7 +478,7 @@ export default function Panchangmain() {
                                     ))}
                                 </div>
                             </div>
- 
+
                             <div className="basic-down py-5">
                                 {pancharray.find((panch) => panch.id === panchTab)?.component}
                             </div>
@@ -482,14 +486,14 @@ export default function Panchangmain() {
 
                     </div>
 
-                    {/* <Freereport /> */}
+                    <Freereport />
 
-                    {/* <Recastro /> */}
+                    <Recastro />
                 </div>
             </div>
 
-            {/* <FAQue /> */}
-            {/* <Callchatsec /> */}
+            <FAQue />
+            <Callchatsec />
 
         </section>
     );

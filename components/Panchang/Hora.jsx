@@ -116,39 +116,39 @@ export default function Hora() {
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     {horarr.map((parr, index) => (
-                        <section key={index} className="basic-details text-[#000] main w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-2">
+                        <section key={index} className="basic-details text-[#000] main w-full flex flex-col gap-5 border border-purple-100 rounded-lg md:px-4 px-2 py-2">
                             <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
                                 <span className="text-red-500">"Hora  : </span>
                                 Muhurta"
                             </h5>
-                            <div className="flex flex-col w-[80%] self-center  gap-4">
+                            <div className="flex flex-col md:w-[80%] w-[100%] self-center  gap-4">
                                 <div className="flex items-ceenter justify-around py-2">
                                     <div className="flex items-center justify-center gap-5  ">
                                         <span>
                                             <FaSun className="text-yellow-400 text-2xl" />
                                         </span>
-                                        <span className="font-semibold">Day Hora Muhurat</span>
+                                        <span className="font-semibold text-sm">Day Hora Muhurat</span>
                                     </div>
                                     <div className="flex items-center justify-center gap-5">
                                         <span>
                                             <FaMoon className="text-black text-2xl" />
                                         </span>
-                                        <span className="font-semibold">Night Hora Muhurat</span>
+                                        <span className="font-semibold text-sm">Night Hora Muhurat</span>
                                     </div>
                                 </div>
-                                <div className="grid grid-cols-2 gap-2 ">
+                                <div className="grid grid-cols-2 gap-2 text-xs md:text-sm ">
                                     <div className="flex flex-col w-full gap-1 bg-purple-100 rounded-lg justify-center items-center py-2">
                                         {day.map(({ time, hora }, i) => {
                                             return (
                                                 <div
                                                     key={`day-${i}`}
-                                                    className={` grid grid-cols-2 rounded-lg w-[80%]  `}
+                                                    className={` grid grid-cols-2 rounded-lg w-[90%]  `}
                                                 >
-                                                    <p className=" rounded-l-lg px-5 py-1">
+                                                    <p className=" rounded-l-lg md:px-5 px-1 py-1">
                                                  
                                                         {hora}
                                                     </p>
-                                                    <p className=" rounded-r-lg px-5 py-1"> {time}</p>
+                                                    <p className=" rounded-r-lg md:px-5 px-1 py-1"> {time}</p>
                                                 </div>
                                             );
                                         })}
@@ -158,13 +158,13 @@ export default function Hora() {
                                             return (
                                                 <div
                                                     key={`night-${i}`}
-                                                    className={` grid rounded-lg grid-cols-2 w-[80%] `}
+                                                    className={` grid rounded-lg grid-cols-2 w-[90%] `}
                                                 >
-                                                    <p className=" rounded-l-lg px-5 py-1">
+                                                    <p className=" rounded-l-lg md:px-5 px-1 py-1">
 
                                                         {hora}
                                                     </p>
-                                                    <p className=" rounded-r-lg px-5 py-1 "> {time}</p>
+                                                    <p className=" rounded-r-lg md:px-5 px-1 py-1 "> {time}</p>
                                                 </div>
                                             );
                                         })}
