@@ -16,9 +16,9 @@ export default function Navbarmob() {
     { id: 2, src: "/ds-img/phone.webp", alt: "Talk", ulname: "Talk To Astrologer", href: "/homepage/callAstro" },
     { id: 3, src: "/ds-img/tarot-card.png", alt: "Tarot", ulname: "Tarot Reading", href: "/homepage/tarotmain" },
     { id: 4, src: "/ds-img/om.webp", alt: "Protect", ulname: "Protective Kavach", href: "/protective-kavach" },
-    { id: 5, src: "/ds-img/heal2.webp", alt: "Heal", ulname: "Healing", href: "/homepage/inHealing" },
-    { id: 6, src: "/ds-img/onpooja.webp", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
-    { id: 7, src: "/ds-img/dhwani.webp", alt: "Dhwani", ulname: "Dhwani Services", href: "/homepage/dhServices" },
+    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/homepage/inHealing" },
+    { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
+    { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/homepage/dhServices" },
   ];
 
   const dhwaniStoreItems = [
@@ -39,22 +39,26 @@ export default function Navbarmob() {
 
   ];
 
+
+  // colors commented 
+  // bg-[#dfc7fd] -- navbar bg color
+
+
+
+
   return (
     <>
       <button className="sm:hidden fixed top-3 left-4 z-50 text-[#fff]" onClick={() => setIsOpen(true)}>
         <FaBars size={25} />
       </button>
 
-      {/* Mobile Menu */}
       <div className={`sm:hidden fixed inset-0 z-51 bg-[#00000076] bg-opacity-50 transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
-        <div className={`fixed top-0 left-0 h-full w-[65%] sm:w-[50%] md:w-[40%] bg-[#dfc7fd] shadow-lg transform ${isOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
+        <div className={`fixed top-0 left-0 h-full w-[65%] sm:w-[50%] md:w-[40%]  bg-[#f5f5a8] shadow-lg transform ${isOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
           
-          {/* Close Button */}
           <button className="absolute top-4 right-4 text-[#8334e4]" onClick={() => setIsOpen(false)}>
             <FaTimes size={20} />
           </button>
 
-          {/* Navigation List */}
           <ul className="flex flex-col items-start p-6 space-y-5">
             {navbaritems.map((navit) => (
               <li key={navit.id} className="w-full">
@@ -65,7 +69,6 @@ export default function Navbarmob() {
               </li>
             ))}
 
-            {/* Dhwani Store Dropdown */}
             <li className="w-full">
               <button 
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
@@ -91,7 +94,6 @@ export default function Navbarmob() {
               )}
             </li>
 
-            {/* Free Services Dropdown */}
             <li className="w-full">
               <button 
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
@@ -120,8 +122,7 @@ export default function Navbarmob() {
         </div>
       </div>
 
-      {/* Desktop Navbar (Unchanged) */}
-      <nav className="hidden sm:block bg-[#dfc7fd] w-full transition-transform duration-300 ease-in-out">
+      <nav className="hidden sm:block bg-[#f5f5a8] w-full transition-transform duration-300 ease-in-out">
         <ul className="flex items-center justify-evenly">
           {navbaritems.map((navit) => (
             <li key={navit.id} className="desk-nav-li">
@@ -135,7 +136,7 @@ export default function Navbarmob() {
           <Link href="#" className="flex flex-col items-center gap-1 ">
             <Image
               className="img-head-nav"
-              src="/ds-img/menu-online.webp"
+              src="/prblm/store.png"
               width={35}
               height={35}
               loading="lazy"
@@ -221,7 +222,7 @@ export default function Navbarmob() {
           <Link href="#" className="flex flex-col items-center gap-1 ">
             <Image
               className="img-head-nav"
-              src="/ds-img/dhwani.webp"
+              src="/prblm/prize.png"
               width={35}
               height={35}
               loading="lazy"

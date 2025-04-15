@@ -1,74 +1,93 @@
-
+import Image from "next/image";
+import { useRouter } from 'next/navigation';
+import Freereport from "../Smcompo/Freereport";
+import Recastro from "../Smcompo/Recastro";
+import FAQue from "../FAQue";
+import Callchatsec from "../CallChatsec/Callchatsec";
 export default function Tarotpred() {
+    const router = useRouter();
 
+    const handleCardClick = (index) => {
+
+        router.push('/homepage/tarotmain/tarotpred/tarotpredin');
+    };
 
     return (
         <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
-            
-                        <section                  
-                            className="basic-details text-[#000] main w-full flex flex-col gap-2 border border-purple-100 rounded-lg px-2 md:px-4 py-2"
-                        >
-                            <div className="flex flex-col gap-2">
-                                <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
-                                    <span className="text-red-500">"CHOGHADIYA CHART : </span>
-                                    (AAJ KA CHOGHADIYA CHART)"
+
+                    <section
+                        className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center"
+                    >
+                        <div className="flex flex-col gap-2">
+                            <div className="kundloi-top flex flex-col px-3">
+                                <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
+                                    <span className="text-red-500">"Tarot Reading " </span>
                                 </h5>
+                                <div className="kundli-img-txt flex flex-col items-start ">
+                                    <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+                                        <Image
+                                            alt="ganesh ji image"
+                                            className="kundli-imgs hidden md:block w-80 h-50 rounded-lg"
+                                            loading="lazy"
+                                            width={100}
+                                            height={100}
+                                            src="/ds-img/tarot-card-main.png" />
 
-                                <div className="flex flex-col md:flex-row gap-1 text-sm">
-                                    <span>
-                                        Chaughadiya Muhurat is a traditional Hindu system of
-                                        dividing day and night into eight equal time periods, each
-                                        ruled by a specific planetary energy. These periods are used
-                                        to determine the auspiciousness of starting new activities.
-                                        There are seven types of Chaughadiya—Amrit, Shubh, and Labh
-                                        are considered auspicious, while Kaal, Rog, and Udveg are
-                                        inauspicious. It is commonly used in daily panchang to plan
-                                        journeys, business deals, and religious activities.
-                                    </span>
-                                </div>
+                                        <div className="kundli-para flex flex-col text-[#000] text-sm md:text-base gap-2">
+                                            <p>"Uncover the answers to your most pressing questions through free Tarot readings—whether it's about love, career, or any lingering doubts.
+                                                But in what ways can Tarot offer guidance and unveil hidden truths?"
+                                                Want it to sound more mystical, casual, poetic, or anything else?</p>
+                                            <p>Tarot cards and their symbolic meanings have intrigued people for centuries.
+                                                What started as a game in the 15th century has evolved into a source for spiritual guidance,
+                                                where life's hardest questions–such as "Is this the right job for me?" or "Am I ready for love?"–can be
+                                                answered with a single shuffle (or click!) of the Tarot deck.</p>
 
-                                <div className="tarot-card">
-                                    <div className="bg-cream w-full h-100  flex flex-col items-center">
-                                        <h1 className="text-2xl font-serif mb-6 text-[#000]">Pick a card</h1>
-                                        <div className=" relative flex items-center top-20">
-                                            <div
-                                                className="w-50 h-50 bg-[url('/prblm/t-new.png')] bg-cover bg-center  rounded shadow-lg absolute left-0 z-10 transform transition-transform duration-300 hover:-translate-y-2"
-                                                style={{ transform: 'translateX(0px)' }}
-                                            />
-
-
-                                            <div
-                                                className="w-50 h-50 bg-[url('/prblm/t-new.png')] bg-cover bg-center  rounded shadow-lg absolute left-0 z-10 transform transition-transform duration-300 hover:-translate-y-2"
-                                                style={{ transform: 'translateX(30px)' }}
-                                            />
-
-                                            <div
-                                                className="w-50 h-50 bg-[url('/prblm/t-new.png')] bg-cover bg-center  rounded shadow-lg absolute left-0 z-10 transform transition-transform duration-300 hover:-translate-y-2"
-                                                style={{ transform: 'translateX(60px)' }}
-                                            />
-
-                                            <div
-                                                className="w-50 h-50 bg-[url('/prblm/t-new.png')] bg-cover bg-center  rounded shadow-lg absolute left-0 z-10 transform transition-transform duration-300 hover:-translate-y-2"
-                                                style={{ transform: 'translateX(90px)' }}
-                                            />
-
-
-                                            <div
-                                                className="w-50 h-50 bg-[url('/prblm/t-new.png')] bg-cover bg-center  rounded shadow-lg absolute left-0 z-10 transform transition-transform duration-300 hover:-translate-y-2"
-                                                style={{ transform: 'translateX(120px)' }}
-                                            />
                                         </div>
                                     </div>
-
                                 </div>
 
+
+                                <div className="shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-35 min-w-40 sm:min-w-55 h-40"
+                                    href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image bg-center bg-cover"
+                                        src={"/prblm/tarotbg.jpeg"} />
+                                    <div className="flex items-center justify-center absolute bottom-10 w-[100%] left-0">
+                                        <h3 className=" w-[50%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center text-5xl px-2 py-2 bg-[#00000048] rounded-xl ">Tarot Prediction</h3>
+                                    </div></div>
+
+
+
+                                <div className="tarot-card pt-10">
+                                    <div className="bg-cream w-full min-h-[300px] flex flex-col items-center">
+                                        <h1 className="text-2xl font-serif mb-2 text-black text-center">Pick a card</h1>
+                                        <div className="w-full relative flex items-center justify-center mt-5">
+                                            <div className="tarot-cards relative w-[700px] h-[250px]">
+                                                {Array.from({ length: 22 }).map((_, i) => (
+                                                    <div
+                                                        key={i} onClick={() => handleCardClick(i)}
+                                                        className="cursor-pointer w-[150px] h-[200px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
+                                                        style={{ transform: `translateX(${i * 30}px)` }}
+                                                    />
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
                             </div>
-                        </section>
-            
+                        </div>
+                    </section>
+
+
+                    <Freereport />
+                    <Recastro />
+
                 </div>
             </div>
+            <FAQue />
+            <Callchatsec />
         </section>
     );
 }

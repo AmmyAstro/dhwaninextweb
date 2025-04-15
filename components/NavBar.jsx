@@ -16,10 +16,16 @@ export default function NavBar() {
     { id: 6, src: "/ds-img/onpooja.webp", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
     { id: 7, src: "/ds-img/dhwani.webp", alt: "Dhwani", ulname: "Dhwani Services", href: "/homepage/Dhservice" },
   ];
+
+
+  // colors commented 
+  // bg-[#dfc7fd] 
+
+  
   return (
     <nav
       id="navbar"
-      className="bg-[#dfc7fd] hidden sm:block w-full transition-transform duration-300 ease-in-out ">
+      className="bg-[#f5f5a8] hidden sm:block w-full transition-transform duration-300 ease-in-out ">
       <ul className="flex items-center justify-evenly navbar-ul-head">
       {navbaritems.map((navit) => (
         <li key={navit.id}>

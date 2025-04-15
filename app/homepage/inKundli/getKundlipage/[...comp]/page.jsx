@@ -23,7 +23,8 @@ import Suggestion from "@/components/Kundli/Kundliinter/Suggestion/Suggestion";
 import Ascendant from "@/components/Kundli/Kundliinter/Ascendant/Ascendant";
 import Gochartransit from "@/components/Kundli/Kundliinter/Gochartransit/Gochartransit";
 import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
-import Tarotpred from "@/components/Tarot/Tarotpred";
+import Tarotpred from "@/components/Tarot/Tarotyesno";
+import Tarotpredin from "@/components/Tarot/Tarotyesnoin";
 
 export default function Kundlipage() {
     const params = useParams();
@@ -59,16 +60,15 @@ export default function Kundlipage() {
         solarwest: <Solar />,
         transitwest: <Transit />,
         lunarwest: <Lunar />,
-
-        
     };
 
     const matchkundliinter = {
         matchKundli: <Matchkuinter />,
     };
 
-    let Componentrender = null;
 
+    let Componentrender = null;
+    
 
     if (path.length === 1) {
         Componentrender = kundliinteral[path[0]];
@@ -82,9 +82,7 @@ export default function Kundlipage() {
         Componentrender = matchkundliinter[path[1]];
     }
 
-    // else if (path.length === 2 && path[0] === "matchKundli") {
-    //     Componentrender = matchkundliinter[path[1]];
-    // }
+
 
 
 
