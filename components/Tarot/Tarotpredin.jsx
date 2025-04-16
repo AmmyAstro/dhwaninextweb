@@ -52,17 +52,17 @@ export default function Tarotpredin() {
                                 </div>
 
 
-                                <div className="shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-35 min-w-40 sm:min-w-55 h-40"
+                                <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-35 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
                                     href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image bg-center bg-cover"
                                         src={"/prblm/tarotbg.jpeg"} />
-                                    <div className="flex items-center justify-center absolute bottom-10 w-[100%] left-0">
-                                        <h3 className=" w-[50%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center text-5xl px-2 py-2 bg-[#00000048] rounded-xl ">Tarot Prediction</h3>
+                                    <div className="flex items-center justify-center absolute md:bottom-10 bottom-8 w-[100%] left-0">
+                                        <h3 className=" md:w-[50%] w-[100%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center md:text-5xl text-2xl px-0 py-2 bg-[#00000048] rounded-xl ">Tarot Prediction</h3>
                                     </div></div>
 
 
-                                <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-start py-12 px-4">
+                                <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-start py-5 md:py-12 md:px-4 px-1">
 
-                                    <div className="bg-white shadow-md rounded-lg flex flex-col md:flex-row max-w-3xl w-full p-6">
+                                    <div className="bg-white shadow-md rounded-lg flex flex-col md:flex-row max-w-3xl w-full p-3 md:p-6">
 
                                         <div className="flex-shrink-0 mx-auto md:mx-0 mb-4 md:mb-0">
                                             <Image
@@ -70,7 +70,7 @@ export default function Tarotpredin() {
                                                 alt="Temperance Tarot Card"
                                                 width={160}
                                                 height={300}
-                                                className="shadow-lg w-45 h-50"
+                                                className="shadow-lg md:w-45 md:h-50 w-35 h-40"
                                             />
                                         </div>
 
@@ -80,8 +80,8 @@ export default function Tarotpredin() {
 
 
                                                 <div>
-                                                    <div className="flex items-center gap-5"><h4 className="font-semibold">You have selected card : </h4> <span className="font-semibold text-xl">Card Name</span></div>
-                                                    <div className="flex flex-col gap-2">
+                                                    <div className="flex flex-col md:flex-row md:items-center items-start md:gap-5 gap-1"><h4 className="font-semibold">You have selected card : </h4> <span className="font-semibold text-xl">Card Name</span></div>
+                                                    <div className="flex flex-col gap-2 text-sm md:text-base">
                                                         <h5>Tarot Reading according to your selected card :</h5>
                                                         <div className="flex flex-col gap-3 text-sm">
                                                             <div className="flex flex-col gap-1">
@@ -104,8 +104,8 @@ export default function Tarotpredin() {
 
 
                                             <div className="mt-6">
-                                                <Link href={"/homepage/tarotmain/tarotpred"}>
-                                                    <button className="bg-purple-700 text-white px-5 py-2 rounded hover:bg-purple-800 transition">
+                                                <Link href={"/homepage/tarotmain/tarotpred"} className="flex items-center justify-center">
+                                                    <button className="bg-purple-700 text-sm md:text-base text-white px-5 py-2 rounded hover:bg-purple-800 transition place-self-center">
                                                         Pick Another Card
                                                     </button>
                                                 </Link>

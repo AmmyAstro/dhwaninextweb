@@ -55,8 +55,8 @@ export default function Horoscope() {
                 <section className="horo-icons-zod relative w-full mx-auto py-5 sm:py-5 px-4 rounded-lg overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center">
                         <div
-                            className="w-3/3 h-full bg-cover bg-center bg-before"
-                            style={{ backgroundImage: "url('/ds-img/deep-sky.jpg')" }}
+                            className="w-3/3 h-full bg-cover bg- bg-before"
+                            style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
                         ></div>
                     </div>
 

@@ -1,10 +1,29 @@
+import { useEffect, useState } from 'react';
+
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
 import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
 import FAQue from "../FAQue";
 import Callchatsec from "../CallChatsec/Callchatsec";
+
+
+
+
 export default function Tarotpred() {
+    const [isMediumScreen, setIsMediumScreen] = useState(false);
+
+    useEffect(() => {
+        const checkScreenSize = () => {
+            setIsMediumScreen(window.innerWidth >= 768); // Tailwind's md breakpoint is 768px
+        };
+
+        checkScreenSize(); // Initial check
+        window.addEventListener('resize', checkScreenSize);
+
+        return () => window.removeEventListener('resize', checkScreenSize);
+    }, []);
+
     const router = useRouter();
 
     const handleCardClick = (index) => {
@@ -21,7 +40,7 @@ export default function Tarotpred() {
                         className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center"
                     >
                         <div className="flex flex-col gap-2">
-                            <div className="kundloi-top flex flex-col px-3">
+                            <div className="kundloi-top flex flex-col px-3 py-5">
                                 <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
                                     <span className="text-red-500">"Tarot Reading " </span>
                                 </h5>
@@ -49,25 +68,28 @@ export default function Tarotpred() {
                                 </div>
 
 
-                                <div className="shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-35 min-w-40 sm:min-w-55 h-40"
+                                <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-35 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
                                     href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image bg-center bg-cover"
                                         src={"/prblm/tarotbg.jpeg"} />
-                                    <div className="flex items-center justify-center absolute bottom-10 w-[100%] left-0">
-                                        <h3 className=" w-[50%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center text-5xl px-2 py-2 bg-[#00000048] rounded-xl ">Tarot Prediction</h3>
+                                    <div className="flex items-center justify-center absolute md:bottom-10 bottom-8 w-[100%] left-0">
+                                        <h3 className=" md:w-[50%] w-[90%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center md:text-5xl text-2xl px-2 py-2 bg-[#00000048] rounded-xl ">Tarot Prediction</h3>
                                     </div></div>
 
 
 
                                 <div className="tarot-card pt-10">
-                                    <div className="bg-cream w-full min-h-[300px] flex flex-col items-center">
+                                    <div className="bg-cream w-full min-h-[230px] md:min-h-[300px] flex flex-col items-center">
                                         <h1 className="text-2xl font-serif mb-2 text-black text-center">Pick a card</h1>
                                         <div className="w-full relative flex items-center justify-center mt-5">
-                                            <div className="tarot-cards relative w-[700px] h-[250px]">
+                                            <div className="tarot-cards relative w-full md:w-[700px] h-[150px] md:h-[250px]">
                                                 {Array.from({ length: 22 }).map((_, i) => (
                                                     <div
                                                         key={i} onClick={() => handleCardClick(i)}
-                                                        className="cursor-pointer w-[150px] h-[200px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
-                                                        style={{ transform: `translateX(${i * 30}px)` }}
+                                                        className="cursor-pointer w-[90px] h-[120px]  md:w-[150px] md:h-[200px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
+                                                        style={{
+                                                            transform: `translateX(${i * (isMediumScreen ? 30 : 12)}px)`,
+                                                        }}
+
                                                     />
                                                 ))}
                                             </div>
