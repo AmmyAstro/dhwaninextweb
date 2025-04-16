@@ -66,10 +66,10 @@ export default function Recastro() {
             </div>
             <div className="slider-recastro  w-full relative">
                    {/* Custom Navigation Buttons */}
-                   <div className="absolute top-1/2 left-[-5px] md:left-[-50px] transform -translate-y-1/2 z-50">
+                   <div className="absolute top-1/2 left-[-2px] md:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-rec">‹</button>
                 </div>
-                <div className="absolute top-1/2 right-[-5px] md:right-[-50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 right-[-2px] md:right-[50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-rec">›</button>
                 </div>
                 <Swiper
