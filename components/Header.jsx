@@ -4,9 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaShoppingCart } from "react-icons/fa";
 
+
+// header background color 
+// bg-[#2f1254] 
+
 export default function Header() {
   return (
-    <header className="head-top p-1 flex bg-[#2f1254] justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
+    <header className="head-top p-1 flex  bg-gradient-to-r from-purple-900 via-indigo-800 to-purple-900 justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
       <div className="dslogo w-1/3 ml-10 sm:ml-0">
         <Link href="/homepage">
           <Image
@@ -34,13 +38,13 @@ export default function Header() {
       <div className="sm:flex justify-end gap-4 hidden items-center w-1/3">
         <Link
           href="#"
-          className="max-md:hidden p-1.5 text-[13.5px] sm:w-24 font-medium text-[#000] rounded-md bg-[#ffd70a]"
+          className="max-md:hidden p-1.5 text-[13.5px] sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Live Session
         </Link>
         <Link
           href={"/homepage/blogComp"}
-          className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 font-medium text-[#000] rounded-md bg-[#ffd70a]"
+          className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Blogs
         </Link>
@@ -79,7 +83,7 @@ export default function Header() {
       </div>
 
       <div className="sm:hidden flex justify-end gap-2 items-center   sm:pr-5 ">
-        <Link href={"/homepage/blogComp"} className="p-1 text-[10px] rounded-sm text-[#000] bg-[#ffd70a]">
+        <Link href={"/homepage/blogComp"} className="p-1 text-[10px] rounded-sm text-[#000] bg-[#f5f5a8]">
           Blogs
         </Link>
         <Link

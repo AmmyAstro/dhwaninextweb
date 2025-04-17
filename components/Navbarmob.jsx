@@ -122,7 +122,10 @@ export default function Navbarmob() {
         </div>
       </div>
 
-      <nav className="hidden sm:block bg-[#f5f5a8] w-full transition-transform duration-300 ease-in-out">
+{/* navbar color  */}
+{/* bg-[#f5f5a8] */}
+
+      <nav className="hidden sm:block   bg-gradient-to-r from-yellow-100 to-yellow-200 w-full transition-transform duration-300 ease-in-out">
         <ul className="flex items-center justify-evenly">
           {navbaritems.map((navit) => (
             <li key={navit.id} className="desk-nav-li">
@@ -132,7 +135,7 @@ export default function Navbarmob() {
               </Link>
             </li>
           ))}
-           <li className="drop-free-new">
+           <li className="drop-free-new desk-nav-li">
           <Link href="#" className="flex flex-col items-center gap-1 ">
             <Image
               className="img-head-nav"
@@ -218,7 +221,7 @@ export default function Navbarmob() {
             </li>
           </ul>
         </li>
-        <li className="drop-free-new">
+        <li className="drop-free-new desk-nav-li">
           <Link href="#" className="flex flex-col items-center gap-1 ">
             <Image
               className="img-head-nav"

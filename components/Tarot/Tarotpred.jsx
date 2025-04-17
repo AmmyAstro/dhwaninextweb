@@ -85,7 +85,7 @@ export default function Tarotpred() {
                                                 {Array.from({ length: 22 }).map((_, i) => (
                                                     <div
                                                         key={i} onClick={() => handleCardClick(i)}
-                                                        className="cursor-pointer w-[90px] h-[120px]  md:w-[150px] md:h-[200px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
+                                                        className="cursor-pointer w-[90px] h-[120px]  md:w-[150px] md:h-[230px] bg-[url('/prblm/tcar.jpeg')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
                                                         style={{
                                                             transform: `translateX(${i * (isMediumScreen ? 30 : 12)}px)`,
                                                         }}

@@ -93,7 +93,7 @@ export default function Chathoro() {
         </div>
 
         <div className="service-horocope flex flex-col items-center justify-center">
-          <div className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-4 ">
+          <div className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-1 ">
             <h1 className="text-[#2f1254] text-md sm:text-2xl py-4 text-center font-semibold">
               • Discover personalized astrological solutions <strong>from our Experts</strong> •
             </h1>

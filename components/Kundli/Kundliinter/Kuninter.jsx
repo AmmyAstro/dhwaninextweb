@@ -110,7 +110,7 @@ const kundlicards = [
         named: "Timing events based on planets",
         href: "/homepage/inKundli/getKundlipage/charyogini",
     },
-]
+] 
 
 
 export default function Kuninter() {
