@@ -35,8 +35,8 @@ const starzod = [
 ];
 export default function Horoscope() {
     return (
-        <section className="horo-sec-main py-10">
-            <div className="horoscope-main md:w-[90%] w-[95%] justify-self-center flex flex-col gap-10">
+        <section className="horo-sec-main py-5">
+            <div className="horoscope-main md:w-[90%] w-[95%] justify-self-center flex flex-col gap-5">
                 <div className="text-[#000] md:p-5 p-2">
                     <h5 className="text-[#2f1254] text-md sm:text-2xl text-center font-semibold">• About <strong>Horoscope</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
@@ -69,7 +69,7 @@ export default function Horoscope() {
                                 {horoscopezod.map((horoim, index) => (
                                     <Link href={"#"} key={index} className="zod-card-bx cursor-pointer d-flex flex-column items-center justify-center bg-[#2a2626c6] rounded-lg shadow-lg p-2 px-2 lg:p-5 lg:px-6">
                                         <div className="zodiac-card-img flex items-center justify-center">
-                                            <Image className="img-ch-h w-20 h-20" src={horoim.img} alt="Aries" height={100} width={100} />
+                                            <Image className="img-ch-h md:w-25 w-20 md:h-25 h-20" src={horoim.img} alt="Aries" height={100} width={100} />
                                         </div>
                                         <div className="zod-det mt-1 flex flex-col justify-center items-center">
                                             <p className="zod-h-nm text-xs md:text-sm">{horoim.name}</p>

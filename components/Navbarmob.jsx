@@ -247,7 +247,7 @@ export default function Navbarmob() {
               </Link>
             </li>
             <li>
-              <Link href="#" className="free-drp-a flex items-center ">
+              <Link href={"/homepage/numerohome"} className="free-drp-a flex items-center ">
                 <Image
                   className="free-drp-img"
                   src="/ds-img/numerology.webp"
@@ -271,7 +271,7 @@ export default function Navbarmob() {
               </Link>
             </li>
             <li>
-              <Link href="#" className="free-drp-a flex items-center">
+              <Link href={"/homepage/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
                 <Image
                   className="free-drp-img"
                   src="/ds-img/menu-match.webp"

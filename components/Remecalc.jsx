@@ -4,15 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"
 const remedbox = [
-  { id: 1, ulname: "Gemstones", src: "/ds-img/diamond.png" },
-  { id: 2, ulname: "Puja & Anusthan", src: "/ds-img/onpooja.webp" },
-  { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png" },
-  { id: 4, ulname: "Sadhesati", src: "/ds-img/saturn.png" },
-  { id: 5, ulname: "Kalsharp", src: "/ds-img/king.png" },
-  { id: 6, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png" },
-  { id: 7, ulname: "Lal Kitab", src: "/ds-img/booklal.png" },
-  { id: 8, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png" },
-  { id: 9, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png" },
+  { id: 1, ulname: "Gemstones", src: "/ds-img/diamond.png", link: "/homepage/formpage", slug: "gemfol" },
+  { id: 2, ulname: "Puja & Anusthan", src: "/ds-img/onpooja.webp", link: "/homepage/formpage", slug: "pujafol" },
+  { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png", link: "/homepage/formpage", slug:"rudrafol" },
+  { id: 4, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/homepage/formpage" },
+  { id: 5, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/homepage/formpage" },
+  { id: 6, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/homepage/formpage" },
+  { id: 7, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/homepage/formpage" },
+  { id: 8, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/homepage/formpage" },
+  { id: 9, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/homepage/formpage" },
 ];
 const calbox = [
   { id: 1, ulname: " Friendship Calculator", src: "/ds-img/ology.webp" },
@@ -42,15 +42,18 @@ export default function Remecalc() {
           </h1>
           <div className="relative py-3 grid  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
             {remedbox.map((rembx) => (
-              <div
+              <Link  href={{
+                pathname: rembx.link,
+                query: { slug: rembx.slug },
+              }}
                 key={rembx.id}
-                className="remedies-card-top bg-[#f5f5a8] rounded-xl w-25 h-26 sm:w-25 xl:w-50 shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                className="remedies-card-top bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl w-25 h-26 sm:w-25 xl:w-50 shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
               >
                 <h3 className="sm:text-sm text-xs text-[#000] ">
                   {rembx.ulname}
                 </h3>
                 <Image className="w-11 sm:w-10" src={rembx.src} width={50} height={50} alt="service image" />
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -63,7 +66,7 @@ export default function Remecalc() {
             {calbox.map((calcu, index) => (
 
 
-              <div key={index} className="calculator-card-top w-40 h-26 sm:w-25 xl:w-55 bg-[#f1a10da1] rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
+              <div key={index} className="calculator-card-top w-40 h-26 sm:w-25 xl:w-55 bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="md:text-sm text-xs   text-[#000] ">
                   {calcu.ulname}
                 </h3>
@@ -77,37 +80,7 @@ export default function Remecalc() {
               </div>
             ))}
 
-
           </div>
-
-          {/* <div className="realtive py-1 grid max-w-7xl items-center justify-center grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mt-5 z-10">
-            <div className="compat-box w-45 h-16 sm:w-25 xl:w-55 bg-violet-200 rounded-lg shadow-lg p-3 text-center flex flex-col items-center justify-center">
-              <h3 className="md:text-sm text-xs   text-[#000] ">
-                Destiny Report
-              </h3>
-            </div>
-         
-            <div className="compat-box w-45 h-16 sm:w-25 xl:w-55 bg-violet-200 rounded-lg shadow-lg p-3 text-center flex flex-col items-center justify-center">
-              <h3 className="md:text-sm text-xs   text-[#000] ">
-                Couple Forecast
-              </h3>
-            </div>
-            <div className="compat-box w-45 h-16 sm:w-25 xl:w-55 bg-violet-200 rounded-lg shadow-lg p-3 text-center flex flex-col items-center justify-center">
-              <h3 className="md:text-sm text-xs   text-[#000] ">
-                Personality Report
-              </h3>
-            </div>
-            <div className="compat-box w-45 h-16 sm:w-25 xl:w-55 bg-violet-200 rounded-lg shadow-lg p-3 text-center flex flex-col items-center justify-center">
-              <h3 className="md:text-sm text-xs   text-[#000] ">
-                Zodiac Compatibility
-              </h3>
-            </div>
-            <div className="compat-box w-45 h-16 sm:w-25 xl:w-55 bg-violet-200 rounded-lg shadow-lg p-3 text-center flex flex-col items-center justify-center">
-              <h3 className="md:text-sm text-xs   text-[#000] ">
-                Sun Sign Compatibility
-              </h3>
-            </div>
-          </div> */}
 
         </div>
       </div>

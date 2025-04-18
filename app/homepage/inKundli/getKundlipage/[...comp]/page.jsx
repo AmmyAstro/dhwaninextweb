@@ -23,8 +23,7 @@ import Suggestion from "@/components/Kundli/Kundliinter/Suggestion/Suggestion";
 import Ascendant from "@/components/Kundli/Kundliinter/Ascendant/Ascendant";
 import Gochartransit from "@/components/Kundli/Kundliinter/Gochartransit/Gochartransit";
 import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
-import Tarotpred from "@/components/Tarot/Tarotyesno";
-import Tarotpredin from "@/components/Tarot/Tarotyesnoin";
+
 
 export default function Kundlipage() {
     const params = useParams();
