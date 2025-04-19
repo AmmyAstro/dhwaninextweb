@@ -994,7 +994,10 @@ body {
 }
 
 
-/* panchang page  */
+/* astroprofile page  */
+.as-ex-grid{
+  grid-template-columns: 30% 70%;
+}
 
 
 

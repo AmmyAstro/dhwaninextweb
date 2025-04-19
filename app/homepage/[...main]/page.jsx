@@ -20,7 +20,7 @@ import Tarotwish from "@/components/Tarot/Tarotwish";
 import Tarotwishin from "@/components/Tarot/Tarotwishin";
 import Astroprofile from "@/components/navbarcomp/Astroprofile";
 import Numerohome from "@/components/navbarcomp/Numerohome";
-import Gemstone from "@/components/Homepagecomp/Gemstone";
+import Gemstone from "@/components/Homepagecomp/Formremedies";
 import Gemsugg from "@/components/Kundli/Kundliinter/Suggestion/Gemsugg";
 
 
@@ -43,7 +43,6 @@ export default function ServicePage() {
         panchangmain: <Panchangmain />,
         tarotmain: <Tarot />,
         numerohome : <Numerohome/>,
-        // formpage : <Gemstone/>,
     };
     
     const getKundlibtn = {
@@ -52,7 +51,6 @@ export default function ServicePage() {
         tarotpred: <Tarotpred/>,
         tarotwish : <Tarotwish/>,
         astroprofile : <Astroprofile/>,
-        // gemstonesug : <Gemsugg/>,
     };
     
     const tarotpredict = {

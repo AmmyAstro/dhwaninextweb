@@ -45,6 +45,8 @@ export default function Gemsugg() {
 
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
+                <span className="text-center text-[#000] font-semibold text-xl">Gemstone Suggestions</span>
+
                     <section className="basic-details-main w-full flex flex-col gap-5">
                         {Object.entries(gems).map(([type, details], index) => (
                             <div key={index} className="border border-purple-200 rounded-xl shadow-md p-4 bg-white text-gray-800">

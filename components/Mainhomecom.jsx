@@ -21,6 +21,7 @@ import Astrocard from "./Astrocard";
 // import Lovecalc from "./incomp/Lovecalc";
 import Navbarmob from "./Navbarmob";
 import Astronewcard from "./Astronewcard";
+import Footerlinks from "./Footerlinks";
 
 export default function Mainhomecom() {
   return (
@@ -49,6 +50,7 @@ export default function Mainhomecom() {
         <Testimon />
         <AboutUs />
       </div>
+      <Footerlinks/>
     </div>
   );
 }

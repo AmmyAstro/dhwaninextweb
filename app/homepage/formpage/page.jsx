@@ -3,8 +3,6 @@ import ClientFormPage from "./clientFormPage";
 
 export default function Formpage() {
 
-
-
   return (
     <Suspense >
       <ClientFormPage />

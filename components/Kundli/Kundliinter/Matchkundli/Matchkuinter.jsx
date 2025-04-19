@@ -347,7 +347,7 @@ export default function Matchkuinter() {
 
     return (
         <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-  
+
 
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-5">
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
@@ -357,9 +357,9 @@ export default function Matchkuinter() {
 
                         <div className="match-details-all flex flex-col gap-5 items-center justify-center ">
                             <div className="flex items-center gap-5 md:gap-20 text-[#000]">
-                            <Image src="/ds-img/newmatchboy.png" alt="weds image" width={50} height={50} className="w-20 h-auto"/>
-                            <Image src="/ds-img/Couple.png" alt="weds image" width={50} height={50} />
-                            <Image src="/ds-img/newmatchgrl.png" alt="weds image" width={50} height={50} className="w-20 h-auto"/>
+                                <Image src="/ds-img/newmatchboy.png" alt="weds image" width={50} height={50} className="w-20 h-auto" />
+                                <Image src="/ds-img/Couple.png" alt="weds image" width={50} height={50} />
+                                <Image src="/ds-img/newmatchgrl.png" alt="weds image" width={50} height={50} className="w-20 h-auto" />
                             </div>
 
                             <div className="grid grid-cols-2 gap-5 md:gap-10 text-[#000]  w-full">
@@ -455,8 +455,16 @@ export default function Matchkuinter() {
 
                                                 <div className="bg-gray-100 flex flex-col gap-1 rounded-lg p-4">
                                                     <span className="text-xl font-semibold">Male Manglik Present Rule :</span>
-                                                    <div className="flex flex-col items-start text-sm"><span className="font-semibold">Based On Aspects : </span> <span>{malemang.based_on_aspect}</span></div>
-                                                    <div className="flex flex-col items-start text-sm"><span className="font-semibold">Based On House : </span> <span>{malemang.based_on_house}</span></div>
+                                                    <div className="flex flex-col items-start text-sm"><span className="font-semibold">Based On Aspects : </span><ul className="list-disc list-inside mb-4">
+                                                        {malemang?.[0]?.based_on_aspect?.map((aspect, index) => (
+                                                            <li key={index}>{aspect}</li>
+                                                        ))}
+                                                    </ul></div>
+                                                    <div className="flex flex-col items-start text-sm"><span className="font-semibold">Based On House : </span>    <ul className="list-disc list-inside">
+                                                        {malemang?.[0]?.based_on_house?.map((house, index) => (
+                                                            <li key={index}>{house}</li>
+                                                        ))}
+                                                    </ul></div>
                                                 </div>
                                             </>
                                         ))}
@@ -554,21 +562,21 @@ export default function Matchkuinter() {
                                 </div>
                             </div>
 
-                        <div className="askdoot w-full">
-                            <h5 className="text-xl font-semibold text-center text-[#000]">Matching Ashtakoot Points</h5>
-                        <div className="dakshakoot grid grid-cols-1 md:grid-cols-3 gap-4  py-2 w-full">
-                                {Object.entries(arraydata).map(([key, value]) => (
-                                    <div key={key} className=" border-b bg-purple-100 border-purple-200 p-4 text-sm rounded-lg shadow-lg text-[#000] flex flex-col gap-1">
-                                        <span className="font-extrabold text-base"> {key} </span>
-                                        <div className="flex items-center justify-between">  <div className="flex  gap-3 items-center"><span className="font-semibold text-purple-400">Male : </span> <span>{value.male_koot_attribute}</span></div>
-                                            <div className="flex items-center gap-3">  <span className="font-semibold text-pink-400"> Female : </span><span> {value.female_koot_attribute} </span></div></div>
-                                        <div className="flex items-center justify-between">  <div className="flex  items-center gap-3"><span className="font-semibold text-purple-400">Male Points : </span> <span>{value.male_point}</span></div>
-                                            <div className="flex  items-center gap-3">  <span className="font-semibold text-pink-400"> Female Points : </span> <span>{value.female_point} </span></div></div>
-                                        <div className="flex items-center gap-3">  <span className="font-semibold">Received Points: </span> <span>{value.received_points}/{value.total_points} </span></div>
-                                    </div>
-                                ))}
+                            <div className="askdoot w-full">
+                                <h5 className="text-xl font-semibold text-center text-[#000]">Matching Ashtakoot Points</h5>
+                                <div className="dakshakoot grid grid-cols-1 md:grid-cols-3 gap-4  py-2 w-full">
+                                    {Object.entries(arraydata).map(([key, value]) => (
+                                        <div key={key} className=" border-b bg-purple-100 border-purple-200 p-4 text-sm rounded-lg shadow-lg text-[#000] flex flex-col gap-1">
+                                            <span className="font-extrabold text-base"> {key} </span>
+                                            <div className="flex items-center justify-between">  <div className="flex  gap-3 items-center"><span className="font-semibold text-purple-400">Male : </span> <span>{value.male_koot_attribute}</span></div>
+                                                <div className="flex items-center gap-3">  <span className="font-semibold text-pink-400"> Female : </span><span> {value.female_koot_attribute} </span></div></div>
+                                            <div className="flex items-center justify-between">  <div className="flex  items-center gap-3"><span className="font-semibold text-purple-400">Male Points : </span> <span>{value.male_point}</span></div>
+                                                <div className="flex  items-center gap-3">  <span className="font-semibold text-pink-400"> Female Points : </span> <span>{value.female_point} </span></div></div>
+                                            <div className="flex items-center gap-3">  <span className="font-semibold">Received Points: </span> <span>{value.received_points}/{value.total_points} </span></div>
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
 
 
 

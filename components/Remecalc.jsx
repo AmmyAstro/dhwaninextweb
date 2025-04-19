@@ -2,17 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-// import styles from "./NavBar.module.css"
+
 const remedbox = [
   { id: 1, ulname: "Gemstones", src: "/ds-img/diamond.png", link: "/homepage/formpage", slug: "gemfol" },
   { id: 2, ulname: "Puja & Anusthan", src: "/ds-img/onpooja.webp", link: "/homepage/formpage", slug: "pujafol" },
   { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png", link: "/homepage/formpage", slug:"rudrafol" },
-  { id: 4, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/homepage/formpage" },
-  { id: 5, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/homepage/formpage" },
-  { id: 6, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/homepage/formpage" },
-  { id: 7, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/homepage/formpage" },
-  { id: 8, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/homepage/formpage" },
-  { id: 9, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/homepage/formpage" },
+  { id: 4, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/homepage/formpage" , slug: "sadesati"},
+  { id: 5, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/homepage/formpage", slug: "kalsharp" },
+  { id: 6, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/homepage/formpage", slug:"manglik" },
+  { id: 7, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/homepage/formpage",slug:"lalkitab" },
+  { id: 8, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/homepage/formpage", slug:"kp" },
+  { id: 9, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/homepage/formpage", slug:"pitra" },
 ];
 const calbox = [
   { id: 1, ulname: " Friendship Calculator", src: "/ds-img/ology.webp" },

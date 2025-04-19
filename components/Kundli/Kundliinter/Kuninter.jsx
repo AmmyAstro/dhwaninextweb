@@ -54,12 +54,7 @@ const kundlicards = [
         href: "/homepage/inKundli/getKundlipage/varshaphal",
     },
  
-    // {
-    //     name: "Career",
-    //     img: "/ds-img/k8.png",
-    //     named: "Get predictions about your Career",
-    //     href:"/homepage/inKundli/getKundlipage/Inbasicchart",
-    // },
+  
     {
         name: "Nakshatra",
         img: "/ds-img/nak.jpg",
@@ -72,12 +67,7 @@ const kundlicards = [
         named: "Get your Life Report as pdf",
         href: "/homepage/inKundli/getKundlipage/lalkitab",
     },
-    // {
-    //     name: "Love",
-    //     img: "/ds-img/klii.png",
-    //     named: "How is your Love Life?",
-    //     href: "/homepage/inKundli/getKundlipage/Inbasicchart",
-    // },
+
 
     {
         name: "Sade Sati",

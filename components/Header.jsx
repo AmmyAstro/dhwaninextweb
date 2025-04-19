@@ -10,7 +10,7 @@ import { FaShoppingCart } from "react-icons/fa";
 
 export default function Header() {
   return (
-    <header className="head-top p-1 flex  bg-gradient-to-r from-purple-900 via-indigo-800 to-purple-900 justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
+    <header className="head-top p-1 flex  bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
       <div className="dslogo w-1/3 ml-10 sm:ml-0">
         <Link href="/homepage">
           <Image
