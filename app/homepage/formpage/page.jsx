@@ -1,18 +1,14 @@
-'use client'
-import Gemstone from "@/components/Homepagecomp/Gemstone";
-// ✅ This is correct for app/
-import { useSearchParams } from 'next/navigation'
-
-
+import { Suspense } from "react";
+import ClientFormPage from "./clientFormPage";
 
 export default function Formpage() {
 
-    const params = useSearchParams();    
-    const slug = params.get('slug');
+
 
   return (
-  <Gemstone
-    slug={slug}
-  />
+    <Suspense >
+      <ClientFormPage />
+    </Suspense>
+  
   );
 }
