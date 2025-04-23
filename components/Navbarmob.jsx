@@ -145,7 +145,7 @@ export default function Navbarmob() {
               loading="lazy"
               alt="navbar-image"
             />
-            <span className="head-spn text-[#000] text-xs">Dhwani Store</span>
+            <span className="head-spn text-[#000] text-xs">Dhwani Products</span>
           </Link>
           <ul className="free-service-drop-n">
             <li>

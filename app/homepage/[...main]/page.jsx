@@ -1,5 +1,4 @@
 "use client"
-import Inblog from "@/components/Inblog/Inblog";
 import Lovecat from "@/components/Lovecat/Lovecat";
 import { useParams } from "next/navigation";
 import Inhoro from "@/components/Horoscope/Horoscope";
@@ -20,8 +19,8 @@ import Tarotwish from "@/components/Tarot/Tarotwish";
 import Tarotwishin from "@/components/Tarot/Tarotwishin";
 import Astroprofile from "@/components/navbarcomp/Astroprofile";
 import Numerohome from "@/components/navbarcomp/Numerohome";
-import Gemstone from "@/components/Homepagecomp/Formremedies";
-import Gemsugg from "@/components/Kundli/Kundliinter/Suggestion/Gemsugg";
+import Inblog from "@/components/Inblog/Inblog";
+
 
 
 
@@ -35,7 +34,6 @@ export default function ServicePage() {
         dhServices: <Dhservices />,
         inHealing: <Healing />,
         inLovecat: <Lovecat />,
-        inBlog: <Inblog />,
         inHoroscope: <Inhoro />,
         inKundli: <Kundlimain />,
         blogComp: <Blogcomp />,
@@ -51,6 +49,7 @@ export default function ServicePage() {
         tarotpred: <Tarotpred/>,
         tarotwish : <Tarotwish/>,
         astroprofile : <Astroprofile/>,
+        inblog : <Inblog/>
     };
     
     const tarotpredict = {
@@ -70,6 +69,9 @@ export default function ServicePage() {
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     } 
+    else if (path.length === 2 && path[0] === "blogComp" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
     else if (path.length === 2 && path[0] === "chatAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     } 
@@ -83,6 +85,7 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
+ 
 
 
     

@@ -84,7 +84,7 @@ export default function Inblog() {
                                     Consult With The Best Online Astrologers
                                 </p>
                                 <div className=" flex flex-col w-full gap-2">
-                                    <Link href={"/homepage/talkto"}>
+                                    <Link href={"/homepage/callAstro"}>
                                         
                                         <button
                                             type="button"
@@ -93,7 +93,7 @@ export default function Inblog() {
                                             Talk To Astrologers
                                         </button>
                                     </Link>
-                                    <Link href={"/homepage/navbarcomp"}>
+                                    <Link href={"/homepage/chatAstro"}>
                                         
                                         <button
                                             type="button"
@@ -153,7 +153,7 @@ export default function Inblog() {
                 <div className="da-store-card-nw flex-col gap-5 flex items-">
                     <div className="blog-cat-nw">
                         <h6 className=" text-xl font-semibold text-center  text-[#000]">
-                            Dhwani Astro Store
+                            Dhwani Astro Shopify
                         </h6>
                         <div className="">
                             <Link href="#" className="decoration-none">

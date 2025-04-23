@@ -85,6 +85,10 @@ export default function Blogcomp() {
         { name: "Predictions", smanme: "P" },
     ];
 
+    const gotoblog = () => {
+        router.push("/homepage/blogComp/inblog");
+    };
+
     return (
         <section className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
             <div className="ui-group w-full">
@@ -165,10 +169,10 @@ export default function Blogcomp() {
                                         </div>
 
                                         <Link
-                                            href="/homepage/Inblog"
+                                            href="/homepage/blogComp/inblog"
                                             className="flex items-center justify-center py-2"
                                         >
-                                            <button className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
+                                            <button  className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
                                                 Read Blog
                                             </button>
                                         </Link>

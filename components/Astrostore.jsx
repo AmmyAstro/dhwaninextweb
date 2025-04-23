@@ -5,14 +5,14 @@ import Link from "next/link";
 
 export default function Astrostore() {
     const astrostorepro = [
-        { name: "499 Store", img: "/ds-img/st1.webp"},
-        { name: "Rose Quartz", img: "/ds-img/st2.webp"},
-        { name: "Best Selling", img:"/ds-img/st3.webp" },
-        { name: "Buy 1 Get 1", img: "/ds-img/st4.webp"},
-        { name: "Protective Kavach", img:"/ds-img/st5.webp"},
-        { name: "Divine Malas", img: "/ds-img/st6.webp" },
-        { name: "God Idols", img:"/ds-img/st7.webp"},
-        { name: "Crystal Tree", img:"/ds-img/st8.webp"},       
+        { name: "499 Store", img: "/ds-img/st1.webp", href:"https://shop.dhwaniastro.com/collections/499-store",},
+        { name: "Rose Quartz", img: "/ds-img/st2.webp" , href:"https://shop.dhwaniastro.com/collections/rose-quartz"},
+        { name: "God Idols", img:"/prblm/godidol.jpg"  , href:"https://shop.dhwaniastro.com/collections/god-idols"},
+        { name: "Buy 1 Get 1", img: "/ds-img/st4.webp" , href:"https://shop.dhwaniastro.com/collections/buy-1-get-1-free"},
+        { name: "Protective Kavach", img:"/ds-img/st5.webp" , href:"https://shop.dhwaniastro.com/collections/kavach"},
+        { name: "Divine Malas", img: "/ds-img/st6.webp" , href:"https://shop.dhwaniastro.com/collections/mala" },
+        { name: "Pendants & Charms", img:"/prblm/penchar.jpg" , href:"https://shop.dhwaniastro.com/collections/pendants"},
+        { name: "Crystal Tree", img:"/ds-img/st8.webp" , href:"https://shop.dhwaniastro.com/collections/crystal-tree"},       
       ];
   return (
     <section className="products_service_new  mt-2 self-center sm:max-w-7xl w-full  p-4 ">
@@ -23,7 +23,7 @@ export default function Astrostore() {
 
       <div className="main-product-store-home ">
       {astrostorepro.map((astrostr,index) => (
-        <Link href="#" key={index} className="prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40">
+        <Link href={astrostr.href} key={index} target="-" className="prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40">
           <Image className="store-img-home"
             src={astrostr.img}  unoptimized
             height={120} width={120} loading="lazy" alt="Horoscope Sign"/>
