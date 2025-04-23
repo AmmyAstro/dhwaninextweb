@@ -192,7 +192,7 @@ const planetsData = [
 export default function Lalkitab() {
     // const [actFav, setActfav] = useState(0);
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
+        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
 
 
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
@@ -282,7 +282,7 @@ export default function Lalkitab() {
 
                         <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100 flex flex-col justify-center items-center">
                             <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Lal Kitab Houses</h5>
-                            <div className="grid md:grid-cols-4 grid-cols-3 md:grid-rows-3 grid-rows-4 gap-1 md:w-[80%] w-[100%] rounded-lg border-2 border-black p-2 bg-white">
+                            <div className="grid md:grid-cols-4 grid-cols-2 md:grid-rows-3 grid-rows-4 gap-1 md:w-[80%] w-[100%] rounded-lg  p-2 bg-white">
                                 {Array.from({ length: 12 }, (_, i) => {
                                     const house = houses.find(h => h.khana_number === i + 1);
                                     return (
@@ -310,7 +310,7 @@ export default function Lalkitab() {
 
                         <div className="basic-det w-full text-[#000] border rounded-lg shadow-lg p-2 border-purple-100 flex flex-col justify-center items-center">
                             <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Lal Kitab Planets</h5>
-                            <div className="grid md:grid-cols-5 grid-cols-3 gap-2 md:gap-4">
+                            <div className="grid md:grid-cols-5  grid-cols-2 gap-2 md:gap-4 w-full">
                                 {planetsData.map((planet, idx) => (
                                     <div key={idx} className="border p-2 rounded-md shadow-sm flex flex-col gap-1">
                                         <h2 className="font-bold text-purple-700">{planet.planet}</h2>

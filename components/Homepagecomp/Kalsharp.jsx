@@ -41,7 +41,7 @@ const pujaarr = [
 export default function Kalsharph() {
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
+        <section className="kundli-inter-page w-full flex flex-col items-csmter justify-center md:p-2 p-2">
             <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
                     <div className="container">
@@ -56,30 +56,30 @@ export default function Kalsharph() {
                                     {doshaarr.map((kal, index) => (
 
                                         <div key={index} className="flex flex-col items-start gap-1">
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex items-center gap-3">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold">
                                                     Type of Kalsharp Dosha
                                                 </span>
                                                 : <span>{kal.type}</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex items-center gap-3">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold">
 
                                                     Particular name of Kalsharp Dosha
                                                 </span>
                                                 : <span>{kal.namek}</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex items-center gap-3">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold"> House Effected</span>
                                                 : <span>{kal.house_id}</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex flex-col items-start gap-1">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                                 <span className=" font-semibold">
                                                     Kaalsharp Report :
                                                 </span>
                                                 <span> {kal.one_line}</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex flex-col items-start gap-1">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                                 <span className="font-semibold">
                                                     Kaalsharp Main Report :
                                                 </span>

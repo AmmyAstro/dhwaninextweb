@@ -29,7 +29,7 @@ export default function Downapp() {
           className="text-[#2f1254] text-2xl sm:text-4xl  font-bold"> QR</span> <br /> To Get the App</h1>
 
       <div className="scan-image">
-        <Image className="w-35 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/scanner-app.webp" alt="scanner image" unoptimized
+        <Image className="w-53 md:35 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/scanner-app.webp" alt="scanner image" unoptimized
           loading="lazy" width={50} height={50}/>
       </div>
       <div className="download-ios-ps">

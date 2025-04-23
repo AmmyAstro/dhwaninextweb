@@ -40,8 +40,8 @@ const kuother = [
 export default function Kundliother() {
 
     return (
-        <section>
-            <div className="side-pop p-3 flex flex-col gap-3 border-2 rounded-lg">
+        <section className="w-full">
+            <div className="side-pop md:p-3 py-2 flex flex-col gap-3 border-2 rounded-lg">
                 <span className="text-[#000] text-center font-semibold text-xl"> Kundli and Astrology Services</span>
                 <div className="grid grid-cols-2 gap-2">
                     {kuother.map((kuot, index) => (

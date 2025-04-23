@@ -67,9 +67,9 @@ export default function Formremedies( { slug }) {
 
                 <div className="kundli-sec-side-item w-full ">
                    <div className="flex flex-col gap-5 items-center justify-center">
-                   <div className="w-[70%] place-self-center  md:p-6 p-2 py-3 bg-[#dfc7fd6e] shadow-lg rounded-lg">
+                   <div className="md:w-[70%] w-[90%] place-self-center  md:p-6 p-2 py-3 bg-[#dfc7fd6e] shadow-lg rounded-lg">
                                     <h2 className="md:text-xl text-center text-[#000] font-semibold md:mb-4 mb-2">
-                                    Find your Lucky Stone according to Indian astrology
+                                    Get Your Details according to Indian astrology
                                     </h2>
                                     
                                     <form onSubmit={handleSubmit} className="space-y-4">

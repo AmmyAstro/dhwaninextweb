@@ -33,20 +33,20 @@ export default function Pitradosh() {
                                 <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
                                     {doshaarr.map((pit, index) => (
                                          <div className="flex flex-col items-start gap-1">
-                                         <div className="text-[#000] md:text-sm text-xs mt-2 flex flex-col items-start gap-1">
+                                         <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                              <span className=" font-semibold">
                                                  What is Pitra Dosh :
                                              </span>
                                              <span>{pit.what_is_pitri_dosha}</span>
                                          </div>
-                                         <div className="text-[#000] md:text-sm text-xs mt-2 flex flex-col items-start gap-1">
+                                         <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                              <span className=" font-semibold">
                                                  
                                                  Pitra Dosha Causes :
                                              </span>
                                              <span>{pit.rules_matched}</span>
                                          </div>
-                                         <div className="text-[#000] md:text-sm text-xs mt-2 flex flex-col items-start gap-1">
+                                         <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                              <span className=" font-semibold"> Conclusion :</span>
                                              <span>{pit.conclusion}</span>
                                          </div>

@@ -198,7 +198,7 @@ export default function Astronewcard() {
                                 >
                                     <div className="absolute inset-0 bg-[#00000030] bg-opacity-0"></div>
 
-                                    <div className="relative h-[100%] p-2 flex rounded-lg flex-col  items-center text-white bg-[#6a5781a1]">
+                                    <div className="relative h-[100%] p-2 flex rounded-lg flex-col backdrop-blur-none  items-center text-white bg-gradient-to-r  from-[#f4eaffc9] via-[#e1e7fda8] to-[#f3e8ffb8]">
                                         <div className="astro-image-price-box flex flex-col items-start justify-start gap-2 ">
                                             <div className="astro-image-name flex  sm:flex-row place-self-center items-center justify-between gap-1 sm:gap-2">
                                                 <Image
@@ -212,18 +212,18 @@ export default function Astronewcard() {
 
                                             </div>
 
-                                            <div className="astrologer-price-skill md:p-2 p-1 bg-[#2f125475]   rounded-lg flex flex-col items-center justify-center">
+                                            <div className="astrologer-price-skill md:p-2 p-1 bg-gradient-to-r from-violet-200 to-purple-200   rounded-lg flex flex-col items-center justify-center">
                                                 <div className="astro-name-exp flex flex-col items-center gap-1">
-                                                    <h2 className=" sm:mt-1 text-sm sm:text-base font-bold">
+                                                    <h2 className=" sm:mt-1 text-sm sm:text-base font-bold text-black">
                                                         {ascard.ulname}
                                                     </h2>
 
-                                                    <p className="text-[10px] md:text-xs text-yellow-300 whitespace-nowrap overflow-hidden text-ellipsis">
+                                                    <p className="text-[10px] md:text-xs text-black whitespace-nowrap overflow-hidden text-ellipsis">
                                                         {ascard.skill}
                                                     </p>
                                                     <div className="lang-bar flex items-center gap-2">
-                                                        <FaLanguage className="text-[#fff] text-xl" />
-                                                        <p className="text-[10px] md:text-xs text-yellow-300  whitespace-nowrap overflow-hidden text-ellipsis">
+                                                        <FaLanguage className="text-[#000] text-xl" />
+                                                        <p className="text-[10px] md:text-xs text-black  whitespace-nowrap overflow-hidden text-ellipsis">
                                                             {ascard.lang}
                                                         </p>
                                                     </div>
@@ -232,7 +232,7 @@ export default function Astronewcard() {
                                                         <p className="text-[10px] md:text-xs text-yellow-300 bg-[#00000880] rounded-lg py-1 px-2 w-fit">
                                                             Exp: {ascard.expas} Yrs
                                                         </p>
-                                                        <p className="text-[10px] md:text-xs bg-[#00000880] rounded-lg py-1 px-2 w-fit flex items-center gap-2">
+                                                        <p className="text-[10px] md:text-xs bg-[#00000880] text-yellow-300 rounded-lg py-1 px-2 w-fit flex items-center gap-2">
                                                             {ascard.reve}
                                                             <FaStarHalfAlt className="text-yellow-300 text-xs" />
                                                         </p>
@@ -243,8 +243,8 @@ export default function Astronewcard() {
                                                 </div>
 
                                                 <div className="astrologer-price-box flex items-center justify-center w-full pb-2">
-                                                    <p className="mt-2 text-[10px] sm:text-xs font-semibold flex gap-1 items-center justify-center">
-                                                        <span>Price : ₹ {ascard.prct}/min</span>
+                                                    <p className="mt-2 text-[10px] sm:text-xs  font-semibold flex gap-1 items-center justify-center">
+                                                        <span className="text-black">Price : ₹ {ascard.prct}/min</span>
                                                         <span className="text-red-400 text-[10px]  sm:text-xs line-through">
                                                             ₹ {ascard.prctf}/min
                                                         </span>

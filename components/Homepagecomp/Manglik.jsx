@@ -64,25 +64,25 @@ export default function Manglik() {
                                 <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
                                     {doshaarr.map((mang, index) => (
                                         <div className="flex flex-col items-start gap-1">
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex items-center gap-3">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold">
                                                     Effectiveness of Manglik Dosha
                                                 </span>
                                                 : <span>{mang.manglik_status}</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex items-center gap-3">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold">
                                                     Percentage of Manglik Dosha
                                                 </span>
                                                 :<span>{mang.percentage_manglik_present}%</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex items-center gap-3">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold">
                                                     Percentage Manglik after cancellation
                                                 </span>
                                                 :<span>{mang.percentage_manglik_present}%</span>
                                             </div>
-                                            <div className="text-[#000] md:text-sm text-xs mt-2 flex flex-col items-start gap-1">
+                                            <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                                 <span className=" font-semibold">Manglik Report :</span>{" "}
                                                 <span> {mang.manglik_report}</span>
                                             </div>

@@ -14,13 +14,11 @@ const rudrarr = [
 ]
 export default function Rudrasugg() {
     return (
-        // <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-        //     <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
-        //         <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
+
                     <section className="basic-details-main w-full flex flex-col gap-5">
                         <div>
                             {rudrarr.map((ruarr, index) => (
-                                <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-3">
+                                <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3">
                                     <div className="flex flex-col gap-2">
                                         <span className="text-center text-xl">Rudraksha Suggestions  </span>
                                         <div className="flex flex-col gap-3 text-sm">
@@ -49,8 +47,6 @@ export default function Rudrasugg() {
                             ))}
                         </div>
                     </section>
-        //         </div>
-        //     </div>
-        // </section>
+ 
     );
 }

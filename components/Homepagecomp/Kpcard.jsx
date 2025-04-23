@@ -207,7 +207,7 @@ export default function Kpcard() {
 
                 <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
                     <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">KP Planets</h5>
-                    <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
+                    <div className="overflow-x-auto w-[21rem] md:w-full text-[#000] text-xs md:text-sm">
                         <div className="basic-box flex flex-col gap-1 w-[50rem] md:w-full">
                             <div className="pl-ul grid grid-cols-11 bg-purple-400 rounded-lg px-5 py-2">
                                 <h5 className="text-sm font-semibold">Planet ID</h5>
@@ -243,10 +243,10 @@ export default function Kpcard() {
                 </div>
 
 
-                <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
+                <div className="basic-det w-full border rounded-lg shadow-lg md:p-2 p-0 border-purple-100">
                     <h5 className="md:p-2 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Kp House Significator</h5>
                     <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
-                        <div className="p-6 space-y-4 grid grid-cols-2 gap-4 max-w-3xl mx-auto">
+                        <div className="md:p-6 px-3  grid grid-cols-2 gap-4 max-w-3xl mx-auto">
                             {kparrsig.map((house) => (
                                 <div
                                     key={house.house_id}

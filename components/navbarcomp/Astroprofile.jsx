@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BiSolidBadgeCheck,BiSolidPhoneCall  } from "react-icons/bi";
+import { BiSolidBadgeCheck, BiSolidPhoneCall } from "react-icons/bi";
 import { FiMessageCircle } from "react-icons/fi";
 import { FaPhoneAlt, } from "react-icons/fa";
 import StarRating from "../Homepagecomp/StarRating";
@@ -73,10 +73,16 @@ export default function Astroprofile() {
 
               <div className="mt-6 flex gap-5">
                 <button className="bg-green-600 text-white px-4 py-3 rounded-lg shadow flex items-center gap-3">
-                 <FiMessageCircle className="text-xl"/> Start Chat
+                <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">  <FiMessageCircle className="text-xl" /><span className="font-semibold"> Start Chat</span></div>
+                  <div className="flex items-center gap-3"> <span class="text-sm font-semibold line-through">₹
+                    20 /
+                    min</span> <span class="as-btn-free font-semibold">Free</span></div></div>
                 </button>
                 <button className="bg-green-600 text-white px-4 py-3 rounded-lg shadow flex items-center gap-3">
-                <BiSolidPhoneCall  className="text-xl"/>   Start Call
+                <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">  <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Start Call</span></div>
+                  <div className="flex items-center gap-3"> <span class="text-sm font-semibold line-through">₹
+                    20 /
+                    min</span> <span class="as-btn-free font-semibold">Free</span></div></div>
                 </button>
               </div>
             </div>

@@ -449,7 +449,7 @@ body {
 .pro-card-top {
   gap: 10px;
   /* height: 6rem; */
-  flex-wrap: wrap;
+ 
   flex-direction: column;
 }
 
@@ -999,6 +999,20 @@ body {
   grid-template-columns: 30% 70%;
 }
 
+@keyframes Zoomio{
+0%, 100% {
+    transform: scale(1);
+}
+
+50% {
+    transform: scale(1.2);
+}
+}
+.as-btn-free {
+  display: inline-block;
+  animation: 2s ease-in-out 0s infinite normal none running Zoomio;
+}
+
 
 
 
@@ -1189,7 +1203,7 @@ body {
 
 /* download app scanner  */
 .app-img-content {
-  width: 90%;
+  width: 98%;
   justify-self: center;
 }
 
