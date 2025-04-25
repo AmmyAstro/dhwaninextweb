@@ -4,10 +4,10 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa"; 
+import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
 
 export default function Navbarmob() {
-  const [isOpen, setIsOpen] = useState(false); 
+  const [isOpen, setIsOpen] = useState(false);
   const [isDhwaniOpen, setIsDhwaniOpen] = useState(false);
   const [isFreeOpen, setIsFreeOpen] = useState(false);
 
@@ -54,7 +54,7 @@ export default function Navbarmob() {
 
       <div className={`sm:hidden fixed inset-0 z-51 bg-[#00000076] bg-opacity-50 transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
         <div className={`fixed top-0 left-0 h-full w-[65%] sm:w-[50%] md:w-[40%]  bg-[#f5f5a8] shadow-lg transform ${isOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
-          
+
           <button className="absolute top-4 right-4 text-[#8334e4]" onClick={() => setIsOpen(false)}>
             <FaTimes size={20} />
           </button>
@@ -70,7 +70,7 @@ export default function Navbarmob() {
             ))}
 
             <li className="w-full">
-              <button 
+              <button
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
                 onClick={() => setIsDhwaniOpen(!isDhwaniOpen)}
               >
@@ -95,7 +95,7 @@ export default function Navbarmob() {
             </li>
 
             <li className="w-full">
-              <button 
+              <button
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
                 onClick={() => setIsFreeOpen(!isFreeOpen)}
               >
@@ -122,8 +122,8 @@ export default function Navbarmob() {
         </div>
       </div>
 
-{/* navbar color  */}
-{/* bg-[#f5f5a8] */}
+      {/* navbar color  */}
+      {/* bg-[#f5f5a8] */}
 
       <nav className="hidden sm:block   bg-gradient-to-r from-yellow-100 to-yellow-200 w-full transition-transform duration-300 ease-in-out">
         <ul className="flex items-center justify-evenly">
@@ -135,167 +135,164 @@ export default function Navbarmob() {
               </Link>
             </li>
           ))}
-           <li className="drop-free-new desk-nav-li">
-          <Link href="#" className="flex flex-col items-center gap-1 ">
-            <Image
-              className="img-head-nav"
-              src="/prblm/store.png"
-              width={35}
-              height={35}
-              loading="lazy"
-              alt="navbar-image"
-            />
-            <span className="head-spn text-[#000] text-xs">Dhwani Products</span>
-          </Link>
-          <ul className="free-service-drop-n">
-            <li>
-              <Link href="#" className="free-drp-a flex items-center ">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/bracelet.png"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs"> Bracelets</p>
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="free-drp-a flex items-center ">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/pendant.png"
-                  width={35}
-                  height="35"
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs"> Pendants</p>
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="free-drp-a flex items-center ">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/marriage.png"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Rings</p>
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="free-drp-a flex items-center">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/compass.png"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Vastu Products</p>
-              </Link>
-            </li>
-            <li>
-              <Link href="#" className="free-drp-a flex items-center">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/mala.png"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Divine Malas</p>
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="#"
-                className="free-drp-a a-wh flex items-center px-4 text-[#000] text-[14px] justify-center"
-              >
-         
-         <FaArrowRightLong />
-
-         <span className="text-[#000] text-xs">Visit Store</span>
-              </Link>
-            </li>
-          </ul>
-        </li>
-        <li className="drop-free-new desk-nav-li">
-          <Link href="#" className="flex flex-col items-center gap-1 ">
-            <Image
-              className="img-head-nav"
-              src="/prblm/prize.png"
-              width={35}
-              height={35}
-              loading="lazy"
-              alt="navbar-image"
-            />
-            <span className="head-spn text-[#000] text-xs ">Free Services</span>
-          </Link>
-          <ul className="free-service-drop-n">
-            <li>
-              <Link href={"/homepage/inHoroscope"} className="free-drp-a flex items-center ">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/horoscope.webp"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Horoscope</p>
-              </Link>
-            </li>
-            <li>
-              <Link href={"/homepage/numerohome"} className="free-drp-a flex items-center ">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/numerology.webp"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Numerology</p>
-              </Link>
-            </li>
-            <li>
-              <Link href={"/homepage/inKundli"} className="free-drp-a flex items-center ">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/kundli.webp"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Kundli</p>
-              </Link>
-            </li>
-            <li>
-              <Link href={"/homepage/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/menu-match.webp"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Match Making</p>
-              </Link>
-            </li>
-            <li>
-              <Link href={"/homepage/panchangmain"} className="free-drp-a flex items-center">
-                <Image
-                  className="free-drp-img"
-                  src="/ds-img/panchang.webp"
-                  width={35}
-                  height={35}
-                  alt="free image"
-                />
-                <p className="free-ser-spn text-[#000] text-xs">Panchang</p>
-              </Link>
-            </li>
-          </ul>
-        </li>
+          <li className="drop-free-new desk-nav-li">
+            <Link href="#" className="flex flex-col items-center gap-1 ">
+              <Image
+                className="img-head-nav"
+                src="/prblm/store.png"
+                width={35}
+                height={35}
+                loading="lazy"
+                alt="navbar-image"
+              />
+              <span className="head-spn text-[#000] text-xs">Dhwani Products</span>
+            </Link>
+            <ul className="free-service-drop-n">
+              <li>
+                <Link href="https://shop.dhwaniastro.com/collections/bracelets" target="_" className="free-drp-a flex items-center ">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/bracelet.png"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs"> Bracelets</p>
+                </Link>
+              </li>
+              <li>
+                <Link href="https://shop.dhwaniastro.com/collections/pendants" target="_" className="free-drp-a flex items-center ">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/pendant.png"
+                    width={35}
+                    height="35"
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs"> Pendants</p>
+                </Link>
+              </li>
+              <li>
+                <Link href="https://shop.dhwaniastro.com/collections/crystal-rings" className="free-drp-a flex items-center ">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/marriage.png"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Rings</p>
+                </Link>
+              </li>
+              <li>
+                <Link href="https://shop.dhwaniastro.com/collections/vastu-1" target="_" className="free-drp-a flex items-center">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/compass.png"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Vastu Products</p>
+                </Link>
+              </li>
+              <li>
+                <Link href="https://shop.dhwaniastro.com/collections/mala" target="_" className="free-drp-a flex items-center">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/mala.png"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Divine Malas</p>
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="https://shop.dhwaniastro.com/" target="_"
+                  className="free-drp-a a-wh flex items-center px-4 text-[#000] text-[14px] justify-center">
+                  <FaArrowRightLong />
+                  <span className="text-[#000] text-xs">Visit Shopify</span>
+                </Link>
+              </li>
+            </ul>
+          </li>
+          <li className="drop-free-new desk-nav-li">
+            <Link href="#" className="flex flex-col items-center gap-1 ">
+              <Image
+                className="img-head-nav"
+                src="/prblm/prize.png"
+                width={35}
+                height={35}
+                loading="lazy"
+                alt="navbar-image"
+              />
+              <span className="head-spn text-[#000] text-xs ">Free Services</span>
+            </Link>
+            <ul className="free-service-drop-n">
+              <li>
+                <Link href={"/homepage/inHoroscope"} className="free-drp-a flex items-center ">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/horoscope.webp"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Horoscope</p>
+                </Link>
+              </li>
+              <li>
+                <Link href={"/homepage/numerohome"} className="free-drp-a flex items-center ">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/numerology.webp"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Numerology</p>
+                </Link>
+              </li>
+              <li>
+                <Link href={"/homepage/inKundli"} className="free-drp-a flex items-center ">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/kundli.webp"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Kundli</p>
+                </Link>
+              </li>
+              <li>
+                <Link href={"/homepage/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/menu-match.webp"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Match Making</p>
+                </Link>
+              </li>
+              <li>
+                <Link href={"/homepage/panchangmain"} className="free-drp-a flex items-center">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/panchang.webp"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Panchang</p>
+                </Link>
+              </li>
+            </ul>
+          </li>
         </ul>
       </nav>
     </>

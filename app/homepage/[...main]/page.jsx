@@ -20,6 +20,8 @@ import Tarotwishin from "@/components/Tarot/Tarotwishin";
 import Astroprofile from "@/components/navbarcomp/Astroprofile";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/Inblog/Inblog";
+import Formdcalc from "@/components/Homepagecomp/Formdcalc";
+import Formscalc from "@/components/Homepagecomp/Formscalc";
 
 
 
@@ -41,6 +43,8 @@ export default function ServicePage() {
         panchangmain: <Panchangmain />,
         tarotmain: <Tarot />,
         numerohome : <Numerohome/>,
+        formdcalc : <Formdcalc/>,
+        formscalc : <Formscalc/>
     };
     
     const getKundlibtn = {
