@@ -363,14 +363,14 @@ export default function Matchkuinter() {
                             </div>
 
                             <div className="grid grid-cols-2 gap-5 md:gap-10 text-[#000]  w-full">
-                                <div className="basicboy bg-purple-200 rounded-lg text-xs shadow-lg flex flex-col gap-1 px-8 py-4">
+                                <div className="basicboy bg-purple-200 rounded-lg text-sm shadow-lg flex flex-col gap-1 px-8 py-4">
                                     <div className="flex items-center gap-1"><span className="font-semibold">Name : </span> <span></span></div>
                                     <div className="flex items-center gap-1"><span className="font-semibold">Birth Date & Time : </span> <span></span></div>
                                     <div className="flex items-center gap-1"><span className="font-semibold">Birth Place : </span> <span></span></div>
                                     <div className="flex items-center gap-1"><span className="font-semibold">Janam Rashi : </span> <span></span></div>
                                     <div className="flex items-center gap-1"><span className="font-semibold">Rashi Lord : </span> <span></span></div>
                                 </div>
-                                <div className="basicgrl bg-purple-200 text-xs rounded-lg shadow-lg flex flex-col gap-1 px-8 py-4">
+                                <div className="basicgrl bg-purple-200 text-sm rounded-lg shadow-lg flex flex-col gap-1 px-8 py-4">
                                     <div className="flex items-center gap-1"><span className="font-semibold">Name : </span> <span></span></div>
                                     <div className="flex items-center gap-1"><span className="font-semibold">Birth Date & Time : </span> <span></span></div>
                                     <div className="flex items-center gap-1"><span className="font-semibold">Birth Place : </span> <span></span></div>
@@ -397,7 +397,7 @@ export default function Matchkuinter() {
                             </div>
 
 
-                            <div className="w-full">
+                        
                                 <div className="w-full">
                                     {percentage.map((percent, index) => (
                                         <div key={index} className="w-full grid-cols-3 grid md:grid-cols-5 md:gap-4 gap-2 md:p-5 p-3 shadow-xl rounded-lg bg-gradient-to-r from-[#c54e5a44] to-[#7042ac57]">
@@ -424,7 +424,7 @@ export default function Matchkuinter() {
                                         </div>
                                     ))}
                                 </div>
-                            </div>
+                     
 
 
                             <div className="manglik-table w-full">

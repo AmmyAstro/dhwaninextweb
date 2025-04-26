@@ -223,7 +223,7 @@ export default function Formdcalc({slug}) {
 
                                 <div className="  md:p-6 p-2 py-3 bg-red-200 shadow-lg rounded-lg">
                                     <h2 className="md:text-xl  text-center text-[#000] font-semibold mb-4">
-                                        Your Friend's Details
+                                        Partner's Details
                                     </h2>
 
                                     <form onSubmit={handleSubmit} className="space-y-4">
@@ -371,7 +371,7 @@ export default function Formdcalc({slug}) {
                                     <button onClick={gotodcalc}
                                         type="submit"
                                         className="md:w-[20rem] text-sm w-[10rem] justify-self-center bg-[#2f1254] text-white p-2 rounded-full hover:bg-[#2f1254a1]">
-                                        Calculate Friendship
+                                        Calculate 
                                     </button>
                             </div>
                         </div>

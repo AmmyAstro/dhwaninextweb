@@ -21,9 +21,9 @@ const calbox = [
   { id: 4, ulname: "Moon Sign Calculator", src: "/ds-img/moonsign.webp" , link: "/homepage/singleform", slug:"moonsign"},
   { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/homepage/singleform", slug:"nakshatra" },
   { id: 6, ulname: "Love Calculator", src: "/ds-img/wedding-cost.webp", link: "/homepage/doubleform", slug:"lovecal" },
-  { id: 7, ulname: " Kundali Milan", src: "/ds-img/not-compatible.png", link: "/homepage/formpage", },
-  { id: 8, ulname: "Zodiac Compatibility ", src: "/ds-img/astrologylove.png", link: "/homepage/formpage", },
-  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png" , link: "/homepage/formpage",},
+  { id: 7, ulname: " Kundali Milan", src: "/ds-img/not-compatible.png", link: "/homepage/doubleform", slug:"kundlical" },
+  { id: 8, ulname: "Zodiac Compatibility ", src: "/ds-img/astrologylove.png", link: "/homepage/singleform", slug:"zodiaccal" },
+  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png" , link: "/homepage/singleform", slug:"moonbio"},
 ];
 export default function Remecalc() {
 
@@ -47,7 +47,7 @@ export default function Remecalc() {
                 query: { slug: rembx.slug },
               }}
                 key={rembx.id}
-                className="remedies-card-top bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl w-25 h-26 sm:w-25 xl:w-50 shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                className="remedies-card-top bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
               >
                 <h3 className="sm:text-sm text-xs text-[#000] ">
                   {rembx.ulname}
@@ -70,7 +70,7 @@ export default function Remecalc() {
                 pathname: calcu.link,
                 query: { slug: calcu.slug },
               }}
-              key={index} className="calculator-card-top w-40 h-26 sm:w-25 xl:w-55 bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
+              key={index} className="calculator-card-top  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="md:text-sm text-xs   text-[#000] ">
                   {calcu.ulname}
                 </h3>

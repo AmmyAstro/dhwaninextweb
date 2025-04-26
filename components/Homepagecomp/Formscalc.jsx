@@ -55,8 +55,8 @@ export default function Formscalc({ slug }) {
         <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
             <div className=" md:max-w-7xl kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts pt-3  flex flex-col gap-3 md:col-span-4 items-center">
-                    <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[80%]">
-                        <h5 className="text-sm md:text-xl text-[#000] font-semibold">
+                    <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[100%] md:w-[80%]">
+                        <h5 className="text-xl md:text-xl text-center text-[#000] font-semibold">
                             <span className="text-red-500">Welcome to Free  </span>{" "}
                              Prediction Calculator
                         </h5>
@@ -69,7 +69,7 @@ export default function Formscalc({ slug }) {
                         </span>
                     </div>
                     <div
-                        className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-30 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
+                        className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  h-28"
                         href={"/homepage/tarotmain/tarotpred"}
                     >
                         <Image
@@ -88,7 +88,7 @@ export default function Formscalc({ slug }) {
                     <section className="basic-details-main w-full">
                         <div className="get-compat flex flex-col gap-5 ">
                             <div className="compat-patner grid md:grid-cols-1  gap-5">
-                                <div className="w-[60%]  md:p-6 p-2 py-3 bg-purple-200 shadow-lg rounded-lg place-self-center">
+                                <div className="md:w-[60%] w-[92%]  md:p-6 p-2 py-3 bg-purple-200 shadow-lg rounded-lg place-self-center">
                                     <h2 className="md:text-xl text-center text-[#000] font-semibold md:mb-4 mb-2">
                                         To get free report, Fill your details :
                                     </h2>
