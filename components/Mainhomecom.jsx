@@ -2,7 +2,6 @@
 import Header from "./Header";
 // import NavBar from "./NavBar";
 import Banner from "./Banner";
-import Chathoro from "./Chathoro";
 import Astroserv from "./Astroserv";
 import Remecalc from "./Remecalc";
 // import Pujahome from "./Pujahome";
@@ -17,11 +16,12 @@ import FAQue from "./FAQue";
 import Testimon from "./Testimon";
 import AboutUs from "./AboutUs";
 // import Footerlinks from "./Footerlinks";
-import Astrocard from "./Astrocard";
+// import Astrocard from "./Astrocard";
 // import Lovecalc from "./incomp/Lovecalc";
 import Navbarmob from "./Navbarmob";
 import Astronewcard from "./Astronewcard";
 import Footerlinks from "./Footerlinks";
+import Problembase from "./Problembase";
 
 export default function Mainhomecom() {
   return (
@@ -34,7 +34,8 @@ export default function Mainhomecom() {
         <Banner />
         <Astronewcard/>
         {/* <Astrocard /> */}
-        <Chathoro />
+        {/* <Chathoro /> */}
+        <Problembase/>
         <Remecalc />
         <Astroserv />
 

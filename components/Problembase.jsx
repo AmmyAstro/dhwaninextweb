@@ -10,7 +10,7 @@ import "swiper/css/pagination";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 
-export default function Chathoro() {
+export default function Problembase() {
   const chathorobox = [
     {
       id: 1,
@@ -95,7 +95,7 @@ export default function Chathoro() {
         <div className="service-horocope flex flex-col items-center justify-center">
           <div className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-1 ">
             <h1 className="text-[#2f1254] text-md sm:text-2xl py-4 text-center font-semibold">
-              • Discover personalized astrological solutions <strong>from our Experts</strong> •
+              • Get expert astrological guidance to overcome  <strong>your problems & challenges</strong> •
             </h1>
             <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
               {chathorobox.map((chatbox) => (

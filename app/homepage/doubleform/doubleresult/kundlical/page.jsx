@@ -54,22 +54,22 @@ export default function Kundlical() {
 
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col md:gap-5 gap-2">
       <h5 className="py-3 text-center text-xl font-semibold text-black">Kundli Percentage Details :   </h5>
       <div className="flex items-center justify-center gap-5 md:gap-20 text-[#000]">
-        <Image src="/ds-img/newmatchboy.png" alt="weds image" width={50} height={50} className="w-20 h-auto" />
+        <Image src="/ds-img/newmatchboy.png" alt="weds image" width={50} height={50} className="md:w-20 w-13 h-auto" />
         <Image src="/ds-img/Couple.png" alt="weds image" width={50} height={50} />
-        <Image src="/ds-img/newmatchgrl.png" alt="weds image" width={50} height={50} className="w-20 h-auto" />
+        <Image src="/ds-img/newmatchgrl.png" alt="weds image" width={50} height={50} className="md:w-20 w-13 h-auto" />
       </div>
 
       <div className="grid grid-cols-2 gap-5 md:gap-10 text-[#000]  w-full">
-        <div className="basicboy bg-red-200 rounded-lg text-sm shadow-lg flex flex-col gap-2 px-8 py-4">
+        <div className="basicboy bg-red-200 rounded-lg text-xs shadow-lg flex flex-col gap-2 md:px-8 px-2 py-4">
           <div className="flex items-center gap-1"><span className="font-semibold">Name : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Date & Time : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Place : </span> <span></span></div>
 
         </div>
-        <div className="basicgrl bg-pink-200 text-sm rounded-lg shadow-lg flex flex-col gap-2 px-8 py-4">
+        <div className="basicgrl bg-pink-200 text-xs rounded-lg shadow-lg flex flex-col gap-2 md:px-8 px-2 py-4">
           <div className="flex items-center gap-1"><span className="font-semibold">Name : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Date & Time : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Place : </span> <span></span></div>
@@ -110,7 +110,7 @@ export default function Kundlical() {
         {pointarr.map((point, index) => (
 
           <div className="px-2 py-2 rounded-lg shadow-lg point-bx flex gap-2 flex-col  items-center justify-center bg-gradient-to-r from-[#c54e5a6b] to-[#7042ac98]" key={index}>
-            <Image src={point.src} width={50} height={50} alt="points image" />
+            <Image src={point.src} width={40} height={40} alt="points image" />
             <h5 className="p-1 w-full rounded-full bg-white text-center text-sm font-semibold ">{point.name}</h5>
             <div className="p-1 w-full rounded-full bg-white text-center text-xs  "><span>Status : </span>  <span>{point.nmdet.status}</span></div>
 

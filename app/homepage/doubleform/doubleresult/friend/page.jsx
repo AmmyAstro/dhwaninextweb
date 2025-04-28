@@ -20,7 +20,7 @@ export default function Friend() {
 
 
             <div className=" md:max-w-7xl kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
-                <div className="basic-kundli-charts pt-3  flex flex-col gap-2 md:col-span-4 items-center">
+                <div className="basic-kundli-charts   flex flex-col gap-2 md:col-span-4 items-center">
                     <div className="h-f-par flex flex-col gap-2 md:gap-4 items-center justify-center place-self-center w-[100%]">
                         <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Friendship Calculator</span> 
                         </h5>

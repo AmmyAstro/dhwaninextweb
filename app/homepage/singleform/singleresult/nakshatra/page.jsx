@@ -27,9 +27,9 @@ export default function Nakscalc() {
                         {myday.map((mday, index) => (
                             <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-3">
                                 <div className="flex flex-col gap-2">
-                                    <span className="text-center text-xl font-semibold ">"Unveil Your Nakshatra: Explore the Hidden Wisdom of Your Celestial Design" </span>
-                                    <div className="grid grid-cols-1 md:grid-cols-1 px-5 md:px-20 gap-5 md:gap-10 text-sm">
-                                        <div className="flex items-center bg-purple-300 justify-around  text-xl shadow-lg rounded-lg px-5 py-4"><span className="font-semibold">Your Nakshatra : </span> <span>{mday.birth_moon_nakshatra}</span></div>
+                                    <span className="text-center text-base md:text-xl font-semibold ">"Unveil Your Nakshatra: Explore the Hidden Wisdom of Your Celestial Design" </span>
+                                    <div className="grid grid-cols-1 md:grid-cols-1 px-0 md:px-20 gap-5 md:gap-10 text-sm">
+                                        <div className="flex items-center bg-purple-300 justify-around  text-base   shadow-lg rounded-lg px-5 py-4"><span className="font-semibold">Your Nakshatra : </span> <span>{mday.birth_moon_nakshatra}</span></div>
                                     </div>
                                     <div className="pred-day flex flex-col gap-2 text-[#000] text-sm">
                                         <div className="flex flex-col gap-0"><span className="font-semibold">Health : </span><span>{mday.prediction.health}</span></div>

@@ -32,20 +32,20 @@ export default function Lovecal() {
     <div className="flex flex-col gap-5">
       <h5 className="py-3 text-center text-xl font-semibold text-black">Love Percentage Between </h5>
       <div className="flex items-center justify-center gap-5 md:gap-20 text-[#000]">
-        <Image src="/ds-img/newmatchboy.png" alt="weds image" width={50} height={50} className="w-20 h-auto" />
+        <Image src="/ds-img/newmatchboy.png" alt="weds image" width={50} height={50} className="md:w-20 w-13 h-auto" />
         <Image src="/ds-img/Couple.png" alt="weds image" width={50} height={50} />
-        <Image src="/ds-img/newmatchgrl.png" alt="weds image" width={50} height={50} className="w-20 h-auto" />
+        <Image src="/ds-img/newmatchgrl.png" alt="weds image" width={50} height={50} className="md:w-20 w-13 h-auto" />
       </div>
 
       <div className="grid grid-cols-2 gap-5 md:gap-10 text-[#000]  w-full">
-        <div className="basicboy bg-purple-200 rounded-lg text-sm shadow-lg flex flex-col gap-2 px-8 py-4">
+        <div className="basicboy bg-purple-200 rounded-lg text-xs md:text-sm shadow-lg flex flex-col gap-2 px-2 md:px-8 py-4">
           <div className="flex items-center gap-1"><span className="font-semibold">Name : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Date & Time : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Place : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Janam Rashi : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Rashi Lord : </span> <span></span></div>
         </div>
-        <div className="basicgrl bg-purple-200 text-sm rounded-lg shadow-lg flex flex-col gap-2 px-8 py-4">
+        <div className="basicgrl bg-purple-200 text-xs md:text-sm rounded-lg shadow-lg flex flex-col gap-2 px-2 md:px-8 py-4">
           <div className="flex items-center gap-1"><span className="font-semibold">Name : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Date & Time : </span> <span></span></div>
           <div className="flex items-center gap-1"><span className="font-semibold">Birth Place : </span> <span></span></div>
@@ -75,9 +75,9 @@ export default function Lovecal() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-4 p-4">
-        <h5 className="py-2 text-center text-xl font-semibold text-black">Love Reports According to your details</h5>
-        <div className="p-4 space-y-4 text-black text-sm">
+      <div className="flex flex-col md:gap-4 gap-2 p-4">
+        <h5 className="py-2 text-center text-base md:text-xl font-semibold text-black">Love Reports According to your details :</h5>
+        <div className="md:p-4 p-0 space-y-4 text-black text-sm">
       {loverep[0].love_report.map((item, index) => (
         <div key={index} className="p-4 rounded-xl shadow bg-purple-100 ">
           {/* <h3 className="font-semibold text-lg mb-1">Point {index + 1}</h3> */}

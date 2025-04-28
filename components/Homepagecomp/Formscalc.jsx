@@ -80,7 +80,7 @@ export default function Formscalc({ slug }) {
                             height={35}
                             decoding="async"
                             data-nimg="1"
-                            className="blur-xs bg-center  object-cover w-full h-full"
+                            className="blur-[2px] bg-center  object-cover w-full h-full"
                             src={"/prblm/moonsign.jpeg"}
                         />
                     </div>
