@@ -22,6 +22,7 @@ import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/Inblog/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
 import Formscalc from "@/components/Homepagecomp/Formscalc";
+import Muhurata from "@/components/Homepagecomp/Perastroserv/Muhurata";
 
 
 
@@ -44,7 +45,8 @@ export default function ServicePage() {
         tarotmain: <Tarot />,
         numerohome : <Numerohome/>,
         formdcalc : <Formdcalc/>,
-        formscalc : <Formscalc/>
+        formscalc : <Formscalc/>,
+        muhurata : <Muhurata/>,
     };
     
     const getKundlibtn = {

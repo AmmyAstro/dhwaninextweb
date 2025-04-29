@@ -161,6 +161,55 @@ export default function Formscalc({ slug }) {
                                                     </select>
                                                 </div>
                                             </div>
+                                            <div className="">
+                                                <label className="block text-xs md:text-sm text-[#666] font-medium">
+                                                    Birth Time:
+                                                </label>
+                                                <div className="flex space-x-2">
+                                                    <select
+                                                        name="birthHour"
+                                                        value={formData.birthHour}
+                                                        onChange={handleChange}
+                                                        required
+                                                        className=" shadow-lg w-1/3 md:text-sm text-xs md:p-2 p-1.5 bg-white outline-0 border-0 text-[#555] rounded-full"
+                                                    >
+                                                        <option value="" className="text-[#555]">HH</option>
+                                                        {hours.map((hour) => (
+                                                            <option key={hour} value={hour}>
+                                                                {hour}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                    <select
+                                                        name="birthMinute"
+                                                        value={formData.birthMinute}
+                                                        onChange={handleChange}
+                                                        required
+                                                        className=" shadow-lg w-1/3 md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
+                                                    >
+                                                        <option value="" className="text-[#555]">MM</option>
+                                                        {minutesAndSeconds.map((min) => (
+                                                            <option key={min} value={min}>
+                                                                {min}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                    <select
+                                                        name="birthSecond"
+                                                        value={formData.birthSecond}
+                                                        onChange={handleChange}
+                                                        required
+                                                        className="shadow-lg w-1/3 md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
+                                                    >
+                                                        <option value="" >SS</option>
+                                                        {minutesAndSeconds.map((sec) => (
+                                                            <option key={sec} value={sec}>
+                                                                {sec}
+                                                            </option>
+                                                        ))}
+                                                    </select>
+                                                </div>
+                                            </div>
                                         </div>
                                     </form>
                                 </div>

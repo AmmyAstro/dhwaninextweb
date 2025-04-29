@@ -21,5 +21,8 @@
     "eslint": "^9",
     "eslint-config-next": "15.2.0",
     "tailwindcss": "^4"
-  }
+  },
+  
+    "singleQuote": false
+  
 }
