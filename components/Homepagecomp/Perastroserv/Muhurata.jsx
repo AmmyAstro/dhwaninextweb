@@ -1,22 +1,57 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import toast from 'react-hot-toast';
+import { useRouter } from 'next/navigation';
+
+
 
 export default function Muhurata() {
   const [showPopup, setShowPopup] = useState(true);
   const [showAstroPage, setShowAstroPage] = useState(false);
+  const [selectedMuhurta, setSelectedMuhurta] = useState('');
+
+  const router = useRouter();
+
+  const [formData, setFormData] = useState({
+    namee: '',
+    dob: '', 
+    tob: '',
+    pob: '',
+    mail: '',
+    num: '',
+    gender: '',
+    npb: '',
+    cc: '',
+    txt: '',
+    muhurta: selectedMuhurta,
+  });
+
+  const handleNextToSummary = () => {
+    const query = new URLSearchParams(formData).toString();
+    router.push(`/homepage/summary?${query}`);
+  };
 
   const handleContinue = () => {
     setShowPopup(false);
   };
 
+
   const handleNextClick = () => {
+
+    if (!selectedMuhurta || selectedMuhurta === 'Choose an option') {
+      toast.error('Please select a required Muhurat option!');
+      return;
+    }
     setShowAstroPage(true);
+  };
+
+  const handleGoBack = () => {
+    setShowAstroPage(false);
   };
 
   return (
     <div className="relative w-full">
-      {/* Popup */}
       {showPopup && (
         <div className="fixed inset-0 z-50 bg-[#00000062] bg-opacity-15 flex items-center justify-center">
           <div className="bg-white border-2 border-purple-300 rounded-lg shadow-lg p-6 w-[50%] text-center">
@@ -50,14 +85,12 @@ export default function Muhurata() {
         </div>
       )}
 
-
       <div className={`bg-yellow-50 min-h-screen flex items-start justify-center p-6 w-full ${showPopup ? 'blur-sm pointer-events-none' : ''}`}>
         <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
 
-
           {!showAstroPage && (
             <div className="consult-page flex items-start w-full">
-              <div className="w-1/2 p-8  flex items-start justify-center">
+              <div className="w-1/2 p-8 flex items-start justify-center">
                 <Image
                   src="/prblm/muhuimage.png"
                   alt="Shubh Muhurat Consultation"
@@ -69,7 +102,7 @@ export default function Muhurata() {
               </div>
 
               <div className="p-8 lg:w-1/2 w-full flex flex-col justify-center">
-                <h1 className="text-3xl font-bold text-gray-800 mb-2">Shubh Muhurat Consultation</h1>
+                <h1 className="text-2xl font-bold text-gray-800 mb-2">Shubh Muhurat Consultation</h1>
                 <p className="text-xl font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
                 <div className="text-gray-700 mb-6 text-sm bg-purple-200 px-3 py-2 rounded-lg shadow-lg">
                   <strong>Auspicious Vedic Timing for Your Most Important Moments.</strong>
@@ -78,7 +111,8 @@ export default function Muhurata() {
 
                 <div className="mb-4 flex items-center justify-between">
                   <label className="block text-gray-700 font-semibold mb-2">Select Your Required Muhurat</label>
-                  <select className="w-full text-sm text-black border border-gray-300 rounded-lg p-1">
+                  <select className="w-full text-sm text-black border border-gray-300 rounded-lg p-1" value={selectedMuhurta}
+                    onChange={(e) => setSelectedMuhurta(e.target.value)}>
                     <option>Choose an option</option>
                     <option>Marriage</option>
                     <option>Medication/Surgery</option>
@@ -93,17 +127,11 @@ export default function Muhurata() {
                     <span role="img" aria-label="muhurat-icon">🪔</span>
                     What You Will Receive:
                   </h2>
-                  <ul className="list-disc list-inside space-y-2 text-sm ">
-                    <li>
-                      A <span className="font-semibold">personalized Muhurat</span>, chosen after carefully studying your <span className="font-semibold">Janma Kundali</span>
-                    </li>
-                    <li>
-                      A short and clear <span className="font-semibold">PDF report</span> with the selected date, time, and astrological reasoning
-                    </li>
-
+                  <ul className="list-disc list-inside space-y-2 text-sm">
+                    <li>A <span className="font-semibold">personalized Muhurat</span>, chosen after carefully studying your <span className="font-semibold">Janma Kundali</span></li>
+                    <li>A short and clear <span className="font-semibold">PDF report</span> with the selected date, time, and astrological reasoning</li>
                   </ul>
                 </div>
-
 
                 <button
                   onClick={handleNextClick}
@@ -115,75 +143,83 @@ export default function Muhurata() {
             </div>
           )}
 
-          {/* Astro Page */}
           {showAstroPage && (
-            <div className="astro-page w-full  flex items-center justify-center place-self-center text-black">
-
-              <div className="flex flex-col gap-5 w-[80%] items-center justify-center place-self-center">
+            <div className="astro-page w-full flex items-center justify-center place-self-center text-black">
+              <div className="flex flex-col gap-5 w-[80%] items-center justify-center place-self-center py-5">
                 <div className="flex flex-col w-full ">
                   <h5 className='text-xl font-semibold py-2'>Basic Details :</h5>
                   <form className="space-y-4 grid grid-cols-2 ">
                     <div className="flex flex-col items-start justify-between">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Your Name <span className="text-red-500">*</span></label>
-                      <input type="text" placeholder="Write your good name" className="w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
+                      <input value={formData.namee}
+                        onChange={(e) => setFormData({ ...formData, namee: e.target.value })} type="text" placeholder="Write your good name" className="w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
                     </div>
 
                     <div className="flex flex-col items-start justify-between">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Date of Birth <span className="text-red-500">*</span></label>
-                      <input type="date" className="text-sm text-black w-[70%] border border-gray-300 rounded-lg p-1" required />
+                      <input value={formData.dob}
+                        onChange={(e) => setFormData({ ...formData, dob: e.target.value })} type="date" className="text-sm text-black w-[70%] border border-gray-300 rounded-lg p-1" required />
                     </div>
 
                     <div className="flex flex-col items-start justify-between">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Time of Birth <span className="text-red-500">*</span></label>
-                      <input type="time" className="w-[70%] border border-gray-300 rounded-lg p-1" required />
+                      <input value={formData.tob}
+                        onChange={(e) => setFormData({ ...formData, tob: e.target.value })} type="time" className="w-[70%] border border-gray-300 rounded-lg p-1" required />
                     </div>
 
                     <div className="flex flex-col items-start ">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Place of Birth <span className="text-red-500">*</span></label>
-                      <input type="text" placeholder="Write City/Town, State, Country of Birth" className="w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
-                    </div>         
+                      <input value={formData.pob}
+                        onChange={(e) => setFormData({ ...formData, pob: e.target.value })} type="text" placeholder="Write City/Town, State, Country of Birth" className="w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
+                    </div>
 
-                      <div className="flex flex-col  items-start ">
-                        <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Email Address <span className="text-red-500">*</span></label>
-                        <input type="email" placeholder="Enter your email address" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" />
+                    <div className="flex flex-col  items-start ">
+                      <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Email Address <span className="text-red-500">*</span></label>
+                      <input value={formData.mail}
+                        onChange={(e) => setFormData({ ...formData, mail: e.target.value })} type="email" placeholder="Enter your email address" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required/>
+                    </div>
+                    <div className="flex flex-col">
+                      <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Phone Number <span className="text-red-500">*</span></label>
+                      <div className="flex">
+                        <select className="border border-gray-300  rounded-l-md p-1 text-sm bg-white">
+                          <option value="+91">🇮🇳</option>
+                        </select>
+                        <input value={formData.num}
+                          onChange={(e) => setFormData({ ...formData, num: e.target.value })} type="text" placeholder="081234 56789" className=" placeholder:text-sm w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1" required/>
                       </div>
-                      <div className="flex flex-col">
-                        <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Phone Number <span className="text-red-500">*</span></label>
-                        <div className="flex">
-                          <select className="border border-gray-300  rounded-l-md p-1 text-sm bg-white">
-                            <option value="+91">🇮🇳</option>
-                          </select>
-                          <input type="text" placeholder="081234 56789" className=" placeholder:text-sm w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1" />
-                        </div>
+                    </div>
+
+                    <div className="space-y-2 text-sm md:text-sm">
+                      <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Gender <span className="text-red-500">*</span></label>
+                      <div className="flex flex-col gap-2">
+                        {["Male", "Female", "Others"].map(gender => (
+                          <label key={gender} className="flex items-center gap-2">
+                            <input value={formData.gender}
+                              onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="checkbox" className="border  border-gray-300 form-checkbox  rounded" required/>
+                            {gender}
+                          </label>
+                        ))}
                       </div>
-
-                      <div className="space-y-2 text-sm md:text-sm">
-                        <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Gender <span className="text-red-500">*</span></label>
-                        <div className="flex flex-col gap-2">
-                          {["Male", "Female", "Others"].map(gender => (
-                            <label key={gender} className="flex items-center gap-2">
-                              <input type="checkbox" className="border  border-gray-300 form-checkbox  rounded" />
-                              {gender}
-                            </label>
-                          ))}
-                        </div>
-                      </div>
+                    </div>
 
 
 
-                      <div className="flex flex-col">
-                        <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Place Of Birth <span className="text-red-500">*</span></label>
-                        <input type="text" placeholder="Please fill your place of Birth" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" />
-                      </div>
-                      <div className="flex flex-col">
-                        <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Current City <span className="text-red-500">*</span></label>
-                        <input type="text" placeholder="please fill current city" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" />
-                      </div>
+                    <div className="flex flex-col">
+                      <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Place Of Birth <span className="text-red-500">*</span></label>
+                      <input value={formData.npb}
+                        onChange={(e) => setFormData({ ...formData, npb: e.target.value })} type="text" placeholder="Please fill your place of Birth" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required/>
+                    </div>
+                    <div className="flex flex-col">
+                      <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Current City <span className="text-red-500">*</span></label>
+                      <input value={formData.ncc}
+                        onChange={(e) => setFormData({ ...formData, ncc: e.target.value })} type="text" placeholder="please fill current city" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required/>
+                    </div>
 
-                      <div className="flex flex-col text-sm md:text-sm">
-                        <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Your Detailed Concern <span className="text-red-500">*</span></label>
-                        <textarea rows="4" className=" placeholder:text-sm border border-gray-300  rounded-md p-1" placeholder="Enter your text here....."></textarea>
-                      </div>                  
+                    <div className="flex flex-col text-sm md:text-sm">
+                      <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Your Detailed Concern <span className="text-red-500">*</span></label>
+                      <textarea value={formData.txt}
+                        onChange={(e) => setFormData({ ...formData, txt: e.target.value })} rows="4" className=" placeholder:text-sm border border-gray-300  rounded-md p-1" placeholder="Enter your text here....."></textarea>
+                    </div>
 
                   </form>
 
@@ -197,22 +233,24 @@ export default function Muhurata() {
                         <div className="astro-name-exp flex flex-col items-center gap-1">
                           <h2 className="sm:mt-1 text-sm sm:text-base font-bold text-black">Tarot Anvi</h2>
                           <span className="flex flex-wrap justify-center items-center gap-1">
-                            <p className="text-[10px] md:text-xs text-yellow-300 bg- rounded-lg py-1 px-2 w-fit">Exp: 10+ Yrs</p>
-                            <span className="text-[10px] md:text-xs text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">1000 <h6>Orders</h6></span>
+                            <p className="text-[10px] md:text-xs text-yellow-300 bg-[#0000087d] rounded-lg py-1 px-2 w-fit">Exp: 10+ Yrs</p>
+                            <span className="text-[10px] md:text-xs text-yellow-300 flex gap-1 bg-[#0000088e] p-1 rounded-lg">1000 <h6>Orders</h6></span>
                           </span>
                         </div>
                       </div>
                     ))}
                   </div>
                 </div>
+
                 <div className="flex justify-between items-center pt-4 border-t text-sm md:text-sm place-self-end gap-10">
-                        <button className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
-                          ← Go Back
-                        </button>
-                        <button className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-red-900 flex items-center gap-1">
-                          Next: <span className="font-bold">Summary</span> →
-                        </button>
-                      </div>
+                  <button onClick={handleGoBack} className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
+                    ← Go Back
+                  </button>
+                  <button onClick={handleNextToSummary} className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-900 flex items-center gap-1">
+                    Next: <span className="font-bold">Summary</span> →
+                  </button>
+
+                </div>
               </div>
             </div>
           )}

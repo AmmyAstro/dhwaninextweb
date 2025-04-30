@@ -23,6 +23,8 @@ import Inblog from "@/components/Inblog/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
 import Formscalc from "@/components/Homepagecomp/Formscalc";
 import Muhurata from "@/components/Homepagecomp/Perastroserv/Muhurata";
+import Yearlyy from "@/components/Homepagecomp/Perastroserv/Yearly";
+import Child from "@/components/Homepagecomp/Perastroserv/Child";
 
 
 
@@ -47,6 +49,8 @@ export default function ServicePage() {
         formdcalc : <Formdcalc/>,
         formscalc : <Formscalc/>,
         muhurata : <Muhurata/>,
+        yearlyy : <Yearlyy/>,
+        child : <Child/>,
     };
     
     const getKundlibtn = {

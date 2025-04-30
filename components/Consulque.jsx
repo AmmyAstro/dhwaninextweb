@@ -50,7 +50,7 @@ export default function Consulque() {
           {consult.map((conque) => (
             <div
               key={conque.id}
-              className="relative consul-card-top bg-violet-200 w-38 sm:w-85 rounded-lg sm:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
+              className="relative consul-card-top bg-violet-200 w-38 sm:w-100 rounded-lg sm:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
             >
               <h3 className=" absolute text-sm sm:text-xl text-[#2f1254] font-semibold">
                 {conque.ulname}

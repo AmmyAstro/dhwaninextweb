@@ -35,7 +35,7 @@ export default function Remecalc() {
           style={{ backgroundImage: "url('/ds-img/bgreme.webp')" }}
         ></div>
       </div>
-      <div className="remedies-and-query flex flex-col sm:flex-row items-start justify-between gap-5">
+      <div className="remedies-and-query flex flex-col sm:flex-row items-start justify-between gap-15">
         <div className="heading-astro-remed relative">
           <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1 md:py-5 text-center font-semibold">
             • Astrology Remedies & <strong>Services</strong> •

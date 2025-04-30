@@ -6,8 +6,8 @@ import Link from "next/link";
 export default function Astroserv() {
   const astroservices = [
     { name: "Muhurata Consultation", img: "/prblm/muhuimage.png", link:"/homepage/muhurata",},
-    { name: "Yearly Chart Prediction", img: "/ds-img/fn.jpg", link:"/homepage/muhurata", },
-    { name: "Child Related Consultation", img: "/ds-img/childbirth.jpg", link:"/homepage/muhurata", },
+    { name: "Yearly Chart Prediction", img: "/ds-img/fn.jpg", link:"/homepage/yearlyy", },
+    { name: "Child Related Consultation", img: "/ds-img/childbirth.jpg", link:"/homepage/child", },
     { name: "Health Consultation", img: "/ds-img/Medical.jpg", link:"/homepage/muhurata", },
     { name: "Property/Land/House Consultation", img: "/ds-img/Property.jpeg", link:"/homepage/muhurata", },
     { name: "Legal Case Consultation", img: "/ds-img/legal-astro.jpg", link:"/homepage/muhurata", },
