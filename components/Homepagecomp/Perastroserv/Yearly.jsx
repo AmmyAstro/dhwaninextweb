@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
-import { IoCall,IoVideocam  } from "react-icons/io5";
+import { IoCall, IoVideocam } from "react-icons/io5";
 
 
 
@@ -73,7 +73,7 @@ export default function Yearlyy() {
                                 <span className='flex items-center gap-3 text-base font-semibold'>
                                     <h4>Fee :</h4><h5>[RS 200 / min]</h5>
                                 </span>
-                                <p>This yearly prediction offers a personalized overview of the key opportunities, challenges, and
+                                <p className='text-start'>This yearly prediction offers a personalized overview of the key opportunities, challenges, and
                                     growth phases you'll experience throughout the year, helping you align your actions with cosmic timing.</p>
                             </div>
                         </div>
@@ -91,8 +91,8 @@ export default function Yearlyy() {
                 <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
 
                     {!showAstroPage && (
-                        <div className="consult-page flex items-start w-full">
-                            <div className="w-1/2 p-8 flex items-start justify-center">
+                        <div className="consult-page relative flex w-full h-screen overflow-hidden">
+                            <div className="w-1/2 p-8 flex items-start justify-center sticky top-0 left-0 h-screen bg-white z-10">
                                 <Image
                                     src="/ds-img/fn.jpg"
                                     alt="Shubh Muhurat Consultation"
@@ -103,7 +103,7 @@ export default function Yearlyy() {
                                 />
                             </div>
 
-                            <div className="p-8 lg:w-1/2 w-full flex flex-col justify-center">
+                            <div className="w-1/2 h-screen overflow-y-scroll p-8 right-det">
                                 <h1 className="text-2xl font-bold text-gray-800 mb-2">Yearly Chart Prediction</h1>
                                 <p className="text-xl font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
                                 <div className="text-gray-700 mb-6 text-sm bg-yellow-50 px-3 py-2 rounded-lg shadow-lg">
@@ -120,6 +120,8 @@ export default function Yearlyy() {
                                         <option>2 Yaer/Surgery</option>
                                         <option>3 Year</option>
                                         <option>5 Yaear</option>
+                                        <option>Others</option>
+
                                     </select>
                                 </div>
 
@@ -138,17 +140,17 @@ export default function Yearlyy() {
 
                                 <div className="grid grid-cols-2 gap-5">      <button
                                     onClick={handleNextClick}
-                                    className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full shadow"
-                                >
+                                    className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                                > <IoCall className="text-2xl" />
 
-                                    <span className='tecxt-sm'>Book your Audio <br/> consultation</span>    <IoCall className="text-2xl" />
+                                    <span className='tecxt-sm'>Book your Audio <br /> consultation</span>
                                 </button>
                                     <button
                                         onClick={handleNextClick}
                                         className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
-                                    >
+                                    ><IoVideocam className="text-2xl" />
 
-                                        <span className='tecxt-sm'>Book your Video <br/> consultation </span> <IoVideocam className="text-2xl" />
+                                        <span className='tecxt-sm'>Book your Video <br /> consultation </span>
                                     </button></div>
                             </div>
                         </div>
@@ -206,7 +208,7 @@ export default function Yearlyy() {
                                                 {["Male", "Female", "Others"].map(gender => (
                                                     <label key={gender} className="flex items-center gap-2">
                                                         <input value={formData.gender}
-                                                            onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="checkbox" className="border  border-gray-300 form-checkbox  rounded" required />
+                                                            onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="radio" className="border  border-gray-300 form-checkbox  rounded" required />
                                                         {gender}
                                                     </label>
                                                 ))}

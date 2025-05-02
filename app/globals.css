@@ -1013,6 +1013,10 @@ body {
   animation: 2s ease-in-out 0s infinite normal none running Zoomio;
 }
 
+/* Health consultation  */
+.ul-li::marker{
+  margin-right: 0 !important;
+}
 
 
 
@@ -1021,6 +1025,12 @@ body {
 
 
 
+.right-det::-webkit-scrollbar {
+  display: none;
+}
+.right-det {
+  -ms-overflow-style: none;
+}
 
 /* media queries ************************************** */
 

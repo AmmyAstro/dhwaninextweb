@@ -45,7 +45,7 @@ export default function Child() {
         }
         setShowAstroPage(true);
     };
-    
+
 
     const handleGoBack = () => {
         setShowAstroPage(false);
@@ -73,7 +73,7 @@ export default function Child() {
                                 <span className='flex items-center gap-3 text-base font-semibold'>
                                     <h4>Fee :</h4><h5>[RS 200 / min]</h5>
                                 </span>
-                                <p>This yearly prediction offers a personalized overview of the key opportunities, challenges, and
+                                <p className='text-start'>This yearly prediction offers a personalized overview of the key opportunities, challenges, and
                                     growth phases you'll experience throughout the year, helping you align your actions with cosmic timing.</p>
                             </div>
                         </div>
@@ -91,76 +91,109 @@ export default function Child() {
                 <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
 
                     {!showAstroPage && (
-                        <div className="consult-page flex items-start w-full">
-                            <div className="w-1/2 p-8 flex items-start justify-center">
-                                <Image
-                                    src="/ds-img/childbirth.jpg"
-                                    alt="Shubh Muhurat Consultation"
-                                    width={100}
-                                    height={100}
-                                    unoptimized
-                                    className="w-[25rem] rounded-lg h-[25rem]"
-                                />
-                            </div>
-
-                            <div className="p-8 lg:w-1/2 w-full flex flex-col justify-center">
-                                <h1 className="text-2xl font-bold text-gray-800 mb-2">Child Related Consultation</h1>
-                                <p className="text-xl font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
-                                <div className="text-gray-700 mb-6 text-sm bg-yellow-50 px-3 py-2 rounded-lg shadow-lg">
-                                    <strong>Child-related consultation in astrology focuses on concerns like childbirth, child health, education, and overall well-being.</strong>
-                                    <p> It provides guidance on the best timing for conception, remedies for delayed childbirth</p>
+                        <div className="flex flex-col gap-4">
+                            <div className="consult-page relative flex w-full h-screen overflow-hidden">
+                                <div className="w-1/2 p-8 flex items-start justify-center sticky top-0 left-0 h-screen bg-white z-10">
+                                    <Image
+                                        src="/ds-img/childbirth.jpg"
+                                        alt="Shubh Muhurat Consultation"
+                                        width={100}
+                                        height={100}
+                                        unoptimized
+                                        className="w-[25rem] rounded-lg h-[25rem]"
+                                    />
                                 </div>
 
-                                <div className="mb-4 flex flex-col items-center justify-between">
-                                    <label className="block text-gray-700 font-semibold mb-2">Select Your Required Yearly Prediction</label>
-                                    <div className="grid grid-cols-3 text-black gap-2">
-                                        {[
-                                            { label: "Book Child Birth", value: "ChildBirth" },
-                                            { label: "Book Child Name /Name Change Consultation", value: "NameChange" },
-                                            { label: "Book Child Behaviour + Parental", value: "BehaviourParental" },
-                                        ].map(({ label, value }, index) => (
-                                            <button
-                                                key={index}
-                                                type="button"
-                                                onClick={() => setSelectedMuhurta(value)}
-                                                className={`flex flex-col items-center gap-2 border p-2 rounded-lg ${selectedMuhurta === value ? "border-amber-400 bg-yellow-100" : "border-amber-200"
-                                                    }`}
-                                            >
-                                                <Image src="/prblm/birthchild.png" width={50} height={50} className="rounded-full" alt="consultation option" unoptimized />
-                                                <h5 className="text-xs text-center">{label}</h5>
-                                            </button>
-                                        ))}
+                                <div className="w-1/2 h-screen overflow-y-scroll p-8 right-det">
+                                    <h1 className="text-2xl font-bold text-gray-800 mb-2">Child Related Consultation</h1>
+                                    <p className="text-xl font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
+                                    <div className="text-gray-700 mb-6 text-sm bg-yellow-50 px-3 py-2 rounded-lg shadow-lg">
+                                        <strong>Child-related consultation in astrology focuses on concerns like childbirth, child health, education, and overall well-being.</strong>
+                                        <p> It provides guidance on the best timing for conception, remedies for delayed childbirth</p>
                                     </div>
 
+                                    <div className="mb-4 flex flex-col items-center justify-between">
+                                        <label className="block text-gray-700 font-semibold mb-2">Select Your Required Yearly Prediction</label>
+                                        <div className="grid grid-cols-3 text-black gap-2">
+                                            {[
+                                                { label: "Book Child Birth", value: "ChildBirth" },
+                                                { label: "Book Child Name /Name Change Consultation", value: "NameChange" },
+                                                { label: "Book Child Behaviour + Parental", value: "BehaviourParental" },
+                                            ].map(({ label, value }, index) => (
+                                                <button
+                                                    key={index}
+                                                    type="button"
+                                                    onClick={() => setSelectedMuhurta(value)}
+                                                    className={`flex flex-col items-center gap-2 border p-2 rounded-lg ${selectedMuhurta === value ? "border-amber-400 bg-yellow-100" : "border-amber-200"
+                                                        }`}
+                                                >
+                                                    <Image src="/prblm/birthchild.png" width={50} height={50} className="rounded-full" alt="consultation option" unoptimized />
+                                                    <h5 className="text-xs text-center">{label}</h5>
+                                                </button>
+                                            ))}
+                                        </div>
+
+                                    </div>
+
+                                    <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 space-y-4">
+                                        <h2 className="text-base font-semibold flex items-center gap-2">
+                                            What You Will Receive:
+                                        </h2>
+                                        <ul className="list-disc list-inside space-y-2 text-sm">
+                                            <li>Analysis of childbirth timing and potential delays.</li>
+                                            <li>Remedies for issues related to conception or pregnancy.</li>
+                                            <li>Astrological guidance for parenting decisions and overall child well-being.</li>
+                                        </ul>
+                                    </div>
+
+                                    <div className="grid grid-cols-2 gap-5">
+                                        <button
+                                            onClick={handleNextClick}
+                                            className=" flex items-center gap-2  next-cont mt-4 place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                                        > <IoCall className="text-2xl" />
+
+                                            <span className='tecxt-sm'>Book your Audio <br /> consultation</span>
+                                        </button>
+                                        <button
+                                            onClick={handleNextClick}
+                                            className="flex items-center gap-2 next-cont mt-4 place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                                        >
+                                            <IoVideocam className="text-2xl" />
+                                            <span className='tecxt-sm'>Book your Video <br /> consultation </span>
+                                        </button></div>
                                 </div>
-
-                                <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 space-y-4">
-                                    <h2 className="text-base font-semibold flex items-center gap-2">
-                                        <span role="img" aria-label="muhurat-icon">🪔</span>
-                                        What You Will Receive:
-                                    </h2>
-                                    <ul className="list-disc list-inside space-y-2 text-sm">
-                                        <li>Analysis of childbirth timing and potential delays.</li>
-                                        <li>Remedies for issues related to conception or pregnancy.</li>
-                                        <li>Astrological guidance for parenting decisions and overall child well-being.</li>
-                                    </ul>
+                            </div>
+                            <div className="p-4 bg-white text-black text-sm w-[90%] place-self-center shadow-lg ">
+                                <h2 className="text-2xl font-semibold mb-2">Service Details</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b pb-4 mb-4">
+                                    <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
+                                        <div className="flex justify-between py-2 g">
+                                            <span className="text-gray-600">Service Mode</span>
+                                            <span className="font-semibold">Online</span>
+                                        </div>
+                                        <div className="flex justify-between py-2 ">
+                                            <span className="text-gray-600">Service Location</span>
+                                            <span className="font-semibold">Worldwide</span>
+                                        </div>
+                                    </div>
+                                    <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
+                                        <div className="flex justify-between py-2 ">
+                                            <span className="text-gray-600">Payment Mode</span>
+                                            <span className="font-semibold">Online</span>
+                                        </div>
+                                        <div className="flex justify-between py-2 ">
+                                            <span className="text-gray-600">Language</span>
+                                            <span className="font-semibold">English, Hindi, Marathi</span>
+                                        </div>
+                                    </div>
                                 </div>
+                                <p className="text-gray-800 mb-1">
+                                    We provide remedies and solutions for health related issues through astrology.
+                                </p>
+                                <p className="text-gray-800 mb-4">
+                                    A qualified Medical practitioner, with a deep knowledge of Astrology can practice Medical Astrology to benefit humanity with Vedic and Medical Science.
+                                </p>
 
-                                <div className="grid grid-cols-2 gap-5">
-                                    <button
-                                        onClick={handleNextClick}
-                                        className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-full shadow"
-                                    >
-
-                                        <span className='tecxt-sm'>Book your Audio <br /> consultation</span>    <IoCall className="text-2xl" />
-                                    </button>
-                                    <button
-                                        onClick={handleNextClick}
-                                        className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
-                                    >
-
-                                        <span className='tecxt-sm'>Book your Video <br /> consultation </span> <IoVideocam className="text-2xl" />
-                                    </button></div>
                             </div>
                         </div>
                     )}
@@ -217,7 +250,7 @@ export default function Child() {
                                                 {["Male", "Female", "Others"].map(gender => (
                                                     <label key={gender} className="flex items-center gap-2">
                                                         <input value={formData.gender}
-                                                            onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="checkbox" className="border  border-gray-300 form-checkbox  rounded" required />
+                                                            onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="radio" className="border  border-gray-300 form-checkbox  rounded" required />
                                                         {gender}
                                                     </label>
                                                 ))}

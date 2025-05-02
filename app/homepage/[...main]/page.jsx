@@ -25,6 +25,12 @@ import Formscalc from "@/components/Homepagecomp/Formscalc";
 import Muhurata from "@/components/Homepagecomp/Perastroserv/Muhurata";
 import Yearlyy from "@/components/Homepagecomp/Perastroserv/Yearly";
 import Child from "@/components/Homepagecomp/Perastroserv/Child";
+import Health from "@/components/Homepagecomp/Perastroserv/Health";
+import Property from "@/components/Homepagecomp/Perastroserv/Property";
+import Legal from "@/components/Homepagecomp/Perastroserv/Legal";
+import Business from "@/components/Homepagecomp/Perastroserv/Business";
+import Marriage from "@/components/Homepagecomp/Perastroserv/Marriage";
+import Matching from "@/components/Homepagecomp/Perastroserv/Matching";
 
 
 
@@ -51,6 +57,12 @@ export default function ServicePage() {
         muhurata : <Muhurata/>,
         yearlyy : <Yearlyy/>,
         child : <Child/>,
+        health : <Health/>,
+        property : <Property/>,
+        legal : <Legal/>,
+        business : <Business/>,
+        marriage : <Marriage/>,
+        matching: <Matching/>
     };
     
     const getKundlibtn = {

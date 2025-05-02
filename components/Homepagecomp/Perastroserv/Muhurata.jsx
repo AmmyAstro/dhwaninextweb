@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
+import { IoCall, IoVideocam } from "react-icons/io5";
 
 
 
@@ -15,7 +16,7 @@ export default function Muhurata() {
 
   const [formData, setFormData] = useState({
     namee: '',
-    dob: '', 
+    dob: '',
     tob: '',
     pob: '',
     mail: '',
@@ -72,7 +73,7 @@ export default function Muhurata() {
                 <span className='flex items-center gap-3 text-base font-semibold'>
                   <h4>Fee :</h4><h5>[RS 200 / min]</h5>
                 </span>
-                <p>This is the service which can be taken in cases where any important work needs to be started.</p>
+                <p className='text-start'>This is the service which can be taken in cases where any important work needs to be started.</p>
               </div>
             </div>
             <button
@@ -89,8 +90,8 @@ export default function Muhurata() {
         <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
 
           {!showAstroPage && (
-            <div className="consult-page flex items-start w-full">
-              <div className="w-1/2 p-8 flex items-start justify-center">
+            <div className="consult-page relative flex w-full h-screen overflow-hidden">
+              <div className="w-1/2 p-8 flex items-start justify-center sticky top-0 left-0 h-screen bg-white z-10">
                 <Image
                   src="/prblm/muhuimage.png"
                   alt="Shubh Muhurat Consultation"
@@ -101,7 +102,7 @@ export default function Muhurata() {
                 />
               </div>
 
-              <div className="p-8 lg:w-1/2 w-full flex flex-col justify-center">
+              <div className="w-1/2 h-screen overflow-y-scroll p-8 right-det">
                 <h1 className="text-2xl font-bold text-gray-800 mb-2">Shubh Muhurat Consultation</h1>
                 <p className="text-xl font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
                 <div className="text-gray-700 mb-6 text-sm bg-purple-200 px-3 py-2 rounded-lg shadow-lg">
@@ -119,6 +120,8 @@ export default function Muhurata() {
                     <option>New Home Entry</option>
                     <option>Child Conception/Delivery</option>
                     <option>Starting New Job</option>
+                    <option>Others</option>
+
                   </select>
                 </div>
 
@@ -133,12 +136,21 @@ export default function Muhurata() {
                   </ul>
                 </div>
 
-                <button
-                  onClick={handleNextClick}
-                  className="next-cont mt-4 w-[35%] place-self-center bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
-                >
-                  Continue
-                </button>
+                <div className="grid grid-cols-2 gap-5">
+                  <button
+                    onClick={handleNextClick}
+                    className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                  ><IoCall className="text-2xl" />
+
+                    <span className='tecxt-sm'>Book your Audio <br /> consultation</span>
+                  </button>
+                  <button
+                    onClick={handleNextClick}
+                    className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                  ><IoVideocam className="text-2xl" />
+
+                    <span className='tecxt-sm'>Book your Video <br /> consultation </span>
+                  </button></div>
               </div>
             </div>
           )}
@@ -176,7 +188,7 @@ export default function Muhurata() {
                     <div className="flex flex-col  items-start ">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Email Address <span className="text-red-500">*</span></label>
                       <input value={formData.mail}
-                        onChange={(e) => setFormData({ ...formData, mail: e.target.value })} type="email" placeholder="Enter your email address" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required/>
+                        onChange={(e) => setFormData({ ...formData, mail: e.target.value })} type="email" placeholder="Enter your email address" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required />
                     </div>
                     <div className="flex flex-col">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Phone Number <span className="text-red-500">*</span></label>
@@ -185,7 +197,7 @@ export default function Muhurata() {
                           <option value="+91">🇮🇳</option>
                         </select>
                         <input value={formData.num}
-                          onChange={(e) => setFormData({ ...formData, num: e.target.value })} type="text" placeholder="081234 56789" className=" placeholder:text-sm w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1" required/>
+                          onChange={(e) => setFormData({ ...formData, num: e.target.value })} type="text" placeholder="081234 56789" className=" placeholder:text-sm w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1" required />
                       </div>
                     </div>
 
@@ -195,7 +207,7 @@ export default function Muhurata() {
                         {["Male", "Female", "Others"].map(gender => (
                           <label key={gender} className="flex items-center gap-2">
                             <input value={formData.gender}
-                              onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="checkbox" className="border  border-gray-300 form-checkbox  rounded" required/>
+                              onChange={(e) => setFormData({ ...formData, gender: e.target.value })} type="radio" className="border  border-gray-300 form-checkbox  rounded" required />
                             {gender}
                           </label>
                         ))}
@@ -207,12 +219,12 @@ export default function Muhurata() {
                     <div className="flex flex-col">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Place Of Birth <span className="text-red-500">*</span></label>
                       <input value={formData.npb}
-                        onChange={(e) => setFormData({ ...formData, npb: e.target.value })} type="text" placeholder="Please fill your place of Birth" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required/>
+                        onChange={(e) => setFormData({ ...formData, npb: e.target.value })} type="text" placeholder="Please fill your place of Birth" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required />
                     </div>
                     <div className="flex flex-col">
                       <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Current City <span className="text-red-500">*</span></label>
                       <input value={formData.ncc}
-                        onChange={(e) => setFormData({ ...formData, ncc: e.target.value })} type="text" placeholder="please fill current city" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required/>
+                        onChange={(e) => setFormData({ ...formData, ncc: e.target.value })} type="text" placeholder="please fill current city" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required />
                     </div>
 
                     <div className="flex flex-col text-sm md:text-sm">
