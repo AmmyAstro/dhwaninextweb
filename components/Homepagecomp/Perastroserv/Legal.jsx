@@ -55,8 +55,8 @@ export default function Legal() {
         <div className="relative w-full">
             {showPopup && (
                 <div className="fixed inset-0 z-50 bg-[#00000062] bg-opacity-15 flex items-center justify-center">
-                    <div className="bg-white border-2 border-purple-300 rounded-lg shadow-lg p-6 w-[50%] text-center">
-                        <div className="flex items-start gap-5">
+                    <div className="bg-white border-2 border-purple-300 rounded-lg shadow-lg p-3 md:p-6 w-[90%] md:w-[50%] text-center">
+                        <div className="flex flex-col md:flex-row items-center gap-5">
                             <Image
                                 src="/ds-img/legal-astro.jpg"
                                 alt="Legal Consultation"
@@ -66,11 +66,11 @@ export default function Legal() {
                                 className="w-[8rem] rounded-lg h-[8rem]"
                             />
                             <div className="flex flex-col gap-2 text-black text-sm items-start">
-                                <span className='flex justify-between w-full'>
-                                    <h5 className="text-base font-semibold">Legal Case Consultation</h5>
-                                    <span className="text-base font-semibold">Duration : 20min</span>
+                                <span className='flex flex-col md:flex-row justify-between items-center w-full'>
+                                    <h5 className="text-sm md:text-base font-semibold">Legal Case Consultation</h5>
+                                    <span className="text-sm md:text-base font-semibold">Duration : 20min</span>
                                 </span>
-                                <span className='flex items-center gap-3 text-base font-semibold'>
+                                <span className='flex items-center gap-3 text-sm md:text-base font-semibold'>
                                     <h4>Fee :</h4><h5>[RS 200 / min]</h5>
                                 </span>
                                 <p className='text-start'> We understand the importance of privacy when dealing with legal matters.
@@ -87,35 +87,35 @@ export default function Legal() {
                 </div>
             )}
 
-            <div className={`bg-yellow-50 min-h-screen flex items-start justify-center p-6 w-full ${showPopup ? 'blur-sm pointer-events-none' : ''}`}>
+            <div className={`bg-yellow-50 min-h-screen flex items-start justify-center  p-4 md:p-6 w-full ${showPopup ? 'blur-sm pointer-events-none' : ''}`}>
                 <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
 
                     {!showAstroPage && (
                         <div className="flex flex-col gap-4">
-                            <div className="consult-page relative flex w-full h-screen overflow-hidden">
-                                <div className="w-1/2 p-8 flex items-start justify-center sticky top-0 left-0 h-screen bg-white z-10">
+                            <div className="consult-page relative flex flex-col md:flex-row w-full md:h-screen md:overflow-hidden">
+                                <div className="md:w-1/2 w-full p-4 md:p-6 flex items-start justify-center sticky top-0 left-0 md:h-screen bg-white z-10">
                                     <Image
                                         src="/ds-img/legal-astro.jpg"
                                         alt="Legal Consultation"
                                         width={100}
                                         height={100}
                                         unoptimized
-                                        className="w-[25rem] rounded-lg h-[25rem]"
+                                        className="w-[25rem] rounded-lg md:h-[25rem] h-[16rem]"
                                     />
                                 </div>
 
-                                <div className="w-1/2 h-screen overflow-y-scroll p-8 right-det">
-                                    <h1 className="text-2xl font-bold text-gray-800 mb-2">Legal Case Consultation</h1>
-                                    <p className="text-xl font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
-                                    <div className="text-gray-700 mb-6 text-sm bg-purple-200 px-3 py-2 rounded-lg shadow-lg">
+                                <div className="md:w-1/2 w-full md:h-screen overflow-y-scroll p-4 md:p-6 right-det">
+                                    <h1 className="md:text-2xl text-xl font-bold text-gray-800 mb-2">Legal Case Consultation</h1>
+                                    <p className="md:text-xl text-base font-semibold text-gray-700 mb-2">₹2,511.00 – ₹4,111.00</p>
+                                    <div className="text-gray-700 md:mb-6 mb-3 text-xs md:text-sm bg-yellow-50 px-3 py-2 rounded-lg shadow-lg">
                                         <strong>Legal consultations are crucial for understanding your rights and obligations under the law. </strong>
                                         <p>Don’t let legal issues overwhelm you. Consult best Lawyers at our convenience and take the first step towards
                                             resolving your legal matters efficiently and effectively.</p>
                                     </div>
 
-                                    <div className="mb-4 flex items-center justify-between">
-                                        <label className="block text-gray-700 font-semibold mb-2">Select Your Required Consultation :</label>
-                                        <select className="w-full text-sm text-black border border-gray-300 rounded-lg p-1" value={selectedMuhurta}
+                                    <div className="mb-4 flex flex-col md:flex-row items-center justify-between">
+                                        <label className="block text-sm md:text-base text-gray-700 font-semibold mb-2">Select Your Required Consultation :</label>
+                                        <select className="w-full text-xs md:text-sm text-black border border-gray-300 rounded-lg p-1" value={selectedMuhurta}
                                             onChange={(e) => setSelectedMuhurta(e.target.value)}>
                                             <option>Choose an option</option>
                                             <option>Divorce & Child Custody</option>
@@ -134,11 +134,11 @@ export default function Legal() {
                                         </select>
                                     </div>
 
-                                    <div className="bg-yellow-50 py-4 px-4 rounded-lg text-gray-800 space-y-4">
-                                        <h2 className="text-base font-semibold flex items-center gap-2">
+                                    <div className="bg-yellow-50 py-4 px-4 rounded-lg text-gray-800 md:space-y-4 space-y-2">
+                                        <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
                                             What You Will Receive:
                                         </h2>
-                                        <ul className="list-disc list-inside space-y-2 text-sm">
+                                        <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
                                             <li>Get expert advice on property disputes, title verification, lease agreements, and real estate transactions.</li>
                                             <li> Receive guidance on criminal cases, FIR registration, bail applications, and court proceedings.</li>
                                             <li>Seek advice on civil disputes, consumer rights, recovery of dues, and other civil matters</li>
@@ -151,20 +151,20 @@ export default function Legal() {
                                             className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
                                         >
                                             <IoCall className="text-2xl" />
-                                            <span className='tecxt-sm'>Book your Audio <br /> consultation</span>
+                                            <span className='text-xs md:text-sm'>Book your Audio <br /> consultation</span>
                                         </button>
                                         <button
                                             onClick={handleNextClick}
                                             className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
                                         ><IoVideocam className="text-2xl" />
 
-                                            <span className='tecxt-sm'>Book your Video <br /> consultation </span>
+                                            <span className='text-xs md:text-sm'>Book your Video <br /> consultation </span>
                                         </button></div>
                                 </div>
                             </div>
                             <div className="p-4 bg-white text-black text-sm w-[90%] place-self-center shadow-lg ">
-                                <h2 className="text-2xl font-semibold mb-2">Service Details</h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b pb-4 mb-4">
+                                <h2 className="md:text-2xl text-base font-semibold mb-2">Service Details</h2>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b text-sm md:text-sm pb-4 mb-4">
                                     <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
                                         <div className="flex justify-between py-2 g">
                                             <span className="text-gray-600">Service Mode</span>
@@ -186,10 +186,10 @@ export default function Legal() {
                                         </div>
                                     </div>
                                 </div>
-                                <p className="text-gray-800 mb-1">
+                                <p className="text-gray-800 mb-1 md:text-base text-sm">
                                     We provide remedies and solutions for health related issues through astrology.
                                 </p>
-                                <p className="text-gray-800 mb-4">
+                                <p className="text-gray-800 mb-4 md:text-base text-sm">
                                     A qualified Medical practitioner, with a deep knowledge of Astrology can practice Medical Astrology to benefit humanity with Vedic and Medical Science.
                                 </p>
 

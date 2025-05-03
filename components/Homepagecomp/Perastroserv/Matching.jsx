@@ -52,8 +52,8 @@ export default function Matching() {
         <div className="relative w-full">
             {showPopup && (
                 <div className="fixed inset-0 z-50 bg-[#00000062] bg-opacity-15 flex items-center justify-center">
-                    <div className="bg-white border-2 border-purple-300 rounded-lg shadow-lg p-6 w-[50%] text-center">
-                        <div className="flex items-start gap-5">
+                    <div className="bg-white border-2 border-purple-300 rounded-lg shadow-lg p-3 md:p-6 w-[90%] md:w-[50%] text-center">
+                        <div className="flex flex-col md:flex-row items-center gap-5">
                             <Image
                                 src="/ds-img/match-mak.png"
                                 alt="Match Consultation"
@@ -63,15 +63,15 @@ export default function Matching() {
                                 className="w-[8rem] rounded-lg h-[8rem]"
                             />
                             <div className="flex flex-col gap-2 text-black text-sm items-start">
-                                <span className="flex justify-between w-full">
-                                    <h5 className="text-base font-semibold">
+                                <span className="flex flex-col md:flex-row justify-between items-start w-full">
+                                    <h5 className="text-sm md:text-base font-semibold">
                                         Match Making Consultation
                                     </h5>
-                                    <span className="text-base font-semibold">
+                                    <span className="text-sm md:text-base font-semibold">
                                         Duration : 20min
                                     </span>
                                 </span>
-                                <span className="flex items-center gap-3 text-base font-semibold">
+                                <span className="flex items-center gap-3 text-sm md:text-base font-semibold">
                                     <h4>Fee :</h4>
                                     <h5>[RS 200 / min]</h5>
                                 </span>
@@ -93,33 +93,33 @@ export default function Matching() {
             )}
 
             <div
-                className={`bg-yellow-50 min-h-screen flex items-start justify-center p-6 w-full ${showPopup ? "blur-sm pointer-events-none" : ""
+                className={`bg-yellow-50 min-h-screen flex items-start justify-center  p-4 md:p-6 w-full ${showPopup ? "blur-sm pointer-events-none" : ""
                     }`}
             >
                 <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
                     {!showAstroPage && (
                         <div className="flex flex-col gap-4">
-                            <div className="consult-page relative flex w-full h-screen overflow-hidden">
+                            <div className="consult-page relative flex flex-col md:flex-row w-full md:h-screen md:overflow-hidden">
 
-                                <div className="w-1/2 p-8 flex items-start justify-center sticky top-0 left-0 h-screen bg-white z-10">
+                                <div className="md:w-1/2 w-full p-4 md:p-6 flex items-start justify-center sticky top-0 left-0 md:h-screen bg-white z-10">
                                     <Image
                                         src="/ds-img/match-mak.png"
                                         alt="Marriage Consultation"
                                         width={100}
                                         height={100}
                                         unoptimized
-                                        className="w-[25rem] rounded-lg h-[25rem]"
+                                        className="w-[25rem] rounded-lg md:h-[25rem] h-[16rem]"
                                     />
                                 </div>
 
-                                <div className=" w-1/2 h-screen overflow-y-scroll p-8 right-det">
-                                    <h1 className="text-2xl font-bold text-gray-800 mb-2">
+                                <div className="md:w-1/2 w-full md:h-screen overflow-y-scroll p-4 md:p-6 right-det">
+                                    <h1 className="md:text-2xl text-xl font-bold text-gray-800 mb-2">
                                         Match Making Consultation
                                     </h1>
-                                    <p className="text-xl font-semibold text-gray-700 mb-2">
+                                    <p className="md:text-xl text-base font-semibold text-gray-700 mb-2">
                                         ₹2,511.00 – ₹4,111.00
                                     </p>
-                                    <div className="text-gray-700 mb-6 text-sm bg-yellow-50 px-3 py-2 rounded-lg shadow-lg">
+                                    <div className="text-gray-700 md:mb-6 mb-3 text-xs md:text-sm bg-yellow-50 px-3 py-2 rounded-lg shadow-lg">
                                         <strong>
                                             In India, people care about how well their marriages work.
                                             Many things affect how well a marriage works, such as
@@ -143,7 +143,7 @@ export default function Matching() {
                                     </div>
 
                                     <div className="mb-4 flex flex-col items-center justify-between">
-                                        <label className="block text-gray-700 font-semibold mb-2">
+                                        <label className="block  text-sm md:text-base text-gray-700 font-semibold mb-2">
                                             Select Your Required Yearly Prediction
                                         </label>
                                         <div className="grid grid-cols-3 text-black gap-2 w-full">
@@ -182,10 +182,10 @@ export default function Matching() {
                                         </div>
                                     </div>
                                     <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 space-y-2">
-                                        <h2 className="text-base font-semibold flex items-center gap-2">
+                                        <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
                                             Why Match Making Counselling is Essential :
                                         </h2>
-                                        <ul className="list-disc list-inside space-y-2 text-sm">
+                                        <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
                                             <li> Ease of access: Online Kundali Matching lets you compare horoscopes of possible partners without leaving your house.</li>
                                             <li>Correct reports: Our Free Match making services looks at a couple's birth charts to determine whether they are a good match.</li>
                                             <li>Insights into compatibility: Using the Online Horoscope Matching services report, it's possible to find out if two people are physically, emotionally, and intellectually compatible.
@@ -201,11 +201,11 @@ export default function Matching() {
                                         </ul>
                                     </div>
 
-                                    <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 space-y-4">
-                                        <h2 className="text-base font-semibold flex items-center gap-2">
+                                    <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 md:space-y-4 space-y-2">
+                                        <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
                                             What You Will Receive:
                                         </h2>
-                                        <ul className="list-disc list-inside space-y-2 text-sm">
+                                        <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
                                             <li>
                                                 Detailed Kundli (birth chart) analysis of both partners for compatibility
                                             </li>
@@ -229,7 +229,7 @@ export default function Matching() {
                                             onClick={handleNextClick}
                                             className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
                                         >    <IoCall className="text-2xl" />
-                                            <span className="tecxt-sm">
+                                            <span className="text-xs md:text-sm">
                                                 Book your Audio <br /> consultation
                                             </span>
 
@@ -238,7 +238,7 @@ export default function Matching() {
                                             onClick={handleNextClick}
                                             className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
                                         >   <IoVideocam className="text-2xl" />
-                                            <span className="tecxt-sm">
+                                            <span className="text-xs md:text-sm">
                                                 Book your Video <br /> consultation
                                             </span>
 
@@ -249,10 +249,10 @@ export default function Matching() {
 
 
                             <div className="p-4 bg-white text-black text-sm w-[90%] place-self-center shadow-lg ">
-                                <h2 className="text-xl text-center font-semibold mb-2">
+                                <h2 className="md:text-2xl text-base text-center font-semibold mb-2">
                                     Service Details
                                 </h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b pb-4 mb-4">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b text-sm md:text-sm pb-4 mb-4">
                                     <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
                                         <div className="flex justify-between py-2 g">
                                             <span className="text-gray-600">Service Mode</span>
@@ -276,11 +276,11 @@ export default function Matching() {
                                         </div>
                                     </div>
                                 </div>
-                                <p className="text-gray-800 mb-1">
+                                <p className="text-gray-800 mb-1 md:text-base text-sm">
                                     We provide remedies and solutions for health related issues
                                     through astrology.
                                 </p>
-                                <p className="text-gray-800 mb-4">
+                                <p className="text-gray-800 mb-4 md:text-base text-sm">
                                     This can get complicated for those who have little or no knowledge of Vedic astrology. I will explain the rules
                                     to be observed for the best Kundli matching for various dosha like bhakoot milan in horoscope.
                                     Those not interested in astrological analogies may skip this section. However, explaining these points makes this site
