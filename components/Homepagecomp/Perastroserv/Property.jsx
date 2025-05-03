@@ -4,13 +4,13 @@ import Image from 'next/image';
 import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { IoCall, IoVideocam } from "react-icons/io5";
-import Link from 'next/link';
-
-
+import Sumout from './Sumout';
 
 export default function Property() {
     const [showPopup, setShowPopup] = useState(true);
+    const [showConsultPage, setShowConsultPage] = useState(true); // New state for consult page
     const [showAstroPage, setShowAstroPage] = useState(false);
+    const [showSumoutPage, setShowSumoutPage] = useState(false); // Fixed typo in state name
     const [selectedMuhurta, setSelectedMuhurta] = useState('');
 
     const router = useRouter();
@@ -29,26 +29,30 @@ export default function Property() {
         muhurta: selectedMuhurta,
     });
 
-    const handleNextToSummary = () => {
-        const query = new URLSearchParams(formData).toString();
-        router.push(`/homepage/summary?${query}`);
-    };
-
     const handleContinue = () => {
         setShowPopup(false);
     };
 
     const handleNextClick = () => {
-        if (!selectedMuhurta) {
+        if (!selectedMuhurta || selectedMuhurta === 'Choose an option') {
             toast.error('Please select a required Muhurat option!');
             return;
         }
+        setShowConsultPage(false);
         setShowAstroPage(true);
+        setShowSumoutPage(false);
     };
 
+    const handleNextToSummary = () => {
+        setShowConsultPage(false);
+        setShowAstroPage(false);
+        setShowSumoutPage(true);
+    };
 
     const handleGoBack = () => {
+        setShowConsultPage(true);
         setShowAstroPage(false);
+        setShowSumoutPage(false);
     };
 
     return (
@@ -79,7 +83,7 @@ export default function Property() {
                         </div>
                         <button
                             onClick={handleContinue}
-                            className="mt-4 bg-green-600 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                            className="mt-4 bg-green-600 hover:bg-green-700 text-white font-semibold px-3 text-sm md:px-6 py-2 rounded-lg shadow"
                         >
                             Continue
                         </button>
@@ -90,7 +94,7 @@ export default function Property() {
             <div className={`bg-yellow-50 min-h-screen flex items-start justify-center  p-4 md:p-6 w-full ${showPopup ? 'blur-sm pointer-events-none' : ''}`}>
                 <div className="bg-white shadow-lg rounded-lg flex flex-col w-full max-w-6xl overflow-hidden">
 
-                    {!showAstroPage && (
+                    {showConsultPage && (
                         <div className="flex flex-col gap-4">
                             <div className="consult-page relative flex flex-col md:flex-row w-full md:h-screen md:overflow-hidden">
                                 <div className="md:w-1/2 w-full p-4 md:p-6 flex items-start justify-center sticky top-0 left-0 md:h-screen bg-white z-10">
@@ -200,39 +204,39 @@ export default function Property() {
                     )}
 
                     {showAstroPage && (
-                        <div className="astro-page w-full flex items-center justify-center place-self-center text-black">
+                        <div className="astro-page w-full flex  items-center justify-center place-self-center text-black">
                             <div className="flex flex-col gap-5 w-[80%] items-center justify-center place-self-center py-5">
                                 <div className="flex flex-col w-full ">
                                     <h5 className='text-xl font-semibold py-2'>Basic Details :</h5>
-                                    <form className="space-y-4 grid grid-cols-2 ">
+                                    <form className="space-y-4 grid md:grid-cols-2 ">
                                         <div className="flex flex-col items-start justify-between">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Your Name <span className="text-red-500">*</span></label>
                                             <input value={formData.namee}
-                                                onChange={(e) => setFormData({ ...formData, namee: e.target.value })} type="text" placeholder="Write your good name" className="w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
+                                                onChange={(e) => setFormData({ ...formData, namee: e.target.value })} type="text" placeholder="Write your good name" className="w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
                                         </div>
 
                                         <div className="flex flex-col items-start justify-between">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Date of Birth <span className="text-red-500">*</span></label>
                                             <input value={formData.dob}
-                                                onChange={(e) => setFormData({ ...formData, dob: e.target.value })} type="date" className="text-sm text-black w-[70%] border border-gray-300 rounded-lg p-1" required />
+                                                onChange={(e) => setFormData({ ...formData, dob: e.target.value })} type="date" className="text-sm text-black w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1" required />
                                         </div>
 
                                         <div className="flex flex-col items-start justify-between">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Time of Birth <span className="text-red-500">*</span></label>
                                             <input value={formData.tob}
-                                                onChange={(e) => setFormData({ ...formData, tob: e.target.value })} type="time" className="w-[70%] border border-gray-300 rounded-lg p-1" required />
+                                                onChange={(e) => setFormData({ ...formData, tob: e.target.value })} type="time" className="w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1" required />
                                         </div>
 
                                         <div className="flex flex-col items-start ">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Place of Birth <span className="text-red-500">*</span></label>
                                             <input value={formData.pob}
-                                                onChange={(e) => setFormData({ ...formData, pob: e.target.value })} type="text" placeholder="Write City/Town, State, Country of Birth" className="w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
+                                                onChange={(e) => setFormData({ ...formData, pob: e.target.value })} type="text" placeholder="Write City/Town, State, Country of Birth" className="w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm" required />
                                         </div>
 
                                         <div className="flex flex-col  items-start ">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Email Address <span className="text-red-500">*</span></label>
                                             <input value={formData.mail}
-                                                onChange={(e) => setFormData({ ...formData, mail: e.target.value })} type="email" placeholder="Enter your email address" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required />
+                                                onChange={(e) => setFormData({ ...formData, mail: e.target.value })} type="email" placeholder="Enter your email address" className="placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  rounded-md p-1" required />
                                         </div>
                                         <div className="flex flex-col">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Phone Number <span className="text-red-500">*</span></label>
@@ -241,7 +245,7 @@ export default function Property() {
                                                     <option value="+91">🇮🇳</option>
                                                 </select>
                                                 <input value={formData.num}
-                                                    onChange={(e) => setFormData({ ...formData, num: e.target.value })} type="text" placeholder="081234 56789" className=" placeholder:text-sm w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1" required />
+                                                    onChange={(e) => setFormData({ ...formData, num: e.target.value })} type="text" placeholder="081234 56789" className=" placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1" required />
                                             </div>
                                         </div>
 
@@ -263,12 +267,12 @@ export default function Property() {
                                         <div className="flex flex-col">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Place Of Birth <span className="text-red-500">*</span></label>
                                             <input value={formData.npb}
-                                                onChange={(e) => setFormData({ ...formData, npb: e.target.value })} type="text" placeholder="Please fill your place of Birth" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required />
+                                                onChange={(e) => setFormData({ ...formData, npb: e.target.value })} type="text" placeholder="Please fill your place of Birth" className="placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  rounded-md p-1" required />
                                         </div>
                                         <div className="flex flex-col">
                                             <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">Native Current City <span className="text-red-500">*</span></label>
                                             <input value={formData.ncc}
-                                                onChange={(e) => setFormData({ ...formData, ncc: e.target.value })} type="text" placeholder="please fill current city" className="placeholder:text-sm w-[70%] border border-gray-300  rounded-md p-1" required />
+                                                onChange={(e) => setFormData({ ...formData, ncc: e.target.value })} type="text" placeholder="please fill current city" className="placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  rounded-md p-1" required />
                                         </div>
 
                                         <div className="flex flex-col text-sm md:text-sm">
@@ -282,9 +286,9 @@ export default function Property() {
                                 </div>
                                 <div className="flex flex-col">
                                     <h5 className="text-xl text-black py-3 text-center font-semibold">Select Best Astrologers for Muhurata Consultation</h5>
-                                    <div className="grid grid-cols-4 gap-3">
+                                    <div className="grid md:grid-cols-4 grid-cols-2 gap-3">
                                         {[1, 2, 3, 4].map((_, i) => (
-                                            <div key={i} className="border border-purple-200 flex items-center gap-3 py-2 px-4 rounded-lg">
+                                            <div key={i} className="border border-purple-200 flex flex-col md:flex-row items-center gap-3 py-2 px-4 rounded-lg">
                                                 <Image src="/ds-img/anvi.svg" width={80} height={80} unoptimized alt='astrologer image' className='rounded-full' />
                                                 <div className="astro-name-exp flex flex-col items-center gap-1">
                                                     <h2 className="sm:mt-1 text-sm sm:text-base font-bold text-black">Tarot Anvi</h2>
@@ -308,7 +312,11 @@ export default function Property() {
 
                                 </div>
                             </div>
+
                         </div>
+                    )}
+                    {showSumoutPage && (
+                        <Sumout />
                     )}
 
                 </div>

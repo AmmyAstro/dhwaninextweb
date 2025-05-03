@@ -2,7 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 
-export default function Summary() {
+export default function Sumout() {
     const searchParams = useSearchParams();
 
     const name = searchParams.get('namee');
@@ -18,7 +18,7 @@ export default function Summary() {
     const muhurta = searchParams.get('muhurta');
 
     return (
-        <div className="p-6 w-full grid grid-cols-2">
+        <div className="p-6 w-full grid md:grid-cols-2">
        <div className="p-2  flex flex-col place-self-center items-center justify-center  text-black">
        <h1 className="text-2xl font-bold mb-4">📝 Summary of Muhurat Booking</h1>
 
@@ -42,7 +42,7 @@ export default function Summary() {
 </table>
        </div>
 
-            <div className="mt-6 border-l p-4 text-black">
+            <div className="mt-6 md:border-l border-t p-4 text-black">
                 <h2 className="text-xl font-semibold mb-2">🛒 Checkout Section</h2>
                 <p className="text-sm text-gray-700">Final step to confirm and proceed with the payment...</p>
             </div>
