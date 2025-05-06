@@ -51,7 +51,7 @@ export default function Mainhomecom() {
         <Testimon />
         <AboutUs />
       </div>
-      <Footerlinks/>
+      {/* <Footerlinks/> */}
     </div>
   );
 }

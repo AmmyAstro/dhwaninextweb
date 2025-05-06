@@ -11,7 +11,7 @@ export default function Astroserv() {
     { name: "Health Consultation", img: "/ds-img/Medical.jpg", link: "/homepage/health", },
     { name: "Property/Land/House Consultation", img: "/ds-img/Property.jpeg", link: "/homepage/property", },
     { name: "Legal Case Consultation", img: "/ds-img/legal-astro.jpg", link: "/homepage/legal", },
-    { name: "Buisness Consultation", img: "/ds-img/buisness.png", link: "/homepage/business", },
+    { name: "Business Consultation", img: "/ds-img/buisness.png", link: "/homepage/business", },
     { name: "Marriage / Relationship", img: "/ds-img/marriage.webp", link: "/homepage/marriage", },
     { name: "Match Making", img: "/ds-img/match-mak.png", link: "/homepage/matching", },
   ];

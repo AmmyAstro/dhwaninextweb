@@ -12,10 +12,10 @@ export default function Navbarmob() {
   const [isFreeOpen, setIsFreeOpen] = useState(false);
 
   const navbaritems = [
-    { id: 1, src: "/ds-img/menu-chat-icon.webp", alt: "Chat", ulname: "Chat With Astrologer", href: "/homepage/chatAstro" },
-    { id: 2, src: "/ds-img/phone.webp", alt: "Talk", ulname: "Talk To Astrologer", href: "/homepage/callAstro" },
-    { id: 3, src: "/ds-img/tarot-card.png", alt: "Tarot", ulname: "Tarot Reading", href: "/homepage/tarotmain" },
-    { id: 4, src: "/ds-img/om.webp", alt: "Protect", ulname: "Protective Kavach", href: "/protective-kavach" },
+    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/homepage/chatAstro" },
+    { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/homepage/callAstro" },
+    { id: 3, src: "/ds-img/tarotx.png", alt: "Tarot", ulname: "Tarot Reading", href: "/homepage/tarotmain" },
+    { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "/protective-kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/homepage/inHealing" },
     { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
     { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/homepage/dhServices" },

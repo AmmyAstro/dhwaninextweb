@@ -446,7 +446,7 @@ export default function Matching() {
 
                                 </div>
                                 <div className="flex flex-col">
-                                    <h5 className="text-xl text-black py-3 text-center font-semibold">Select Best Astrologers for Muhurata Consultation</h5>
+                                    <h5 className="text-xl text-black py-3 text-center font-semibold">Select Best Astrologers for Match Making Consultation</h5>
                                     <div className="grid md:grid-cols-4 grid-cols-2 gap-3">
                                         {[1, 2, 3, 4].map((_, i) => (
                                             <div key={i} className="border border-purple-200 flex flex-col md:flex-row items-center gap-3 py-2 px-4 rounded-lg">

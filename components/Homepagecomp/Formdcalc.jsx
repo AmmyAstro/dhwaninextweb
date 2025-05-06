@@ -65,10 +65,10 @@ export default function Formdcalc({slug}) {
                             </h5>
                             <span className="text-[#000] text-sm">Generate a brief report on the dynamics of a dynamics between two individuals. It offers insights and advice on their personalities, communication styles, potential challenges, and ways to overcome them.</span>
                          </div>
-                    <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-30 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
+                    {/* <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-30 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
                         href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="blur-[3px] w-full  bg-cover"
                             src={"/prblm/compati.jpeg"} />
-                      </div>
+                      </div> */}
                         
 
                     <section className="basic-details-main w-full">

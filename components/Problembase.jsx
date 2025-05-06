@@ -17,14 +17,14 @@ export default function Problembase() {
       src: "/ds-img/love1.png",
       alt: "Talk",
       ulname: "Love",
-      href: "/homepage/problemBaseLove",
+      href: "/homepage/problemLove",
     },
     {
       id: 2,
       src: "/ds-img/jobb.png",
       alt: "Chat",
-      ulname: "Job",
-      href: "/homepage/Inlovecat",
+      ulname: "Job ",
+      href: "/homepage/jobprob",
 
     },
     {
@@ -32,15 +32,15 @@ export default function Problembase() {
       src: "/prblm/moneyy.jpeg",
       alt: "Match",
       ulname: "Money",
-      href: "/homepage/Inlovecat",
+      href: "/homepage/moneyprob",
 
     },
     {
       id: 4,
-      src: "/prblm/hclegal.jpeg",
+      src: "/prblm/healthpr.jpeg",
       alt: "Live",
-      ulname: "Legal",
-      href: "/homepage/Inlovecat",
+      ulname: "Health",
+      href: "/homepage/health",
 
     },
     {
@@ -48,7 +48,7 @@ export default function Problembase() {
       src: "/prblm/pregg.jpeg",
       alt: "Store",
       ulname: "Pregnancy",
-      href: "/homepage/Inlovecat",
+      href: "/homepage/pregnancy",
 
     },
     {
@@ -56,7 +56,7 @@ export default function Problembase() {
       src: "/prblm/educat.jpeg",
       alt: "Store",
       ulname: "Education",
-      href: "/homepage/Inlovecat",
+      href: "/homepage/education",
 
     },
     {
@@ -64,7 +64,7 @@ export default function Problembase() {
       src: "/prblm/marriage.jpeg",
       alt: "Store",
       ulname: "Marriage",
-      href: "/homepage/Inlovecat",
+      href: "/homepage/marriage",
 
     },
   ];

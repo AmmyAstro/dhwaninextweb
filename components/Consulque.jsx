@@ -30,6 +30,18 @@ export default function Consulque() {
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
     },
+    {
+      id: 5,
+      ulname: "Business Growth Consultation",
+      src: "/ds-img/heal2.webp",
+      pri: "₹ 1200",
+    },
+    {
+      id: 6,
+      ulname: "Past Life Karma Analysis",
+      src: "/ds-img/heal2.webp",
+      pri: "₹ 1200",
+    },
   ];
 
   const query = [

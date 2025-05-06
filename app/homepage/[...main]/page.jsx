@@ -1,5 +1,4 @@
 "use client"
-import Lovecat from "@/components/Lovecat/Lovecat";
 import { useParams } from "next/navigation";
 import Inhoro from "@/components/Horoscope/Horoscope";
 import Kundlimain from "@/components/Kundli/Kundlimain";
@@ -31,6 +30,13 @@ import Legal from "@/components/Homepagecomp/Perastroserv/Legal";
 import Business from "@/components/Homepagecomp/Perastroserv/Business";
 import Marriage from "@/components/Homepagecomp/Perastroserv/Marriage";
 import Matching from "@/components/Homepagecomp/Perastroserv/Matching";
+import Loveproblem from "@/components/Homepagecomp/Probchallenge/Loveprob";
+import Jobprob from "@/components/Homepagecomp/Probchallenge/Jobprob";
+import Moneyprob from "@/components/Homepagecomp/Probchallenge/Money";
+import Healthprob from "@/components/Homepagecomp/Probchallenge/Healthpr";
+import Pregprob from "@/components/Homepagecomp/Probchallenge/Pregnancy";
+import Education from "@/components/Homepagecomp/Probchallenge/Education";
+import Marriageprob from "@/components/Homepagecomp/Probchallenge/Marriageprob";
 
 
 
@@ -44,11 +50,10 @@ export default function ServicePage() {
         callAstro: <Callastro />,
         dhServices: <Dhservices />,
         inHealing: <Healing />,
-        inLovecat: <Lovecat />,
         inHoroscope: <Inhoro />,
         inKundli: <Kundlimain />,
         blogComp: <Blogcomp />,
-        problemBaseLove: <Lovecat />,
+        problemLove: <Loveproblem />,
         panchangmain: <Panchangmain />,
         tarotmain: <Tarot />,
         numerohome : <Numerohome/>,
@@ -62,7 +67,13 @@ export default function ServicePage() {
         legal : <Legal/>,
         business : <Business/>,
         marriage : <Marriage/>,
-        matching: <Matching/>
+        matching: <Matching/>,
+        jobprob :<Jobprob/>,
+        moneyprob: <Moneyprob/>,
+        health : <Healthprob/>,
+        pregnancy : <Pregprob/>,
+        education : <Education/>,
+        marriage : <Marriageprob/>,
     };
     
     const getKundlibtn = {
