@@ -95,8 +95,7 @@ export default function Consulque() {
             {query.map((querr) => (
               <div
                 key={querr.id}
-                className=" exp-card-top bg-violet-200 w-30 sm:w-30 rounded-full shadow-lg p-3 text-center flex flex-col items-center justify-center"
-              >
+                className=" exp-card-top bg-violet-200 w-30 sm:w-30 rounded-full shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="  text-xs sm:text-[16px]  text-[#2f1254] ">
                   {querr.ulname}
                 </h3>

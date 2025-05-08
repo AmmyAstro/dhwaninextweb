@@ -37,7 +37,7 @@ export default function Footerlinks() {
   ];
   return (
     <footer>
-      <section className="footer-new  footer-mb">
+      <section className="footer-new bg-gradient-to-r from-purple-900  to-purple-900  footer-mb">
         <div className="container footer-cont">
           <div className="ds-imp-links flex flex-wrap items-start justify-around">
             <div className="horo-links flex flex-col w-1/2 sm:w-1/4 items-center">

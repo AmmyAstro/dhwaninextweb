@@ -19,23 +19,46 @@ export default function Loveproblem() {
         },
  
         {
-            img: "/prblm/lovegem.jpeg",
+            img: "/prblm/luvrose.jpeg",
             name: "Love Gemstones",
+            href:"https://shop.dhwaniastro.com/collections/rose-quartz",
         },
      
         {
             name: "Yantras & Pyramids for Love ",
-            img: "/prblm/lovepyra.png",         
+            img: "/prblm/lovepyra.png",   
+            href:"/homepage/problemLove/luvpyra",      
         },
         {
             name: "Love Crystal Tree ",
-            img: "/prblm/crystaltree.jpeg",         
+            img: "/prblm/crystaltree.jpeg",   
+            href:"https://shop.dhwaniastro.com/collections/crystal-tree/products/improve-love-relationship-emotional-connection-rose-quartz-tree-abhimantrit",      
         },
         {
             name: "Bracelet & Pendant Love Combo ",
-            img: "/prblm/luvbrccm.jpg",         
+            img: "/prblm/luvbrccm.jpg",  
+            href:"/homepage/problemLove/luvcombo",       
         },
-
+        {
+            name: "Love Ring ",
+            img: "/prblm/eduring.jpg",
+            href : "/homepage/problemLove/luvring",
+        },
+        {
+            name: "Love Healing Oil ",
+            img: "/prblm/luvim1.png",
+            href : "https://shop.dhwaniastro.com/collections/healing-oil/products/love-and-relationship-healing-oil-abhimantrit",
+        },
+        {
+            name: "Love Zibu Stones ",
+            img: "/prblm/jibumain.png",
+            href : "/homepage/problemLove/luvzibu",
+        },
+        {
+            name: "Love Crystals & Brass Idols ",
+            img: "/prblm/brass3.jpg",
+            href : "/homepage/problemLove/luvbrass",
+        },
 
     ]
     const luvpujaarr = [
@@ -45,20 +68,16 @@ export default function Loveproblem() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            hreff:"https://shop.dhwaniastro.com/products/puja-remedy-for-relationship-problems-removing-obstacles-to-harmony?_pos=23&_sid=4f85f4d7e&_ss=r",
         },
-        {
-            srcc: "/prblm/love18.jpg",
-            nm: "Vaidyanath Puja & Yajna: Invoke Health and He...",
-            old: "6,999",
-            pr: "5,999",
-            off: "14 OFF",
-        },
+
         {
             srcc: "/prblm/love19.jpg",
             nm: "Vashikaran Puja & Yajna: Controlling Love & Rel...",
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            hreff:"https://shop.dhwaniastro.com/products/vaishikaran-puja-for-controlling-love-relationships-powerful-love-vashikaran-rituals?_pos=16&_sid=4f85f4d7e&_ss=r",
         },
         {
             srcc: "/prblm/love20.jpg",
@@ -66,6 +85,7 @@ export default function Loveproblem() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            hreff:"https://shop.dhwaniastro.com/products/love-vashikaran-puja-yanja-bring-back-lost-love-with-powerful-rituals?_pos=1&_sid=05296fcd5&_ss=r&variant=45949232742618",
         }
     ]
     return (
@@ -132,7 +152,7 @@ export default function Loveproblem() {
                             <Link href={{
                                 pathname: lp.href,
                                 query: { slug: lp.slug }, 
-                            }} key={index} target="-" className="free_store_pro-home  w-auto h-70" >
+                            }}  key={index} target="-" className="free_store_pro-home  w-auto h-70" >
                                 <Image className="store-img-home"
                                     src={lp.img} unoptimized
                                     height={120} width={120} loading="lazy" alt="Personalized services" />
@@ -154,7 +174,7 @@ export default function Loveproblem() {
                     </h1>
                     <div className="love-product-new grid grid-cols-4 gap-4">
                         {luvpujaarr.map((luvpuj, index) => (
-                            <Link key={index} href={"#"} className="max-w-xs rounded-xl overflow-hidden  bg-white">
+                            <Link key={index} href={luvpuj.hreff} target="-" className="max-w-xs rounded-xl overflow-hidden  bg-white">
                                 <div className="relative rounded-lg overflow-hidden w-full h-64">
                                     <Image
                                         src={luvpuj.srcc}

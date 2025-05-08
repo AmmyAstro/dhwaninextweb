@@ -10,28 +10,57 @@ export default function Moneyprob() {
         {
             img: "/prblm/moneybrace.jpg",
             name: "Money Bracelets",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship-marriage",
+            href: "https://shop.dhwaniastro.com/collections/abundance-wealth-business",
         },
         {
             img: "/prblm/moneypen.jpg",
             name: "Money Pendants",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship",
+            href: "/homepage/moneyprob/moneypen",
         },
         {
-            img: "/prblm/moneygem.jpeg",
+            img: "/prblm/moneypy.jpeg",
             name: "Money Gemstones",
+            href:"https://shop.dhwaniastro.com/collections/green-aventurine",
         },
         {
             name: "Yantras & Pyramids for Money ",
             img: "/prblm/moneypyra.png",
+            href:"/homepage/moneyprob/moneypyra",
+        },
+        {
+            name: "Money Ring ",
+            img: "/prblm/eduring.jpg",
+            href : "/homepage/moneyprob/moneyring",
         },
         {
             name: " Money & Wealth Combo ",
             img: "/prblm/moneycomb.jpg",
+            href:"/homepage/moneyprob/moneycombo",
         },
         {
             name: " Money Brass Idols ",
             img: "/prblm/moneybrass.jpeg",
+            href:"/homepage/moneyprob/moneyidol",
+        },
+        {
+            name: "Money Healing Oil ",
+            img: "/prblm/moneyoil1.png",
+            href : "https://shop.dhwaniastro.com/collections/healing-oil/products/money-attraction-healing-oil-abhimantrit",
+        },
+        {
+            name: "Money Zibu Stones ",
+            img: "/prblm/jibumain.png",
+            href : "/homepage/moneyprob/moneyzibu",
+        },
+        {
+            name: "Money Crystal Trees ",
+            img: "/prblm/jobtree1.jpeg",
+            href : "/homepage/moneyprob/moneytree",
+        },
+        {
+            name: "Money Crystal Idols ",
+            img: "/prblm/crystal1.jpg",
+            href : "/homepage/moneyprob/moneycrystal",
         },
     ]
     const luvpujaarr = [
@@ -113,10 +142,7 @@ export default function Moneyprob() {
 
                     <div className="love-product-new grid md:grid-cols-4 grid-cols-3  gap-4">
                         {lovepro.map((lp, index) => (
-                            <Link href={{
-                                pathname: lp.href,
-                                query: { slug: lp.slug },
-                            }} key={index} target="-" className="free_store_pro-home  w-auto h-70" >
+                            <Link href={ lp.href} key={index} target="-" className="free_store_pro-home  w-auto h-70" >
                                 <Image className="store-img-home"
                                     src={lp.img} unoptimized
                                     height={120} width={120} loading="lazy" alt="Personalized services" />

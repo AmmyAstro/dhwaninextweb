@@ -9,22 +9,38 @@ export default function Pregprob() {
         {
             img: "/prblm/pregbrace.jpg",
             name: "Pregnancy Bracelets",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship-marriage",
+            href: "https://shop.dhwaniastro.com/collections/pregnancy",
+        },
+        {
+            img: "/prblm/heali1.jpg",
+            name: "Pregnancy Pendants",
+            href: "/homepage/pregnancy/pregpendant",
         },
         {
             img: "/prblm/pregkav.jpg",
             name: "Pregnancy Protective Kavach",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship",
+            href: "https://shop.dhwaniastro.com/products/krishna-kavach-for-pregnancy-protection-blessings-abhimantrit?_pos=1&_psq=Pregnancy+Protective+Kavach&_ss=e&_v=1.0",
         },
-     
+        {
+            name: "Pregnancy Ring ",
+            img: "/prblm/eduring.jpg",
+            href : "/homepage/pregnancy/pregring",
+        },
         {
             name: " Pregnancy Combo ",
             img: "/prblm/pregcombo.jpg",
+            href : "/homepage/pregnancy/pregcombo"
         },  
         {
             name: " Pregnancy Yantra & Pyramid ",
             img: "/prblm/pregyantra.jpg",
-        },       
+            href: "https://shop.dhwaniastro.com/collections/pregnancy/products/3d-brass-mahavidya-chinmasta-yantra-abhimantrit",
+        },      
+        {
+            name: " Pregnancy Crystal Tree ",
+            img: "/prblm/tree4.jpg",
+            href: "/homepage/pregnancy/pregtree",
+        },  
     ];
     const luvpujaarr = [
         {
@@ -33,6 +49,7 @@ export default function Pregprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/pregnancy-problems-puja-yajna-overcome-conceiving-challenges-with-pregnancy-issue-rituals?_pos=2&_psq=Pregnancy+Problems+Puja+%26+Yajna&_ss=e&_v=1.0&variant=46045393223898"
         },
         {
             srcc: "/prblm/pregp2.jpg",
@@ -40,6 +57,7 @@ export default function Pregprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/pati-patni-mai-never-ending-pyaar-lasting-love-in-married-life-turquoise-abhimantrit-certified?_pos=1&_psq=Conceiving+Problem+Puja&_ss=e&_v=1.0&variant=45963429052634"
         },
         {
             srcc: "/prblm/pregp3.jpg",
@@ -47,6 +65,7 @@ export default function Pregprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/santan-gopal-puja-yajna-for-childless-couples-seeking-the-blessing-of-children-and-protection-during-pregnancy?_pos=1&_psq=Santan+Gopal+Puja&_ss=e&_v=1.0&variant=46029581844698"
         },
         {
             srcc: "/prblm/pregp4.jpg",
@@ -54,6 +73,7 @@ export default function Pregprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/garbha-raksha-puja-divine-blessings-for-the-safety-and-well-being-of-mother-and-child?_pos=1&_psq=Garbha+Raksha+Puja&_ss=e&_v=1.0&variant=46032023814362",
         },
     ];
     return (
@@ -152,7 +172,7 @@ export default function Pregprob() {
 
                 <div className="flex flex-col items-center gap-2">
                     <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold">
-                        • Dhwani Astro <strong>Health Related Products & Services </strong>
+                        • Dhwani Astro <strong>Pregnancy Related Products & Services </strong>
                         •
                     </h1>
 
@@ -188,15 +208,15 @@ export default function Pregprob() {
                 </div>
 
                 <div className="flex flex-col items-center gap-2">
-                    <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold">
-                        • Dhwani Astro <strong>Puja & Havans for Health & Wellness </strong>
+                    <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:0000;py-2 text-center font-semibold">
+                        • Dhwani Astro <strong>Puja & Havans for Pregnancy </strong>
                         •
                     </h1>
                     <div className="love-product-new grid grid-cols-4 gap-4">
                         {luvpujaarr.map((luvpuj, index) => (
                             <Link
                                 key={index}
-                                href={"#"}
+                                href={luvpuj.href}
                                 className="max-w-xs rounded-xl overflow-hidden  bg-white"
                             >
                                 <div className="relative rounded-lg overflow-hidden w-full h-64">

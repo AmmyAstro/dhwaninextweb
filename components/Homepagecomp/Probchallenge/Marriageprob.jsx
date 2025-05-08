@@ -19,16 +19,28 @@ export default function Marriageprob() {
         {
             name: " Marriage Combo ",
             img: "/prblm/marcombo.jpg",
+            href: "/homepage/marriage/marcombo"
         },
         {
             name: " Marriage Yantra & Pyramid ",
             img: "/prblm/marpyra.jpg",
+            href: "/homepage/marriage/marpyra"
+        },
+        {
+            name: "Marriage Ring ",
+            img: "/prblm/eduring.jpg",
+            href : "/homepage/marriage/marrings",
         },
 
-        
         {
             name: " Marriage Protective Kavach ",
             img: "/prblm/marp8.png",
+            href: "https://shop.dhwaniastro.com/products/shigra-vivah-kavach?_pos=17&_sid=c710770be&_ss=r"
+        },
+        {
+            name: " Marriage Crystal Tree ",
+            img: "/prblm/tree4.jpg",
+            href: "/homepage/marriage/martree"
         },
 
     ];
@@ -39,6 +51,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/marriage-obstacle-removal-puja-remedy-quick-marriage-solutions-with-powerful-marriage-rituals?_pos=2&_sid=c710770be&_ss=r",
         },
         {
             srcc: "/prblm/marp2.jpg",
@@ -46,6 +59,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/katyayani-puja-yanja-resolve-marital-issues-with-powerful-marriage-problem-rituals?_pos=6&_sid=c710770be&_ss=r",
         },
         {
             srcc: "/prblm/marp3.jpg",
@@ -53,6 +67,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/mangala-gauri-puja-remedy-solve-marriage-problems-with-gauri-vivah-puja?_pos=8&_sid=c710770be&_ss=r",
         },
         {
             srcc: "/prblm/marp4.jpg",
@@ -60,6 +75,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/vivah-dosh-nivaran-puja-yajna-to-resolve-issues-related-to-marriage-delays-or-problems-in-married-life?_pos=9&_sid=c710770be&_ss=r",
         },
         {
             srcc: "/prblm/marp5.jpg",
@@ -67,6 +83,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/manglik-dosh-nivaran-puja-yajna-to-resolve-issues-caused-by-manglik-dosh-which-can-affect-marriage-and-relationships?_pos=10&_sid=c710770be&_ss=r"
         },
         {
             srcc: "/prblm/marp6.jpg",
@@ -74,6 +91,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/kumbha-vivah-puja-yajna-for-women-with-manglik-dosha-or-facing-delayed-marriage-seeking-to-resolve-astrological-issues-affecting-marital-prospects?_pos=11&_sid=564621a0b&_ss=r"
         },
         {
             srcc: "/prblm/marp7.jpg",
@@ -81,6 +99,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/mangal-puja-remedy?_pos=12&_sid=564621a0b&_ss=r"
         },
         {
             srcc: "/prblm/jobp3.jpg",
@@ -88,6 +107,7 @@ export default function Marriageprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/lagna-dosha-nirvaran-puja-yajna-for-resolving-issues-related-to-the-lagna-ascendant-especially-if-it-causes-delay-in-marriage-or-career-progress?_pos=13&_sid=564621a0b&_ss=r"
         },
 
     ];
@@ -180,10 +200,8 @@ export default function Marriageprob() {
                     <div className="love-product-new grid md:grid-cols-4 grid-cols-3  gap-4">
                         {lovepro.map((lp, index) => (
                             <Link
-                                href={{
-                                    pathname: lp.href,
-                                    query: { slug: lp.slug },
-                                }}
+                                href={lp.href}
+                        
                                 key={index}
                                 target="-"
                                 className="free_store_pro-home  w-auto h-70"
@@ -217,7 +235,7 @@ export default function Marriageprob() {
                         {luvpujaarr.map((luvpuj, index) => (
                             <Link
                                 key={index}
-                                href={"#"}
+                                href={luvpuj.href}
                                 className="max-w-xs rounded-xl overflow-hidden  bg-white"
                             >
                                 <div className="relative rounded-lg overflow-hidden w-full h-64">

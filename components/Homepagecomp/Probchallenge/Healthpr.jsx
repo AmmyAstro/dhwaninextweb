@@ -10,30 +10,46 @@ export default function Healthprob() {
         {
             img: "/prblm/healp1.png",
             name: "Health Bracelets",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship-marriage",
+            href: "https://shop.dhwaniastro.com/collections/health-well-being",
         },
         {
             img: "/prblm/healp2.jpg",
             name: "Health Pendants",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship",
+            href: "/homepage/health/healthpendant",
         },
         {
             img: "/prblm/healp3.jpeg",
             name: "Health Gemstones",
+            href:"https://shop.dhwaniastro.com/collections/amethyst",
         },
   
         {
             name: " Health & Well Being Combo ",
             img: "/prblm/healcomb.jpg",
+            href:"/homepage/health/healcombo",
+
         },
         {
             name: " Health Jadi Booti ",
             img: "/prblm/healjad.jpg",
+            href:"https://shop.dhwaniastro.com/collections/roots",
         },
         {
-            name: " Health Rings ",
-            img: "/prblm/healring.jpg",
+            name: "Health Ring ",
+            img: "/prblm/ring2.jpg",
+            href : "/homepage/health/healthring",
         },
+        {
+            name: "Health Pyramid & Yantras ",
+            img: "/prblm/pyra3.jpg",
+            href : "/homepage/health/healthpyra",
+        },
+        {
+            name: "Health Crystal Tree ",
+            img: "/prblm/tree4.jpg",
+            href : "/homepage/health/healthtree",
+        },
+   
     ]
     const luvpujaarr = [
         {
@@ -99,12 +115,7 @@ export default function Healthprob() {
             pr: "5,999",
             off: "14 OFF",
         },
-
-        
-       
-      
-
-       
+   
     ]
     return (
         <section className="healing_service_new mt-2 justify-self-center sm:max-w-7xl w-full  p-4 ">
@@ -158,13 +169,10 @@ export default function Healthprob() {
                     <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold">
                         • Dhwani Astro <strong>Health Related Products & Services </strong> •
                     </h1>
-
                     <div className="love-product-new grid md:grid-cols-4 grid-cols-3  gap-4">
                         {lovepro.map((lp, index) => (
-                            <Link href={{
-                                pathname: lp.href,
-                                query: { slug: lp.slug },
-                            }} key={index} target="-" className="free_store_pro-home  w-auto h-70" >
+                            <Link href={lp.href}
+                             key={index} target="-" className="free_store_pro-home  w-auto h-70" >
                                 <Image className="store-img-home"
                                     src={lp.img} unoptimized
                                     height={120} width={120} loading="lazy" alt="Personalized services" />

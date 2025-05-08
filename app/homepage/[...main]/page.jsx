@@ -37,6 +37,41 @@ import Healthprob from "@/components/Homepagecomp/Probchallenge/Healthpr";
 import Pregprob from "@/components/Homepagecomp/Probchallenge/Pregnancy";
 import Education from "@/components/Homepagecomp/Probchallenge/Education";
 import Marriageprob from "@/components/Homepagecomp/Probchallenge/Marriageprob";
+import Luvpyra from "@/components/Homepagecomp/Probchallenge/Interpage/Luvpyra";
+import Luvcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Luvcombo";
+import Jobpendant from "@/components/Homepagecomp/Probchallenge/Interpage/Jobpendant";
+import Jobcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Jobcombo";
+import Jobring from "@/components/Homepagecomp/Probchallenge/Interpage/Jobring";
+import Moneypen from "@/components/Homepagecomp/Probchallenge/Interpage/Moneypen";
+import Moneypyra from "@/components/Homepagecomp/Probchallenge/Interpage/Moneypyra";
+import Moneyidols from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyidols";
+import Healthpen from "@/components/Homepagecomp/Probchallenge/Interpage/Healthpen";
+import Healcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Healthcombo";
+import Pregcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Pregcombo";
+import Marrcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Marrcombo";
+import Maryantra from "@/components/Homepagecomp/Probchallenge/Interpage/Maryantra";
+import Luvzibu from "@/components/Homepagecomp/Probchallenge/Interpage/Luvzibu";
+import Jobtree from "@/components/Homepagecomp/Probchallenge/Interpage/Jobtree";
+import Moneyring from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyring";
+import Moneytree from "@/components/Homepagecomp/Probchallenge/Interpage/Moneytree";
+import Moneyzibu from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyzibu";
+import Moneycombo from "@/components/Homepagecomp/Probchallenge/Interpage/Moneycomb";
+import Moneycrystal from "@/components/Homepagecomp/Probchallenge/Interpage/Moneycrystal";
+import Jobyantra from "@/components/Homepagecomp/Probchallenge/Interpage/Jobyantra";
+import Jobidols from "@/components/Homepagecomp/Probchallenge/Interpage/Jobidol";
+import Jobidol from "@/components/Homepagecomp/Probchallenge/Interpage/Jobidol";
+import Healthring from "@/components/Homepagecomp/Probchallenge/Interpage/Healthring";
+import Luvbrass from "@/components/Homepagecomp/Probchallenge/Interpage/Luvbrass";
+import Healthtree from "@/components/Homepagecomp/Probchallenge/Interpage/Healthtree";
+import Healthpyra from "@/components/Homepagecomp/Probchallenge/Interpage/Healthpyra";
+import Pregring from "@/components/Homepagecomp/Probchallenge/Interpage/Pregring";
+import Pregpen from "@/components/Homepagecomp/Probchallenge/Interpage/Pregpen";
+import Pregtree from "@/components/Homepagecomp/Probchallenge/Interpage/Pregtree";
+import Eduyantra from "@/components/Homepagecomp/Probchallenge/Interpage/Eduyantra";
+import Edurings from "@/components/Homepagecomp/Probchallenge/Interpage/Edurings";
+import Luvring from "@/components/Homepagecomp/Probchallenge/Interpage/Luvring";
+import Martree from "@/components/Homepagecomp/Probchallenge/Interpage/Martree";
+import Marrings from "@/components/Homepagecomp/Probchallenge/Interpage/Marrings";
 
 
 
@@ -44,6 +79,7 @@ import Marriageprob from "@/components/Homepagecomp/Probchallenge/Marriageprob";
 export default function ServicePage() {
     const params = useParams();
     const path = params.main || [];
+    // {console.log(path);}
 
     const navmainComponent = {
         chatAstro: <Chatastro />,
@@ -82,7 +118,42 @@ export default function ServicePage() {
         tarotpred: <Tarotpred/>,
         tarotwish : <Tarotwish/>,
         astroprofile : <Astroprofile/>,
-        inblog : <Inblog/>
+        inblog : <Inblog/>,
+        luvpyra : <Luvpyra/>,
+        luvcombo : <Luvcombo/>,
+        jobpendant : <Jobpendant/>,
+        jobcombo: <Jobcombo/>,
+        jobyantra : <Jobyantra/>,
+        jobring : <Jobring/>,
+        moneypen : <Moneypen/>,
+        moneypyra : <Moneypyra/>,
+        moneyidol : <Moneyidols/>,
+        healthpendant : <Healthpen/>,
+        healcombo : <Healcombo/>,
+        pregcombo : <Pregcombo/>,
+        marcombo : <Marrcombo/>,
+        marpyra: <Maryantra/>,
+        luvzibu : <Luvzibu/>,
+        jobtree : <Jobtree/>,
+        moneyring: <Moneyring/>,
+        moneytree: <Moneytree/>,
+        moneyzibu : <Moneyzibu/>,
+        moneycombo : <Moneycombo/>,
+        moneycrystal: <Moneycrystal/>,
+        jobidol : <Jobidol/>,
+        healthring : <Healthring/>,
+        luvbrass : <Luvbrass/>,
+        healthtree : <Healthtree/>,
+        healthpyra : <Healthpyra/>,
+        pregring : <Pregring/>,
+        pregpendant : <Pregpen/>,
+        pregtree : <Pregtree/>,
+        eduyantra : <Eduyantra/>,
+        edurings : <Edurings/>,
+        luvring : <Luvring/>,
+        martree : <Martree/>,
+        marrings : <Marrings/>,
+
     };
     
     const tarotpredict = {
@@ -108,6 +179,27 @@ export default function ServicePage() {
     else if (path.length === 2 && path[0] === "chatAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     } 
+    else if (path.length === 2 && path[0] === "problemLove" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    } 
+    else if (path.length === 2 && path[0] === "jobprob" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    } 
+    else if (path.length === 2 && path[0] === "moneyprob" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    } 
+    else if (path.length === 2 && path[0] === "health" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    } 
+    else if (path.length === 2 && path[0] === "marriage" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }   
+    else if (path.length === 2 && path[0] === "pregnancy" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    } 
+    else if (path.length === 2 && path[0] === "education" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
 
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];

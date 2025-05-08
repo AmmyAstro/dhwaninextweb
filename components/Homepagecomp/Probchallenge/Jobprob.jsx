@@ -10,29 +10,47 @@ export default function Jobprob() {
         {
             img: "/prblm/jobbrace.jpg",
             name: "Job Bracelets",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship-marriage",
+            href: "https://shop.dhwaniastro.com/collections/education-job-career",
         },
         {
             img: "/prblm/jobpen.jpg",
             name: "Job Pendants",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship",
+            href: "/homepage/jobprob/jobpendant",
         },
 
         {
             img: "/prblm/jobgem.jpeg",
             name: "Job Gemstones",
+            href:"https://shop.dhwaniastro.com/collections/citrine",
         },
 
         {
             name: "Yantras & Pyramids for Job ",
             img: "/prblm/jobyan.jpg",
+            href:"/homepage/jobprob/jobyantra",
         },
 
         {
             name: "Bracelet & Pendant Job Combo ",
             img: "/prblm/jobcomb.jpg",
+            href : "/homepage/jobprob/jobcombo",
         },
-
+        {
+            name: "Job Ring ",
+            img: "/prblm/eduring.jpg",
+            href : "/homepage/jobprob/jobring",
+        },
+        {
+            name: "Job Crystal Tree ",
+            img: "/prblm/jobtree1.jpeg",
+            href : "/homepage/jobprob/jobtree",
+        },
+        {
+            name: "Job Crystal Idols ",
+            img: "/prblm/cq2.jpg",
+            href : "/homepage/jobprob/jobidol",
+        },
+   
 
     ]
     const luvpujaarr = [
@@ -42,6 +60,7 @@ export default function Jobprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/career-problem-puja-remedy-achieve-job-and-career-success-with-career-issue-rituals",
         },
         {
             srcc: "/prblm/jobp2.jpg",
@@ -49,6 +68,7 @@ export default function Jobprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/bhuvaneshwari-mahavidya-puja-remedy-unlock-all-types-of-successes-with-divine-blessings",
         },
         {
             srcc: "/prblm/jobp3.jpg",
@@ -56,6 +76,7 @@ export default function Jobprob() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/lagna-dosha-nirvaran-puja-yajna-for-resolving-issues-related-to-the-lagna-ascendant-especially-if-it-causes-delay-in-marriage-or-career-progress",
         },
         {
             srcc: "/prblm/jobp4.jpg",
@@ -63,6 +84,7 @@ export default function Jobprob() {
             old: "799",
             pr: "1,199",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/products/group-e-puja-saraswati-homam-with-108-beej-mantra-jap-on-basant-panchami?_pos=1&_psq=group&_ss=e&_v=1.0",
         }
     ]
     return (

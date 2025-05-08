@@ -31,7 +31,7 @@ export default function Problembase() {
       id: 3,
       src: "/prblm/moneyy.jpeg",
       alt: "Match",
-      ulname: "Money",
+      ulname: "Money & Fame",
       href: "/homepage/moneyprob",
 
     },

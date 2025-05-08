@@ -9,33 +9,47 @@ export default function Education() {
         {
             img: "/prblm/edubrace.png",
             name: "Education Bracelets",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship-marriage",
-        },
+            href: "https://shop.dhwaniastro.com/collections/education-job-career",
+        },   
         {
-            img: "/prblm/edupen.jpeg",
+            img: "/prblm/jobpen.jpg",
             name: "Education Pendants",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship",
+            href: "/homepage/jobprob/jobpendant",
         },
         {
             name: " Education Combo ",
             img: "/prblm/educombo.jpg",
+            href: "https://shop.dhwaniastro.com/collections/education-job-career-1/products/education-power-trio-education-bracelet-citrine-pendant-tara-pujan-yantra",
         },
         {
             name: " Education Yantra & Pyramid ",
             img: "/prblm/pregyantra.jpg",
+            href:"/homepage/education/eduyantra",
         },
         {
             name: " Healing Oil Study ",
             img: "/prblm/eduoil.png",
+            href: "https://shop.dhwaniastro.com/products/study-healing-oil-abhimantrirt?_pos=4&_sid=bc11f8aee&_ss=r",
         },
         {
             name: " Education Rings ",
-            img: "/prblm/eduring.jpg",
+            img: "/prblm/edri.jpg",
+            href: "/homepage/education/edurings"
         },
         {
             img: "/prblm/edutower.jpg",
             name: "Education Tower",
-            href: "https://shop.dhwaniastro.com/collections/love-relationship",
+            href: "https://shop.dhwaniastro.com/products/education-tower-abhimantrit?_pos=1&_psq=tower&_ss=e&_v=1.0",
+        },
+        {
+            name: "Education Crystal Tree ",
+            img: "/prblm/jobtree1.jpeg",
+            href : "/homepage/education/jobtree",
+        },
+        {
+            name: "Education Crystal Idols ",
+            img: "/prblm/cq2.jpg",
+            href : "/homepage/education/jobidol",
         },
     ];
     const luvpujaarr = [
@@ -45,6 +59,7 @@ export default function Education() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/education-problems-puja-achieve-ias-ips-exam-success-with-powerful-exam-success-rituals",
         },
         {
             srcc: "/prblm/edup2.jpg",
@@ -52,6 +67,7 @@ export default function Education() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/chaturthi-puja-yajna-performed-to-remove-vighnasobstacles-and-for-smooth-accomplishments-of-personal-and-professional-tasks",
         },
         {
             srcc: "/prblm/edup3.jpg",
@@ -59,6 +75,7 @@ export default function Education() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href : "https://shop.dhwaniastro.com/collections/education-job-career-1/products/saraswati-homam-yajna-for-improving-learning-ability-academic-excellency-and-enhancing-skills-and-knowledge",
         },
         {
             srcc: "/prblm/edup4.jpg",
@@ -66,6 +83,7 @@ export default function Education() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href : "https://shop.dhwaniastro.com/products/group-e-puja-saraswati-homam-with-108-beej-mantra-jap-on-basant-panchami?_pos=1&_psq=Group+E-Puja%3A+Saraswati+Homam+&_ss=e&_v=1.0",
         },
         {
             srcc: "/prblm/jobp1.jpg",
@@ -73,6 +91,7 @@ export default function Education() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/career-problem-puja-remedy-achieve-job-and-career-success-with-career-issue-rituals",
         },
         {
             srcc: "/prblm/jobp3.jpg",
@@ -80,6 +99,7 @@ export default function Education() {
             old: "6,999",
             pr: "5,999",
             off: "14 OFF",
+            href:"https://shop.dhwaniastro.com/collections/education-job-career-1/products/lagna-dosha-nirvaran-puja-yajna-for-resolving-issues-related-to-the-lagna-ascendant-especially-if-it-causes-delay-in-marriage-or-career-progress",
         },
     ];
     return (
@@ -171,10 +191,7 @@ export default function Education() {
                     <div className="love-product-new grid md:grid-cols-4 grid-cols-3  gap-4">
                         {lovepro.map((lp, index) => (
                             <Link
-                                href={{
-                                    pathname: lp.href,
-                                    query: { slug: lp.slug },
-                                }}
+                                href={lp.href}                               
                                 key={index}
                                 target="-"
                                 className="free_store_pro-home  w-auto h-70"
@@ -207,13 +224,13 @@ export default function Education() {
                     <div className="love-product-new grid grid-cols-4 gap-4">
                         {luvpujaarr.map((luvpuj, index) => (
                             <Link
-                                key={index}
-                                href={"#"}
+                                key={index} target="-"
+                                href={luvpuj.href}
                                 className="max-w-xs rounded-xl overflow-hidden  bg-white"
                             >
                                 <div className="relative rounded-lg overflow-hidden w-full h-64">
                                     <Image
-                                        src={luvpuj.srcc}
+                                        src={luvpuj.srcc} 
                                         alt="Puja for Relationship Problems"
                                         fill
                                         className="object-cover"
