@@ -72,6 +72,13 @@ import Edurings from "@/components/Homepagecomp/Probchallenge/Interpage/Edurings
 import Luvring from "@/components/Homepagecomp/Probchallenge/Interpage/Luvring";
 import Martree from "@/components/Homepagecomp/Probchallenge/Interpage/Martree";
 import Marrings from "@/components/Homepagecomp/Probchallenge/Interpage/Marrings";
+import Luvmala from "@/components/Homepagecomp/Probchallenge/Interpage/Luvmala";
+import Jobmala from "@/components/Homepagecomp/Probchallenge/Interpage/Jobmala";
+import Moneymala from "@/components/Homepagecomp/Probchallenge/Interpage/Moneymala";
+import Healthmala from "@/components/Homepagecomp/Probchallenge/Interpage/Healthmala";
+import Pregmala from "@/components/Homepagecomp/Probchallenge/Interpage/Pregmala";
+import Edumala from "@/components/Homepagecomp/Probchallenge/Interpage/Edumala";
+import Edupro from "@/components/Homepagecomp/Probchallenge/Interpage/Edupro";
 
 
 
@@ -153,6 +160,13 @@ export default function ServicePage() {
         luvring : <Luvring/>,
         martree : <Martree/>,
         marrings : <Marrings/>,
+        luvmala : <Luvmala/>,
+        jobmala: <Jobmala/>,
+        moneymala : <Moneymala/>,
+        healthmala : <Healthmala/>,
+        pregmala : <Pregmala/>,
+        edumala : <Edumala/>,
+        edupro : <Edupro/>,
 
     };
     

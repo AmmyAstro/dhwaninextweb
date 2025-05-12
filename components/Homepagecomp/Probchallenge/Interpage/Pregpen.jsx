@@ -98,10 +98,10 @@ export default function Pregpen() {
                     <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold">
                         • Dhwani Astro <strong>Pregnancy Related Pendants  </strong> •
                     </h1>
-                    <div className="love-product-new grid grid-cols-4 gap-4">
+                    <div className="love-product-new grid md:grid-cols-4 grid-cols-2 gap-4">
                         {luvpujaarr.map((luvpuj, index) => (
-                            <Link key={index} href={luvpuj.href} target="_" className="max-w-xs rounded-xl overflow-hidden  bg-white">
-                                <div className="relative rounded-lg overflow-hidden w-full h-64">
+                            <Link key={index} href={luvpuj.href}  className="max-w-xs rounded-xl overflow-hidden  bg-white">
+                                <div className="relative rounded-lg overflow-hidden w-full md:h-64 h-30">
                                     <Image
                                         src={luvpuj.srcc}
                                         alt="Puja for Relationship Problems"
@@ -109,13 +109,17 @@ export default function Pregpen() {
                                         className="object-cover" />
                                 </div>
                                 <div className="p-2">
-                                    <h3 className="text-sm font-medium text-gray-800 truncate">
+                                    <h3 className="text-xs md:text-sm font-semibold text-gray-800 truncate">
                                         {luvpuj.nm}
                                     </h3>
-                                    <div className="mt-1 flex items-center space-x-2">
-                                        <span className="line-through text-gray-400 text-sm">{luvpuj.old}</span>
-                                        <span className="text-lg font-semibold text-black">{luvpuj.pr}</span>
-                                        <span className="bg-purple-100 text-purple-700 text-xs font-semibold px-2 py-0.5 rounded">
+                                    <div className="mt-1 flex items-center space-x-0 justify-between">
+                                        <span className="line-through text-gray-400 md:text-sm text-xs">
+                                            {luvpuj.old}
+                                        </span>
+                                        <span className="md:text-lg text-sm font-semibold text-black">
+                                            {luvpuj.pr}
+                                        </span>
+                                        <span className="bg-purple-100 text-purple-700 md:text-xs text-[10px]  font-semibold px-2 py-0.5 rounded">
                                             {luvpuj.off}
                                         </span>
                                     </div>
