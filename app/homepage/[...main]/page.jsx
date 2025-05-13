@@ -37,49 +37,49 @@ import Healthprob from "@/components/Homepagecomp/Probchallenge/Healthpr";
 import Pregprob from "@/components/Homepagecomp/Probchallenge/Pregnancy";
 import Education from "@/components/Homepagecomp/Probchallenge/Education";
 import Marriageprob from "@/components/Homepagecomp/Probchallenge/Marriageprob";
-import Luvpyra from "@/components/Homepagecomp/Probchallenge/Interpage/Luvpyra";
-import Luvcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Luvcombo";
-import Jobpendant from "@/components/Homepagecomp/Probchallenge/Interpage/Jobpendant";
-import Jobcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Jobcombo";
-import Jobring from "@/components/Homepagecomp/Probchallenge/Interpage/Jobring";
-import Moneypen from "@/components/Homepagecomp/Probchallenge/Interpage/Moneypen";
-import Moneypyra from "@/components/Homepagecomp/Probchallenge/Interpage/Moneypyra";
-import Moneyidols from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyidols";
-import Healthpen from "@/components/Homepagecomp/Probchallenge/Interpage/Healthpen";
-import Healcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Healthcombo";
-import Pregcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Pregcombo";
-import Marrcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Marrcombo";
-import Maryantra from "@/components/Homepagecomp/Probchallenge/Interpage/Maryantra";
-import Luvzibu from "@/components/Homepagecomp/Probchallenge/Interpage/Luvzibu";
-import Jobtree from "@/components/Homepagecomp/Probchallenge/Interpage/Jobtree";
-import Moneyring from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyring";
-import Moneytree from "@/components/Homepagecomp/Probchallenge/Interpage/Moneytree";
-import Moneyzibu from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyzibu";
-import Moneycombo from "@/components/Homepagecomp/Probchallenge/Interpage/Moneycomb";
-import Moneycrystal from "@/components/Homepagecomp/Probchallenge/Interpage/Moneycrystal";
-import Jobyantra from "@/components/Homepagecomp/Probchallenge/Interpage/Jobyantra";
-import Jobidols from "@/components/Homepagecomp/Probchallenge/Interpage/Jobidol";
-import Jobidol from "@/components/Homepagecomp/Probchallenge/Interpage/Jobidol";
-import Healthring from "@/components/Homepagecomp/Probchallenge/Interpage/Healthring";
-import Luvbrass from "@/components/Homepagecomp/Probchallenge/Interpage/Luvbrass";
-import Healthtree from "@/components/Homepagecomp/Probchallenge/Interpage/Healthtree";
-import Healthpyra from "@/components/Homepagecomp/Probchallenge/Interpage/Healthpyra";
-import Pregring from "@/components/Homepagecomp/Probchallenge/Interpage/Pregring";
-import Pregpen from "@/components/Homepagecomp/Probchallenge/Interpage/Pregpen";
-import Pregtree from "@/components/Homepagecomp/Probchallenge/Interpage/Pregtree";
-import Eduyantra from "@/components/Homepagecomp/Probchallenge/Interpage/Eduyantra";
-import Edurings from "@/components/Homepagecomp/Probchallenge/Interpage/Edurings";
-import Luvring from "@/components/Homepagecomp/Probchallenge/Interpage/Luvring";
-import Martree from "@/components/Homepagecomp/Probchallenge/Interpage/Martree";
-import Marrings from "@/components/Homepagecomp/Probchallenge/Interpage/Marrings";
-import Luvmala from "@/components/Homepagecomp/Probchallenge/Interpage/Luvmala";
-import Jobmala from "@/components/Homepagecomp/Probchallenge/Interpage/Jobmala";
-import Moneymala from "@/components/Homepagecomp/Probchallenge/Interpage/Moneymala";
-import Healthmala from "@/components/Homepagecomp/Probchallenge/Interpage/Healthmala";
-import Pregmala from "@/components/Homepagecomp/Probchallenge/Interpage/Pregmala";
-import Edumala from "@/components/Homepagecomp/Probchallenge/Interpage/Edumala";
-import Edupro from "@/components/Homepagecomp/Probchallenge/Interpage/Edupro";
-
+// import Luvpyra from "@/components/Homepagecomp/Probchallenge/Interpage/Luvpyra";
+// import Luvcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Luvcombo";
+// import Jobpendant from "@/components/Homepagecomp/Probchallenge/Interpage/Jobpendant";
+// import Jobcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Jobcombo";
+// import Jobring from "@/components/Homepagecomp/Probchallenge/Interpage/Jobring";
+// import Moneypen from "@/components/Homepagecomp/Probchallenge/Interpage/Moneypen";
+// import Moneypyra from "@/components/Homepagecomp/Probchallenge/Interpage/Moneypyra";
+// import Moneyidols from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyidols";
+// import Healthpen from "@/components/Homepagecomp/Probchallenge/Interpage/Healthpen";
+// import Healcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Healthcombo";
+// import Pregcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Pregcombo";
+// import Marrcombo from "@/components/Homepagecomp/Probchallenge/Interpage/Marrcombo";
+// import Maryantra from "@/components/Homepagecomp/Probchallenge/Interpage/Maryantra";
+// import Luvzibu from "@/components/Homepagecomp/Probchallenge/Interpage/Luvzibu";
+// import Jobtree from "@/components/Homepagecomp/Probchallenge/Interpage/Jobtree";
+// import Moneyring from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyring";
+// import Moneytree from "@/components/Homepagecomp/Probchallenge/Interpage/Moneytree";
+// import Moneyzibu from "@/components/Homepagecomp/Probchallenge/Interpage/Moneyzibu";
+// import Moneycombo from "@/components/Homepagecomp/Probchallenge/Interpage/Moneycomb";
+// import Moneycrystal from "@/components/Homepagecomp/Probchallenge/Interpage/Moneycrystal";
+// import Jobyantra from "@/components/Homepagecomp/Probchallenge/Interpage/Jobyantra";
+// import Jobidols from "@/components/Homepagecomp/Probchallenge/Interpage/Jobidol";
+// import Jobidol from "@/components/Homepagecomp/Probchallenge/Interpage/Jobidol";
+// import Healthring from "@/components/Homepagecomp/Probchallenge/Interpage/Healthring";
+// import Luvbrass from "@/components/Homepagecomp/Probchallenge/Interpage/Luvbrass";
+// import Healthtree from "@/components/Homepagecomp/Probchallenge/Interpage/Healthtree";
+// import Healthpyra from "@/components/Homepagecomp/Probchallenge/Interpage/Healthpyra";
+// import Pregring from "@/components/Homepagecomp/Probchallenge/Interpage/Pregring";
+// import Pregpen from "@/components/Homepagecomp/Probchallenge/Interpage/Pregpen";
+// import Pregtree from "@/components/Homepagecomp/Probchallenge/Interpage/Pregtree";
+// import Eduyantra from "@/components/Homepagecomp/Probchallenge/Interpage/Eduyantra";
+// import Edurings from "@/components/Homepagecomp/Probchallenge/Interpage/Edurings";
+// import Luvring from "@/components/Homepagecomp/Probchallenge/Interpage/Luvring";
+// import Martree from "@/components/Homepagecomp/Probchallenge/Interpage/Martree";
+// import Marrings from "@/components/Homepagecomp/Probchallenge/Interpage/Marrings";
+// import Luvmala from "@/components/Homepagecomp/Probchallenge/Interpage/Luvmala";
+// import Jobmala from "@/components/Homepagecomp/Probchallenge/Interpage/Jobmala";
+// import Moneymala from "@/components/Homepagecomp/Probchallenge/Interpage/Moneymala";
+// import Healthmala from "@/components/Homepagecomp/Probchallenge/Interpage/Healthmala";
+// import Pregmala from "@/components/Homepagecomp/Probchallenge/Interpage/Pregmala";
+// import Edumala from "@/components/Homepagecomp/Probchallenge/Interpage/Edumala";
+// import Edupro from "@/components/Homepagecomp/Probchallenge/Interpage/Edupro";
+import Index from "@/components/Homepagecomp/Probchallenge/Renderpage/Intercompo";
 
 
 
@@ -126,47 +126,52 @@ export default function ServicePage() {
         tarotwish : <Tarotwish/>,
         astroprofile : <Astroprofile/>,
         inblog : <Inblog/>,
-        luvpyra : <Luvpyra/>,
-        luvcombo : <Luvcombo/>,
-        jobpendant : <Jobpendant/>,
-        jobcombo: <Jobcombo/>,
-        jobyantra : <Jobyantra/>,
-        jobring : <Jobring/>,
-        moneypen : <Moneypen/>,
-        moneypyra : <Moneypyra/>,
-        moneyidol : <Moneyidols/>,
-        healthpendant : <Healthpen/>,
-        healcombo : <Healcombo/>,
-        pregcombo : <Pregcombo/>,
-        marcombo : <Marrcombo/>,
-        marpyra: <Maryantra/>,
-        luvzibu : <Luvzibu/>,
-        jobtree : <Jobtree/>,
-        moneyring: <Moneyring/>,
-        moneytree: <Moneytree/>,
-        moneyzibu : <Moneyzibu/>,
-        moneycombo : <Moneycombo/>,
-        moneycrystal: <Moneycrystal/>,
-        jobidol : <Jobidol/>,
-        healthring : <Healthring/>,
-        luvbrass : <Luvbrass/>,
-        healthtree : <Healthtree/>,
-        healthpyra : <Healthpyra/>,
-        pregring : <Pregring/>,
-        pregpendant : <Pregpen/>,
-        pregtree : <Pregtree/>,
-        eduyantra : <Eduyantra/>,
-        edurings : <Edurings/>,
-        luvring : <Luvring/>,
-        martree : <Martree/>,
-        marrings : <Marrings/>,
-        luvmala : <Luvmala/>,
-        jobmala: <Jobmala/>,
-        moneymala : <Moneymala/>,
-        healthmala : <Healthmala/>,
-        pregmala : <Pregmala/>,
-        edumala : <Edumala/>,
-        edupro : <Edupro/>,
+
+        jobpendant : <Index pageName="job" subcategoryName="pendant"/>,
+        jobcombo: <Index pageName="job" subcategoryName="combo"/>,
+        jobyantra: <Index pageName="job" subcategoryName="yantra" />,
+        jobring : <Index pageName="job" subcategoryName="ring"/>,
+        jobtree : <Index pageName="job" subcategoryName="tree"/>,
+        jobidol : <Index pageName="job" subcategoryName="idol"/>,
+        jobmala: <Index pageName="job" subcategoryName="mala"/>,
+
+        moneypen : <Index/>,
+        moneypyra : <Index/>,
+        moneyidol : <Index/>,
+        healthpendant : <Index/>,
+        healcombo : <Index/>,
+        pregcombo : <Index/>,
+        marcombo : <Index/>,
+        marpyra: <Index/>,
+
+         
+        luvzibu : <Index pageName="love" subcategoryName="zibu"/>,
+        luvbrass : <Index pageName="love" subcategoryName="brass"/>,
+        luvring : <Index pageName="love" subcategoryName="ring"/>,
+        luvmala : <Index pageName="love" subcategoryName="mala"/>,
+        luvcombo : <Index pageName="love" subcategoryName="combo"/>,
+        luvpyra : <Index pageName="love" subcategoryName="yantra"/>,
+
+        moneyring: <Index/>,
+        moneytree: <Index/>,
+        moneyzibu : <Index/>,
+        moneycombo : <Index/>,
+        moneycrystal: <Index/>,
+        healthring : <Index/>,
+        healthtree : <Index/>,
+        healthpyra : <Index/>,
+        pregring : <Index/>,
+        pregpendant : <Index/>,
+        pregtree : <Index/>,
+        eduyantra : <Index/>,
+        edurings : <Index/>,
+        martree : <Index/>,
+        marrings : <Index/>,
+        moneymala : <Index/>,
+        healthmala : <Index/>,
+        pregmala : <Index/>,
+        edumala : <Index/>,
+        edupro : <Index/>,
 
     };
     

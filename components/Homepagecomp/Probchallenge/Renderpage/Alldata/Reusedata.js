@@ -69,7 +69,6 @@ export const allmaindata = [
             name: "Love Crystals & Brass Idols ",
             img: "/prblm/brass3.jpg",
             href: "/homepage/problemLove/luvbrass",
-            innerCards: []
           },
           {
             name: "Love Divine Mala",
@@ -180,7 +179,7 @@ export const allmaindata = [
           },
 
         ],
-        heading: "something something"
+        heading: "Dhwani Astro Job Related Pyramids and Yantras "
       },
       thirdSection: {
         cards: [
@@ -300,7 +299,7 @@ export const allmaindata = [
         ],
         heading:" • Dhwani Astro <strong>Money Related Products & Services </strong> •"
       },
-      thirdSection:{
+      thirdSection:{ 
         cards:[
           {
             srcc: "/prblm/moneyp1.jpg",
