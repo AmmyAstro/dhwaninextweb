@@ -25,4 +25,4 @@ const Index = ({ pageName }) => {
     );
 };
 
-export default Index;
+export default Index;   

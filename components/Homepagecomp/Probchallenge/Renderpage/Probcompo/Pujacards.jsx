@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-// import { allmaindata } from "../Alldata/Reusedata";
 export default function Pujacards({data, heading}) {
 
     return (

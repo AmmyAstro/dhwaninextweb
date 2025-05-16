@@ -430,12 +430,12 @@ body {
 }
 
 .consul-box {
-  background-color: #fff;
-  border-radius: 91px;
-  width: 12rem;
-  height: 8rem;
-  top: 8.5rem;
-  left: 5rem;
+    background-color: #fff;
+    border-radius: 30px;
+    width: 12rem;
+    height: 4rem;
+    top: 8.4rem;
+    left: 7rem;
 }
 
 .consul-box span {
@@ -1035,6 +1035,27 @@ body {
 .right-det {
   -ms-overflow-style: none;
 }
+
+
+
+/* Consultations Section  */
+/* .image-fade-edges {
+  width: 25rem;
+  height: auto;
+  display: block;
+  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 60%);
+  mask-mode: match-source;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+} */
+
+
+
 
 /* media queries ************************************** */
 

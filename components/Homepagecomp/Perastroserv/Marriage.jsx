@@ -6,11 +6,11 @@ import { useRouter } from 'next/navigation';
 import { IoCall, IoVideocam } from "react-icons/io5";
 import Sumout from './Sumout';
 
-export default function Marriage() {
+export default function Marriageconsult() {
   const [showPopup, setShowPopup] = useState(true);
-  const [showConsultPage, setShowConsultPage] = useState(true); // New state for consult page
+  const [showConsultPage, setShowConsultPage] = useState(true); 
   const [showAstroPage, setShowAstroPage] = useState(false);
-  const [showSumoutPage, setShowSumoutPage] = useState(false); // Fixed typo in state name
+  const [showSumoutPage, setShowSumoutPage] = useState(false); 
   const [selectedMuhurta, setSelectedMuhurta] = useState('');
 
   const router = useRouter();

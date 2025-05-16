@@ -13,14 +13,14 @@ export default function Banner() {
 
   const handleImageLoad = () => {
     if (swiperInstance) {
-      swiperInstance.update(); // Properly update Swiper after image load
+      swiperInstance.update(); 
     }
   };
 
   return (
     <div className="slider-banner-home w-full  ">
       <Swiper
-        onSwiper={setSwiperInstance} // Store Swiper instance
+        onSwiper={setSwiperInstance} 
         modules={[Navigation, Pagination, Autoplay]}   
         spaceBetween={20}
         slidesPerView={1}

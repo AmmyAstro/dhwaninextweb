@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { IoCall, IoVideocam } from "react-icons/io5";
 import Sumout from './Sumout';
 
-export default function Business() {
+export default function Healthcon() {
     const planets = [
         {
             icon: "🌞",

@@ -40,7 +40,7 @@ export default function Credent() {
     
     {
       id: 6,
-      ulname: "Handcrafted  With care",
+      ulname: "Handcrafted ",
       src: "/ds-img/hand-made.png",
         clr:"#f6cfff"
     },
@@ -63,11 +63,11 @@ export default function Credent() {
           <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
             • Dhwani Astro <strong>Promises & Credentials At a glance</strong> •
           </h1>
-          <div className="relative py-3 flex sm:max-w-7xl w-full flex-wrap items-center justify-center  gap-6 z-10">
+          <div className="relative py-3  sm:max-w-7xl w-full grid grid-cols-6 items-center justify-center  gap-6 z-10">
             {creden.map((cred) => (
               <div
                 key={cred.id} style={{ backgroundColor: cred.clr }}
-                className=" pro-card-top w-25 sm:w-40 rounded-lg shadow-lg p-3 text-center flex  items-center justify-center"
+                className=" pro-card-top  rounded-lg shadow-lg p-3 text-center flex  items-center justify-center"
               >
                 <Image
                   src={cred.src}
@@ -85,11 +85,11 @@ export default function Credent() {
             ))}
           </div>
 
-          <div className="relative bg-[#dfc7fd] rounded-lg p-5  py-6 sm:py-10 flex sm:max-w-7xl w-full flex-wrap items-center justify-center  gap-3 z-10">
+          <div className="relative bg-[#dfc7fd] rounded-lg p-5  py-6 sm:py-10  sm:max-w-7xl w-full grid grid-cols-6 items-center justify-center  gap-3 z-10">
             {glances.map((glan) => (
               <div
                 key={glan.id}
-                className=" pro-card-top bg-[#fff] w-23 sm:w-40 rounded-lg shadow-lg p-1 text-center flex  items-center justify-center"
+                className=" pro-card-top bg-[#fff]  rounded-lg shadow-lg p-1 text-center flex  items-center justify-center"
               >
                 <Image
                   src={glan.src}

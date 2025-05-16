@@ -1,6 +1,5 @@
 "use client";
 
-
 export const allmaindata = [
   {
     love: {
@@ -228,7 +227,7 @@ export const allmaindata = [
         name2: "Upayas by Dhwani Astro",
         src: "/prblm/moneyy.jpeg",
         name: " Money Related Consultation",
-        price: "₹₹2,511.00 – ₹4,111.00",
+        price: "₹2,511.00 – ₹4,111.00",
         que: "When & Why you need to seek Money Consultation :",
         li1: "<u><i>Sudden Financial Loss or Instability : </i></u>Malefic planets like Rahu, Ketu, or Saturn in the 2nd(wealth) or 8th (sudden gains/losses) house can lead to unexpected financial troubles. A consultation helps identify causes and suggest remedies.",
         li2: " <u><i>Struggle in Saving Money Despite Income :</i></u>A weak or afflicted 2nd house (house of accumulated wealth)or Venus (planet of luxury and finance) may indicate issues with savings, overspending, or wealth mismanagement.",
@@ -429,7 +428,7 @@ export const allmaindata = [
         {
             name: " Health & Well Being Combo ",
             img: "/prblm/healcomb.jpg",
-            href:"/homepage/health/healcombo",
+            href:"/homepage/health/healthcombo",
 
         },
         {

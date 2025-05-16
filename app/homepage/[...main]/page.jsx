@@ -80,6 +80,12 @@ import Marriageprob from "@/components/Homepagecomp/Probchallenge/Marriageprob";
 // import Edumala from "@/components/Homepagecomp/Probchallenge/Interpage/Edumala";
 // import Edupro from "@/components/Homepagecomp/Probchallenge/Interpage/Edupro";
 import Index from "@/components/Homepagecomp/Probchallenge/Renderpage/Intercompo";
+import Marriageconsult from "@/components/Homepagecomp/Perastroserv/Marriage";
+import Healthcon from "@/components/Homepagecomp/Perastroserv/Health";
+import Astrology from "@/components/Homepagecomp/Consultations/Astrologyy/Astrology";
+import Medical from "@/components/Homepagecomp/Consultations/Astrologyy/Medical";
+import Premium from "@/components/Homepagecomp/Consultations/Astrologyy/Premium";
+import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Business";
 
 
 
@@ -99,123 +105,133 @@ export default function ServicePage() {
         problemLove: <Loveproblem />,
         panchangmain: <Panchangmain />,
         tarotmain: <Tarot />,
-        numerohome : <Numerohome/>,
-        formdcalc : <Formdcalc/>,
-        formscalc : <Formscalc/>,
-        muhurata : <Muhurata/>,
-        yearlyy : <Yearlyy/>,
-        child : <Child/>,
-        health : <Health/>,
-        property : <Property/>,
-        legal : <Legal/>,
-        business : <Business/>,
-        marriage : <Marriage/>,
-        matching: <Matching/>,
-        jobprob :<Jobprob/>,
-        moneyprob: <Moneyprob/>,
-        health : <Healthprob/>,
-        pregnancy : <Pregprob/>,
-        education : <Education/>,
-        marriage : <Marriageprob/>,
+        numerohome: <Numerohome />,
+        formdcalc: <Formdcalc />,
+        formscalc: <Formscalc />,
+        muhurata: <Muhurata />,
+        yearlyy: <Yearlyy />,
+        child: <Child />,
+        healthcon: <Healthcon />,
+        property: <Property />,
+        legal: <Legal />,
+        business: <Business />,
+        marriagecon: <Marriageconsult />,
+        matching: <Matching />,
+        jobprob: <Jobprob />,
+        moneyprob: <Moneyprob />,
+        health: <Healthprob />,
+        pregnancy: <Pregprob />,
+        education: <Education />,
+        marriage: <Marriageprob />,
+        astrology : <Astrology/>,
+        medical :<Medical/>,
+        premium : <Premium/>,
+        businesscon : <Businesscon/>,
+
+
     };
-    
+
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
         tarotyesno: <Tarotyesno />,
-        tarotpred: <Tarotpred/>,
-        tarotwish : <Tarotwish/>,
-        astroprofile : <Astroprofile/>,
-        inblog : <Inblog/>,
+        tarotpred: <Tarotpred />,
+        tarotwish: <Tarotwish />,
+        astroprofile: <Astroprofile />,
+        inblog: <Inblog />,
 
-        jobpendant : <Index pageName="job" subcategoryName="pendant"/>,
-        jobcombo: <Index pageName="job" subcategoryName="combo"/>,
+        jobpendant: <Index pageName="job" subcategoryName="pendant" />,
+        jobcombo: <Index pageName="job" subcategoryName="combo" />,
         jobyantra: <Index pageName="job" subcategoryName="yantra" />,
-        jobring : <Index pageName="job" subcategoryName="ring"/>,
-        jobtree : <Index pageName="job" subcategoryName="tree"/>,
-        jobidol : <Index pageName="job" subcategoryName="idol"/>,
-        jobmala: <Index pageName="job" subcategoryName="mala"/>,
+        jobring: <Index pageName="job" subcategoryName="ring" />,
+        jobtree: <Index pageName="job" subcategoryName="tree" />,
+        jobidol: <Index pageName="job" subcategoryName="idol" />,
+        jobmala: <Index pageName="job" subcategoryName="mala" />,
 
-        moneypen : <Index/>,
-        moneypyra : <Index/>,
-        moneyidol : <Index/>,
-        healthpendant : <Index/>,
-        healcombo : <Index/>,
-        pregcombo : <Index/>,
-        marcombo : <Index/>,
-        marpyra: <Index/>,
+        moneypen: <Index pageName="money" subcategoryName="pendant" />,
+        moneypyra: <Index pageName="money" subcategoryName="yantra" />,
+        moneyidol: <Index pageName="money" subcategoryName="idol" />,
+        moneyring: <Index pageName="money" subcategoryName="ring" />,
+        moneytree: <Index pageName="money" subcategoryName="tree" />,
+        moneyzibu: <Index pageName="money" subcategoryName="zibu" />,
+        moneycombo: <Index pageName="money" subcategoryName="combo" />,
+        moneycrystal: <Index pageName="money" subcategoryName="crystal" />,
+        moneymala: <Index pageName="money" subcategoryName="mala" />,
 
-         
-        luvzibu : <Index pageName="love" subcategoryName="zibu"/>,
-        luvbrass : <Index pageName="love" subcategoryName="brass"/>,
-        luvring : <Index pageName="love" subcategoryName="ring"/>,
-        luvmala : <Index pageName="love" subcategoryName="mala"/>,
-        luvcombo : <Index pageName="love" subcategoryName="combo"/>,
-        luvpyra : <Index pageName="love" subcategoryName="yantra"/>,
+        healthpendant: <Index pageName="health" subcategoryName="pendant" />,
+        healthring: <Index pageName="health" subcategoryName="ring" />,
+        healthtree: <Index pageName="health" subcategoryName="tree" />,
+        healthpyra: <Index pageName="health" subcategoryName="pyramid" />,
+        healthmala: <Index pageName="health" subcategoryName="mala" />,
+        healthcombo: <Index pageName="health" subcategoryName="combo" />,
 
-        moneyring: <Index/>,
-        moneytree: <Index/>,
-        moneyzibu : <Index/>,
-        moneycombo : <Index/>,
-        moneycrystal: <Index/>,
-        healthring : <Index/>,
-        healthtree : <Index/>,
-        healthpyra : <Index/>,
-        pregring : <Index/>,
-        pregpendant : <Index/>,
-        pregtree : <Index/>,
-        eduyantra : <Index/>,
-        edurings : <Index/>,
-        martree : <Index/>,
-        marrings : <Index/>,
-        moneymala : <Index/>,
-        healthmala : <Index/>,
-        pregmala : <Index/>,
-        edumala : <Index/>,
-        edupro : <Index/>,
+        pregcombo: <Index pageName="pregnancy" subcategoryName="combo" />,
+        pregring: <Index pageName="pregnancy" subcategoryName="ring" />,
+        pregpendant: <Index pageName="pregnancy" subcategoryName="pendant" />,
+        pregmala: <Index pageName="pregnancy" subcategoryName="mala" />,
+        pregtree: <Index pageName="pregnancy" subcategoryName="tree" />,
 
+        luvzibu: <Index pageName="love" subcategoryName="zibu" />,
+        luvbrass: <Index pageName="love" subcategoryName="brass" />,
+        luvring: <Index pageName="love" subcategoryName="ring" />,
+        luvmala: <Index pageName="love" subcategoryName="mala" />,
+        luvcombo: <Index pageName="love" subcategoryName="combo" />,
+        luvpyra: <Index pageName="love" subcategoryName="yantra" />,
+
+        eduyantra: <Index pageName="education" subcategoryName="yantra" />,
+        edurings: <Index pageName="education" subcategoryName="ring" />,
+        edumala: <Index pageName="education" subcategoryName="mala" />,
+        eduidol: <Index pageName="education" subcategoryName="idol" />,
+        edutree: <Index pageName="education" subcategoryName="tree" />,
+        edupro: <Index pageName="education" subcategoryName="pen" />,
+        edupendant: <Index pageName="education" subcategoryName="pendant" />,
+
+        martree: <Index  pageName="marriage" subcategoryName="tree"/>,
+        marrings: <Index  pageName="marriage" subcategoryName="ring"/>,
+        marcombo: <Index  pageName="marriage" subcategoryName="combo"/>,
+        marpyra: <Index  pageName="marriage" subcategoryName="yantra"/>,
     };
-    
+
     const tarotpredict = {
         tarotyesnoin: <Tarotyesnoin />,
-        tarotpredin : <Tarotpredin/>,
-        tarotwishin : <Tarotwishin/>,
+        tarotpredin: <Tarotpredin />,
+        tarotwishin: <Tarotwishin />,
     };
-    
+
     let Componentrender = null;
-    
+
     if (path.length === 1 && navmainComponent[path[0]]) {
         Componentrender = navmainComponent[path[0]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "blogComp" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "chatAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "problemLove" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "jobprob" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "moneyprob" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "health" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "marriage" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    }   
+    }
     else if (path.length === 2 && path[0] === "pregnancy" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
-    } 
+    }
     else if (path.length === 2 && path[0] === "education" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
@@ -229,10 +245,10 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
- 
 
 
-    
+
+
 
 
     return (

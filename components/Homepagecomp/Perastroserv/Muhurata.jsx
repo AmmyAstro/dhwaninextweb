@@ -8,9 +8,9 @@ import Sumout from './Sumout';
 
 export default function Muhurata() {
   const [showPopup, setShowPopup] = useState(true);
-  const [showConsultPage, setShowConsultPage] = useState(true); // New state for consult page
+  const [showConsultPage, setShowConsultPage] = useState(true); 
   const [showAstroPage, setShowAstroPage] = useState(false);
-  const [showSumoutPage, setShowSumoutPage] = useState(false); // Fixed typo in state name
+  const [showSumoutPage, setShowSumoutPage] = useState(false); 
   const [selectedMuhurta, setSelectedMuhurta] = useState('');
 
   const router = useRouter();
@@ -29,6 +29,10 @@ export default function Muhurata() {
     muhurta: selectedMuhurta,
   });
 
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleContinue = () => {
     setShowPopup(false);
   };
@@ -41,18 +45,24 @@ export default function Muhurata() {
     setShowConsultPage(false);
     setShowAstroPage(true);
     setShowSumoutPage(false);
+    scrollToTop();
+
   };
 
   const handleNextToSummary = () => {
     setShowConsultPage(false);
     setShowAstroPage(false);
     setShowSumoutPage(true);
+    scrollToTop();
+
   };
 
   const handleGoBack = () => {
     setShowConsultPage(true);
     setShowAstroPage(false);
     setShowSumoutPage(false);
+    scrollToTop();
+
   };
 
 

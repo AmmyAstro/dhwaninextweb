@@ -8,11 +8,11 @@ export default function Astroserv() {
     { name: "Muhurata Consultation", img: "/prblm/muhuimage.png", link: "/homepage/muhurata", },
     { name: "Yearly Chart Prediction", img: "/ds-img/fn.jpg", link: "/homepage/yearlyy", },
     { name: "Child Related Consultation", img: "/ds-img/childbirth.jpg", link: "/homepage/child", },
-    { name: "Health Consultation", img: "/ds-img/Medical.jpg", link: "/homepage/health", },
+    { name: "Health Consultation", img: "/ds-img/Medical.jpg", link: "/homepage/healthcon", },
     { name: "Property/Land/House Consultation", img: "/ds-img/Property.jpeg", link: "/homepage/property", },
     { name: "Legal Case Consultation", img: "/ds-img/legal-astro.jpg", link: "/homepage/legal", },
     { name: "Business Consultation", img: "/ds-img/buisness.png", link: "/homepage/business", },
-    { name: "Marriage / Relationship", img: "/ds-img/marriage.webp", link: "/homepage/marriage", },
+    { name: "Marriage / Relationship", img: "/ds-img/marriage.webp", link: "/homepage/marriagecon", },
     { name: "Match Making", img: "/ds-img/match-mak.png", link: "/homepage/matching", },
   ];
   return (

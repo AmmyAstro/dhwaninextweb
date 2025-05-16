@@ -11,36 +11,47 @@ export default function Consulque() {
       ulname: "Astrology Consultaion",
       src: "/ds-img/horoscope.webp",
       pri: "₹ 800",
+      href: "/homepage/astrology"
     },
     {
       id: 2,
       ulname: " Tarot Reading",
       src: "/ds-img/mandala.webp",
       pri: "₹ 1800",
+      href: "/homepage/"
+
     },
     {
       id: 3,
       ulname: "Medical Astrology Consultaion",
       src: "/ds-img/om.webp",
       pri: "₹ 7800",
+      href: "/homepage/medical"
+
     },
     {
       id: 4,
       ulname: "Premium Healing",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
+      href: "/homepage/premium"
+
     },
     {
       id: 5,
       ulname: "Business Growth Consultation",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
+      href: "/homepage/businesscon"
+
     },
     {
       id: 6,
       ulname: "Past Life Karma Analysis",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
+      href: "/homepage/package"
+
     },
   ];
 
@@ -60,7 +71,7 @@ export default function Consulque() {
         </h1>
         <div className="relative py-3  items-center justify-center flex flex-wrap gap-6 z-10">
           {consult.map((conque) => (
-            <div
+            <Link href={conque.href}
               key={conque.id}
               className="relative consul-card-top bg-violet-200 w-38 sm:w-100 rounded-lg sm:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
             >
@@ -68,7 +79,7 @@ export default function Consulque() {
                 {conque.ulname}
               </h3>
               <div className="consul-box absolute z-40 ">
-                <span className="font-semibold text-base text-[#000]"> {conque.pri}</span>
+                <span className="font-semibold text-sm text-[#000]"> Session Starts :  {conque.pri}</span>
               </div>
               <img
                 className=" w-15 sm:w-25 opacity-40"
@@ -78,9 +89,9 @@ export default function Consulque() {
                 width={20}
                 height={20}
               />
-            </div>
+            </Link>
           ))}
-          
+
         </div>
       </div>
 
@@ -88,7 +99,7 @@ export default function Consulque() {
         <div className="astro-paid-consultation flex flex-col items-center justify-center">
           <h1 className="relative text-[#2f1254] text-md sm:text-2xl  py-1 sm:py-5 text-center font-semibold">
             • Ask your queries with our
-            <strong>Experts / Therapists / Counsellors / Psychologists</strong> 
+            <strong>Experts / Therapists / Counsellors / Psychologists</strong>
             •
           </h1>
           <div className="relative py-3 grid max-w-7xl items-center justify-center grid-cols-3 sm:grid-cols-2 lg:grid-cols-2 gap-3 sm:gap-6 z-10">
@@ -101,7 +112,7 @@ export default function Consulque() {
                 </h3>
               </div>
             ))}
-            
+
           </div>
         </div>
       </div>
