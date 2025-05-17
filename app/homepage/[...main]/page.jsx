@@ -86,6 +86,8 @@ import Astrology from "@/components/Homepagecomp/Consultations/Astrologyy/Astrol
 import Medical from "@/components/Homepagecomp/Consultations/Astrologyy/Medical";
 import Premium from "@/components/Homepagecomp/Consultations/Astrologyy/Premium";
 import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Business";
+import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
+import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
 
 
 
@@ -127,6 +129,10 @@ export default function ServicePage() {
         medical :<Medical/>,
         premium : <Premium/>,
         businesscon : <Businesscon/>,
+        pastlife: <Pastlife/>,
+        devotional : <Devotional/>,
+        
+
 
 
     };

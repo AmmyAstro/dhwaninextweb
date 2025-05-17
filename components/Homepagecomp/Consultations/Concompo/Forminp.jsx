@@ -4,32 +4,7 @@ import { useState } from 'react';
 
 export default function Forminp({ data }) {
 
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-    const [showconsultSec, setshowconsultSec] = useState(true);
-    const [showconsultDetail, setshowconsultDetail] = useState(false);
-    const [showSumoutPage, setshowSumoutPage] = useState(false);
-    const handleNext = () => {
-        setshowconsultSec(false);
-        setshowconsultDetail(true);
-        setshowSumoutPage(false);
-        scrollToTop();
-    };
-
-    const handleNextToSummary = () => {
-        setshowconsultSec(false);
-        setshowconsultDetail(false);
-        setshowSumoutPage(true);
-        scrollToTop();
-    };
-
-    const handleGoBack = () => {
-        setshowconsultSec(true);
-        setshowconsultDetail(false);
-        setshowSumoutPage(false);
-        scrollToTop();
-    };
+  
     const [formData, setFormData] = useState({
         namee: '',
         dob: '',

@@ -4,35 +4,12 @@ import { useState } from 'react';
 import { PACKAGES, SESSION_LENGTHS, BASE_PRICE, TYPES } from "./package";
 
 
-export default function Packdet({ data , onNext }) {
+export default function Packdet({ data , onNext, astrologerTypes }) {
 
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
-    const [showconsultSec, setshowconsultSec] = useState(true);
-    const [showconsultDetail, setshowconsultDetail] = useState(false);
-    const [showSumoutPage, setshowSumoutPage] = useState(false);
-    
-    const handleNext = () => {
-        setshowconsultSec(false);
-        setshowconsultDetail(true);
-        setshowSumoutPage(false);
-        scrollToTop();
-    };
 
-    const handleNextToSummary = () => {
-        setshowconsultSec(false);
-        setshowconsultDetail(false);
-        setshowSumoutPage(true);
-        scrollToTop();
-    };
-
-    const handleGoBack = () => {
-        setshowconsultSec(true);
-        setshowconsultDetail(false);
-        setshowSumoutPage(false);
-        scrollToTop();
-    };
     const [lengthKey, setLengthKey] = useState("HALF_HOUR");
     const [pkgId, setPkgId] = useState("single");
     const [contyp, setContyp] = useState(null);
@@ -49,41 +26,39 @@ export default function Packdet({ data , onNext }) {
 
     return (
 
-        <div className="space-y-3 text-black mt-2">
+        <div className="space-y-3 text-black">
             <div className="flex flex-col">
-                <h1 className="text-2xl font-bold text-black">
+                <h1 className="md:text-2xl text-[17px] md:font-bold font-semibold text-black">
                     {data.mainnm}
                 </h1>
-                <p className="text-md">
+                <p className="md:text-md text-[13px]">
                    {data.desc}
                 </p>
             </div>
-            <div className="bg-white rounded-2xl py-4 w-full relative">
-                <h2 className="text-[18px] font-bold mb-4">
+            <div className="bg-white rounded-2xl md:py-4 py-2 w-full relative">
+                <h2 className="md:text-[18px] text-[15px] md:font-bold font-semibold md:mb-4 mb-2">
                     Choose Consultation Type
                 </h2>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                    {Object.keys(TYPES).map((key) => (
+                    {Object.keys(astrologerTypes).map((key) => (
                         <div
                             key={key}
                             onClick={() => setContyp(key)}
-                            className={`cursor-pointer text-center p-3 text-sm font-semibold border border-gray-300 rounded-xl shadow transition-all duration-200 ${contyp === key
+                            className={`cursor-pointer text-center p-3 md:text-sm text-[12px] font-semibold border border-gray-300 rounded-xl shadow transition-all duration-200 ${contyp === key
                                 ? "bg-purple-500 text-white border-purple-500"
                                 : "bg-purple-100 text-black hover:bg-purple-200"
                                 }`}
                         >
-                            {TYPES[key].label}
+                            {astrologerTypes[key].label}
                         </div>
                     ))}
                 </div>
             </div>
 
-            <div>
-                <h5 className="text-[18px] font-semibold">Request For:</h5>
-            </div>
+   
 
             <div className="flex flex-col gap-2">
-                <h5 className="text-base font-semibold">
+                <h5 className="md:text-[18px] text-[15px] md:font-bold font-semibold">
                     Get Consultation according to the Time Duration:
                 </h5>
                 <div className="flex gap-2 flex-wrap">
@@ -91,7 +66,7 @@ export default function Packdet({ data , onNext }) {
                         <button
                             key={key}
                             onClick={() => setLengthKey(key)}
-                            className={`px-4 text-sm py-2 rounded-lg border border-gray-300 ${lengthKey === key
+                            className={`px-4 md:text-sm text-[12px] font-semibold py-2 rounded-lg border border-gray-300 ${lengthKey === key
                                 ? "bg-purple-500 text-white"
                                 : "bg-purple-100"
                                 }`}
@@ -103,20 +78,20 @@ export default function Packdet({ data , onNext }) {
             </div>
 
             <div className="flex flex-col gap-2">
-                <h5 className="text-base font-semibold">
+                <h5 className="md:text-sm text-[15px] font-semibold">
                     Please select session:
                 </h5>
-                <div className="grid sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-3 gap-4">
                     {PACKAGES.map((p) => (
                         <div
                             key={p.id}
                             onClick={() => setPkgId(p.id)}
-                            className={`cursor-pointer  rounded-2xl border-gray-300 p-3 border shadow ${pkgId === p.id
+                            className={`cursor-pointer   rounded-2xl border-gray-300 p-3 border shadow ${pkgId === p.id
                                 ? "bg-purple-500 text-white"
                                 : "bg-purple-100"
                                 }`}
                         >
-                            <h3 className="text-base font-semibold">{p.name}</h3>
+                            <h3 className="md:text-sm text-[12px] font-semibold">{p.name}</h3>
                             {p.discount > 0 && (
                                 <span className={`text-xs  `}>
                                     Save {Math.round(p.discount * 100)}%
@@ -132,7 +107,7 @@ export default function Packdet({ data , onNext }) {
                 <span className="text-sm font-normal"> incl. GST</span>
             </div>
 
-            <button onClick={onNext} className="w-full bg-purple-500 hover:bg-purple-700 text-white py-3 rounded-xl">
+            <button onClick={onNext} className="w-full bg-purple-500 hover:bg-purple-700 text-white md:py-3 py-2 rounded-xl">
                 Book Now
             </button>
         </div>

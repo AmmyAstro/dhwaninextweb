@@ -15,43 +15,38 @@ export default function Consulque() {
     },
     {
       id: 2,
-      ulname: " Tarot Reading",
-      src: "/ds-img/mandala.webp",
-      pri: "₹ 1800",
-      href: "/homepage/"
-
-    },
-    {
-      id: 3,
       ulname: "Medical Astrology Consultaion",
       src: "/ds-img/om.webp",
       pri: "₹ 7800",
       href: "/homepage/medical"
-
     },
     {
-      id: 4,
+      id: 3,
       ulname: "Premium Healing",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
       href: "/homepage/premium"
-
     },
     {
-      id: 5,
+      id: 4,
       ulname: "Business Growth Consultation",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
       href: "/homepage/businesscon"
-
     },
     {
-      id: 6,
+      id: 5,
       ulname: "Past Life Karma Analysis",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
-      href: "/homepage/package"
-
+      href: "/homepage/pastlife"
+    },
+    {
+      id: 6,
+      ulname: "Devotional & Bhakti-Based Consultations",
+      src: "/ds-img/mandala.webp",
+      pri: "₹ 1800",
+      href: "/homepage/devotional"
     },
   ];
 
@@ -79,7 +74,7 @@ export default function Consulque() {
                 {conque.ulname}
               </h3>
               <div className="consul-box absolute z-40 ">
-                <span className="font-semibold text-sm text-[#000]"> Session Starts :  {conque.pri}</span>
+                <span className="font-semibold md:text-sm text-[.7rem] text-[#000]"> Session Starts :  {conque.pri}</span>
               </div>
               <img
                 className=" w-15 sm:w-25 opacity-40"

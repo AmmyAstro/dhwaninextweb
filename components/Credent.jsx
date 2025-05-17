@@ -58,17 +58,16 @@ export default function Credent() {
   ];
   return (
     <section>
-      <div className="discuss-expert ">
+      <div className="discuss-expert px-3">
         <div className="astro-paid-consultation flex flex-col items-center justify-center">
           <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
             • Dhwani Astro <strong>Promises & Credentials At a glance</strong> •
           </h1>
-          <div className="relative py-3  sm:max-w-7xl w-full grid grid-cols-6 items-center justify-center  gap-6 z-10">
+          <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3 items-center justify-center  md:gap-6 gap-4 z-10">
             {creden.map((cred) => (
               <div
                 key={cred.id} style={{ backgroundColor: cred.clr }}
-                className=" pro-card-top  rounded-lg shadow-lg p-3 text-center flex  items-center justify-center"
-              >
+                className=" pro-card-top  rounded-lg shadow-lg p-3 text-center flex  items-center justify-center">
                 <Image
                   src={cred.src}
                   className="w-8 sm:w-13"
@@ -85,7 +84,7 @@ export default function Credent() {
             ))}
           </div>
 
-          <div className="relative bg-[#dfc7fd] rounded-lg p-5  py-6 sm:py-10  sm:max-w-7xl w-full grid grid-cols-6 items-center justify-center  gap-3 z-10">
+          <div className="relative bg-[#dfc7fd] rounded-lg p-5  py-6 sm:py-10  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3 items-center justify-center  gap-3 z-10">
             {glances.map((glan) => (
               <div
                 key={glan.id}

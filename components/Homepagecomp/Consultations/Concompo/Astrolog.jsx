@@ -7,35 +7,9 @@ import { useState } from 'react';
 export default function Astrolo({ data }) {
 
 
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-    const [showconsultSec, setshowconsultSec] = useState(true);
-    const [showconsultDetail, setshowconsultDetail] = useState(false);
-    const [showSumoutPage, setshowSumoutPage] = useState(false);
-    const handleNext = () => {
-        setshowconsultSec(false);
-        setshowconsultDetail(true);
-        setshowSumoutPage(false);
-        scrollToTop();
-    };
-
-    const handleNextToSummary = () => {
-        setshowconsultSec(false);
-        setshowconsultDetail(false);
-        setshowSumoutPage(true);
-        scrollToTop();
-    };
-
-    const handleGoBack = () => {
-        setshowconsultSec(true);
-        setshowconsultDetail(false);
-        setshowSumoutPage(false);
-        scrollToTop();
-    };
     return (
         <div className="flex flex-col">
-            <h5 className="text-xl text-black py-3 text-center font-semibold">
+            <h5 className="text-xl text-black py-1 text-center font-semibold">
                 Select Best Astrologers for Muhurata Consultation
             </h5>
             <div className="grid md:grid-cols-4 grid-cols-2 gap-3">

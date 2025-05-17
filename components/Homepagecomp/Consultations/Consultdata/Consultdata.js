@@ -1,5 +1,5 @@
 "use client";
-
+import { ATYPES, MTYPES , PTYPES, BTYPES, KTYPES, DTYPES } from "../Concompo/package";
 export const consultdata = [
     {
         astrology: {
@@ -25,6 +25,8 @@ export const consultdata = [
                 li25: "Dosha Identification & Remedies (e.g., Mangal dosha, Kaal Sarp, etc.)",
                 li26: "Gemstone & Ritual Recommendations",
             },
+            packType: ATYPES,
+
             fourthSection: {
                 ascar: [
                     {
@@ -95,6 +97,8 @@ export const consultdata = [
                 li25: "Answers to Specific Health Concerns",
                 li26: "Gemstone & Ritual Recommendations",
             },
+            packType: MTYPES,
+
             fourthSection: {
                 ascar: [
                     {
@@ -201,6 +205,7 @@ export const consultdata = [
                     }
                 ]
             },
+            packType: PTYPES,
         }
     },
 
@@ -269,6 +274,145 @@ export const consultdata = [
                     }
                 ]
             },
+            packType: BTYPES,
+        }
+    },
+
+    {
+        pastlife: {
+            firstSection: {
+                srcc: "/ds-img/ser4.webp",
+            },
+            secondSection: {
+                mainnm: "Past Life Karma Analysis",
+                desc: "Uncover your soul’s journey and resolve present challenges with deep insights from expert past life astrologers.",
+            },
+            thirdSection: {
+                whyname: " Why Choose Our Past Life Karma Analysis?",
+                li1: "Unlock the Secrets of Your Soul’s Journey",
+                li2: "Gain Deep Emotional and Spiritual Clarity",
+                li3: "Experienced & Intuitive Astrologers",
+                li4: "Transformative Self-Awareness",
+                li5: "Personalized Remedies & Healing Guidance",
+
+                why2: "What You’ll Get in the Consultation?",
+                li21: "Detailed Analysis of Your Past Life Influences",
+                li22: "Insight Into Karmic Lessons",
+                li23: "Your Past Life Birth Chart Reading",
+                li24: "Personalized Guidance & Interpretation",
+                li25: "Spiritual Remedies & Healing Tools",
+                li26: "Confidential & Compassionate Support",
+            },
+            fourthSection: {
+                ascar: [
+                    {
+                        src: "/ds-img/user2.png",
+                        ulname: "Provide me the Best Astrologer"
+                    },
+                    {
+                        src: "/ds-img/sachin.svg",
+                        ulname: "Astro happy ",
+                        ordr: "6600 Orders",
+                        expas: "10+ Years",
+                    },
+                    {
+                        src: "/ds-img/parth.svg",
+                        ulname: " Geeta ",
+                        expas: " 10 Years",
+                        ordr: "600 Orders",
+                    },
+                    {
+                        src: "/ds-img/anvi.svg",
+                        ulname: "Tarot Pankaj",
+                        expas: "2 Years",
+                        ordr: "600 Orders",
+                    },
+                    {
+
+                        src: "/ds-img/anshika.svg",
+                        ulname: "Astro Satyam",
+                        expas: "8 Years",
+                        ordr: "5600 Orders",
+                    },
+                    {
+
+                        src: "/ds-img/shefali.svg",
+                        ulname: "Tarot Rohit ",
+                        expas: "7 Years",
+                        ordr: "6100 Orders",
+                    }
+                ]
+            },
+            packType: KTYPES,
+        }
+    },
+
+    {
+        devotional: {
+            firstSection: {
+                srcc: "/ds-img/devot.png",
+            },
+            secondSection: {
+                mainnm: "Devotional & Bhakti-Based Consultations",
+                desc: "Awaken your soul’s divine path and find grace to overcome present challenges through heartfelt guidance from devoted bhakti astrologers.",
+            },
+            thirdSection: {
+                whyname: " Why Choose Our Devotional & Bhakti-Based Consultations?",
+                li1: "Deep Spiritual Guidance",
+                li2: "Personalized Devotional Remedies",
+                li3: "Experienced Bhakti Astrologers",
+                li4: "Healing Through Devotion",
+                li5: "Holistic Soul Transformation",
+
+                why2: "What You’ll Get in the Consultation?",
+                li21: "Personalized Bhakti Insights",
+                li22: "Divine Guidance",
+                li23: "Emotional & Spiritual Healing",
+                li24: "Strengthened Connection",
+                li25: "Future Path Clarity",
+                li26: "Confidential & Compassionate Support",
+            },
+            fourthSection: {
+                ascar: [
+                    {
+                        src: "/ds-img/user2.png",
+                        ulname: "Provide me the Best Astrologer"
+                    },
+                    {
+                        src: "/ds-img/sachin.svg",
+                        ulname: "Astro QQQQ ",
+                        ordr: "6600 Orders",
+                        expas: "10+ Years",
+                    },
+                    {
+                        src: "/ds-img/parth.svg",
+                        ulname: " WWWWW ",
+                        expas: " 10 Years",
+                        ordr: "600 Orders",
+                    },
+                    {
+                        src: "/ds-img/anvi.svg",
+                        ulname: "Tarot ERER",
+                        expas: "2 Years",
+                        ordr: "600 Orders",
+                    },
+                    {
+
+                        src: "/ds-img/anshika.svg",
+                        ulname: "Astro QAQAQA",
+                        expas: "8 Years",
+                        ordr: "5600 Orders",
+                    },
+                    {
+
+                        src: "/ds-img/shefali.svg",
+                        ulname: "Tarot SWSWSW ",
+                        expas: "7 Years",
+                        ordr: "6100 Orders",
+                    }
+                ]
+            },
+            packType: DTYPES,
         }
     }
 

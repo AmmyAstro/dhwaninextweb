@@ -6,14 +6,15 @@ import Link from "next/link";
 export default function Astroserv() {
   const astroservices = [
     { name: "Muhurata Consultation", img: "/prblm/muhuimage.png", link: "/homepage/muhurata", },
-    { name: "Yearly Chart Prediction", img: "/ds-img/fn.jpg", link: "/homepage/yearlyy", },
-    { name: "Child Related Consultation", img: "/ds-img/childbirth.jpg", link: "/homepage/child", },
+    { name: "Match Making", img: "/ds-img/match-mak.png", link: "/homepage/matching", },
     { name: "Health Consultation", img: "/ds-img/Medical.jpg", link: "/homepage/healthcon", },
+    { name: "Child Related Consultation", img: "/ds-img/childbirth.jpg", link: "/homepage/child", },
     { name: "Property/Land/House Consultation", img: "/ds-img/Property.jpeg", link: "/homepage/property", },
     { name: "Legal Case Consultation", img: "/ds-img/legal-astro.jpg", link: "/homepage/legal", },
     { name: "Business Consultation", img: "/ds-img/buisness.png", link: "/homepage/business", },
     { name: "Marriage / Relationship", img: "/ds-img/marriage.webp", link: "/homepage/marriagecon", },
-    { name: "Match Making", img: "/ds-img/match-mak.png", link: "/homepage/matching", },
+    { name: "Yearly Chart Prediction", img: "/ds-img/fn.jpg", link: "/homepage/yearlyy", },
+
   ];
   return (
     <section className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-4 ">
