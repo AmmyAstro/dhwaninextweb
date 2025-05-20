@@ -8,9 +8,9 @@ import Sumout from './Sumout';
 
 export default function Muhurata() {
   const [showPopup, setShowPopup] = useState(true);
-  const [showConsultPage, setShowConsultPage] = useState(true); 
+  const [showConsultPage, setShowConsultPage] = useState(true);
   const [showAstroPage, setShowAstroPage] = useState(false);
-  const [showSumoutPage, setShowSumoutPage] = useState(false); 
+  const [showSumoutPage, setShowSumoutPage] = useState(false);
   const [selectedMuhurta, setSelectedMuhurta] = useState('');
 
   const router = useRouter();

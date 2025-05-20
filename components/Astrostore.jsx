@@ -17,7 +17,7 @@ export default function Astrostore() {
   return (
     <section className="products_service_new  mt-2 self-center sm:max-w-7xl w-full  p-4 ">
     <div className="container">
-      <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-5 text-center font-semibold">
+      <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
       • Get the Best Picks & Trending Products at <strong>Dhwani Store</strong> •
       </h1>
 
@@ -28,7 +28,7 @@ export default function Astrostore() {
             src={astrostr.img}  unoptimized
             height={120} width={120} loading="lazy" alt="Horoscope Sign"/>
          <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">
+                <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
                     {astrostr.name}
                   </h3>
                 </div>

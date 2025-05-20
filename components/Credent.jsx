@@ -60,23 +60,23 @@ export default function Credent() {
     <section>
       <div className="discuss-expert px-3">
         <div className="astro-paid-consultation flex flex-col items-center justify-center">
-          <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
+          <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
             • Dhwani Astro <strong>Promises & Credentials At a glance</strong> •
           </h1>
-          <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3 items-center justify-center  md:gap-6 gap-4 z-10">
+          <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3  sm:gap-3 lg:gap-6 gap-4 z-10">
             {creden.map((cred) => (
               <div
                 key={cred.id} style={{ backgroundColor: cred.clr }}
                 className=" pro-card-top  rounded-lg shadow-lg p-3 text-center flex  items-center justify-center">
                 <Image
                   src={cred.src}
-                  className="w-8 sm:w-13"
+                  className="w-8 sm:w-10 lg:w-13"
                   alt="da image"
                   width={20}
                   height={20}
                   loading="lazy"
                 />
-                <h3 className="text-xs sm:text-base text-[#2f1254]  ">
+                <h3 className="text-xs sm:text-sm lg:text-base text-[#2f1254]  ">
       
                   {cred.ulname}
                 </h3>
@@ -84,22 +84,22 @@ export default function Credent() {
             ))}
           </div>
 
-          <div className="relative bg-[#dfc7fd] rounded-lg p-5  py-6 sm:py-10  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3 items-center justify-center  gap-3 z-10">
+          <div className="relative bg-[#dfc7fd] rounded-lg p-5  py-6 sm:py-10  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3   gap-3 z-10">
             {glances.map((glan) => (
               <div
                 key={glan.id}
-                className=" pro-card-top bg-[#fff]  rounded-lg shadow-lg p-1 text-center flex  items-center justify-center"
+                className=" pro-card-top bg-[#fff]  rounded-lg shadow-lg p-1 text-center flex items-center "
               >
                 <Image
                   src={glan.src}
-                  className="w-8 sm:w-13"
+                  className="w-8 sm:w-10 lg:w-13"
                   width={20}
                   height={20}
                   loading="lazy"
                   alt="da image"
                 />
-                <h3 className=" text-xs sm:text-base text-[#2f1254] ">
-                <span className="text-base sm:text-xl text-[#2f1254] font-semibold">{glan.exp}</span> <br/> {glan.ulname}
+                <h3 className=" text-xs sm:text-sm lg:text-base text-[#2f1254] ">
+                <span className="text-base sm:text-sm lg:text-base text-[#2f1254] font-semibold">{glan.exp}</span> <br/> {glan.ulname}
               </h3>
               </div>
             ))}

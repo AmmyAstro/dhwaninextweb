@@ -59,21 +59,21 @@ export default function Consulque() {
     { id: 6, ulname: " Couple" },
   ];
   return (
-    <div className="astro-paid-dis-exp flex flex-col sm:flex-row gap-10 sm:max-w-7xl self-center">
-      <div className="astro-paid-consultation flex flex-col items-center justify-center">
-        <h1 className="relative text-[#2f1254] text-md sm:text-2xl  py-1 sm:py-5 text-center font-semibold">
+    <div className="astro-paid-dis-exp flex flex-col sm:flex-row gap-10 sm:w-[90%] self-center">
+      <div className="astro-paid-consultation flex flex-col items-center justify-center w-full">
+        <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-1 sm:py-5 text-center font-semibold">
           • Book Session <strong>/ Get your Consultaion Call</strong> •
         </h1>
-        <div className="relative py-3  items-center justify-center flex flex-wrap gap-6 z-10">
+        <div className="relative py-3  items-center justify-center w-full grid grid-cols-2 sm:grid-cols-3 gap-6 z-10">
           {consult.map((conque) => (
             <Link href={conque.href}
               key={conque.id}
-              className="relative consul-card-top bg-violet-200 w-38 sm:w-100 rounded-lg sm:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
+              className="relative consul-card-top bg-violet-200  rounded-lg sm:rounded-lg lg:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
             >
-              <h3 className=" absolute text-sm sm:text-xl text-[#2f1254] font-semibold">
+              <h3 className=" absolute text-sm sm:text-base lg:text-lg text-[#2f1254] font-semibold">
                 {conque.ulname}
               </h3>
-              <div className="consul-box absolute z-40 ">
+              <div className="consul-box absolute z-40 sm:left-[1rem] left-[-5px] lg:left-[7rem]">
                 <span className="font-semibold md:text-sm text-[.7rem] text-[#000]"> Session Starts :  {conque.pri}</span>
               </div>
               <img

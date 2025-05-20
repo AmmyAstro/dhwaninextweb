@@ -52,17 +52,17 @@ export default function Testimon() {
   return (
     <section className="flex w-full flex-col items-center self-center sm:max-w-7xl my-4 p-3">
       <div className="py-3">
-      <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
+      <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
         • Client Testimonials <strong> & Success Stories</strong> •
       </h1>
       
       </div>
       <div className="slider-astrocard-home  w-full relative">
            {/* Custom Navigation Buttons */}
-           <div className="absolute top-1/2 md:left-[-50px] left-[-10px] transform -translate-y-1/2 z-50">
+           <div className="absolute top-1/2 sm:left-[-0px] left-[-10px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-tst">‹</button>
                 </div>
-                <div className="absolute top-1/2 md:right-[-50px] right-[-10px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 sm:right-[-0px] right-[-10px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-tst">›</button>
                 </div>
         <Swiper
@@ -109,7 +109,7 @@ export default function Testimon() {
           {testim.map((test) => (
             <SwiperSlide key={test.id}>
               <Link href="#">
-                <div className="relative  bg-white shadow-lg rounded-lg p-6 text-center">
+                <div className="relative  bg-white shadow-lg rounded-lg p-3 text-center">
                   <div className="absolute left-1/2 -top-10 transform -translate-x-1/2">
                     <Image
                       src={test.src}
@@ -117,11 +117,10 @@ export default function Testimon() {
                       width={40}
                       height={40}
                       loading="lazy"
-                      className="w-20 h-20 sm:w-30 sm:h-30 rounded-full border-4 border-white shadow-md"
-                    />
+                      className="w-20 h-20 sm:w-25 sm:h-25 lg:h-30 lg:w-30 rounded-full border-4 border-white shadow-md" />
                   </div>
 
-                  <div className="mt-5 md:mt-15">
+                  <div className="mt-5 md:mt-14">
                     <h3 className="text-xs sm:text-lg font-semibold text-gray-800">
                       {test.ulname}
                     </h3>
@@ -137,7 +136,7 @@ export default function Testimon() {
                     <p className="text-gray-600 mt-3 text-xs sm:text-sm">
                    <span className="flex "> <SiComma  className="text-yellow-400 rotate-180"/>   <SiComma  className="text-yellow-400 rotate-180"/></span>
 
-                      {test.para}
+           {test.para}
                       <span className="flex justify-end"> <SiComma  className="text-yellow-400"/>   <SiComma  className="text-yellow-400"/></span>
                       </p>
                   </div>

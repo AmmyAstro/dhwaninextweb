@@ -8,9 +8,9 @@ import Sumout from './Sumout';
 
 export default function Matching() {
     const [showPopup, setShowPopup] = useState(true);
-    const [showConsultPage, setShowConsultPage] = useState(true); 
+    const [showConsultPage, setShowConsultPage] = useState(true);
     const [showAstroPage, setShowAstroPage] = useState(false);
-    const [showSumoutPage, setShowSumoutPage] = useState(false); 
+    const [showSumoutPage, setShowSumoutPage] = useState(false);
     const [selectedMuhurta, setSelectedMuhurta] = useState('');
 
     const router = useRouter();
@@ -136,7 +136,7 @@ export default function Matching() {
                                         </strong>
                                         <p>
                                             How to Find Your Best Match with Pandit Ji on Call Online
-                                            Horoscope Matching Services.: Online Horoscope Matching
+                                            Horoscope Matching Services?  Online Horoscope Matching
                                             Services What is Horoscope Matching? When two people get
                                             married, their lives and the lives of their families
                                             change. This beautiful friendship will connect two souls
@@ -189,6 +189,33 @@ export default function Matching() {
                                             ))}
                                         </div>
                                     </div>
+
+
+                                    <div className="grid grid-cols-2 gap-5">
+                                        <button
+                                            onClick={handleNextClick}
+                                            className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                                        >    <IoCall className="text-2xl" />
+                                            <span className="text-xs md:text-sm">
+                                                Book your Audio <br /> consultation
+                                            </span>
+
+                                        </button>
+                                        <button
+                                            onClick={handleNextClick}
+                                            className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                                        >   <IoVideocam className="text-2xl" />
+                                            <span className="text-xs md:text-sm">
+                                                Book your Video <br /> consultation
+                                            </span>
+
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="flex flex-col gap-5 px-5 w-[90%] place-self-center">
+                                <div className=" justify-between gap-5 grid grid-cols-2">
                                     <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 space-y-2">
                                         <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
                                             Why Match Making Counselling is Essential :
@@ -231,69 +258,46 @@ export default function Matching() {
                                             </li>
                                         </ul>
                                     </div>
-
-                                    <div className="grid grid-cols-2 gap-5">
-                                        <button
-                                            onClick={handleNextClick}
-                                            className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
-                                        >    <IoCall className="text-2xl" />
-                                            <span className="text-xs md:text-sm">
-                                                Book your Audio <br /> consultation
-                                            </span>
-
-                                        </button>
-                                        <button
-                                            onClick={handleNextClick}
-                                            className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
-                                        >   <IoVideocam className="text-2xl" />
-                                            <span className="text-xs md:text-sm">
-                                                Book your Video <br /> consultation
-                                            </span>
-
-                                        </button>
-                                    </div>
                                 </div>
-                            </div>
-
-
-                            <div className="p-4 bg-white text-black text-sm w-[90%] place-self-center shadow-lg ">
-                                <h2 className="md:text-2xl text-base text-center font-semibold mb-2">
-                                    Service Details
-                                </h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b text-sm md:text-sm pb-4 mb-4">
-                                    <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
-                                        <div className="flex justify-between py-2 g">
-                                            <span className="text-gray-600">Service Mode</span>
-                                            <span className="font-semibold">Online</span>
+                                <div className="p-4 bg-white text-black text-sm  place-self-center shadow-lg ">
+                                    <h2 className="md:text-2xl text-base text-center font-semibold mb-2">
+                                        Service Details
+                                    </h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b text-sm md:text-sm pb-4 mb-4">
+                                        <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
+                                            <div className="flex justify-between py-2 g">
+                                                <span className="text-gray-600">Service Mode</span>
+                                                <span className="font-semibold">Online</span>
+                                            </div>
+                                            <div className="flex justify-between py-2 ">
+                                                <span className="text-gray-600">Service Location</span>
+                                                <span className="font-semibold">Worldwide</span>
+                                            </div>
                                         </div>
-                                        <div className="flex justify-between py-2 ">
-                                            <span className="text-gray-600">Service Location</span>
-                                            <span className="font-semibold">Worldwide</span>
-                                        </div>
-                                    </div>
-                                    <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
-                                        <div className="flex justify-between py-2 ">
-                                            <span className="text-gray-600">Payment Mode</span>
-                                            <span className="font-semibold">Online</span>
-                                        </div>
-                                        <div className="flex justify-between py-2 ">
-                                            <span className="text-gray-600">Language</span>
-                                            <span className="font-semibold">
-                                                English, Hindi, Marathi
-                                            </span>
+                                        <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
+                                            <div className="flex justify-between py-2 ">
+                                                <span className="text-gray-600">Payment Mode</span>
+                                                <span className="font-semibold">Online</span>
+                                            </div>
+                                            <div className="flex justify-between py-2 ">
+                                                <span className="text-gray-600">Language</span>
+                                                <span className="font-semibold">
+                                                    English, Hindi, Marathi
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
+                                    <p className="text-gray-800 mb-1 md:text-base text-sm">
+                                        We provide remedies and solutions for health related issues
+                                        through astrology.
+                                    </p>
+                                    <p className="text-gray-800 mb-4 md:text-base text-sm">
+                                        This can get complicated for those who have little or no knowledge of Vedic astrology. I will explain the rules
+                                        to be observed for the best Kundli matching for various dosha like bhakoot milan in horoscope.
+                                        Those not interested in astrological analogies may skip this section. However, explaining these points makes this site
+                                        best marriage  site by date of birth.
+                                    </p>
                                 </div>
-                                <p className="text-gray-800 mb-1 md:text-base text-sm">
-                                    We provide remedies and solutions for health related issues
-                                    through astrology.
-                                </p>
-                                <p className="text-gray-800 mb-4 md:text-base text-sm">
-                                    This can get complicated for those who have little or no knowledge of Vedic astrology. I will explain the rules
-                                    to be observed for the best Kundli matching for various dosha like bhakoot milan in horoscope.
-                                    Those not interested in astrological analogies may skip this section. However, explaining these points makes this site
-                                    best marriage  site by date of birth.
-                                </p>
                             </div>
                             <div className="max-w-5xl mx-auto px-4 py-10 text-gray-800 text-sm">
                                 <h1 className="text-xl font-semibold mb-4">
@@ -315,14 +319,15 @@ export default function Matching() {
                                             Planetary compatibility in Horoscope matching:-
                                         </span>
                                         The planets are important to evaluate :
+                                        <ul>
+                                            <li>  1. The Ascendant lord and moon of both the horoscopes.</li>
 
-                                        1. The Ascendant lord and moon of both the horoscopes.
+                                            <li> 2. 7th house Lord of both the horoscopes.</li>
 
-                                        2. 7th house Lord of both the horoscopes.
+                                            <li> 3. Then to consider are Venus and Jupiter.</li>
 
-                                        3. Then to consider are Venus and Jupiter.
-
-                                        4. We superimpose the horoscope of both marriage aspirants to evaluate the planets' position with respect to each other. Some positions, like 6/8 & 2/12, are not good planetary combinations for a marriage. In the same way, if there are intrinsically bad planets in any sensitive bhav, it is not considered good for horoscope matching.
+                                            <li>4. We superimpose the horoscope of both marriage aspirants to evaluate the planets' position with respect to each other. Some positions, like 6/8 & 2/12, are not good planetary combinations for a marriage. In the same way, if there are intrinsically bad planets in any sensitive bhav, it is not considered good for horoscope matching.
+                                            </li> </ul>
                                     </li>
                                     <li>
                                         <span className="font-bold">

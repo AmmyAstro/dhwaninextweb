@@ -18,7 +18,7 @@ export default function Banner() {
   };
 
   return (
-    <div className="slider-banner-home w-full  ">
+    <div className="slider-banner-home w-full  flex items-center justify-center">
       <Swiper
         onSwiper={setSwiperInstance} 
         modules={[Navigation, Pagination, Autoplay]}   
@@ -32,19 +32,19 @@ export default function Banner() {
           delay: 3000,
           disableOnInteraction: false, 
         }}
-        className="mySwiper"
+        className="mySwiper flex items-center justify-center"
       >
         <SwiperSlide>
-          <Image className="w-full md:h-[450px]  h-[130px] object-cover" src="/ds-img/banner1.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
+          <Image className="w-full sm:h-[215px] lg:h-[450px]  h-[130px] object-cover" src="/ds-img/banner1.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
         </SwiperSlide>
         <SwiperSlide>
-          <Image className="w-full md:h-[450px] h-[130px] object-cover" src="/ds-img/banner2.webp" height={450} width={1000} alt="Slide 2" onLoad={handleImageLoad} />
+          <Image className="w-full sm:h-[215px] lg:h-[450px] h-[130px] object-cover" src="/ds-img/banner2.webp" height={450} width={1000} alt="Slide 2" onLoad={handleImageLoad} />
         </SwiperSlide>
         <SwiperSlide>
-          <Image className="w-full md:h-[450px] h-[130px] object-cover" src="/ds-img/banner3.webp" height={450} width={1000} alt="Slide 3" onLoad={handleImageLoad} />
+          <Image className="w-full sm:h-[215px] lg:h-[450px] h-[130px] object-cover" src="/ds-img/banner3.webp" height={450} width={1000} alt="Slide 3" onLoad={handleImageLoad} />
         </SwiperSlide>
         <SwiperSlide>
-          <Image className="w-full md:h-[450px] h-[130px] object-cover" src="/ds-img/banner4.webp" height={450} width={1000} alt="Slide 4" onLoad={handleImageLoad} />
+          <Image className="w-full sm:h-[215px] lg:h-[450px] h-[130px] object-cover" src="/ds-img/banner4.webp" height={450} width={1000} alt="Slide 4" onLoad={handleImageLoad} />
         </SwiperSlide>
       </Swiper>
     </div>

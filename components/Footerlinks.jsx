@@ -41,17 +41,17 @@ export default function Footerlinks() {
         <div className="container footer-cont">
           <div className="ds-imp-links flex flex-wrap items-start justify-around">
             <div className="horo-links flex flex-col w-1/2 sm:w-1/4 items-center">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Horoscope Links
               </h5>
 
-              <ul className="foot-horo-link ">
+              <ul className="foot-horo-link text-sm ">
                 {footlink.map((flink) => (
-                  <li key={flink.id} className="flex items-center gap-0.5">
+                  <li key={flink.id} className="flex items-center gap-0.5 text-sm">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <a
                       href="{{ url('horoscope/aries') }}"
-                      className="text-xs md:text-base"
+                      className="text-xs sm:text-sm lg:text-base"
                     >
                       {flink.ulname}
                     </a>
@@ -61,7 +61,7 @@ export default function Footerlinks() {
             </div>
 
             <div className="imp-links w-1/2 sm:w-1/4 flex flex-col items-center">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Important Links
               </h5>
 
@@ -71,7 +71,7 @@ export default function Footerlinks() {
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <a
                       href="{{ route('chat.astro') }}"
-                      className="text-xs md:text-base"
+                      className="text-xs sm:text-sm lg:text-base"
                     >
                       {impli.ulname}
                     </a>
@@ -81,7 +81,7 @@ export default function Footerlinks() {
             </div>
 
             <div className="imp-links w-1/2 sm:w-1/4 flex flex-col items-center">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Other Links
               </h5>
 
@@ -91,7 +91,7 @@ export default function Footerlinks() {
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <a
                       href="{{ route('chat.astro') }}"
-                      className="text-xs md:text-base"
+                      className="text-xs sm:text-sm lg:text-base"
                     >
                       {otlin.ulname}
                     </a>
@@ -101,11 +101,11 @@ export default function Footerlinks() {
             </div>
 
             <div className="imp-links w-1/2 sm:w-1/4 flex flex-col items-center">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Dhwani Astro Links
               </h5>
               <ul className="footer_head">
-                <li className="ft_a">
+                <li className="ft_a text-xs sm:text-sm lg:text-base">
                   <a href="#">
                     <b>Astrologer</b>
                   </a>
@@ -114,20 +114,20 @@ export default function Footerlinks() {
                   <RiArrowRightSLine className="text-yellow-400 " />{" "}
                   <a
                     href="{{ route('signin') }}"
-                    className="text-xs md:text-base">
+                    className="text-xs sm:text-sm lg:text-base">
                     Astrologer Login
                   </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />{" "}
-                  <a href="#" target="_blank" className="text-xs md:text-base">
+                  <a href="#" target="_blank" className="text-xs sm:text-sm lg:text-base">
                     Astrologers Registration
                   </a>
                 </li>
 
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />{" "}
-                  <a href="{{url('page/disclaimer')}}" target="_blank" className="text-xs md:text-base">
+                  <a href="{{url('page/disclaimer')}}" target="_blank" className="text-xs sm:text-sm lg:text-base">
                     Disclaimer
                   </a>
                 </li>
@@ -135,58 +135,58 @@ export default function Footerlinks() {
             </div>
           </div>
 
-          <div className="foot-con-trst flex flex-wrap content-around ">
+          <div className="foot-con-trst flex flex-wrap items-start  justify-around px-2">
             <div className="contact_list w-1/2 sm:w-1/4 items-center flex flex-col">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Contact Us
               </h5>
               <ul className="footer_head">
                 <li className="flex items-center gap-0.5">
-                  <a href="#" className="text-xs md:text-base">
+                  <a href="#" className="text-xs sm:text-sm lg:text-base">
                     908, 9th Floor, Mercantile
                     <br />
                     House, KG Marg, New Delhi
                   </a>
                 </li>
                 <li>
-                  <a href="mailto:support@dhwaniastro.com" className="text-xs sm:text-base">
+                  <a href="mailto:support@dhwaniastro.com" className="text-xs sm:text-sm lg:text-base">
                     support@dhwaniastro.com
                   </a>
                 </li>
                 <li>
-                  <a href="tel:916366526901" className="text-xs sm:text-base">+91 6366526901</a>
+                  <a href="tel:916366526901" className="text-xs sm:text-sm lg:text-base">+91 6366526901</a>
                 </li>
               </ul>
             </div>
 
             <div className="ab-pr-po w-1/2 sm:w-1/4 flex  content-start flex-col items-center  text-end">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Business Information
               </h5>
 
               <ul className="footer_head flex items-start flex-col">
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{ url('about-us') }}" className="text-xs sm:text-base">About Us </a>
+                  <a href="{{ url('about-us') }}" className="text-xs sm:text-sm lg:text-base">About Us </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{ url('privacy-policy') }}" className="text-xs sm:text-base">Privacy Policy </a>
+                  <a href="{{ url('privacy-policy') }}" className="text-xs sm:text-sm lg:text-base">Privacy Policy </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{ url('refund-policy') }}" className="text-xs sm:text-base">Refund Policy </a>
+                  <a href="{{ url('refund-policy') }}" className="text-xs sm:text-sm lg:text-base">Refund Policy </a>
                 </li>
               </ul>
             </div>
 
             <div className="footer-trust w-1/2 sm:w-1/4 flex items-center flex-col">
-              <h5 className="ab-po-h underline underline-offset-4">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
                 Why We’re Trusted
               </h5>
 
               <ul className="fot_link flex  flex-col">
-                <li className="foot-li">
+                <li className="foot-li sm:px-[5px]">
                   <a href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/Privacy.webp"
@@ -194,12 +194,12 @@ export default function Footerlinks() {
                       loading="lazy"
                     />
                     <span className="foot-trst-spn flex  items-center">
-                      <h5 className="foot-h-sp text-xs sm:text-sm">Private & <strong>Confidential</strong></h5>
+                      <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
                     </span>
                   </a>
                 </li>
 
-                <li className="foot-li">
+                <li className="foot-li sm:px-[5px]">
                   <a href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/verifide-icon.webp"
@@ -207,12 +207,12 @@ export default function Footerlinks() {
                       loading="lazy"
                     />
                     <span className="foot-trst-spn flex  items-center">
-                      <h5 className="foot-h-sp text-xs sm:text-sm">Verified Expert <strong>Astrologer</strong></h5>
+                      <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
                     </span>
                   </a>
                 </li>
 
-                <li className="foot-li">
+                <li className="foot-li sm:px-[5px]">
                   <a href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/foot-sure-img.webp"
@@ -220,16 +220,16 @@ export default function Footerlinks() {
                       loading="lazy"
                     />
                     <span className="foot-trst-spn flex  items-center">
-                      <h5 className="foot-h-sp text-xs sm:text-sm">100% Secure <strong>Payments</strong></h5>
+                      <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
                     </span>
                   </a>
                 </li>
               </ul>
             </div>
 
-            <div className="app-down w-1/2 sm:w-1/4 flex items-center justify-center flex-col  gap-2">
-              <h5 className="ab-po-h underline underline-offset-4">
-                Get It On Your Device{" "}
+            <div className="app-down w-1/2 sm:w-1/4 flex items-center justify-start flex-col  gap-2">
+              <h5 className="ab-po-h text-base underline underline-offset-4">
+                Get It On Your Device
               </h5>
 
               <a

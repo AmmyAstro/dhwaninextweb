@@ -11,7 +11,7 @@ export default function Downapp() {
     </div>
   </div>
   <div className="mobile-app">
-    <h1 className="text-[#2f1254] text-md sm:text-2xl text-center font-semibold"> • Download our mobile app to access
+    <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"> • Download our mobile app to access
       exclusive features anytime, anywhere •</h1>
   </div>
 

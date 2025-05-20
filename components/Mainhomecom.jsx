@@ -32,10 +32,10 @@ export default function Mainhomecom() {
 </div>
       <div className="main_body-content flex flex-col  pt-0">
         <Banner />
-        <Astronewcard/>
+        <Astronewcard />
         {/* <Astrocard /> */}
         {/* <Chathoro /> */}
-        <Problembase/>
+        <Problembase />
         <Remecalc />
         <Astroserv />
 

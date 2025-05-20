@@ -14,7 +14,7 @@ export default function Procards({data, heading}) {
              
             </h1>
 
-            <div className="love-product-new grid md:grid-cols-4 grid-cols-2 place-self-center  gap-4">
+            <div className="love-product-new grid md:grid-cols-3 lg:grid-cols-4 grid-cols-2 place-self-center  gap-4">
                 {data.map((card, index) => (
                        <Link
                        href={card.href}

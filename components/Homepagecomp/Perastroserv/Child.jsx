@@ -8,9 +8,9 @@ import Sumout from './Sumout';
 
 export default function Child() {
     const [showPopup, setShowPopup] = useState(true);
-    const [showConsultPage, setShowConsultPage] = useState(true); 
+    const [showConsultPage, setShowConsultPage] = useState(true);
     const [showAstroPage, setShowAstroPage] = useState(false);
-    const [showSumoutPage, setShowSumoutPage] = useState(false); 
+    const [showSumoutPage, setShowSumoutPage] = useState(false);
     const [selectedMuhurta, setSelectedMuhurta] = useState('');
 
     const router = useRouter();
@@ -139,16 +139,7 @@ export default function Child() {
 
                                     </div>
 
-                                    <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 md:space-y-4 space-y-2">
-                                        <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
-                                            What You Will Receive:
-                                        </h2>
-                                        <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
-                                            <li>Analysis of childbirth timing and potential delays.</li>
-                                            <li>Remedies for issues related to conception or pregnancy.</li>
-                                            <li>Astrological guidance for parenting decisions and overall child well-being.</li>
-                                        </ul>
-                                    </div>
+
 
                                     <div className="grid grid-cols-2 gap-5">
                                         <button
@@ -167,37 +158,73 @@ export default function Child() {
                                         </button></div>
                                 </div>
                             </div>
-                            <div className="p-4 bg-white text-black  w-[90%] place-self-center shadow-lg ">
-                                <h2 className="md:text-2xl text-base text-center font-semibold mb-2">Service Details</h2>
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b text-sm md:text-sm pb-4 mb-4">
-                                    <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
-                                        <div className="flex justify-between py-2 g">
-                                            <span className="text-gray-600">Service Mode</span>
-                                            <span className="font-semibold">Online</span>
-                                        </div>
-                                        <div className="flex justify-between py-2 ">
-                                            <span className="text-gray-600">Service Location</span>
-                                            <span className="font-semibold">Worldwide</span>
-                                        </div>
+                            <div className="flex flex-col gap-5 px-5 w-[90%] place-self-center">
+                                <div className=" justify-between gap-5 grid grid-cols-2">
+                                    <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 space-y-2">
+                                        <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
+                                            Why Child Related Consultation Essential ?
+                                        </h2>
+                                        <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
+                                            <li>Early Identification of Issues</li>
+                                            <li> Holistic Growth & Development</li>
+                                            <li> Better Parenting Decisions</li>
+                                            <li> Academic & Career Guidance</li>
+                                            <li>Relationship & Social Skills</li>
+                                            <li>Ensures age-appropriate diet and physical health monitoring.</li>
+                                            <li>In Vedic or spiritual consultations, birth charts can offer insights into the child’s personality, potential, and remedies for challenges.</li>
+                                        </ul>
                                     </div>
-                                    <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
-                                        <div className="flex justify-between py-2 ">
-                                            <span className="text-gray-600">Payment Mode</span>
-                                            <span className="font-semibold">Online</span>
-                                        </div>
-                                        <div className="flex justify-between py-2 ">
-                                            <span className="text-gray-600">Language</span>
-                                            <span className="font-semibold">English, Hindi, Marathi</span>
-                                        </div>
+
+                                    <div className="bg-yellow-50 shadow-lg py-4 px-4 rounded-lg text-gray-800 md:space-y-4 space-y-2">
+                                        <h2 className="md:text-base text-sm font-semibold flex items-center gap-2">
+                                            What You Will Receive:
+                                        </h2>
+                                        <ul className="list-disc list-inside space-y-2 text-xs md:text-sm">
+                                            <li>Analysis of childbirth timing and potential delays.</li>
+                                            <li>Remedies for issues related to conception or pregnancy.</li>
+                                            <li>Astrological guidance for parenting decisions and overall child well-being.</li>
+                                        </ul>
                                     </div>
                                 </div>
-                                <p className="text-gray-800 mb-1 md:text-base text-sm">
-                                    We provide remedies and solutions for health related issues through astrology.
-                                </p>
-                                <p className="text-gray-800 mb-4 md:text-base text-sm">
-                                    A qualified Medical practitioner, with a deep knowledge of Astrology can practice Medical Astrology to benefit humanity with Vedic and Medical Science.
-                                </p>
-
+                                <div className="p-4 bg-white text-black text-sm  place-self-center shadow-lg ">
+                                    <h2 className="md:text-2xl text-base text-center font-semibold mb-2">
+                                        Service Details
+                                    </h2>
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 border-b text-sm md:text-sm pb-4 mb-4">
+                                        <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
+                                            <div className="flex justify-between py-2 g">
+                                                <span className="text-gray-600">Service Mode</span>
+                                                <span className="font-semibold">Online</span>
+                                            </div>
+                                            <div className="flex justify-between py-2 ">
+                                                <span className="text-gray-600">Service Location</span>
+                                                <span className="font-semibold">Worldwide</span>
+                                            </div>
+                                        </div>
+                                        <div className=" py-2 px-3 bg-yellow-50 rounded-lg">
+                                            <div className="flex justify-between py-2 ">
+                                                <span className="text-gray-600">Payment Mode</span>
+                                                <span className="font-semibold">Online</span>
+                                            </div>
+                                            <div className="flex justify-between py-2 ">
+                                                <span className="text-gray-600">Language</span>
+                                                <span className="font-semibold">
+                                                    English, Hindi, Marathi
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p className="text-gray-800 mb-1 md:text-base text-sm">
+                                        We provide remedies and solutions for health related issues
+                                        through astrology.
+                                    </p>
+                                    <p className="text-gray-800 mb-4 md:text-base text-sm">
+                                        This can get complicated for those who have little or no knowledge of Vedic astrology. I will explain the rules
+                                        to be observed for the best Kundli matching for various dosha like bhakoot milan in horoscope.
+                                        Those not interested in astrological analogies may skip this section. However, explaining these points makes this site
+                                        best marriage  site by date of birth.
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     )}

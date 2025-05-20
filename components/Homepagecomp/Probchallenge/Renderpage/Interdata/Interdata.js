@@ -26,7 +26,7 @@ export const allinterdata = [
                 ]
 
             },
-            combo: {
+            comb : {
                 cards: [
                     {
                         srcc: "/prblm/luvcombo1.jpg",

@@ -13,12 +13,13 @@ export default function Consultcompo({ data }) {
                 • {data.name1} <strong>{data.name2}</strong> •
             </h1>
 
-            <div className="md:grid md:grid-cols-5 flex flex-col  md:gap-10 gap-5 text-black items-center px-5 py-3 shadow-lg border border-red-300 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100">
+            <div className="md:grid md:grid-cols-5 flex flex-col  md:gap-10 gap-5 text-black items-start px-5 py-3 shadow-lg border border-red-300 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100">
                 <div className="flex items-center justify-center">
                     <Image src={data.src} alt="love image" height={100} width={100} className="rounded-lg md:w-40 w-20 h-auto" />
                 </div>
-                <div className="flex flex-col gap-2 items-center col-span-3">
-                    <h5 className="md:text-xl text-base font-semibold">{data.name}</h5>
+        <div className="flex flex-col lg:flex-row col-span-4">
+                    <div className="flex flex-col gap-2 items-center col-span-3">
+                    <h5 className="md:text-xl text-base font-bold ">{data.name}</h5>
                     <span className="text-base font-bold"> {data.price}</span>
                     <div className="flex flex-col gap-1 text-sm">
                         <h6 className="md:text-base text-sm font-semibold pt-2">{data.que} </h6>
@@ -31,7 +32,7 @@ export default function Consultcompo({ data }) {
 
                 </div>
 
-                <div className="grid md:grid-cols-1 grid-cols-2 gap-5">
+                <div className="grid md:grid-cols-2 grid-cols-2 gap-5">
                     <button
                         // onClick={handleNextClick}
                         className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
@@ -46,6 +47,7 @@ export default function Consultcompo({ data }) {
 
                         <span className='text-xs md:text-sm'>Book your Video <br /> consultation </span>
                     </button></div>
+        </div>
 
             </div>
         </div>

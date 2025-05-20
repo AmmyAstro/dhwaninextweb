@@ -56,7 +56,7 @@ export default function Blogsection() {
   return (
     <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-4 p-3 ">
       <div className="py-3">
-        <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
+        <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
           • Latest<strong> Blogs</strong> •
         </h1>
         <span className="relative text-[#2f1254] text-xs sm:text-sm text-center  ">Read and enlighten yourself with precise knowledge
@@ -65,10 +65,10 @@ export default function Blogsection() {
       </div>
       <div className="slider-astrocard-home  w-full relative">
            {/* Custom Navigation Buttons */}
-           <div className="absolute top-1/2 md:left-[-50px] left-[-10px] transform -translate-y-1/2 z-50">
+           <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-blg">‹</button>
                 </div>
-                <div className="absolute top-1/2 md:right-[-50px] right-[-10px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-blg">›</button>
                 </div>
         <Swiper

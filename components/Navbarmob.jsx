@@ -63,7 +63,7 @@ export default function Navbarmob() {
             {navbaritems.map((navit) => (
               <li key={navit.id} className="w-full">
                 <Link href={navit.href} className="flex items-center space-x-3 text-lg text-[#2f1254] hover:text-[#8334e4]" onClick={() => setIsOpen(false)}>
-                  <Image src={navit.src} width={20} height={20} alt={navit.alt} />
+                  <Image src={navit.src} width={20} height={20} alt={navit.alt} className="sm:w-15 sm:h-15"/>
                   <span className="text-sm">{navit.ulname}</span>
                 </Link>
               </li>
@@ -130,22 +130,22 @@ export default function Navbarmob() {
           {navbaritems.map((navit) => (
             <li key={navit.id} className="desk-nav-li">
               <Link href={navit.href} className="flex flex-col items-center gap-1">
-                <Image className="img-head-nav" src={navit.src} width={35} height={35} alt={navit.alt} />
-                <span className="head-spn text-[#000] text-xs">{navit.ulname}</span>
+                <Image className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9" src={navit.src} width={35} height={35} alt={navit.alt} />
+                <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</span>
               </Link>
             </li>
           ))}
           <li className="drop-free-new desk-nav-li">
             <Link href="#" className="flex flex-col items-center gap-1 ">
               <Image
-                className="img-head-nav"
+                className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/store.png"
                 width={35}
                 height={35}
                 loading="lazy"
                 alt="navbar-image"
               />
-              <span className="head-spn text-[#000] text-xs">Dhwani Products</span>
+              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Dhwani Products</span>
             </Link>
             <ul className="free-service-drop-n">
               <li>
@@ -221,14 +221,14 @@ export default function Navbarmob() {
           <li className="drop-free-new desk-nav-li">
             <Link href="#" className="flex flex-col items-center gap-1 ">
               <Image
-                className="img-head-nav"
+                className="img-head-nav  sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/prize.png"
                 width={35}
                 height={35}
                 loading="lazy"
                 alt="navbar-image"
               />
-              <span className="head-spn text-[#000] text-xs ">Free Services</span>
+              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Free Services</span>
             </Link>
             <ul className="free-service-drop-n">
               <li>

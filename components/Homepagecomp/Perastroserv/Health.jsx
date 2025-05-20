@@ -344,7 +344,7 @@ export default function Healthcon() {
                                 <ul className="space-y-2 list-disc list-inside">
                                     <li>
                                         <span className="font-bold">
-                                            Physical Health Concerns :{" "}
+                                            Physical Health Concerns :
                                         </span>
                                         Individuals seeking astrological insights about their
                                         physical health often consult astrologers to understand

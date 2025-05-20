@@ -19,7 +19,7 @@ export default function Astroserv() {
   return (
     <section className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-4 ">
       <div className="container">
-        <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-5 text-center font-semibold">
+        <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
           • Personalized <strong>ASTROLOGY SERVICES</strong> •
         </h1>
         <div className="main-product-store-home ">
@@ -29,7 +29,7 @@ export default function Astroserv() {
                 src={astroser.img} unoptimized
                 height={120} width={120} loading="lazy" alt="Personalized services" />
               <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center  place-self-center text-xs sm:text-base ">
+                <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center  place-self-center text-xs sm:text-sm lg:text-base ">
                   {astroser.name}
                 </h3>
               </div>

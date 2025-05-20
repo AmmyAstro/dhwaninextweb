@@ -11,20 +11,20 @@ import { FaShoppingCart } from "react-icons/fa";
 export default function Header() {
   return (
     <header className="head-top p-1 flex  bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
-      <div className="dslogo w-1/3 ml-10 sm:ml-0">
+      <div className="dslogo w-1/3 sm:w-1/2 ml-10 sm:ml-0">
         <Link href="/homepage">
           <Image
             src="/ds-img/logo.webp"
             width={160}
             height={40}
             alt="Logo image"
-            className="w-28 sm:w-40"
+            className="w-28 sm:w-37"
             priority
           />
         </Link>
       </div>
 
-      <div className="justify-center items-center sm:flex hidden w-1/3">
+      <div className="justify-center items-center  hidden sm:hidden  w-1/3">
         <Image
           src="/ds-img/ganeshji.webp"
           width={50}
@@ -35,16 +35,16 @@ export default function Header() {
         />
       </div>
 
-      <div className="sm:flex justify-end gap-4 hidden items-center w-1/3">
+      <div className="sm:flex justify-end gap-4 sm:gap-2 hidden items-center w-1/3 sm:w-1/2">
         <Link
           href="#"
-          className="max-md:hidden p-1.5 text-[13.5px] sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
+          className="max-md:hidden p-1.5 text-[13.5px] sm:text-xs sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Live Session
         </Link>
         <Link
           href={"/homepage/blogComp"}
-          className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
+          className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 sm:text-xs font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Blogs
         </Link>
@@ -53,20 +53,20 @@ export default function Header() {
           aria-label="language"
           name="lang"
           id="lang"
-          className="p-1.5 text-[13.5px] font-medium text-[#000] rounded-md bg-[#ffd70a]"
+          className="p-1.5 text-[13.5px] sm:text-xs font-medium text-[#000] rounded-md bg-[#ffd70a]"
           defaultValue="Eng (EN)"
         >
-          <option value="Eng (EN)" className="text-[#000]">Eng (EN)</option>
-          <option value="Hin (HI)" className="text-[#000]">Hin (HI)</option>
+          <option value="Eng (EN)" className="text-[#000] sm:text-xs">Eng (EN)</option>
+          <option value="Hin (HI)" className="text-[#000] sm:text-xs">Hin (HI)</option>
         </select>
         <Link
           href="#"
-          className="p-1.5 text-[13.5px] sm:w-15 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
+          className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
         >
           Sign In
         </Link>
-        <Link href="#">
-        <FaShoppingCart  className="text-[#ffd70a] text-[25px]"/>
+        <Link href="#" className="hidden">
+        <FaShoppingCart  className="text-[#ffd70a] text-[25px] hidden"/>
         </Link>
         <div className="user-container relative inline-block">
           <Link href="#">
@@ -92,8 +92,8 @@ export default function Header() {
         >
           Sign In
         </Link>
-        <Link href="#">
-        <FaShoppingCart  className="text-[#ffd70a] text-[25px]"/>
+        <Link href="#" className="hidden" >
+        <FaShoppingCart  className="text-[#ffd70a] text-[25px] "/>
         </Link>
         <div className="user-container relative inline-block">
           <Link href="#">

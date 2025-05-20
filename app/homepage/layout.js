@@ -8,7 +8,7 @@ export default function layout({ children }) {
       <div className="head_nav_top_all fixed top-0 left-0 z-333">
          <Header /> 
          <Navbarmob/>      </div>
-  <div className="lg:pt-41 pt-12 flex justify-center"> 
+  <div className="lg:pt-36 md:pt-34 sm:pt-34 pt-12 flex justify-center"> 
   {children}
   </div>
 

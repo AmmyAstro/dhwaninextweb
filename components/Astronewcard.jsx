@@ -103,10 +103,10 @@ export default function Astronewcard() {
     return (
         <section className=" w-full flex-col items-center self-center sm:max-w-7xl">
             <div className="flex flex-col items-center justify-center sm:max-w-7xl   p-4">
-                <h1 className="text-[#2f1254] text-md sm:text-2xl  py-3 text-center font-semibold">
+                <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
                     • Consult with our <strong>Top Premium Astrologers</strong> •
                 </h1>
-                <div className="user-sign-up  relative grid w-full  items-start justify-center grid-cols-4 sm:grid-cols-4 lg:grid-cols-4 gap-3 sm:gap-6 z-10 mt-3 shadow-lg">
+                <div className="user-sign-up py-2  relative grid w-full  items-start justify-center grid-cols-4 sm:grid-cols-4 lg:grid-cols-4 gap-1 sm:gap-6 z-10 mt-3 shadow-lg">
                     <div className="service-card-sign rounded-xl p-1 sm:p-3 text-center flex flex-col items-center justify-center gap-2">
                         <FaUserPlus className="icreact bg-violet-400 " />
                         <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
@@ -143,10 +143,10 @@ export default function Astronewcard() {
 
             <div className="astrocard-swipe sm:max-w-7xl  p-4 relative">
                 {/* Custom Navigation Buttons */}
-                <div className="absolute top-1/2 left-[-0px] md:left-[-30px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 left-[-0px] sm:left-[-1px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-astro">‹</button>
                 </div>
-                <div className="absolute top-1/2 right-[-0px] md:right-[-30px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 right-[-0px] sm:right-[-1px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-astro">›</button>
                 </div>
                 <Swiper
@@ -193,7 +193,7 @@ export default function Astronewcard() {
                         <SwiperSlide key={index}>
                             <Link href="#">
                                 <div
-                                    className="relative h-77 md:h-80 w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image"
+                                    className="relative h-77 lg:h-80 sm:h-88 w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image"
                                     style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
                                 >
                                     <div className="absolute inset-0 bg-[#00000030] bg-opacity-0"></div>

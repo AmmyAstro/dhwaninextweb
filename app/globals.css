@@ -435,7 +435,6 @@ body {
     width: 12rem;
     height: 4rem;
     top: 8.4rem;
-    left: 7rem;
 }
 
 .consul-box span {
@@ -575,7 +574,6 @@ body {
 }
 
 .ab-po-h {
-  font-size: 20px;
   color: #ffd70a;
   margin-bottom: .5rem;
 }
@@ -585,7 +583,6 @@ body {
 }
 
 .foot-horo-link li a {
-  font-size: .9rem;
   font-weight: 450;
   color: #fff !important;
 }
@@ -595,8 +592,7 @@ body {
 }
 
 .footer_head li a {
-  font-size: .9rem;
-  font-weight: 450;
+
   color: #fff !important;
 }
 
@@ -1136,19 +1132,14 @@ body {
   }
 
   .footer_head li a {
-    font-size: .7rem;
-    font-weight: 450;
     color: #fff !important;
   }
 
   .foot-horo-link li a {
-    font-size: .7rem;
-    font-weight: 450;
     color: #fff !important;
   }
 
   .ab-po-h {
-    font-size: 15px;
     color: #ffd70a;
     margin-bottom: .5rem;
   }
@@ -1184,7 +1175,6 @@ body {
     width: 11rem;
     height: 3rem;
     top: 5.8rem;
-    left: -11px;
   }
 
 

@@ -35,9 +35,9 @@ export default function Remecalc() {
           style={{ backgroundImage: "url('/ds-img/bgreme.webp')" }}
         ></div>
       </div>
-      <div className="remedies-and-query flex flex-col sm:flex-row items-start justify-between gap-15">
+      <div className="remedies-and-query flex flex-col sm:flex-column lg:flex-row items-start justify-between sm:gap-5 lg:gap-15">
         <div className="heading-astro-remed relative">
-          <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1 md:py-5 text-center font-semibold">
+          <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4 text-center font-semibold">
             • Astrology Remedies & <strong>Services</strong> •
           </h1>
           <div className="relative py-3 grid  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
@@ -52,17 +52,17 @@ export default function Remecalc() {
                 <h3 className="sm:text-sm text-xs text-[#000] ">
                   {rembx.ulname}
                 </h3>
-                <Image className="w-11 sm:w-10" src={rembx.src} width={50} height={50} alt="service image" />
+                <Image className="w-9 sm:w-10 lg:w-11" src={rembx.src} width={50} height={50} alt="service image" />
               </Link>
             ))}
           </div>
         </div>
 
         <div className="astro-free-calculator  flex flex-col items-center justify-self-center">
-          <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1 sm:py-5 text-center font-semibold">
+          <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4  text-center font-semibold">
             • Free <strong>Calculators & Compatibility</strong> •
           </h1>
-          <div className="relative py-3 grid max-w-7xl items-center justify-center grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 z-10">
+          <div className="relative py-3 grid max-w-7xl items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 z-10">
             {calbox.map((calcu, index) => (
 
 
@@ -75,7 +75,7 @@ export default function Remecalc() {
                   {calcu.ulname}
                 </h3>
                 <Image
-                  className="w-11 sm:w-12"
+                  className="w-9 sm:w-10 lg:w-11"
                   src={calcu.src}
                   alt="free calculator image"
                   height={15}
