@@ -8,7 +8,7 @@ export default function Callchatsec() {
   return (
     <div className=" call-chat-nw w-full rounded-lg p-3 flex flex-col gap-5 py-5">
       <div className="cc-top-con">
-        <h3 className=" text-center text-[#000] text-xs sm:text-base">
+        <h3 className=" text-center text-[#000] text-sm sm:text-base">
           Connect with an Astrologer on Call or Chat for more personalised
           <br /> <span className="text-rose-600">detailed predictions.</span>
         </h3>

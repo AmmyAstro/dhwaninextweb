@@ -38,7 +38,7 @@ export default function Tarotyesno() {
                     >
                         <div className="flex flex-col gap-2">
                             <div className="kundloi-top flex flex-col px-3">
-                                <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
+                                <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
                                     <span className="text-red-500">"Tarot Reading " </span>
                                 </h5>
                                 <div className="kundli-img-txt flex flex-col items-start ">
@@ -51,7 +51,7 @@ export default function Tarotyesno() {
                                             height={100}
                                             src="/ds-img/tarot-card-main.png" />
 
-                                        <div className="kundli-para flex flex-col text-[#000] text-sm md:text-base gap-2">
+                                        <div className="kundli-para flex flex-col text-[#000] text-[13px] sm:text-[14px] lg:text-base gap-2">
                                             <p>"Uncover the answers to your most pressing questions through free Tarot readings—whether it's about love, career, or any lingering doubts.
                                                 But in what ways can Tarot offer guidance and unveil hidden truths?"
                                                 Want it to sound more mystical, casual, poetic, or anything else?</p>
@@ -65,11 +65,11 @@ export default function Tarotyesno() {
                                 </div>
 
 
-                                <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-35 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
+                                <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  sm:h-32 sm:w-full xl:h-35   h-28"
                                     href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image bg-center bg-cover"
                                         src={"/prblm/tarotbg.jpeg"} />
                                     <div className="flex items-center justify-center absolute md:bottom-10 bottom-8 w-[100%] left-0">
-                                        <h3 className=" md:w-[50%] w-[90%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center md:text-5xl text-2xl px-2 py-2 bg-[#00000048] rounded-xl ">Yes No Tarot Reading</h3>
+                                        <h3 className=" sm:w-[75%] w-[90%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center md:text-4xl text-2xl px-2 py-2 bg-[#00000048] rounded-xl ">Yes No Tarot Reading</h3>
                                     </div></div>
 
 
@@ -82,7 +82,7 @@ export default function Tarotyesno() {
                                                 {Array.from({ length: 22 }).map((_, i) => (
                                                     <div
                                                         key={i} onClick={() => handleCardClick(i)}
-                                                        className="cursor-pointer w-[90px] h-[120px]  md:w-[150px] md:h-[200px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
+                                                        className="cursor-pointer w-[90px] h-[135px] lg:w-[130px] lg:h-[200px]  sm:w-[90px] sm:h-[135px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
                                                         style={{
                                                             transform: `translateX(${i * (isMediumScreen ? 30 : 12)}px)`,
                                                         }}

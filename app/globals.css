@@ -566,7 +566,7 @@ body {
 
 /* Footer  */
 .footer-cont {
-  padding: 1rem 0;
+  padding: 1rem .5rem;
 }
 
 .ds-imp-links {
@@ -826,7 +826,7 @@ body {
 .bldate-nw {
   border-top: .5px solid #999999a2;
   border-bottom: .5px solid #99999999;
-  padding: .35rem !important;
+  padding: .3rem .15rem !important;
   gap: 0.5rem;
 }
 
@@ -859,7 +859,7 @@ body {
 }
 
 .b-fest-con-nw {
-  padding: 1rem;
+  padding: .5rem .8rem;
   background: linear-gradient(90.6deg, #453e58b8 0.47%, #5a4b3eb0 137.94%);
   cursor: pointer;
 }

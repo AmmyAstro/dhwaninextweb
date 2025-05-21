@@ -55,10 +55,10 @@ export default function Freereport() {
             </div>
             <div className="slider-freereport  w-full relative">
 
-                <div className="absolute top-1/2 left-[-2px] md:left-[-50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 left-[-2px] sm:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-free">‹</button>
                 </div>
-                <div className="absolute top-1/2 right-[-0px] md:right-[-50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 right-[-0px] sm:right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-free">›</button>
                 </div>
                 <Swiper

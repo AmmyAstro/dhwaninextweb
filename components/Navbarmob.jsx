@@ -15,18 +15,18 @@ export default function Navbarmob() {
     { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/homepage/chatAstro" },
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/homepage/callAstro" },
     { id: 3, src: "/ds-img/tarotx.png", alt: "Tarot", ulname: "Tarot Reading", href: "/homepage/tarotmain" },
-    { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "/protective-kavach" },
+    { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "https://shop.dhwaniastro.com/collections/kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/homepage/inHealing" },
     { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
     { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/homepage/dhServices" },
   ];
 
   const dhwaniStoreItems = [
-    { id: 1, name: "Bracelets", src: "/ds-img/bracelet.png", href: "#" },
-    { id: 2, name: "Pendants", src: "/ds-img/pendant.png", href: "#" },
-    { id: 3, name: "Rings", src: "/ds-img/marriage.png", href: "#" },
-    { id: 4, name: "Vastu Products", src: "/ds-img/compass.png", href: "#" },
-    { id: 5, name: "Divine Malas", src: "/ds-img/mala.png", href: "#" },
+    { id: 1, name: "Bracelets", src: "/ds-img/bracelet.png", href: "https://shop.dhwaniastro.com/collections/bracelets" },
+    { id: 2, name: "Pendants", src: "/ds-img/pendant.png", href: "https://shop.dhwaniastro.com/collections/pendants" },
+    { id: 3, name: "Rings", src: "/ds-img/marriage.png", href: "https://shop.dhwaniastro.com/collections/crystal-rings" },
+    { id: 4, name: "Vastu Products", src: "/ds-img/compass.png", href: "https://shop.dhwaniastro.com/collections/vastu-1" },
+    { id: 5, name: "Divine Malas", src: "/ds-img/mala.png", href: "https://shop.dhwaniastro.com/collections/mala" },
 
   ];
 
@@ -53,17 +53,23 @@ export default function Navbarmob() {
       </button>
 
       <div className={`sm:hidden fixed inset-0 z-51 bg-[#00000076] bg-opacity-50 transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
-        <div className={`fixed top-0 left-0 h-full w-[65%] sm:w-[50%] md:w-[40%]  bg-[#f5f5a8] shadow-lg transform ${isOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
+        <div className={`fixed flex flex-col gap-5 top-0 left-0 p-6 h-full w-[60%] sm:w-[50%] md:w-[40%]  bg-[#f5f5a8] shadow-lg transform ${isOpen ? "translate-x-0" : "-translate-x-full"} transition-transform duration-300 ease-in-out z-50 overflow-y-auto`}>
 
-          <button className="absolute top-4 right-4 text-[#8334e4]" onClick={() => setIsOpen(false)}>
-            <FaTimes size={20} />
-          </button>
+          <div className="flex items-start justify-between">
+            <div className="flex gap-3">
+              <Image src={"/ds-img/user2.png"} width={40} height={40} alt="user image" />
+              <span className="text-sm font-bold text-black">Hello User</span>
+            </div>
+            <button className=" text-[#8334e4]" onClick={() => setIsOpen(false)}>
+              <FaTimes size={20} />
+            </button>
+          </div>
 
-          <ul className="flex flex-col items-start p-6 space-y-5">
+          <ul className="flex flex-col items-start  space-y-5">
             {navbaritems.map((navit) => (
               <li key={navit.id} className="w-full">
                 <Link href={navit.href} className="flex items-center space-x-3 text-lg text-[#2f1254] hover:text-[#8334e4]" onClick={() => setIsOpen(false)}>
-                  <Image src={navit.src} width={20} height={20} alt={navit.alt} className="sm:w-15 sm:h-15"/>
+                  <Image src={navit.src} width={20} height={20} alt={navit.alt} className="sm:w-15 sm:h-15" />
                   <span className="text-sm">{navit.ulname}</span>
                 </Link>
               </li>
@@ -75,7 +81,7 @@ export default function Navbarmob() {
                 onClick={() => setIsDhwaniOpen(!isDhwaniOpen)}
               >
                 <span className="flex items-center space-x-3">
-                  <Image src="/ds-img/menu-online.webp" width={20} height={20} alt="Dhwani Store" />
+                  <Image src="/prblm/store.png" width={20} height={20} alt="Dhwani Store" />
                   <span className="text-sm">Dhwani Store</span>
                 </span>
                 <FaChevronDown className={`transition-transform ${isDhwaniOpen ? "rotate-180" : ""}`} />
@@ -100,7 +106,7 @@ export default function Navbarmob() {
                 onClick={() => setIsFreeOpen(!isFreeOpen)}
               >
                 <span className="flex items-center space-x-3">
-                  <Image src="/ds-img/dhwani.webp" width={20} height={20} alt="Free Services" />
+                  <Image src="/prblm/prize.png" width={20} height={20} alt="Free Services" />
                   <span className="text-sm">Free Services</span>
                 </span>
                 <FaChevronDown className={`transition-transform ${isFreeOpen ? "rotate-180" : ""}`} />

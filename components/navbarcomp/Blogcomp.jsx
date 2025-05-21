@@ -110,102 +110,102 @@ export default function Blogcomp() {
                 </div>
             </div>
 
-            <section className="blog-category-main flex flex-col sm:flex-row w-[100%] md:w-[90%] py-5 gap-5">
+            <section className="blog-category-main flex flex-col lg:flex-row w-[100%] md:w-[90%] lg:w-full py-5 gap-5">
 
-             <div className="blog-sec-callchat flex flex-col gap-5  basis-3/4 items-center justify-start">
-             <div className="blog-main-box grid grid-cols-2 md:grid-cols-3  gap-5 content-start">
-                    {blogarray.map((blg, index) => (
-                        <div key={index} className="blog-and-gem  ">
-                            <div className="blogdanger-nw">
-                                <div className="blog-bx-nw gap-2  flex   flex-col">
-                                    <Link href="#">
-                                        <Image
-                                            src={blg.src}
-                                            alt="image here"
-                                            width={100}
-                                            height={100}
-                                            className="bl-img-nw h-42"
-                                        />
-                                    </Link>
-
-                                    <div className="bl-con-nw  flex flex-col  justify-between">
-                                        <h1>
-                                            <Link href="#" className="decoration-none">
-                                                <h6 className="text-xs md:text-sm text-center text-[#4c307a]">{blg.ulname}</h6>
-                                            </Link>
-                                        </h1>
-
-                                        <div className="bldate-nw hidden md:block  items-center justify-between ">
-                                            <span className="bldat1-nw  flex items-center justify-between flex-col">
-                                                <span className="texxx-nw text-xs md:text-[.8rem] text-[#000]">
-                                                    {blg.textpa}
-                                                </span>
-                                            </span>
-                                        </div>
-
-                                        <div className="bldate-nw blog-date-card flex flex-col md:flex-row items-center justify-between ">
-                                            <span className="bldat1-nw flex items-center justify-center flex-col gap-2">
-                                                <span className="bl-d-t-nw flex items-center text-[#000] gap-3">
-                                                    <FaCalendarAlt />
-                                                    <span className="text-[10px] sm:text-xs">{blg.dat}</span>
-                                                </span>
-                                                <span className="bl-d-c-nw text-[10px] sm:text-xs text-[#000]">
-                                                    By: Suman Ghosh
-                                                </span>
-                                            </span>
-
-                                            <span className="bldat1-nw bld-mob hidden md:flex   items-end justify-between gap-2 md:flex-col">
-                                            <span className="bl-d-c-nw flex items-center text-[#000] gap-2">
-                                                    <FaRegCommentDots className="text-[10px] sm:text-xs" />
-                                                    <span className="text-[10px] sm:text-xs">Comments</span>
-                                                </span>
-                                                <span className="bl-d-t-nw flex items-center gap-3 text-[#000]">
-                                                    <FaXTwitter className=" text-[10px] sm:text-xs" />
-
-                                                    <FaHeart className="text-red-500 text-[10px] sm:text-xs" />
-                                                </span>
-                                              
-                                            </span>
-                                        </div>
-
-                                        <Link
-                                            href="/homepage/blogComp/inblog"
-                                            className="flex items-center justify-center py-2"
-                                        >
-                                            <button  className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
-                                                Read Blog
-                                            </button>
+                <div className="blog-sec-callchat flex flex-col gap-5  basis-3/4 items-center justify-start">
+                    <div className="blog-main-box grid grid-cols-2 md:grid-cols-3  gap-5 content-start">
+                        {blogarray.map((blg, index) => (
+                            <div key={index} className="blog-and-gem  ">
+                                <div className="blogdanger-nw">
+                                    <div className="blog-bx-nw gap-2  flex   flex-col">
+                                        <Link href="#">
+                                            <Image
+                                                src={blg.src}
+                                                alt="image here"
+                                                width={100}
+                                                height={100}
+                                                className="bl-img-nw h-42"
+                                            />
                                         </Link>
-                                        <div className="review_upper_image-nw">
-                                            <FaEye className="text-[#fff] text-xs" />
-                                            <span>
-                                                <p
-                                                    className="pvc_stats total_only text-xs text-[#fff]"
-                                                    data-element-id="187496"
-                                                >
-                                                    &nbsp;4185&nbsp;
-                                                </p>
-                                            </span>
+
+                                        <div className="bl-con-nw  flex flex-col  justify-between">
+                                            <h1>
+                                                <Link href="#" className="decoration-none">
+                                                    <h6 className="text-xs md:text-sm text-center text-[#4c307a]">{blg.ulname}</h6>
+                                                </Link>
+                                            </h1>
+
+                                            <div className="bldate-nw hidden md:block  items-center justify-between ">
+                                                <span className="bldat1-nw  flex items-center justify-between flex-col">
+                                                    <span className="texxx-nw text-xs md:text-[.8rem] text-[#000]">
+                                                        {blg.textpa.slice(0, 75)}{blg.textpa.length > 75 ? '...' : ''}
+                                                    </span>
+                                                </span>
+                                            </div>
+
+                                            <div className="bldate-nw blog-date-card flex flex-col md:flex-row items-start justify-between ">
+                                                <span className="bldat1-nw flex items-center justify-center place-self-center flex-col gap-2">
+                                                    <span className="bl-d-t-nw flex items-center text-[#000] gap-1">
+                                                        <FaCalendarAlt className="text-[12px]" />
+                                                        <span className="text-xs sm:text-xs">{blg.dat}</span>
+                                                    </span>
+                                                    <span className="bl-d-c-nw text-xs sm:text-xs text-[#000]">
+                                                        By: Suman Ghosh
+                                                    </span>
+                                                </span>
+
+                                                <span className="bldat1-nw bld-mob hidden md:flex   items-end justify-between gap-2 md:flex-col">
+                                                    <span className="bl-d-c-nw flex items-center text-[#000] gap-2">
+                                                        <FaRegCommentDots className="text-xs sm:text-xs" />
+                                                        <span className="text-xs sm:text-xs">Comments</span>
+                                                    </span>
+                                                    <span className="bl-d-t-nw flex items-center gap-3 text-[#000]">
+                                                        <FaXTwitter className=" text-xs sm:text-xs" />
+
+                                                        <FaHeart className="text-red-500 text-xs sm:text-xs" />
+                                                    </span>
+
+                                                </span>
+                                            </div>
+
+                                            <Link
+                                                href="/homepage/blogComp/inblog"
+                                                className="flex items-center justify-center py-2"
+                                            >
+                                                <button className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
+                                                    Read Blog
+                                                </button>
+                                            </Link>
+                                            <div className="review_upper_image-nw">
+                                                <FaEye className="text-[#fff] text-xs" />
+                                                <span>
+                                                    <p
+                                                        className="pvc_stats total_only text-xs text-[#fff]"
+                                                        data-element-id="187496"
+                                                    >
+                                                        &nbsp;4185&nbsp;
+                                                    </p>
+                                                </span>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                    ))}
-                </div>
+                        ))}
+                    </div>
 
-                <Callchatsec/>
-             </div>
+                    <Callchatsec />
+                </div>
 
                 <div className="category-sec basis-1/4 flex items-start justify-center">
                     <div className="da-store-card-nw flex-col gap-5 flex items-">
 
                         <div className="blog-cat-nw">
                             <h6 className=" text-xl font-semibold text-center  text-[#000]">
-                                Dhwani Astro Store
+                                Dhwani Shop
                             </h6>
                             <div className="">
-                                <Link href="#" className="decoration-none">
+                                <Link href="https://shop.dhwaniastro.com/" className="decoration-none">
                                     <div className="category-nw flex flex-col rounded-lg overflow-hidden">
                                         <div className="bl-cath-f">
                                             <Image
@@ -229,15 +229,15 @@ export default function Blogcomp() {
 
                         <div className="blog-cat-nw">
                             <h6 className="text-xl font-semibold text-center  text-[#000]">Category</h6>
-                            <div className="bl-cat-main-nw grid grid-cols-4 md:grid-cols-2">
-                                {categories.map((categories,index) => (
-                                <Link href="#" key={index} className="text-decoration-none">
-                                    <div className="category-nw w-25 md:w-30 flex flex-col  items-center justify-center">
-                                        <div className="bl-cat-nw">{categories.smanme}</div>
-                                        <h6 className="text-xs md:font-semibold text-[#000] text-center">{categories.name}</h6>
-                                    </div>
-                                </Link>
-                                    ))}
+                            <div className="bl-cat-main-nw grid grid-cols-4 lg:grid-cols-2">
+                                {categories.map((categories, index) => (
+                                    <Link href="#" key={index} className="text-decoration-none">
+                                        <div className="category-nw w-25 md:w-30 flex flex-col  items-center justify-center">
+                                            <div className="bl-cat-nw">{categories.smanme}</div>
+                                            <h6 className="text-xs md:font-semibold text-[#000] text-center">{categories.name}</h6>
+                                        </div>
+                                    </Link>
+                                ))}
 
 
                             </div>

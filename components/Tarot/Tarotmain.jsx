@@ -11,10 +11,10 @@ import Link from "next/link";
 export default function Tarot() {
 
     return (
-        <section className="kundli-main-page py-5">
+        <section className="kundli-main-page py-5 px-3 w-full">
             <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
                 <div className="kundloi-top flex flex-col px-3">
-                    <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
+                    <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
                         <span className="text-red-500">"Tarot Reading " </span>
                     </h5>
                     <div className="kundli-img-txt flex flex-col items-start ">
@@ -49,29 +49,29 @@ export default function Tarot() {
                         <span className="text-red-500">"Get a Free </span> Tarot Reading "
                     </h5>
 
-                    <div className=" w-[100%] place-self-center grid grid-cols-2 md:grid-cols-3 md:gap-10 gap-3 " >
+                    <div className=" w-[100%] place-self-center grid grid-cols-2 md:grid-cols-3 md:gap-5 gap-3 " >
                         <div className="tarot ">
-                            <Link className="shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-100 xl:h-60 min-w-40 sm:min-w-55 h-40"
+                            <Link className="shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full h-40"
                                 href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image "
                                     src="/prblm/imag-tarot_instant-answer.webp" />
                                 <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                                    <h3 className="prblm-txt md:w-[60%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Tarot Prediction</h3>
+                                    <h3 className="prblm-txt md:w-[80%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Tarot Prediction</h3>
                                 </div></Link></div>
                         <div className="tarot">
-                            <Link className=" shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-100 xl:h-60 min-w-40 sm:min-w-55 h-40"
+                            <Link className=" shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full h-40"
                                 href={"/homepage/tarotmain/tarotyesno"}><Image alt="Image 1" unoptimized loading="lazy" width={35} height={35} decoding="async" data-nimg="1" className="prblm-image "
                                     src="/prblm/imag-tarot_daily-love.webp" />
                                 <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                                    <h3 className="prblm-txt md:w-[60%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Yes No Tarot</h3>
+                                    <h3 className="prblm-txt md:w-[80%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Yes No Tarot</h3>
                                 </div>
                             </Link>
                         </div>
                         <div className="tarot">
-                            <Link className=" shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-100 xl:h-60 min-w-40 sm:min-w-55 h-40"
+                            <Link className=" shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  h-40"
                                 href={"/homepage/tarotmain/tarotwish"}><Image alt="Image 1" unoptimized loading="lazy" width={35} height={35} decoding="async" data-nimg="1" className="prblm-image "
                                     src="/prblm/imag-tarot_make-a-wish.webp" />
                                 <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                                    <h3 className="prblm-txt md:w-[60%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Make A Wish</h3>
+                                    <h3 className="prblm-txt md:w-[80%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Make A Wish</h3>
                                 </div>
                             </Link>
                         </div>

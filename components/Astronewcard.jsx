@@ -143,10 +143,10 @@ export default function Astronewcard() {
 
             <div className="astrocard-swipe sm:max-w-7xl  p-4 relative">
                 {/* Custom Navigation Buttons */}
-                <div className="absolute top-1/2 left-[-0px] sm:left-[-1px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 left-[-0px] sm:left-[-1px] lg:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-astro">‹</button>
                 </div>
-                <div className="absolute top-1/2 right-[-0px] sm:right-[-1px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 right-[-0px] sm:right-[-1px] lg:right-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-astro">›</button>
                 </div>
                 <Swiper

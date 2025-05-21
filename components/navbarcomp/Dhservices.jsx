@@ -37,7 +37,7 @@ export default function Dhservices() {
         </div>
       </div>
 
-      <div className="services-card-main grid grid-cols-2 xl:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
+      <div className="services-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
         {dhservice.map((dhser, index) => (
           <div
             key={index}

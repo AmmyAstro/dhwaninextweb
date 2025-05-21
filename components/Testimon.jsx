@@ -59,10 +59,10 @@ export default function Testimon() {
       </div>
       <div className="slider-astrocard-home  w-full relative">
            {/* Custom Navigation Buttons */}
-           <div className="absolute top-1/2 sm:left-[-0px] left-[-10px] transform -translate-y-1/2 z-50">
+           <div className="absolute top-1/2 sm:left-[-0px] left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-tst">‹</button>
                 </div>
-                <div className="absolute top-1/2 sm:right-[-0px] right-[-10px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 sm:right-[-0px] right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-tst">›</button>
                 </div>
         <Swiper
@@ -120,7 +120,7 @@ export default function Testimon() {
                       className="w-20 h-20 sm:w-25 sm:h-25 lg:h-30 lg:w-30 rounded-full border-4 border-white shadow-md" />
                   </div>
 
-                  <div className="mt-5 md:mt-14">
+                  <div className="mt-5 sm:mt-14 lg:mt-18">
                     <h3 className="text-xs sm:text-lg font-semibold text-gray-800">
                       {test.ulname}
                     </h3>

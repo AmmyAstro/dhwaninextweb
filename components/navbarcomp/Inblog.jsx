@@ -35,10 +35,10 @@ const categories = [
 ];
 export default function Inblog() {
     return (
-        <section className="blog-inside flex flex-row w-[90%]  py-10 gap-5">
+        <section className="blog-inside flex flex-col w-[100%] sm:w-full lg:flex-row  py-5 sm:py-10 sm:px-5 px-3 gap-5">
             <div className="blogsec-in basis-3/4  flex flex-col items-start justify-start gap-5">
                 <div className=" flex  flex-col gap-3 justify-center items-center">
-                    <h6 className="text-[#000] text-2xl font-semibold">
+                    <h6 className="text-[#000] text-xl lg:text-2xl font-semibold">
                         Onam Festival 2024: Dates, Rituals and Significance
                     </h6>
                     <div className="bldate-nw w-100 blog-date-card flex items-center justify-between ">
@@ -64,7 +64,7 @@ export default function Inblog() {
                             </span>
                         </span>
                     </div>
-                    <div className="w-full flex rounded-lg overflow-hidden">
+                    <div className="w-full flex-col sm:flex-row flex rounded-lg overflow-hidden">
                         <div className="img-blog-nw basis-4/6">
                             <Image
                                 src="/ds-img/onman.webp"
@@ -83,7 +83,7 @@ export default function Inblog() {
                                 <p className="text-[#000] text-sm text-center">
                                     Consult With The Best Online Astrologers
                                 </p>
-                                <div className=" flex flex-col w-full gap-2">
+                                <div className=" flex  sm:flex-col w-full gap-2">
                                     <Link href={"/homepage/callAstro"}>
                                         
                                         <button
@@ -150,26 +150,26 @@ export default function Inblog() {
                 <Callchatsec />
             </div>
             <div className="category-sec basis-1/4 flex items-start justify-center">
-                <div className="da-store-card-nw flex-col gap-5 flex items-">
+                <div className="da-store-card-nw grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-1 gap-5  items-start">
                     <div className="blog-cat-nw">
                         <h6 className=" text-xl font-semibold text-center  text-[#000]">
-                            Dhwani Astro Shopify
+                            Dhwani Shop
                         </h6>
                         <div className="">
-                            <Link href="#" className="decoration-none">
+                            <Link href="https://shop.dhwaniastro.com/" className="decoration-none">
                                 <div className="category-nw flex flex-col rounded-lg overflow-hidden">
                                     <div className="bl-cath-f">
                                         <Image
                                             src="/ds-img/onman.webp"
                                             width={100}
                                             height={50}
-                                            className="bl-hin h-50 w-max"
+                                            className="bl-hin h-50 w-full"
                                             alt="store image "
                                         />
                                     </div>
                                     <div className="b-fest-con-nw">
                                         <p className="b-fest-d">
-                                            Dhwani Store: Premium Religious Gifts, Gemstones, & Decor
+                                            Dhwani Shop: Premium Religious Gifts, Gemstones, & Decor
                                         </p>
                                     </div>
                                 </div>
@@ -181,7 +181,7 @@ export default function Inblog() {
                         <h6 className="text-xl font-semibold text-center  text-[#000]">
                             Category
                         </h6>
-                        <div className="bl-cat-main-nw grid grid-cols-2">
+                        <div className="bl-cat-main-nw grid grid-cols-3 lg:grid-cols-2">
                             {categories.map((categories, index) => (
                                 <Link href="#" key={index} className="text-decoration-none">
                                     <div className="category-nw w-30 flex flex-col  items-center justify-center">

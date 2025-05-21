@@ -40,7 +40,7 @@ export default function Healing() {
         </div>
       </div>
 
-      <div className="healing-card-main grid grid-cols-2 xl:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
+      <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
         {healing.map((heal, index) => (
           // <div
           //   key={index}
@@ -157,12 +157,12 @@ export default function Healing() {
 
           <div
             key={index}
-            className="element-item cat-Service w-72 rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
+            className="element-item cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
             data-category="cat-Service"
           >
             <Link href="#" className="block">
 
-              <div className="relative w-full h-50 overflow-hidden">
+              <div className="relative w-full sm:h-50 h-35 overflow-hidden">
                 <Image
                   src={heal.img}
                   alt="healing product"
@@ -176,26 +176,26 @@ export default function Healing() {
                 />
               </div>
 
-              <div className="p-4">
-                <h3 className="text-[#8a2be2] font-bold text-lg mb-1">{heal.name}</h3>
+              <div className="sm:p-4 p-1">
+                <h3 className="text-[#8a2be2] font-bold text-base  sm:text-lg mb-1">{heal.name}</h3>
 
                 {/* <div className="inline-block bg-white px-4 py-1 rounded-full text-[#333] text-sm font-semibold shadow-md mb-2">
                   ₹{heal.pri} Per Session
                 </div> */}
 
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-gray-500 hidden sm:block">
                   {heal.description.slice(0, 75)}{heal.description.length > 75 ? '...' : ''}
                 </p>
 
-                <div className="mt-3 mb-1 flex items-center justify-around">
-                  <div className="flex flex-col items-center gap-1">
-                    <span className="inline-block text-[#8a2be2] bg-white px-3 py-1 rounded-full font-bold text-base shadow-md">
+                <div className="mt-3 mb-1 flex flex-col sm:flex-row w-full items-center justify-around gap-3">
+                  <div className="flex flex-col w-full items-center gap-1">
+                    <span className="inline-block text-[#8a2be2] bg-white px-3 py-1 rounded-full font-bold text-sm sm:text-base shadow-md">
                       ₹ {heal.pri} <span className="text-[10px]">Per Session</span>
                     </span>
 
 
                   </div>
-                  <button className="bg-[#8a2be2] text-white px-4 py-2 rounded-full text-sm font-medium hover:bg-[#7325c0] transition">
+                  <button className="bg-[#8a2be2] w-[80%] text-white px-4 py-2 rounded-full text-sm sm:text-base font-medium hover:bg-[#7325c0] transition">
                     Book Now
                   </button>
                 </div>

@@ -65,10 +65,10 @@ export default function Blogsection() {
       </div>
       <div className="slider-astrocard-home  w-full relative">
            {/* Custom Navigation Buttons */}
-           <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] transform -translate-y-1/2 z-50">
+           <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-blg">‹</button>
                 </div>
-                <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-next-blg">›</button>
                 </div>
         <Swiper
