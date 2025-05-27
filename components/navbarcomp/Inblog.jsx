@@ -120,7 +120,7 @@ export default function Inblog() {
                                     Onam Festival 2024: Dates
                                 </h5>
                                 <p className="text-sm text-[#000]">
-                                    The main Onam festival is celebrated on 12th September 2024 on
+                                    The main Onam festival is celebrated on 12th September 2024 on 
                                     Sunday. However, the ritual is related to the Onam Festival
                                     this year starting on 6th September 2024 on Thursday and will
                                     continue till 17th September 2024 on Tuesday. There are

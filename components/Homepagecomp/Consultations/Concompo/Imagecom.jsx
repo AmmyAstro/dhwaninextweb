@@ -14,7 +14,7 @@ export default function Imagecom({ data }) {
                 alt="bckimg"
                 width={400}
                 height={400}
-                className="rounded-lg image-fade-edges md:w-[70%] md:h-95 w-[85%] h-70"
+                className="rounded-lg image-fade-edges md:w-[80%] md:h-90 w-[85%] h-70"
             />
         </div>
     )

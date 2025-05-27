@@ -88,13 +88,17 @@ import Premium from "@/components/Homepagecomp/Consultations/Astrologyy/Premium"
 import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Business";
 import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
 import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
+import Happy from "@/components/Healing/Healcompo/Index";
+import Selectastro from "@/components/Healing/Selectastro";
+import CartPage from "@/components/Healing/Payservice";
 
 
 
 export default function ServicePage() {
+
     const params = useParams();
-    const path = params.main || [];
-    // {console.log(path);}
+    const path = params.main || "";
+    { console.log(path); }
 
     const navmainComponent = {
         chatAstro: <Chatastro />,
@@ -125,13 +129,13 @@ export default function ServicePage() {
         pregnancy: <Pregprob />,
         education: <Education />,
         marriage: <Marriageprob />,
-        astrology : <Astrology/>,
-        medical :<Medical/>,
-        premium : <Premium/>,
-        businesscon : <Businesscon/>,
-        pastlife: <Pastlife/>,
-        devotional : <Devotional/>,
-        
+        astrology: <Astrology />,
+        medical: <Medical />,
+        premium: <Premium />,
+        businesscon: <Businesscon />,
+        pastlife: <Pastlife />,
+        devotional: <Devotional />,
+
 
 
 
@@ -144,6 +148,17 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
+        pranic: <Happy pageName="pranic" />,
+        child: <Happy pageName="child" />,
+        legalmatter: <Happy pageName="legalmatter" />,
+        prosperity: <Happy pageName="prosperity" />,
+        career: <Happy pageName="career" />,
+        medical: <Happy pageName="medical" />,
+        angel: <Happy pageName="angel" />,
+        reiki: <Happy pageName="reiki" />,
+        relation: <Happy pageName="relation" />,
+        chakra: <Happy pageName="chakra" />,
+
 
         jobpendant: <Index pageName="job" subcategoryName="pendant" />,
         jobcombo: <Index pageName="job" subcategoryName="combo" />,
@@ -191,17 +206,23 @@ export default function ServicePage() {
         edupro: <Index pageName="education" subcategoryName="pen" />,
         edupendant: <Index pageName="education" subcategoryName="pendant" />,
 
-        martree: <Index  pageName="marriage" subcategoryName="tree"/>,
-        marrings: <Index  pageName="marriage" subcategoryName="ring"/>,
-        marcombo: <Index  pageName="marriage" subcategoryName="combo"/>,
-        marpyra: <Index  pageName="marriage" subcategoryName="yantra"/>,
+        martree: <Index pageName="marriage" subcategoryName="tree" />,
+        marrings: <Index pageName="marriage" subcategoryName="ring" />,
+        marcombo: <Index pageName="marriage" subcategoryName="combo" />,
+        marpyra: <Index pageName="marriage" subcategoryName="yantra" />,
     };
 
     const tarotpredict = {
         tarotyesnoin: <Tarotyesnoin />,
         tarotpredin: <Tarotpredin />,
         tarotwishin: <Tarotwishin />,
+        selectastro: <Selectastro />,
+
     };
+
+    const paynow = {
+        paynow : <CartPage/>,
+    }
 
     let Componentrender = null;
 
@@ -241,6 +262,9 @@ export default function ServicePage() {
     else if (path.length === 2 && path[0] === "education" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
+    else if (path.length === 2 && path[0] === "inHealing" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
 
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
@@ -251,9 +275,17 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
+    //   else if (path.length === 3 && path[0] === "inHealing" && path[1] === "pranic" && tarotpredict[path[2]]) {
+    //     Componentrender = tarotpredict[path[2]];
+    // }
+else if (path.length === 3 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
+    Componentrender = tarotpredict[path[2]];
+}
 
-
-
+else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
+    // Componentrender = paynow[path[3]];
+    <CartPage/>
+}
 
 
 
@@ -261,7 +293,7 @@ export default function ServicePage() {
         <>
             {Componentrender ? (
                 Componentrender) : (
-                <div>
+                <div className="text-orange-500">
                     Page not found
                 </div>
             )}

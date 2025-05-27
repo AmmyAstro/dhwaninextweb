@@ -2,9 +2,9 @@
 "use client";
 import { useState } from 'react';
 import { consultdata } from "../Consultdata/Consultdata";
-import Imagecom from "./Image";
+import Imagecom from "./Imagecom";
 import { PACKAGES, SESSION_LENGTHS, BASE_PRICE, TYPES } from "./package";
-import Sumout from "../../Perastroserv/Sumout";
+import Sumout from "../../Perastroserv/Sumout"; 
 import Packdet from "./Packdet";
 import Benefit from "./Benefit";
 import Astrolo from "./Astrolog";
@@ -12,7 +12,7 @@ import Forminp from "./Forminp";
 
 const Index = ({ pageName }) => {
     const pageData = consultdata.find((item) => item[pageName]);
-    const pageContent = pageData ? pageData[pageName] : null;
+    const pageContent = pageData ? pageData[pageName] : null; 
 
     if (!pageContent) {
         return <div>Page not found</div>;
@@ -97,14 +97,12 @@ const Index = ({ pageName }) => {
                         <div className="flex justify-between items-center pt-4 border-t text-sm md:text-sm place-self-end gap-10">
                             <button
                                 onClick={handleGoBack}
-                                className="text-blue-800 font-semibold flex items-center gap-1 hover:underline"
-                            >
+                                className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
                                 ← Go Back
                             </button>
                             <button
                                 onClick={handleNextToSummary}
-                                className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-900 flex items-center gap-1"
-                            >
+                                className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-900 flex items-center gap-1">
                                 Next: <span className="font-bold">Summary</span> →
                             </button>
                         </div>

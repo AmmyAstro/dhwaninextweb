@@ -27,7 +27,6 @@ export default function Navbarmob() {
     { id: 3, name: "Rings", src: "/ds-img/marriage.png", href: "https://shop.dhwaniastro.com/collections/crystal-rings" },
     { id: 4, name: "Vastu Products", src: "/ds-img/compass.png", href: "https://shop.dhwaniastro.com/collections/vastu-1" },
     { id: 5, name: "Divine Malas", src: "/ds-img/mala.png", href: "https://shop.dhwaniastro.com/collections/mala" },
-
   ];
 
   const freeServicesItems = [
@@ -36,13 +35,7 @@ export default function Navbarmob() {
     { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/homepage/inKundli" },
     { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "#" },
     { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "#" },
-
   ];
-
-
-  // colors commented 
-  // bg-[#dfc7fd] -- navbar bg color
-
 
 
 

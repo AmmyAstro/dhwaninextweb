@@ -1,0 +1,52 @@
+
+import { useRouter } from 'next/navigation'; 
+import { healdata } from './healdata';
+import { useState } from 'react';
+import Imagecom from '@/components/Homepagecomp/Consultations/Concompo/Imagecom';
+import Healdetail from './Healdetail';
+import toast from 'react-hot-toast';
+
+const Happy = ({ pageName }) => {
+  const router = useRouter();
+  const pageContent = healdata[pageName] || null;
+  const [pkgId, setPkgId] = useState(null);
+
+  if (!pageContent) {
+    return <div>Page not found</div>;
+  }
+
+  const handleBooking = () => {
+    if (!pkgId) {
+      toast.error('Please select a session package before booking.');
+      return;
+    }
+
+    toast.success('Session selected. Proceeding to booking...');
+    setTimeout(() => {
+      router.push(`/homepage/inHealing/${pageName}/selectastro`);
+    }, 1000); 
+  };
+
+  return (
+    <div className="flex items-start justify-start px-4 py-10">
+      <div className="bg-white shadow-2xl rounded-3xl overflow-hidden max-w-7xl w-full flex flex-col md:flex-row items-start">
+        <div className="md:w-1/2 w-full h-[80%] flex items-center justify-center p-4">
+          <Imagecom data={pageContent.firstSection} />
+        </div>
+
+        <div className="md:w-1/2 w-full py-4 sm:pr-8 flex flex-col justify-between">
+          <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />
+
+          <button
+            className="mt-8 bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 rounded-xl shadow-lg transition flex items-center justify-center duration-300 place-self-center w-[50%]"
+            onClick={handleBooking}
+          >
+            Book Now
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Happy;
