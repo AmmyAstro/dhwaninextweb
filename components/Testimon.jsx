@@ -50,7 +50,7 @@ export default function Testimon() {
   ];
 
   return (
-    <section className="flex w-full flex-col items-center self-center sm:max-w-7xl my-4 p-3">
+    <section className="flex w-full flex-col items-center self-center sm:max-w-7xl pt-2  px-3">
       <div className="py-3">
       <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
         • Client Testimonials <strong> & Success Stories</strong> •
@@ -120,7 +120,7 @@ export default function Testimon() {
                       className="w-20 h-20 sm:w-25 sm:h-25 lg:h-30 lg:w-30 rounded-full border-4 border-white shadow-md" />
                   </div>
 
-                  <div className="mt-5 sm:mt-14 lg:mt-18">
+                  <div className="mt-10 sm:mt-14 lg:mt-18">
                     <h3 className="text-xs sm:text-lg font-semibold text-gray-800">
                       {test.ulname}
                     </h3>

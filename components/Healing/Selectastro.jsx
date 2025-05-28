@@ -1,18 +1,28 @@
-import { useRouter } from 'next/navigation'; 
+'use client';
+import { useRouter, useParams } from 'next/navigation';
 import { healdata } from './Healcompo/healdata';
 import Link from 'next/link';
 import Image from 'next/image';
 
-export default function Selectastro({ pageName }) {
-      const pageContent = healdata[pageName] || null;
+export default function Selectastro() {
+    const router = useRouter();
+    const params = useParams();
+    // const pageName = params?.main; // <-- this is the dynamic route part like "pranic" or "child"
+    const pageName = params?.main?.[1];
+
     
+    const pageContent = healdata[pageName] || null;
+
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
-  const router = useRouter();
-     const payNow = () => {
-      router.push(`/homepage/inHealing/${pageName}/selectastro/paynow`);   
-  };
+
+
+    const payNow = () => {
+        router.push(`/homepage/inHealing/${pageName}/selectastro/paynow`);
+    };
+   
+
 
     const astrolist = [
         {
@@ -45,11 +55,10 @@ export default function Selectastro({ pageName }) {
             serprice: 4000,
             canprice: 5000,
         }
-    ]
-
+    ];
 
     return (
-        <div className="mb-4 bg-white rounded-lg max-w-7xl  p-4 grid grid-cols-4 gap-5">
+        <div className="mb-4 bg-white rounded-lg max-w-7xl p-2  md:p-4 grid sm:grid-cols-3 lg:grid-cols-4 grid-cols-1 gap-2  md:gap-5 ">
             {astrolist.map((select, index) => (
                 <div key={index} className=" bg-[#e0e5ec8d] rounded-lg p-2 shadow-lg">
                     <div className="bg-white flex flex-col pt-3 border border-purple-50 rounded-lg  justify-center p-3">
@@ -63,13 +72,12 @@ export default function Selectastro({ pageName }) {
                                         className="rounded place-self-center"
                                         loading="lazy"
                                         height={100}
-                                        width={100}
-                                    />
+                                        width={100} />
                                 </div>
                             </Link>
                         </div>
 
-                        <div className="flex-1 px-3 flex flex-col items-center justify-center text-center">
+                        <div className="flex-1 flex flex-col items-center justify-center text-center">
                             <h6 className="text-base font-semibold text-black mb-1">{select.anm}</h6>
 
                             <p className="text-sm mb-1">
@@ -88,20 +96,20 @@ export default function Selectastro({ pageName }) {
                                             <span key={idx} className="text-yellow-500">★</span>
                                         ))}
                                     </div>
-                                    <p className="text-gray-600">{select.ordr}  orders</p>
+                                    <p className="text-gray-600">{select.ordr} orders</p>
                                 </div>
 
                                 <div className="flex items-center justify-between w-full text-sm text-gray-700">
                                     <span>Exp: {select.expas} Years</span>
-                                    <div className="flex items-center gap-1">
-                                        <span > ₹ {select.serprice} </span> <span className='line-through text-red-400' > ₹ {select.canprice} </span>
+                                    <div className="flex items-center gap-1 ">
+                                        <span> ₹ {select.serprice} </span>
+                                        <span className='line-through text-red-400'> ₹ {select.canprice} </span>
                                     </div>
                                 </div>
 
                                 <div className="mt-1">
                                     <button onClick={payNow}
-                                        className="bg-green-500 text-white text-sm px-4 py-1 rounded hover:bg-green-600 transition"
-                                    >
+                                        className="bg-green-500 text-white text-sm px-4 py-1 rounded hover:bg-green-600 transition">
                                         Select
                                     </button>
                                 </div>
@@ -110,7 +118,6 @@ export default function Selectastro({ pageName }) {
                     </div>
                 </div>
             ))}
-
         </div>
     );
 }

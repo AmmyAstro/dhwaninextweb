@@ -79,7 +79,9 @@ const Index = ({ pageName }) => {
             {showconsultSec && (
                 <div className="flex flex-col gap-5">
                     <div className="grid sm:grid-cols-2 md:grid-cols-2 items-start w-full md:gap-10 gap-4">
+                         <div className="w-full  flex items-center justify-center p-4">
                         <Imagecom data={pageContent.firstSection} />
+                        </div>
                         <Packdet data={pageContent.secondSection} onNext={handleNext} astrologerTypes={pageContent.packType} />
 
                     </div>

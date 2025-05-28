@@ -25,7 +25,7 @@ export default function Healing() {
         <div className=" bl-rec text-center flex flex-row items-center gap-5">
           <span className="uproline"></span>
 
-          <form action="#" method="get">
+          <form action="#" method="get">  
             <span className="dash-span-inp flex items-center">
               <input
                 type="search"
@@ -63,7 +63,7 @@ export default function Healing() {
                 />
               </div>
 
-              <div className="sm:p-4 p-1">
+              <div className="sm:p-2 p-1">
                 <h3 className="text-[#8a2be2] font-bold text-base  sm:text-lg mb-1">{heal.name}</h3>
 
                 {/* <div className="inline-block bg-white px-4 py-1 rounded-full text-[#333] text-sm font-semibold shadow-md mb-2">
@@ -74,15 +74,15 @@ export default function Healing() {
                   {heal.description.slice(0, 75)}{heal.description.length > 75 ? '...' : ''}
                 </p>
 
-                <div className="mt-3 mb-1 flex flex-col sm:flex-row w-full items-center justify-around gap-3">
+                <div className="mt-1 sm:mt-3 mb-1 flex flex-col lg:flex-row w-full items-center justify-around gap-2 sm:gap-3">
                   <div className="flex flex-col w-full items-center gap-1">
-                    <span className="inline-block text-[#8a2be2] bg-white px-3 py-1 rounded-full font-bold text-sm sm:text-base shadow-md">
-                      ₹ {heal.pri} <span className="text-[10px]">Per Session</span>
+                    <span className="inline-block text-[#8a2be2] bg-white px-2 py-1 rounded-full font-bold text-xs sm:text-base shadow-md">
+                      ₹ {heal.pri} <span className="text-[10px] sm:text-xs">Per Session</span>
                     </span>
 
 
                   </div>
-                  <Link href={heal.link} className="bg-[#8a2be2] w-[80%] text-white px-4 py-2 rounded-full text-sm sm:text-base font-medium hover:bg-[#7325c0] transition">
+                  <Link href={heal.link} className="bg-[#8a2be2] w-[80%] text-white px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-base font-medium hover:bg-[#7325c0] transition">
                     Book Now
                   </Link>
                 </div>

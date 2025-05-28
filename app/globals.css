@@ -54,11 +54,6 @@ body {
   padding: 7px;
   width: 5rem;
   text-align: center;
-
-}
-
-.desk-nav-li:hover .img-head-nav {
-  /* filter: brightness(0) invert(1); */
 }
 
 .desk-nav-li:hover .head-spn {
@@ -145,10 +140,7 @@ body {
   border-radius: 8px;
 }
 
-
 /* main body content  */
-
-
 .icreact {
   padding: .5rem;
   border-radius: 50%;
@@ -174,7 +166,6 @@ body {
 .main-product-store-home::-webkit-scrollbar {
   display: none;
   scroll-behavior: smooth;
-
 }
 
 .free_store_pro-home {
@@ -418,7 +409,6 @@ body {
   position: absolute;
 }
 
-
 /* Consulation Queries secction  */
 .consul-card-top {
   display: flex;
@@ -443,12 +433,8 @@ body {
   top: 0.2rem;
 }
 
-
-
 .pro-card-top {
   gap: 10px;
-  /* height: 6rem; */
- 
   flex-direction: column;
 }
 
@@ -592,14 +578,12 @@ body {
 }
 
 .footer_head li a {
-
   color: #fff !important;
 }
 
 .footer_head li a:hover {
   text-decoration: underline;
   transform: scale(1.04);
-
 }
 
 .foot-con-trst {
@@ -626,8 +610,6 @@ body {
   gap: .3rem;
 }
 
-
-
 .ft-span {
   display: block;
   font-size: 14px;
@@ -643,26 +625,13 @@ body {
   display: none;
 }
 
-.footer-new {
-  /* background-color: rgb(47, 18, 84); */
-}
-
 .foot-horo-link li a:hover {
   text-decoration: underline;
   transform: scale(1.04);
 }
 
-
-
 /* Swiper buttons  */
 
-/* .swiper-button-prev,
-.swiper-button-next {
-  background-color: #704a99bb;
-  padding: 1rem;
-  border-radius: 50%;
-  box-shadow: 2px 2px 10px  rgba(0, 0, 0, 0.8);
-} */
 .swiper-button-prev-free,
 .swiper-button-next-free {
   background-color: #6a5781;
@@ -724,7 +693,6 @@ body {
   background-color: #2f1254;
 }
 
-
 .swiper-button-next {
   right: var(--swiper-navigation-sides-offset, 0px) !important;
   left: auto;
@@ -736,7 +704,6 @@ body {
 }
 
 /* Dhwani Services page  */
-
 .uproline {
   background: linear-gradient(90.6deg, #6a4dbc 0.47%, #f2994a 137.94%);
   display: block;
@@ -830,8 +797,6 @@ body {
   gap: 0.5rem;
 }
 
-
-
 .bl-btn-nw {
   background: linear-gradient(90.6deg, #6a4dbc 0.47%, #f2994a 137.94%);
   border: none;
@@ -884,7 +849,6 @@ body {
 .neumorphism {
   background: #ffffff;
   font-size: 13px;
-  /* color: #333; */
   box-shadow: 6px 6px 10px #a3b1c6, -6px -6px 10px #ffffff;
   transition: all 0.3s ease;
 }
@@ -903,7 +867,6 @@ body {
 .heal-main-card {
   background-clip: border-box;
   border: 1px solid rgba(0, 0, 0, 0.125);
-  /* min-height: 250px; */
   background-color: #fff;
   padding: .5rem;
   display: flex;
@@ -968,17 +931,12 @@ body {
 }
 
 
-
 /* Kundli page main  */
-
-
 .kundli-other-item {
   background-image: linear-gradient(to right, #c54e5a6b, #7042ac98) !important;
-  /* text-align: center; */
   border-radius: 5px;
   padding: 15px 10px ;
   border: 0px solid #2f1254;
-  /* width: 23%; */
   box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.1);
 }
 
@@ -986,13 +944,10 @@ body {
   filter: brightness(0) invert(1);
 }
 
-
-
 /* get kundli page with items */
 .kundli-cards {
   background-image: linear-gradient(#f2c705e3, #e2751679) !important;
 }
-
 
 /* astroprofile page  */
 .as-ex-grid{
@@ -1018,13 +973,6 @@ body {
   margin-right: 0 !important;
 }
 
-
-
-
-
-
-
-
 .right-det::-webkit-scrollbar {
   display: none;
 }
@@ -1033,22 +981,6 @@ body {
 }
 
 
-
-/* Consultations Section  */
-/* .image-fade-edges {
-  width: 25rem;
-  height: auto;
-  display: block;
-  -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 60%, rgba(0,0,0,0) 100%);
-  mask-image: radial-gradient(circle, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 60%);
-  mask-mode: match-source;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-size: cover;
-  mask-size: cover;
-} */
 
 
 

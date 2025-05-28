@@ -4,16 +4,18 @@ import React, { useState } from 'react';
 import { PACKAGES } from "@/components/Homepagecomp/Consultations/Concompo/package";
 
 export default function Healdetail({ data, pkgId, setPkgId }) {
-
+   const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     return (
 
         <div className="flex flex-col gap-2">
-            <h1 className="text-3xl font-bold text-purple-700 mb-0">{data.hnm}</h1>
+            <h1 className="text-xl sm:text-3xl font-bold text-purple-700 mb-0">{data.hnm}</h1>
                <div className="flex items-center space-x-2 mt-0">
-                <span className="text-xl font-semibold text-purple-600">Starting From: ₹ {data.startprice}</span>
+                <span className="text-base sm:text-xl font-semibold text-purple-600">Starting From: ₹ {data.startprice}</span>
                 <span className="text-sm text-gray-500">(Per Session)</span>
             </div>
-            <p className="text-gray-600 mb-1 text-base">
+            <p className="text-gray-600 mb-1 text-sm sm:text-base">
                 {data.hdes}
             </p>
 
@@ -36,10 +38,10 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
                         <div
                             key={p.id}
                             onClick={() => setPkgId(p.id)}
-                            className={`cursor-pointer rounded-2xl border p-3 text-center shadow transition ${pkgId === p.id
+                            className={`cursor-pointer rounded-2xl border p-2 sm:p-3 text-center shadow transition ${pkgId === p.id
                                 ? 'bg-purple-600 text-white border-purple-600'
                                 : 'bg-purple-100 border-gray-300 text-gray-800'}`}>
-                            <h3 className="text-sm font-semibold">{p.name}</h3>
+                            <h3 className="sm:text-sm text-xs font-semibold">{p.name}</h3>
                             {p.discount > 0 && (
                                 <span className="text-xs">Save {Math.round(p.discount * 100)}%</span>
                             )}
