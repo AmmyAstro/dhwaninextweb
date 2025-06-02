@@ -8,6 +8,7 @@ import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { HiOutlineSortDescending } from "react-icons/hi";
 import { IoCall } from "react-icons/io5";
 import { FaStarHalfAlt, FaLanguage, FaWallet } from "react-icons/fa";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Callastro() {
     const router = useRouter();
@@ -143,7 +144,6 @@ export default function Callastro() {
               className="relative h-80 md:h-51  w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image"
             // style={{ backgroundImage: "url('/ds-img/ba2.webp')" }}  
             >
-              {/* <div className="absolute inset-0 bg-[#00000000] bg-opacity-0"></div> */} 
 
 
 
@@ -156,18 +156,17 @@ export default function Callastro() {
                   <div className="astro-image-name flex flex-col place-self-center items-center justify-between gap-1 sm:gap-2">
                     <Image
                       src={callass.src}
-                      className="w-22 h-22 sm:w-26 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
+                      className="w-22 h-22 sm:w-22 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
                       width={50}
                       height={50}
                       loading="lazy"
                       alt={callass.alt}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
-                      <button onClick={handleChatClick} className="	bg-purple-600 hover:bg-purple-700  cursor-pointer text-white gap-2  flex items-center justify-center px-3 py-1 rounded-full shadow-md transition">
-                        {/* <IoIosChatbubbles className="text-xl" /> */}
-                        <h5 className="text-[#fff]">Call</h5>
-                      </button>
-                      {console.log(handleChatClick)}
+                   <CustomButton onClick={handleChatClick} variant={"green"} className=" transition">
+                        {/* <IoCall className="text-xl" /> */}
+                        <h5 className="text-[#fff] ">Call</h5>
+                      </CustomButton>
                     </div>
                   </div>
 
@@ -203,18 +202,18 @@ export default function Callastro() {
 
                     <div className="astrologer-price-box flex items-center justify-center w-full pb-2">
                       <p className="mt-2 text-[10px] text-black font-bold sm:text-xs  flex gap-3 items-center justify-center">
-                        <span>Chat : ₹ {callass.prct}/min</span>
+                        <span>Chat : ₹ {callass.prcl}/min</span>
                         <span className="text-red-500 text-[10px]  sm:text-xs line-through">
-                          ₹ {callass.prctf}/min
+                          ₹ {callass.prclf}/min
                         </span>
                       </p>
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
-                      <button onClick={handleChatClick} className="bg-green-500 hover:bg-green-600 cursor-pointer text-white gap-2  flex items-center justify-center px-4 sm:px-3 py-1 rounded-full shadow-md transition">
-                        <IoCall className="text-xl" />
-                        <h5 className="text-[#fff] text-sm sm:text-base">Call</h5>
-                      </button>
+                      <CustomButton onClick={handleChatClick} variant={"green"} className=" transition">
+                        {/* <IoCall className="text-xl" /> */}
+                        <h5 className="text-[#fff] ">Call</h5>
+                      </CustomButton>
                     </div>
                   </div>
 

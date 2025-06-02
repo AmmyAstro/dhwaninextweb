@@ -1,20 +1,32 @@
+import { useEffect, useState } from 'react';
+
 import Image from "next/image";
-import Link from "next/link";
-import Freereport from "../Smcompo/Freereport";
-import Recastro from "../Smcompo/Recastro";
-import FAQue from "../FAQue";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import { useRouter } from 'next/navigation';
+import Freereport from "../../Smcompo/Freereport";
+import Recastro from "../../Smcompo/Recastro";
+import FAQue from "../../FAQue";
+import Callchatsec from "../../Smcompo/Callchatsec";
+export default function Tarotyesno() {
+        const [isMediumScreen, setIsMediumScreen] = useState(false);
+    
+        useEffect(() => {
+            const checkScreenSize = () => {
+                setIsMediumScreen(window.innerWidth >= 768); // Tailwind's md breakpoint is 768px
+            };
+    
+            checkScreenSize(); // Initial check
+            window.addEventListener('resize', checkScreenSize);
+    
+            return () => window.removeEventListener('resize', checkScreenSize);
+        }, []);
+    
 
+    const router = useRouter();
 
-const tyesnoinarray = [
-    {
-        "name": "The Magician",
-        "value": "Yes",
-        "description": "It's time to manifest your intentions and put them into action. This card signifies the meeting of the material and spiritual realms. So if you're thinking to put your ideas into action, now is the time. The Magician is associated with planet Mercury. Mercury is the winged messenger and travels between the gods and humanity. So if you have a message to drop, be sure that heavens are listening and you shall be answered! This card is all about manifestations, spiritual rebirth and tapping into your infinite potential. So gather your ideas and see them come to reality."
-    }
-]
-export default function Tarotyesnoin() {
+    const handleCardClick = (index) => {
 
+        router.push('/homepage/tarotmain/tarotyesno/tarotyesnoin');
+    };
 
     return (
         <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
@@ -47,48 +59,35 @@ export default function Tarotyesnoin() {
                                                 What started as a game in the 15th century has evolved into a source for spiritual guidance,
                                                 where life's hardest questions–such as "Is this the right job for me?" or "Am I ready for love?"–can be
                                                 answered with a single shuffle (or click!) of the Tarot deck.</p>
+
                                         </div>
                                     </div>
                                 </div>
+
 
                                 <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  sm:h-32 sm:w-full xl:h-35   h-28"
                                     href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image bg-center bg-cover"
                                         src={"/prblm/tarotbg.jpeg"} />
                                     <div className="flex items-center justify-center absolute md:bottom-10 bottom-8 w-[100%] left-0">
-                                        <h3 className=" sm:w-[60%] w-[90%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center md:text-4xl text-2xl px-0 py-2 bg-[#00000048] rounded-xl ">Yes No Tarot Reading</h3>
+                                        <h3 className=" sm:w-[75%] w-[90%] text-[#fff] text-center font-serif justify-self-center self-center place-self-center md:text-4xl text-2xl px-2 py-2 bg-[#00000048] rounded-xl ">Yes No Tarot Reading</h3>
                                     </div></div>
 
-                                <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-start py-5 md:py-12 md:px-4 px-1">
-
-                                    <div className="bg-white shadow-md rounded-lg flex flex-col md:flex-row max-w-3xl w-full p-3 md:p-6">
-
-                                        <div className="flex-shrink-0 mx-auto md:mx-0 mb-4 md:mb-0">
-                                            <Image
-                                                src={"/prblm/t-new.png"}
-                                                alt="Temperance Tarot Card"
-                                                width={160}
-                                                height={300}
-                                                className="shadow-lg md:w-45 md:h-50 w-35 h-40"/>
-                                        </div>
-
-                                        <div className="md:ml-6 flex flex-col justify-between text-[#000]">
-                                            {tyesnoinarray.map((tiny, index) => (
-                                                <div>
-                                                    <h2 className="text-xl font-semibold mb-2">{tiny.name}</h2>
-                                                    <p className="text-lg font-bold text-green-700 mb-2">{tiny.value}</p>
-                                                    <p className="text-gray-700 text-sm md:text-base leading-relaxed">
-                                                        {tiny.description}
-                                                    </p>
-                                                </div>
-                                            ))}
 
 
-                                            <div className="mt-6">
-                                                <Link href={"/homepage/tarotmain/tarotyesno"} className="flex items-center justify-center">
-                                                    <button className="bg-purple-700 text-sm md:text-base text-white px-5 py-2 rounded hover:bg-purple-800 transition">
-                                                        Pick Another Card
-                                                    </button>
-                                                </Link>
+                                <div className="tarot-card pt-10">
+                                    <div className="bg-cream w-full min-h-[230px] md:min-h-[300px] flex flex-col items-center">
+                                        <h1 className="text-2xl font-serif mb-2 text-black text-center">Pick a card</h1>
+                                        <div className="w-full relative flex items-center justify-center mt-5">
+                                            <div className="tarot-cards relative w-full md:w-[700px] h-[150px] md:h-[250px]">
+                                                {Array.from({ length: 22 }).map((_, i) => (
+                                                    <div
+                                                        key={i} onClick={() => handleCardClick(i)}
+                                                        className="cursor-pointer w-[90px] h-[135px] lg:w-[130px] lg:h-[200px]  sm:w-[90px] sm:h-[135px] bg-[url('/prblm/t-new.png')] bg-cover bg-center rounded shadow-lg absolute z-10 transition-transform duration-20 hover:-translate-y-3"
+                                                        style={{
+                                                            transform: `translateX(${i * (isMediumScreen ? 30 : 12)}px)`,
+                                                        }}
+                                                    />
+                                                ))}
                                             </div>
                                         </div>
                                     </div>

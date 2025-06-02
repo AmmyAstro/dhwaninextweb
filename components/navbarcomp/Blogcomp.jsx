@@ -12,7 +12,7 @@ import {
     FaCalendarAlt,
     FaHeart,
 } from "react-icons/fa";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import Callchatsec from "../Smcompo/Callchatsec";
 
 export default function Blogcomp() {
     const blogarray = [

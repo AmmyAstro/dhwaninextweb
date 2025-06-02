@@ -13,6 +13,7 @@ import {
 
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import CustomButton from "./Custom/CustomButton";
 
 export default function Blogsection() {
   const blogcardarray = [
@@ -140,7 +141,7 @@ export default function Blogsection() {
                         </span>
                       </span>
                     </div>
-                    <button className="bl-btn self-center">Read Blog</button>
+                    <CustomButton variant={"purple"} className="text-xs w-fit rounded-full place-self-center">Read Blog</CustomButton>
                     <div className="review_upper_image">
                       <FaEye />
                       <span>

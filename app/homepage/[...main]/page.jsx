@@ -2,22 +2,22 @@
 "use client"
 
 import { useParams } from "next/navigation";
-import Inhoro from "@/components/Horoscope/Horoscope";
+import Inhoro from "@/components/navbarcomp/Horoscope/Horoscope";
 import Kundlimain from "@/components/Kundli/Kundlimain";
 import Chatastro from "@/components/navbarcomp/Chatastro";
-import Callastro from "@/components/talkto/Callastro";
+import Callastro from "@/components/navbarcomp/Callastro";
 import Dhservices from "@/components/navbarcomp/Dhservices";
 import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/navbarcomp/Blogcomp";
 import Panchangmain from "@/components/Panchang/Panchangmain";
-import Tarot from "@/components/Tarot/Tarotmain";
-import Tarotyesno from "@/components/Tarot/Tarotyesno";
-import Tarotyesnoin from "@/components/Tarot/Tarotyesnoin";
-import Tarotpred from "@/components/Tarot/Tarotpred";
-import Tarotpredin from "@/components/Tarot/Tarotpredin";
-import Tarotwish from "@/components/Tarot/Tarotwish";
-import Tarotwishin from "@/components/Tarot/Tarotwishin";
+import Tarot from "@/components/navbarcomp/Tarot/Tarotmain";
+import Tarotyesno from "@/components/navbarcomp/Tarot/Tarotyesno";
+import Tarotyesnoin from "@/components/navbarcomp/Tarot/Tarotyesnoin";
+import Tarotpred from "@/components/navbarcomp/Tarot/Tarotpred";
+import Tarotpredin from "@/components/navbarcomp/Tarot/Tarotpredin";
+import Tarotwish from "@/components/navbarcomp/Tarot/Tarotwish";
+import Tarotwishin from "@/components/navbarcomp/Tarot/Tarotwishin";
 import Astroprofile from "@/components/navbarcomp/Astroprofile";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";

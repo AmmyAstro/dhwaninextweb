@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
-import Freereport from "../Smcompo/Freereport";
-import Recastro from "../Smcompo/Recastro";
-import FAQue from "../FAQue";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import Freereport from "../../Smcompo/Freereport";
+import Recastro from "../../Smcompo/Recastro";
+import FAQue from "../../FAQue";
+import Callchatsec from "../../Smcompo/Callchatsec";
 export default function Tarotwish() {
 
     const [isMediumScreen, setIsMediumScreen] = useState(false);

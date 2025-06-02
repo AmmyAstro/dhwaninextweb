@@ -55,7 +55,7 @@ export default function Numero() {
               <div className="img-det flex items-center justify-center bg-purple-300 rounded-lg md:p-5 p-2 w-full gap-5">
                 <Image src={"/ds-img/user2.png"} width={50} height={50} alt="usre image"/>
               <div className="name-dob text-[#000] flex flex-col items-center justify-center ">
-                  <div className="text-sm">
+                  <div className="sm:text-base text-sm font-semibold">
                     <span>Name : </span> <span>Ajeet kanojia</span>
                   </div>
                   <div className="text-sm">

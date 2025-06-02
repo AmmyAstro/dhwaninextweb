@@ -1,5 +1,5 @@
 "use client";
-import { ATYPES, MTYPES , PTYPES, BTYPES, KTYPES, DTYPES } from "../Concompo/package";
+import { ATYPES, MTYPES , PTYPES, BTYPES, KTYPES, DTYPES } from "./Concompo/package";
 export const consultdata = [
     {
         astrology: {

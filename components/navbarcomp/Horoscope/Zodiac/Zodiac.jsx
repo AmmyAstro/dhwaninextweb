@@ -2,6 +2,7 @@
 
 import { MdOutlineAbc } from "react-icons/md"; import Link from "next/link";
 import { FaMoon } from "react-icons/fa";
+import CustomButton from "@/components/Custom/CustomButton";
 export default function Zodiac() {
 
     return (
@@ -25,22 +26,22 @@ export default function Zodiac() {
                                     placeholder="Enter Place of Birth" className="bg-[#00000031] rounded-lg px-4 py-2" aria-label="Last name" />
                             </div>
                             <div className=" text-center">
-                                <button type="submit" className=" bg-[#3a1667] p-2 text-xs md:text-sm rounded-lg">
+                                <CustomButton variant={"purple"} type="submit" className="  p-2 text-xs md:text-sm ">
                                     Find Zodiac Sign
-                                </button>
+                                </CustomButton>
                             </div>
                         </div>
                     </div>
 
                     <div className="rashi-dt flex gap-10 items-end self-center">
-                        <button className="flex flex-col items-center justify-center px-4 py-2 rounded-lg bg-[#ffffff69]">
+                        <CustomButton variant={"purple"} className="">
                             {/* <MdOutlineAbc className="text-[#000] text-2xl"/>                       */}
-                                  <h6 className="text-[#000] text-xs md:text-sm font-semibold">Find Rashi With Name</h6>
-                        </button>
-                        <button className="flex flex-col items-center justify-center px-4 py-2 rounded-lg bg-[#ffffff69]">
+                                  <h6 className=" text-xs md:text-sm font-semibold">Find Rashi With Name</h6>
+                        </CustomButton>
+                        <CustomButton variant={"purple"} className="">
                             {/* <FaMoon className="text-[#000]"/> */}
-                            <h6 className="text-[#000] text-xs md:text-sm font-semibold">Find Rashi With Time</h6>
-                        </button>
+                            <h6 className=" text-xs md:text-sm font-semibold">Find Rashi With Time</h6>
+                        </CustomButton>
                     </div>
                 </div>
             </div>

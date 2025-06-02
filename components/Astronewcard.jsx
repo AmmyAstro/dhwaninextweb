@@ -20,6 +20,7 @@ import {
 import { MdOutlineGroups } from "react-icons/md";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import CustomButton from "./Custom/CustomButton";
 
 export default function Astronewcard() {
     const astrocardarray = [
@@ -255,12 +256,12 @@ export default function Astronewcard() {
                                             </div>
                                         </div>
                                         <div className="mt-1 md:mt-3 flex space-x-4 justify-around w-full">
-                                            <button className="bg-green-500 hover:bg-green-600 cursor-pointer text-white px-3 py-3 rounded-full shadow-md transition">
+                                            <CustomButton variant={"gcircle"} className="">
                                                 <IoCall className="text-xl" />
-                                            </button>
-                                            <button className="bg-green-500 hover:bg-green-600 cursor-pointer text-white px-3 py-3 rounded-full shadow-md transition">
+                                            </CustomButton>
+                                            <CustomButton variant={"gcircle"} className="">
                                                 <IoIosChatbubbles className="text-xl" />
-                                            </button>
+                                            </CustomButton>
                                         </div>
                                     </div>
                                 </div>

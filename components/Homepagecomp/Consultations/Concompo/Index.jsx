@@ -1,7 +1,7 @@
 
 "use client";
 import { useState } from 'react';
-import { consultdata } from "../Consultdata/Consultdata";
+import { consultdata } from "../Consultdata";
 import Imagecom from "./Imagecom";
 import { PACKAGES, SESSION_LENGTHS, BASE_PRICE, TYPES } from "./package";
 import Sumout from "../../Perastroserv/Sumout"; 

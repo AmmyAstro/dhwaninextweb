@@ -7,9 +7,10 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { FaBriefcase, FaLanguage  } from "react-icons/fa";
+import { FaBriefcase, FaLanguage } from "react-icons/fa";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Recastro() {
     const recastro = [
@@ -19,7 +20,7 @@ export default function Recastro() {
             name: "Sachin",
             yr: "5",
             lan: "Hindi, English",
-            skill:"Vedic, Tarot",
+            skill: "Vedic, Tarot",
         },
         {
             id: 2,
@@ -27,7 +28,7 @@ export default function Recastro() {
             name: "Parth ",
             yr: "7",
             lan: "Hindi, Kannada",
-            skill:"Physic, Tarot",
+            skill: "Physic, Tarot",
         },
         {
             id: 3,
@@ -35,7 +36,7 @@ export default function Recastro() {
             name: "Anshika",
             yr: "8",
             lan: "Hindi, Punjabi",
-            skill:"Vedic, Palmistry",
+            skill: "Vedic, Palmistry",
         },
         {
             id: 4,
@@ -43,7 +44,7 @@ export default function Recastro() {
             name: "Anvi",
             yr: "10",
             lan: "Hindi",
-            skill:"Astro, Tarot",
+            skill: "Astro, Tarot",
         },
         {
             id: 5,
@@ -51,7 +52,7 @@ export default function Recastro() {
             name: "Shefali ",
             yr: "15",
             lan: "Hindi, English",
-            skill:"Vedic, Numerology",
+            skill: "Vedic, Numerology",
         },
     ];
 
@@ -61,12 +62,12 @@ export default function Recastro() {
                 <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
                     • Recommended <strong> Astrologers</strong> •
                 </h1>
-              
+
 
             </div>
             <div className="slider-recastro  w-full relative">
-                   {/* Custom Navigation Buttons */}
-                   <div className="absolute top-1/2 left-[-2px] md:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
+                {/* Custom Navigation Buttons */}
+                <div className="absolute top-1/2 left-[-2px] md:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-rec">‹</button>
                 </div>
                 <div className="absolute top-1/2 right-[-2px] md:right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
@@ -79,7 +80,7 @@ export default function Recastro() {
                     navigation={{
                         nextEl: ".swiper-button-next-rec",
                         prevEl: ".swiper-button-prev-rec",
-                    }} 
+                    }}
                     // pagination={{ clickable: true }}
                     autoplay={false}
                     loop={true}
@@ -120,13 +121,16 @@ export default function Recastro() {
 
                                     <div className="flex flex-col gap-1 justify-center items-center">
                                         <h5 className="text-center text-[#000] ">{reca.name}</h5>
-                                        <span className="flex items-center gap-2 text-[#000] text-xs"><FaLanguage className="text-xl"/> {reca.lan}</span>
-                                        <span className="flex items-center gap-2 text-[#000] text-xs"><FaBriefcase className="text-base"/> Experience : {reca.yr} years</span>
+                                        <span className="flex items-center gap-2 text-[#000] text-xs"><FaLanguage className="text-xl" /> {reca.lan}</span>
+                                        <span className="flex items-center gap-2 text-[#000] text-xs"><FaBriefcase className="text-base" /> Experience : {reca.yr} years</span>
                                     </div>
                                 </div>
                                 <div className="w-full md:px-10 flex items-center justify-between ">
-                                    <button className="text-xs justify-end items-end self-end bg-green-600 text-white md:px-4 md:py-2 px-2 py-1 rounded-lg">Chat</button>
-                                    <button className="text-xs justify-end items-end self-end bg-green-600 text-white md:px-4 md:py-2 px-2 py-1 rounded-lg">Call</button>
+                                    {/* <button className="text-xs justify-end items-end self-end bg-green-600 text-white md:px-4 md:py-2 px-2 py-1 rounded-lg">Chat</button> */}
+                                    <CustomButton type="button" variant={"green"}
+                                        onClick={() => router.push('/your-target-page')} className=""> Chat</CustomButton>
+                                    <CustomButton type="button" variant={"green"}
+                                        onClick={() => router.push('/your-target-page')} className=""> Call</CustomButton>
                                 </div>
                             </div>
                         </SwiperSlide>

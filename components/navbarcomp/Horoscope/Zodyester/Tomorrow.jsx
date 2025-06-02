@@ -52,8 +52,7 @@ export default function Tomorrow() {
                  activeCategory === category.id
                    ? "border border-white shadow-lg"
                    : ""
-               }`}
-             >
+               }`}>
                <Image
                  alt={category.name}
                  className="zodiac-imgs"
@@ -62,7 +61,7 @@ export default function Tomorrow() {
                  height={25}
                  src={category.icon}
                />
-               <span className="text-xs">{category.name}</span>
+               <span className="text-xs sm:text-sm">{category.name}</span>
              </p>
            </div>
          ))}

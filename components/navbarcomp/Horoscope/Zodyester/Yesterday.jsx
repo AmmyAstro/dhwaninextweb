@@ -62,7 +62,7 @@ export default function Yesterday() {
                        height={25}
                        src={category.icon}
                      />
-                     <span className="text-xs">{category.name}</span>
+                     <span className="text-xs sm:text-sm">{category.name}</span>
                    </p>
                  </div>
                ))}

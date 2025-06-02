@@ -9,7 +9,7 @@ import {
     FaCalendarAlt,
     FaHeart,
 } from "react-icons/fa";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import Callchatsec from "../Smcompo/Callchatsec";
 
 const categories = [
     { name: "Horoscope", smanme: "H" },

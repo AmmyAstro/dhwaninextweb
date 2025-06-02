@@ -1,4 +1,4 @@
-import Callchatsec from "@/components/CallChatsec/Callchatsec";
+import Callchatsec from "@/components/Smcompo/Callchatsec";
 import FAQue from "@/components/FAQue";
 import Kuninterimg from "@/components/Kundli/Kundliinter/Kunfreeimg";
 import Bestsell from "@/components/Smcompo/Bestsell";

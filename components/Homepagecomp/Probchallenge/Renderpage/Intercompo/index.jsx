@@ -1,7 +1,7 @@
 
 "use client";
 
-import { allinterdata } from "../Interdata/Interdata";
+import { allinterdata } from "./Interdata";
 import Procompo from "./Procompo";
 
 const Index = ({ pageName, subcategoryName }) => {

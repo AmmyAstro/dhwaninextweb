@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import Freereport from "../Smcompo/Freereport";
-import Recastro from "../Smcompo/Recastro";
-import FAQue from "../FAQue";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import Freereport from "../../Smcompo/Freereport";
+import Recastro from "../../Smcompo/Recastro";
+import FAQue from "../../FAQue";
+import Callchatsec from "../../Smcompo/Callchatsec";
 
 
 const twishinarray = [

@@ -1,12 +1,12 @@
 'use client'
 import { useState } from "react";
 
-import Monthly from "@/components/Zodcomp/Zodyester/Monthly";
-import Today from "@/components/Zodcomp/Zodyester/Today";
-import Tomorrow from "@/components/Zodcomp/Zodyester/Tomorrow";
-import Weekly from "@/components/Zodcomp/Zodyester/Weekly";
-import Yearly from "@/components/Zodcomp/Zodyester/Yearly";
-import Yesterday from "@/components/Zodcomp/Zodyester/Yesterday";
+import Monthly from "@/components/navbarcomp/Horoscope/Zodyester/Monthly";
+import Today from "@/components/navbarcomp/Horoscope/Zodyester/Today";
+import Tomorrow from "@/components/navbarcomp/Horoscope/Zodyester/Tomorrow";
+import Weekly from "@/components/navbarcomp/Horoscope/Zodyester/Weekly";
+import Yearly from "@/components/navbarcomp/Horoscope/Zodyester/Yearly";
+import Yesterday from "@/components/navbarcomp/Horoscope/Zodyester/Yesterday";
 
 const tabs = [
   { id: "yesterday", label: "Yesterday", component: <Yesterday /> },
@@ -31,7 +31,7 @@ export default function Zodhoro() {
             <li
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`cursor-pointer lg:px-5 text-xs px-2 py-2 md:text-base lg:py-2 rounded-full ${
+              className={`cursor-pointer lg:px-5 text-xs  px-2 py-2 md:text-base lg:py-2 rounded-full ${
                 activeTab === tab.id ? "bg-purple-500 text-white" : " text-black"
               }`}
             >

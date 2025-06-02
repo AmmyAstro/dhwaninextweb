@@ -1,79 +1,27 @@
-"use client"; // Required for interactive UI in Next.js 13+
-import Image from "next/image";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+"use client"; 
 
-import Personal from "@/components/Smcompo/Personal";
+import Dinputdet from "../Smcompo/Dinputdet";
 
 
 
 
-export default function Formdcalc({slug}) {
-    const [formData, setFormData] = useState({
-        name: "",
-        dobDay: "",
-        dobMonth: "",
-        dobYear: "",
-        birthHour: "",
-        birthMinute: "",
-        birthSecond: "",
-        birthPlace: "",
-    });
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log("Submitted Data:", formData);
-        alert("Form submitted successfully!");
-    };
-
-    const months = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ];
-    const days = Array.from({ length: 31 }, (_, i) => i + 1);
-    const years = Array.from({ length: 100 }, (_, i) => 1950 + i);
-    const hours = Array.from({ length: 24 }, (_, i) => i + 1);
-    const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i);
-
-    const router = useRouter();
-    const gotodcalc = () => {
-        router.push(`/homepage/doubleform/doubleresult/${slug}`);
-    };
+export default function Formdcalc({ slug }) {
 
     return (
         <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
 
-
             <div className=" md:max-w-7xl kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts pt-3  flex flex-col gap-3 md:col-span-4 items-center">
-                <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[95%] md:w-[80%]">
-                         <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Test Compatibility</span> - Free Calculator
-                            </h5>
-                            <span className="text-[#000] text-sm">Generate a brief report on the dynamics of a dynamics between two individuals. It offers insights and advice on their personalities, communication styles, potential challenges, and ways to overcome them.</span>
-                         </div>
-                    {/* <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center sm:w-255 sm:h-35 xl:min-w-100 xl:h-30 md:min-w-40 min-w-80 sm:min-w-55 md:h-40 h-28"
-                        href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="blur-[3px] w-full  bg-cover"
-                            src={"/prblm/compati.jpeg"} />
-                      </div> */}
-                        
+                    <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[95%] md:w-[80%]">
+                        <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Test Compatibility</span> - Free Calculator
+                        </h5>
+                        <span className="text-[#000] text-sm">Generate a brief report on the dynamics of a dynamics between two individuals. It offers insights and advice on their personalities, communication styles, potential challenges, and ways to overcome them.</span>
+                    </div>
 
                     <section className="basic-details-main w-full">
 
-                        <div className="get-compat flex flex-col gap-5 ">
+                        {/* <div className="get-compat flex flex-col gap-5 ">
+
                             <div className="compat-patner grid md:grid-cols-2  gap-5">
 
                                 <div className="  md:p-6 p-2 py-3 bg-pink-200 shadow-lg rounded-lg">
@@ -367,6 +315,7 @@ export default function Formdcalc({slug}) {
                                 </div>
 
                             </div>
+
                             <div className="btn-kun flex w-full items-center justify-center">                            
                                     <button onClick={gotodcalc}
                                         type="submit"
@@ -374,31 +323,23 @@ export default function Formdcalc({slug}) {
                                         Calculate 
                                     </button>
                             </div>
-                        </div>
+                        </div> */}
 
+                        <Dinputdet />
 
                         <div className="result-compat border border-gray-400 rounded-lg p-5  text-[#000] flex flex-col gap-5 mt-5">
 
-                            {/* <div className="flex flex-col gap-2">
+                            <div className="flex flex-col gap-2">
                                 <h5 className="text-[#000] text-base text-center"><span className="text-red-400 font-semibold">What Is </span> Friendship Calculator?</h5>
                                 <span className="text-xs md:text-sm text-[#000]">
                                     <p>The friendship calculator by date of birth tests your friendship's potential, helping you determine whether you and your friend are meant to be together for a long time. Though there are no fixed parameters to judge a friendship, this calculator is a fun yet insightful way to check the compatibility percentage between you two.</p>
                                     <p>Moreover, the best friend calculator can help you decide if you should be as invested in your friendship as you are. It provides approximate results based on certain astrological concepts that take into consideration names, birth details and zodiac signs. These details are used to analyse trust, loyalty, and love levels between two friends.</p>
                                 </span>
-                            </div> */}
-
-
-
-                            <Personal />
-
+                            </div>
                         </div>
-
                     </section>
                 </div>
-
-
             </div>
-
         </section>
     );
 }

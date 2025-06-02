@@ -7,9 +7,10 @@ import FAQue from "../FAQue";
 import Kundlioth from "../Smcompo/Kundlioth";
 import Sidebanner from "../Smcompo/Sidebanner";
 import Kunservice from "../Smcompo/Kunservice";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import Callchatsec from "../Smcompo/Callchatsec";
 import Recastro from "../Smcompo/Recastro";
 import Freereport from "../Smcompo/Freereport";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Kundlimain() {
     const [formData, setFormData] = useState({
@@ -159,6 +160,7 @@ export default function Kundlimain() {
                                                         </option>
                                                     ))}
                                                 </select>
+                                                
                                                 <select
                                                     name="dobMonth"
                                                     value={formData.dobMonth}
@@ -257,12 +259,12 @@ export default function Kundlimain() {
 
                                     <div className="btn-kun flex w-full items-center justify-center">
                                      <Link href={"/homepage/inKundli/getKundlipage"}>
-                                     <button
+                                     <CustomButton variant={"purple"}
                                             type="submit"
-                                            className="w-[20rem] justify-self-center bg-[#2f1254] text-white p-2 rounded-full hover:bg-[#2f1254a1]"
-                                        >
+                                            className="w-[20rem]" >
                                             Get Your Kundli
-                                        </button></Link>
+                                        </CustomButton>
+                                         </Link>
                                     </div>
                                 </form>
                             </div>

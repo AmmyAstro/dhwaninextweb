@@ -6,6 +6,7 @@ import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { HiOutlineSortDescending } from "react-icons/hi";
 import { IoIosChatbubbles } from "react-icons/io";
 import { FaStarHalfAlt, FaLanguage, FaWallet } from "react-icons/fa";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Chatastro() {
   const router = useRouter();
@@ -158,18 +159,16 @@ export default function Chatastro() {
                   <div className="astro-image-name flex flex-col place-self-center items-center justify-between gap-1 sm:gap-2">
                     <Image
                       src={chatas.src}
-                      className="w-22 h-22 sm:w-26 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
+                      className="w-22 h-22 sm:w-22 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
                       width={50}
                       height={50}
                       loading="lazy"
                       alt={chatas.alt}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
-                      <button onClick={handleChatClick} className="	bg-purple-600 hover:bg-purple-700  cursor-pointer text-white gap-2  flex items-center justify-center px-3 py-1 rounded-full shadow-md transition">
-                        {/* <IoIosChatbubbles className="text-xl" /> */}
+                      <CustomButton variant={"green"} onClick={handleChatClick} className=" transition">
                         <h5 className="text-[#fff]">Chat</h5>
-                      </button>
-                      {console.log(handleChatClick)}
+                      </CustomButton>
                     </div>
                   </div>
 
@@ -213,10 +212,9 @@ export default function Chatastro() {
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
-                      <button onClick={handleChatClick} className="bg-green-500 hover:bg-green-600 cursor-pointer text-white gap-2 px-4 flex items-center justify-center  sm:px-3 py-1 rounded-full shadow-md transition">
-                        <IoIosChatbubbles className="text-xl" />{" "}
-                        <h5 className="text-[#fff] text-sm sm:text-base">Chat</h5>
-                      </button>
+                    <CustomButton variant={"green"} onClick={handleChatClick} className=" transition">
+                        <h5 className="text-[#fff]">Chat</h5>
+                      </CustomButton>
                     </div>
                   </div>
 

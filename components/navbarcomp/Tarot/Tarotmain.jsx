@@ -1,10 +1,10 @@
 "use client";
 import Image from "next/image";
 // import Link from "next/link";
-import FAQue from "../FAQue";
-import Callchatsec from "../CallChatsec/Callchatsec";
-import Recastro from "../Smcompo/Recastro";
-import Freereport from "../Smcompo/Freereport";
+import FAQue from "../../FAQue";
+import Callchatsec from "../../Smcompo/Callchatsec";
+import Recastro from "../../Smcompo/Recastro";
+import Freereport from "../../Smcompo/Freereport";
 import Link from "next/link";
 
 

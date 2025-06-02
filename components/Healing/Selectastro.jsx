@@ -3,6 +3,7 @@ import { useRouter, useParams } from 'next/navigation';
 import { healdata } from './Healcompo/healdata';
 import Link from 'next/link';
 import Image from 'next/image';
+import CustomButton from '../Custom/CustomButton';
 
 export default function Selectastro() {
     const router = useRouter();
@@ -108,10 +109,10 @@ export default function Selectastro() {
                                 </div>
 
                                 <div className="mt-1">
-                                    <button onClick={payNow}
-                                        className="bg-green-500 text-white text-sm px-4 py-1 rounded hover:bg-green-600 transition">
+                                    <CustomButton onClick={payNow} variant={"green"}
+                                        className=" transition">
                                         Select
-                                    </button>
+                                    </CustomButton>
                                 </div>
                             </div>
                         </div>

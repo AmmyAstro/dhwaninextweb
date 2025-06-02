@@ -5,6 +5,7 @@ import { useState } from 'react';
 import Imagecom from '@/components/Homepagecomp/Consultations/Concompo/Imagecom';
 import Healdetail from './Healdetail';
 import toast from 'react-hot-toast';
+import CustomButton from '@/components/Custom/CustomButton';
 
 const Happy = ({ pageName }) => {
   const router = useRouter();
@@ -39,11 +40,11 @@ const Happy = ({ pageName }) => {
         <div className="md:w-1/2 w-full py-4 px-3  sm:pr-8 flex flex-col justify-between">
           <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />
 
-          <button
-            className="mt-5  bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 sm:py-3 rounded-xl shadow-lg transition flex items-center justify-center duration-300 place-self-center w-[50%]"
+          <CustomButton variant={"purple"}
+            className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"
             onClick={handleBooking}>
             Book Now
-          </button>
+          </CustomButton>
         </div>
       </div>
     </div>

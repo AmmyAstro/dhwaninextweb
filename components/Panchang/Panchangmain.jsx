@@ -5,7 +5,7 @@ import { BiCurrentLocation } from "react-icons/bi";
 import { FaSun, FaMoon, FaSearch } from "react-icons/fa";
 import { useState } from "react";
 import FAQue from "../FAQue";
-import Callchatsec from "../CallChatsec/Callchatsec";
+import Callchatsec from "../Smcompo/Callchatsec";
 import Recastro from "../Smcompo/Recastro";
 import Freereport from "../Smcompo/Freereport";
 import Chaugadiya from "./Chaugadiya";

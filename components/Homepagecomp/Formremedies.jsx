@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Freereport from '../Smcompo/Freereport';
 import Recastro from '../Smcompo/Recastro';
 import FAQue from '../FAQue';
-import Callchatsec from '../CallChatsec/Callchatsec';
+import Callchatsec from '../Smcompo/Callchatsec';
 import { useRouter } from "next/navigation";
 
 
