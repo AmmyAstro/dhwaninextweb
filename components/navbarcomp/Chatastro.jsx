@@ -87,7 +87,6 @@ export default function Chatastro() {
       prct: 55,
       prctf: 35,
       celeb: "Top Choice",
-
     },
   ];
 
@@ -131,10 +130,10 @@ export default function Chatastro() {
               <input
                 type="text"
                 placeholder="Search by Name"
-                className="w-full text-[#000]  px-1  text-sm sm:text-md outline-none border-none rounded-full placeholder:text-xs"
+                className="w-full text-[#000] p-0   px-1  text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[10px]"
               />
               <IoSearch className="text-[#000]" />
-            </div>
+            </div> 
           </div>
         </div>
       </div>
@@ -147,8 +146,6 @@ export default function Chatastro() {
             // style={{ backgroundImage: "url('/ds-img/ba2.webp')" }}  
             >
               {/* <div className="absolute inset-0 bg-[#00000000] bg-opacity-0"></div> */} 
-
-
 
               <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
                 <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-111">
@@ -198,7 +195,7 @@ export default function Chatastro() {
                         </p>
                         <span className="text-[10px] text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
                           {chatas.ordr} <h6>Orders</h6>
-                        </span>
+                        </span>   
                       </span>
                     </div>
 
@@ -211,7 +208,7 @@ export default function Chatastro() {
                       </p>
                     </div>
 
-                    <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
+                    <div className=" md:hidden flex space-x-4 justify-around w-[80%]"> 
                     <CustomButton variant={"green"} onClick={handleChatClick} className=" transition">
                         <h5 className="text-[#fff]">Chat</h5>
                       </CustomButton>

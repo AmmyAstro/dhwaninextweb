@@ -45,7 +45,7 @@ export default function Kundlipage() {
         varshaphal : <Varshaphal/>,
         nakshatra : <Nakshatra/>,
         lalkitab : <Lalkitab/>,
-        sadhesati : <Sadhesati/>,
+        sadesati : <Sadhesati/>,
         suggestion : <Suggestion/>,
         ascendant : <Ascendant/>,
         gocharphal : <Gochartransit/>,
@@ -91,3 +91,11 @@ export default function Kundlipage() {
         </>
     );
 }
+   
+
+
+
+
+
+
+

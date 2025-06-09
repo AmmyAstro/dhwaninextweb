@@ -45,7 +45,7 @@ export default function Freereport() {
     ];
 
     return (
-        <section className=" flex-col w-full items-center self-center sm:max-w-7xl my-4  ">
+        <section className=" flex-col w-full items-center self-center sm:max-w-7xl my-2  ">
             <div className="py-3">
                 <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
                     • Free Astrology <strong> Services & Reports</strong> •
@@ -103,7 +103,7 @@ export default function Freereport() {
                 >
                     {freereport.map((freere) => (
                         <SwiperSlide key={freere.id} style={{ width: "100%" }}>
-                            <Link href={"#"} className="p-3 border-2 border-stone-500 rounded-lg flex flex-col md:flex-row  items-center justify-between w-40 md:w-full mt-5">
+                            <Link href={"#"} className="p-3 border-2 border-stone-500 rounded-lg flex flex-col md:flex-row  items-center justify-between w-40 md:w-full mt-2">
                                 <Image className=" w-15 h-15 md:w-20 md:h-20" width={50} height={50} src={freere.src} alt="report images" unoptimized />
 
                                 <div className="">

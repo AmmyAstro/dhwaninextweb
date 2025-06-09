@@ -2,9 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "swiper/css";
 import "swiper/css/navigation";
-import "swiper/css/pagination";
 import { Toaster } from 'react-hot-toast';
-
 
 const geistSans = Geist({
   variable: "--font-geist-sans",

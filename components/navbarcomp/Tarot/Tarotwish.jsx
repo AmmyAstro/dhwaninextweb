@@ -29,15 +29,14 @@ export default function Tarotwish() {
     };
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
-            <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
-                <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
+  
+                <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center px-2">
 
                     <section
                         className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center"
                     >
                         <div className="flex flex-col gap-2">
-                            <div className="kundloi-top flex flex-col px-3">
+                            <div className="kundloi-top flex flex-col px-1">
                                 <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
                                     <span className="text-red-500">"Tarot Reading " </span>
                                 </h5>
@@ -104,9 +103,6 @@ export default function Tarotwish() {
                     <Recastro />
 
                 </div>
-            </div>
-            <FAQue />
-            <Callchatsec />
-        </section>
+       
     );
 }

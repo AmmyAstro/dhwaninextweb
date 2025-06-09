@@ -1,5 +1,6 @@
 "use client"; // Required for interactive UI in Next.js 13+
 
+import CustomButton from "@/components/Custom/CustomButton";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -72,10 +73,9 @@ export default function Doshas() {
     const [activeDosh, setActiveDosh] = useState(0);
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-            <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-0 gap-5 py-1">
+
                 <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
-                    <div className="container">
+                    <div className="flex flex-col w-full items-center justify-center">
                         <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-5 text-center font-semibold">
                             • <strong>Dosha In Kundli</strong> •
                         </h1>
@@ -102,18 +102,18 @@ export default function Doshas() {
                                     <div className="sm:text-xs xl:text-sm text-[11px] w-full  justify-center text-[#000] gap-3 flex items-center bg-[#fff] rounded-full px-3 py-1">
                                         <span>Present</span> : <span>{dosh.pre}</span>
                                     </div>
-                                    <button
+                                    <CustomButton variant={"purple"}
                                         onClick={() => setActiveDosh(dosh.id)}
                                         className={`bg-[#9563c0db] rounded-full px-4 py-1 text-xs  md:mt-1 ${activeDosh === dosh.id ? "bg-[#fff] text-[#000]" : ""
-                                            }`}
-                                    >
+                                            }`}>
                                         Know More
-                                    </button>
+                                    </CustomButton>
                                 </Link>
                             ))}
+                             </div>
 
-                            <div className=" position-relative mt-4">
-                                <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
+                            <div className=" position-relative mt-4 w-full">
+                                <div className="horoscope_single_box rounded-lg  border-2 border-violet-300 p-3">
                                     <div className="horoscope_single_heading flex gap-10 items-center justify-start">
                                         <div className=" flex items-center justify-between">
                                             <Image
@@ -226,7 +226,7 @@ export default function Doshas() {
                                     )}
 
                                     {doshaarr[activeDosh].id === 3 && (
-                                        <div className="flex flex-col items-start gap-1">
+                                        <div className="flex flex-col items-start gap-1 w-full">
                                             <div className="text-[#000] md:text-sm text-xs mt-2 flex  items-start gap-1">
                                                 <span className=" font-semibold">
                                                     Are you under the influence of SadeSati :
@@ -251,10 +251,9 @@ export default function Doshas() {
                                     </div> */}
                                 </div>
                             </div>
-                        </div>
+                       
                     </div>
                 </div>
-            </div>
-        </section>
+     
     );
 }

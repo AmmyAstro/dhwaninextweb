@@ -41,9 +41,9 @@ export default function Kundliother() {
 
     return (
         <section className="w-full">
-            <div className="side-pop md:p-3 py-2 flex flex-col gap-3 border-2 rounded-lg">
+            <div className="side-pop lg:p-3 py-2 flex flex-col gap-3 border-2 rounded-lg">
                 <span className="text-[#000] text-center font-semibold text-xl"> Kundli and Astrology Services</span>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-2 p-2">
                     {kuother.map((kuot, index) => (
                         <div className=" p-3 border flex flex-col items-center gap-2 justify-center border-b-gray-600 rounded-lg" key={index}>
                             <Image src={kuot.src} width={100} height={100} className="w-13 h-13 rounded-full" alt="kundli images" />

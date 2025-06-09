@@ -1,5 +1,6 @@
 "use client";
 
+import CustomButton from "@/components/Custom/CustomButton";
 import Image from "next/image";
 import { IoCall, IoVideocam } from "react-icons/io5";
 
@@ -13,8 +14,8 @@ export default function Consultcompo({ data }) {
                 • {data.name1} <strong>{data.name2}</strong> •
             </h1>
 
-            <div className="md:grid md:grid-cols-5 flex flex-col  md:gap-10 gap-5 text-black items-start px-5 py-3 shadow-lg border border-red-300 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100">
-                <div className="flex items-center justify-center w-[80%] place-self-center">
+            <div className="md:grid md:grid-cols-5 flex flex-col justify-start  md:gap-10 gap-5 text-black items-start px-5 py-3 shadow-lg border border-red-300 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100">
+                <div className="flex items-start justify-start w-[80%] place-self-center">
                     <Image src={data.src} alt="love image" height={100} width={100} className="rounded-lg md:w-40  w-[100%] h-50" />
                 </div>
                 <div className="flex flex-col  col-span-4">
@@ -33,20 +34,20 @@ export default function Consultcompo({ data }) {
                     </div>
 
                     <div className="grid md:grid-cols-2 grid-cols-2 gap-5">
-                        <button
+                        <CustomButton variant={"gcircle"}
                             // onClick={handleNextClick}
-                            className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                            className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 shadow"
                         > <IoCall className="text-2xl" />
 
                             <span className='text-xs md:text-sm'>Book your Audio <br /> consultation</span>
-                        </button>
-                        <button
+                        </CustomButton>
+                        <CustomButton variant={"gcircle"}
                             // onClick={handleNextClick}
-                            className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
+                            className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2  shadow"
                         ><IoVideocam className="text-2xl" />
 
                             <span className='text-xs md:text-sm'>Book your Video <br /> consultation </span>
-                        </button>
+                        </CustomButton>
                     </div>
                 </div>
 

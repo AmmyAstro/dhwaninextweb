@@ -9,6 +9,7 @@ import Packdet from "./Packdet";
 import Benefit from "./Benefit";
 import Astrolo from "./Astrolog";
 import Forminp from "./Forminp";
+import CustomButton from '@/components/Custom/CustomButton';
 
 const Index = ({ pageName }) => {
     const pageData = consultdata.find((item) => item[pageName]);
@@ -97,16 +98,16 @@ const Index = ({ pageName }) => {
                         <Forminp data={pageContent.fifthSection} />
 
                         <div className="flex justify-between items-center pt-4 border-t text-sm md:text-sm place-self-end gap-10">
-                            <button
+                            <CustomButton variant={"red"}
                                 onClick={handleGoBack}
                                 className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
                                 ← Go Back
-                            </button>
-                            <button
+                            </CustomButton>
+                            <CustomButton variant={"gcircle"}
                                 onClick={handleNextToSummary}
-                                className="bg-green-600 text-white px-6 py-2 rounded-md font-semibold hover:bg-green-900 flex items-center gap-1">
+                                className="bg-green-600 text-white px-6 py-2  font-semibold hover:bg-green-900 flex items-center gap-1">
                                 Next: <span className="font-bold">Summary</span> →
-                            </button>
+                            </CustomButton>
                         </div>
                     </div>
                 </div>
@@ -114,7 +115,7 @@ const Index = ({ pageName }) => {
             {showSumoutPage &&
                 <Sumout />
             }
-        </div>
+        </div>                                                                            
         
     );
 };

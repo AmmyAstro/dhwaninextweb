@@ -9,6 +9,8 @@ import CustomInput from '../Custom/CustomInput';
 import CustomButton from '../Custom/CustomButton';
 import CustomSelect from '../Custom/CustomSelect';
 
+
+
 export default function Numerohome() {
     const [formData, setFormData] = useState({
         name: '',
@@ -60,7 +62,7 @@ export default function Numerohome() {
                 </div>
 
                 <div className="kundli-sec-side-item w-full  flex flex-col">
-                    <div className="text-black w-[70%] mx-auto mt-2 p-4 bg-purple-100 border-2 border-purple-500 shadow-md rounded-md">
+                    {/* <div className="text-black w-[70%] mx-auto mt-2 p-4 bg-purple-100 border-2 border-purple-500 shadow-md rounded-md">
                         <h2 className="text-xl md:text-2xl text-center font-semibold mb-6">Get Ruling Number Predictions</h2>
                         <form onSubmit={handleSubmit}>
 
@@ -72,44 +74,43 @@ export default function Numerohome() {
                                 value={formData.name}
                                 onChange={handleChange}
                                 bgredcolor="bg-purple-50"
+                                className="border border-gray-300 placeholder:text-gray-600 rounded-full focus:outline-none focus:ring focus:border-purple-400 "
                                 required
                             // error={formData.name === '' ? 'Name is required' : ''}
                             />
 
-
-                            <div className="mb-4">
+                            <div className="my-4">
                                 <label className="block text-sm font-semibold mb-1">
                                     Date <span className="text-purple-600 font-bold">(DD/MM/YYYY) *</span>
                                 </label>
                                 <div className="flex space-x-2">
-                                    <CustomSelect
+                                    <CustomSelect variant={"half"}
                                         name="day"
                                         value={formData.day}
                                         onChange={handleChange}
                                         options={["Day", ...days]}
                                         required
-                                        className="w-1/3"
+                                        className=""
                                     />
-                                    <CustomSelect
+                                    <CustomSelect variant={"half"}
                                         name="month"
                                         value={formData.month}
                                         onChange={handleChange}
                                         options={["Month", ...months]}
-                                        required
-                                        className="w-1/3 "
+                                        requ ired
+                                        className=" "
                                     />
-                                    <CustomSelect
+                                    <CustomSelect variant={"half"}
                                         name="year"
                                         value={formData.year}
                                         onChange={handleChange}
                                         options={["Year", ...years]}
                                         required
-                                        className="w-1/3"
+                                        className=""
                                     />
                                 </div>
+                        
                             </div>
-
-
 
                             <div className="flex space-x-4 justify-center">
                                 <CustomButton type="submit" onClick={gotoNumero} variant={"purple"}>
@@ -120,18 +121,84 @@ export default function Numerohome() {
                                 </CustomButton>
                             </div>
                         </form>
+
+                    </div> */}
+
+                    <div className="flex justify-center w-[60%] items-center min-h-screen bg-gray-100">
+                  
+                            <div className="bg-purple-200 p-6 rounded-2xl shadow-lg md:w-96 w-[18rem] text-center">
+                                <div className="relative md:w-24 md:h-24 w-20 h-20 rounded-full overflow-hidden border-4 border-yellow-400 mx-auto">
+                                    {/* <img  alt="Astrologer" className="w-full h-full object-cover" /> */}
+                                </div>
+
+                                <h2 className="text-xl font-semibold mt-4">hello</h2>
+
+                                <div className="flex items-center justify-center mt-2">
+                                    <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
+                                        Chat
+                                    </span>
+                                    <span className="ml-2 text-gray-600 text-sm">
+                                        Wait Time:
+                                    </span>
+                                </div>
+
+                                <p className="text-gray-500 mt-2">
+                                    Thank you! Kindly wait for the astrologer to accept the chat request.
+                                </p>
+
+                          
+                                    <div className="flex justify-between mt-4">
+                                        <button
+                                            // onClick={emitChatAccept}
+                                            className="bg-green-500 text-white px-4 py-2 rounded-full"
+                                        >
+                                            Accept
+                                        </button>
+                                        <button
+                                            // onClick={emitChatReject}
+                                            className="bg-red-500 text-white px-4 py-2 rounded-full"
+                                        >
+                                            Reject
+                                        </button>
+                                    </div>
+                            
+
+                              
+                                    {/* <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+                                        <div className="bg-white p-6 rounded-lg shadow-lg text-center">
+                                            <h2 className="text-xl font-semibold text-red-500">Chat Rejected</h2>
+                                            <p className="text-gray-600 mt-2">
+                                                The astrologer has rejected the chat request.
+                                            </p>
+                                        </div>
+                                    </div> */}
+                            
+
+                         
+                                    {/* <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+                                        <div className="bg-white p-6 rounded-lg shadow-lg text-center">
+                                            <h2 className="text-xl font-semibold text-red-500">Chat End!</h2>
+                                            <p className="text-gray-600 mt-2">
+                                                You didn’t accept the chat request in time. Please try again.
+                                            </p>
+                                        </div>
+                                    </div> */}
+                             
+                            </div>
+                    
                     </div>
                 </div>
             </div>
-            <Freereport />
 
+            <Freereport />
             <Recastro />
             <FAQue />
             <Callchatsec />
-
         </section>
     );
 }
+
+
 
 
 

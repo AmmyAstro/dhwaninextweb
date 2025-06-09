@@ -120,8 +120,7 @@ export default function Chaugadiya() {
     const ausMuhurtas = ["Amrit"];
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
-            <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
+    
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     {chaugarr.map((chaur, index) => (
                         <section
@@ -302,7 +301,6 @@ export default function Chaugadiya() {
                         </section>
                     ))}
                 </div>
-            </div>
-        </section>
+     
     );
 }

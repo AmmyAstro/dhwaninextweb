@@ -187,8 +187,6 @@ export default function Chardasha() {
 
     return (
         <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-
-
             <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
 
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
@@ -220,9 +218,6 @@ export default function Chardasha() {
                     </div>
                 </div>
             </div>
-
-
-
             <div className="p-1 md:p-4 space-y-4 w-full">
                 {dashaArray.map((item, idx) => (
                     <div key={idx} className="border flex flex-col  rounded-xl p-1 md:p-1 shadow-md text-[#000]">
@@ -261,12 +256,6 @@ export default function Chardasha() {
                     </div>
                 ))}
             </div>
-
-
-
-
-
-
         </section>
     );
 }

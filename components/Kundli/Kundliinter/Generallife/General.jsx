@@ -39,12 +39,6 @@ const personalm = [
 export default function General() {
 
     return (
-
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-       
-
-            <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-0 gap-5 py-1">
-
                 <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
 
                     <span className="text-sm md:text-xl text-[#fff] text-center font- bg-[#2f1254] rounded-full px-10 py-2 w-full shadow-lg">Dhwani Astro Kundli Birth Chart & Planetry Positions </span>
@@ -106,15 +100,7 @@ export default function General() {
 
 
 
-                </div>
-
-
-
-         
-            </div>
-
-
-        </section>
+                </div>        
 
 
     );

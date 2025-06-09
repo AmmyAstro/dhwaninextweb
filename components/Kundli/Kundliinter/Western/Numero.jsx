@@ -39,12 +39,6 @@ export default function Numero() {
   // const [activeNatal, setActiveNatal] = useState(0);
 
   return (
-    <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-      {/* <div className="kundli-top-sec w-full">
-        <Kuninterimg />
-      </div> */}
-
-      <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-0 gap-5 md:py-1">
         <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
           <section className="basic-details-main">
             <div className="flex  gap-5 flex-col">
@@ -78,10 +72,5 @@ export default function Numero() {
             </div>
           </section>
         </div>
-
-      </div>
-
-
-    </section>
   );
 }

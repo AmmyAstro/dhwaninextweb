@@ -35,8 +35,7 @@ const predarr = [
 
 export default function Numero() {
   return (
-    <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-      <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
+
         <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
           <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
             <span className="text-red-500">"Numerology & Favorability: </span>{" "}
@@ -102,8 +101,7 @@ export default function Numero() {
             </div>
           </section>
         </div>
-      </div>
-    </section>
+
   );
 }
 

@@ -2,6 +2,7 @@
 "use client";
 import { useState } from 'react';
 import { PACKAGES, SESSION_LENGTHS, BASE_PRICE, TYPES } from "./package";
+import CustomButton from '@/components/Custom/CustomButton';
 
 
 export default function Packdet({ data , onNext, astrologerTypes }) {
@@ -107,9 +108,9 @@ export default function Packdet({ data , onNext, astrologerTypes }) {
                 <span className="text-sm font-normal"> incl. GST</span>
             </div>
 
-            <button onClick={onNext} className="w-full bg-purple-500 hover:bg-purple-700 text-white md:py-3 py-2 rounded-xl">
+            <CustomButton variant={"purple"} onClick={onNext} className="w-full bg-purple-500 hover:bg-purple-700 text-white md:py-3 py-2 rounded-xl">
                 Book Now
-            </button>
+            </CustomButton>
         </div>
     )
 }

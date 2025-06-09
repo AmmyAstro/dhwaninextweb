@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@source "../node_modules/flowbite-datepicker";
+@import 'flowbite';
 @import "tailwindcss";
-
+@tailwind utilities;
 @theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -979,6 +981,19 @@ body {
 .right-det {
   -ms-overflow-style: none;
 }
+
+
+
+
+
+/* Global styles for the application */
+.kundli-page{
+  padding: 2rem 0;
+}
+
+
+
+
 
 
 

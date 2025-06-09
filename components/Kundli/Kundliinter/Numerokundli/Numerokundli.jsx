@@ -64,10 +64,7 @@ const numreparr = [
 export default function Numerokundli() {
     const [actFav, setActfav] = useState(0);
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-      
-
-            <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
+ 
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     <h5 className="text-sm md:text-xl text-[#000] font-semibold">
                         <span className="text-red-500">"Numerology & Favorability: </span>{" "}
@@ -79,10 +76,10 @@ export default function Numerokundli() {
                             {predarr.map((pred, index) => (
                                 <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg px-3 md:px-5 py-3">
                                     <div className="flex flex-col gap-2">
-                                        <span className="text-center text-xl">Today's Prediction : </span>
+                                        <span className="text-center sm:text-xl text-sm font-semibold">Today's Prediction : </span>
                                         <span className="text-sm">{pred.prediction}</span>
                                     </div>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 px-5 md:px-20 gap-5 md:gap-10">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 text-sm sm:text-base px-5 lg:px-20 gap-5 md:gap-10">
                                         <div className="flex items-center bg-purple-100 justify-between shadow-lg rounded-full  px-5 py-2 "><span className="font-semibold">Lucky Color : </span> <span>{pred.lucky_color}</span></div>
                                         <div className="flex items-center bg-purple-100 justify-between shadow-lg rounded-full px-5 py-2"><span className="font-semibold">Lucky Number : </span> <span>{pred.lucky_number}</span></div>
 
@@ -92,9 +89,9 @@ export default function Numerokundli() {
                         </div>
                         <div>
                             {numeroarr.map((numero, index) => (
-                                <div className="flex flex-col gap-10">
+                                <div key={index} className="flex flex-col gap-10">
 
-                                    <div key={index} className="grid grid-cols-3 md:grid-cols-5 gap-2 md:gap-5 text-[#000]">
+                                    <div key={index} className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-5 text-[#000]">
                                         <div className="flex flex-col items-center justify-center p-2 md:p-4 shadow-lg rounded-lg gap-2 bg-gradient-to-r from-[#c54e5a8a] to-[#7042ac8c]">
                                             <span className=" md:text-xl font-semibold">{numero.destiny_number}</span>
                                             <span className="bg-white rounded-full text-center  px-2 md:px-4 py-1 text-xs md:text-sm">Destiny Number</span>
@@ -132,8 +129,8 @@ export default function Numerokundli() {
                                         </div>
                                     </div>
 
-                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                        <div className="flex flex-col md:flex-row items-center justify-between shadow-lg rounded-lg px-4 py-3">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:text-sm">
+                                        <div className="flex flex-col md:flex-row items-center  justify-between shadow-lg rounded-lg px-4 py-3">
                                             <span className="text-[#000] font-semibold">Favorite Day</span> <span className="text-orange-400 font-semibold">{numero.fav_day}</span>
                                         </div>
                                         <div className="flex flex-col md:flex-row items-center justify-between shadow-lg rounded-lg px-4 py-3">
@@ -145,9 +142,7 @@ export default function Numerokundli() {
                                             <span className="text-[#000] font-semibold">Favorite Substance</span> <span className="text-orange-400 font-semibold">{numero.fav_substone}</span>
                                         </div>
                                     </div>
-
                                 </div>
-
                             ))}
                         </div>
 
@@ -155,19 +150,16 @@ export default function Numerokundli() {
                             <h5 className="text-xl font-semibold py-1 text-center">Numerology Reports</h5>
                             <div className="grid grid-cols-2 md:grid-cols-3 md:gap-5 gap-2">
                                 {numreparr.map((nrep, index) => (
-
                                     <div key={index} className=" gap-3">
                                         <h5 onClick={() => setActfav(nrep.id)}
-                                         className={`md:text-sm text-xs cursor-pointer text-center bg-gradient-to-r from-[#c54e5a8a] to-[#7042ac8c] rounded-lg shadow-lg px-3 py-2 ${actFav === nrep.id ? "bg-[#00000050] text-white" : ""}`}>{nrep.title}</h5>
+                                         className={`md:text-sm text-xs font-semibold cursor-pointer text-center bg-gradient-to-r from-[#c54e5a8a] to-[#7042ac8c] rounded-lg shadow-lg px-3 py-2 ${actFav === nrep.id ? "bg-[#00000050] text-white" : ""}`}>{nrep.title}</h5>
                                     </div>
                                 ))}
-
                             </div>
 
                             <div className="numero-det">
-                                <div className=" border border-purple-100 rounded-lg shadow-lg p-5">
-                                <span className="text-base font-semibold">{numreparr[actFav].title} :</span>
-
+                                <div className=" border border-purple-100 rounded-lg shadow-lg p-3 sm:p-5">
+                                <span className="text-sm sm:text-base font-semibold">{numreparr[actFav].title} :</span>
                                     <p className="text-sm">{numreparr[actFav].description}</p>
                                 </div>
                             </div>
@@ -175,8 +167,6 @@ export default function Numerokundli() {
                     </section>
                 </div>
 
-            </div>
 
-        </section>
     );
 }

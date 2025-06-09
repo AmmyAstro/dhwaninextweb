@@ -52,8 +52,7 @@ export default function Formscalc({ slug }) {
     };
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-            <div className=" md:max-w-7xl kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
+     
                 <div className="basic-kundli-charts pt-3  flex flex-col gap-3 md:col-span-4 items-center">
                     <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[100%] md:w-[80%]">
                         <h5 className="text-xl md:text-xl text-center text-[#000] font-semibold">
@@ -239,7 +238,6 @@ export default function Formscalc({ slug }) {
                         </div>
                     </section>
                 </div>
-            </div>
-        </section>
+   
     );
 }

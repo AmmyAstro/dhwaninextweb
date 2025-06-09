@@ -39,10 +39,7 @@ const pyear = [
 
 export default function Personalnum() {
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-
-
-            <div className=" md:max-w-7xl kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
+    
                 <div className="basic-kundli-charts   flex flex-col gap-2 md:col-span-4 items-center">
                     <div className="h-f-par flex flex-col gap-4 items-center justify-center place-self-center w-[100%]">
                         <h5 className="text-base md:text-xl text-[#000] font-semibold"><span className="text-red-500">Personal Day / Month / Year </span> - Prediction Calculator
@@ -108,10 +105,6 @@ export default function Personalnum() {
                     </section>
                 </div>
 
-
-            </div>
-
-        </section>
 
     );
 }

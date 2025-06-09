@@ -31,10 +31,6 @@ const myday = [
 export default function Myday() {
     // const [actFav, setActfav] = useState(0);
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-
-
-            <div className="kundli-items-box-side w-full flex md:flex-row flex-col md:grid md:grid-cols-4  md:px-0 gap-5 py-1">
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     <h5 className="text-sm md:text-xl text-[#000] font-semibold">
                         <span className="text-red-500">"Prediction : </span>
@@ -85,11 +81,5 @@ export default function Myday() {
 
                     </section>
                 </div>
-
-
-            </div>
-
-
-        </section>
     );
 }

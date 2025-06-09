@@ -57,7 +57,7 @@ export default function Recastro() {
     ];
 
     return (
-        <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-4 ">
+        <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-2 ">
             <div className="py-3">
                 <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
                     • Recommended <strong> Astrologers</strong> •

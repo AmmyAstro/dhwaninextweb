@@ -49,6 +49,7 @@ import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devot
 import Happy from "@/components/Healing/Healcompo/Index";
 import Selectastro from "@/components/Healing/Selectastro";
 import CartPage from "@/components/Healing/Payservice";
+import Spelling from "@/components/Healing/Spellcompo/Spelling";
 
 
 
@@ -93,6 +94,7 @@ export default function ServicePage() {
         businesscon: <Businesscon />,
         pastlife: <Pastlife />,
         devotional: <Devotional />,
+        spelling : <Spelling/>,
     };
 
 

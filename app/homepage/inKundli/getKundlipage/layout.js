@@ -16,7 +16,7 @@ export default function layout({ children }) {
           <Kuninterimg />
         </div>
 
-        <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-20 gap-5 py-5">
+        <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-0 lg:px-20 gap-2 lg:gap-5 py-5">
           <div className="kundli-items-main col-span-3 flex flex-col gap-10">
             {children}
           </div>

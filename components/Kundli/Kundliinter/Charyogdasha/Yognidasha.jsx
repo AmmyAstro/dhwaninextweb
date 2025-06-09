@@ -209,9 +209,6 @@ export default function Yoginidasha() {
                     </div>
                 </div>
             </div>
-
-
-
             <div className="p-4 space-y-4 w-full">
                 {dashaArray.map((item, idx) => (
                     <div key={idx} className="border flex flex-col  rounded-xl p-4 shadow-md text-[#000]">
@@ -241,11 +238,6 @@ export default function Yoginidasha() {
                     </div>
                 ))}
             </div>
-
-
-
-
-
 
         </section>
     );

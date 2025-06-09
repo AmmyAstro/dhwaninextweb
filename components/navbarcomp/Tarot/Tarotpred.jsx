@@ -32,14 +32,13 @@ export default function Tarotpred() {
     };
 
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-0">
-            <div className="kundli-items-box-side w-full  md:px-0 gap-5 py-1">
-                <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
+      
+                <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center px-2">
 
                     <section
-                        className="kundli-main-page sm:py-2 py-2 px-3 w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center">
+                        className="kundli-main-page sm:py-2 py-2 px-1 w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center">
                         <div className="flex flex-col gap-2">
-                            <div className="kundli-top flex flex-col px-3 sm:py-2 py-2">
+                            <div className="kundli-top flex flex-col px-1 sm:py-2 py-2">
                                 <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
                                     <span className="text-red-500">"Tarot Reading " </span>
                                 </h5>
@@ -100,9 +99,6 @@ export default function Tarotpred() {
                     <Freereport />
                     <Recastro />
                 </div>
-            </div>
-            <FAQue />
-            <Callchatsec />
-        </section>
+  
     );
 }

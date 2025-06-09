@@ -124,8 +124,8 @@ export default function Kuninter() {
         </section>
     );
 }
-Kuninter.getLayout = (page) => (
-    <KundliLayout>
-        {page}
-    </KundliLayout>
-);
+// Kuninter.getLayout = (page) => (
+//     <KundliLayout>
+//         {page}
+//     </KundliLayout>
+// );

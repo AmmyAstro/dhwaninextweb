@@ -10,12 +10,12 @@ export default function Dhservices() {
     {
       name: "Healing",
       img: "/ds-img/ser1.webp",
-      href: "/homepage/Inhealing",
+      href: "/homepage/inHealing",
     },
     {
       name: "Puja",
       img: "/ds-img/ser2.webp",
-      href: "/homepage/Inhealing"
+      href: "https://shop.dhwaniastro.com/collections/online-puja"
     },
     {
       name: "Face Reading",
@@ -30,7 +30,7 @@ export default function Dhservices() {
     {
       name: "Spells",
       img: "/ds-img/ser5.webp",
-      href: "/homepage/Inhealing"
+      href: "/homepage/spelling"
     },
     {
       name: "Birth Time Rectification",

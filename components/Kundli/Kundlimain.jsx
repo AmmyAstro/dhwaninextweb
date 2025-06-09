@@ -259,7 +259,9 @@ export default function Kundlimain() {
 
                                     <div className="btn-kun flex w-full items-center justify-center">
                                      <Link href={"/homepage/inKundli/getKundlipage"}>
-                                     <CustomButton variant={"purple"}
+                                     <CustomButton
+                                    //   onClick={goToKundli} 
+                                     variant={"purple"}
                                             type="submit"
                                             className="w-[20rem]" >
                                             Get Your Kundli
