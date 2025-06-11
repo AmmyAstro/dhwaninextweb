@@ -17,18 +17,17 @@ export default function Spelling() {
         { name: "Call My Love Back Spell", img: "/prblm/sp8.jpg", pri: "900", description: "A Relationship Healing Session helps to mend emotional wounds and restore harmony relationships.", link: "/homepage/spelling/sp8" },
         { name: "Forever Love Spell", img: "/prblm/sp3.jpg", pri: "1300", description: "Chakra Healing Sessions help balance and align the body’s energy centers, promoting overall peace.", link: "/homepage/spelling/sp9" },
         { name: "Divine Marriage & Blessing Spell", img: "/prblm/sp9.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp10" },
-        { name: "Aura Cleansing and Peace Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp11" },
-        { name: "Promotion & Growth Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp12" },
-        { name: "Evil Eye Removal Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp13" },
-        { name: "Money Magnet Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/inHealing/sp14" },
-        { name: "Success Attraction Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp15" },
+        { name: "Aura Cleansing and Peace Spell", img: "/prblm/sp13.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp11" },
+        { name: "Career Advancement and Success Spell", img: "/prblm/sp14.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp12" },
+        { name: "Evil Eye Removal Spell", img: "/prblm/sp11.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp13" },
+        { name: "Money Magnet Spell", img: "/prblm/sp10.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/inHealing/sp14" },
+        { name: "Success Attraction Spell", img: "/prblm/sp15.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp15" },
         { name: "Jealousy Removal Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp16" },
-        { name: "Get Your Dream Job", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp17" },
-        { name: "Business Boom Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp18" },
-        { name: "Lost Love Manifestation Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp19" },
-        { name: "Interview Success Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp20" },
-        { name: "Impression & Confidence Spell", img: "/prblm/sp5.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp21" },
-       
+        { name: "Get Your Dream Job", img: "/prblm/sp16.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp17" },
+        { name: "Business Boom Spell", img: "/prblm/sp17.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp18" },
+        { name: "Lost Love Manifestation Spell", img: "/prblm/sp18.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp19" },
+        { name: "Interview Success Spell", img: "/prblm/sp19.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp20" },
+        { name: "Impression & Confidence Spell", img: "/prblm/sp20.jpg", pri: "1400", description: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life process.", link: "/homepage/spelling/sp21" },       
 
     ];
 
@@ -93,7 +92,6 @@ export default function Spelling() {
                                             ₹ {spell.pri} <span className="text-[10px] sm:text-xs">Per Session</span>
                                         </span>
 
-
                                     </div>
                                     <Link href={spell.link} className="bg-[#8a2be2] w-[80%] text-white px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-base font-medium hover:bg-[#7325c0] transition">
                                         Book Now
@@ -105,6 +103,6 @@ export default function Spelling() {
 
                 ))}
             </div>
-        </section>
+        </section> 
     );
 }

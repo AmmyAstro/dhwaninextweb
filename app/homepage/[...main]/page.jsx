@@ -46,10 +46,12 @@ import Premium from "@/components/Homepagecomp/Consultations/Astrologyy/Premium"
 import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Business";
 import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
 import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
-import Happy from "@/components/Healing/Healcompo/Index";
 import Selectastro from "@/components/Healing/Selectastro";
 import CartPage from "@/components/Healing/Payservice";
 import Spelling from "@/components/Healing/Spellcompo/Spelling";
+import SignInModal from "@/components/Homepagecomp/Signin/Signin";
+import Heal from "@/components/Healing/Healcompo/Index";
+import Spell from "@/components/Healing/Spellcompo/Index";
 
 
 
@@ -94,7 +96,8 @@ export default function ServicePage() {
         businesscon: <Businesscon />,
         pastlife: <Pastlife />,
         devotional: <Devotional />,
-        spelling : <Spelling/>,
+        spelling: <Spelling />,
+        // signin : <SignInModal/>,
     };
 
 
@@ -107,16 +110,49 @@ export default function ServicePage() {
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
 
-        pranic: <Happy pageName="pranic" />,
-        child: <Happy pageName="child" />,
-        legalmatter: <Happy pageName="legalmatter" />,
-        prosperity: <Happy pageName="prosperity" />,
-        career: <Happy pageName="career" />,
-        medical: <Happy pageName="medical" />,
-        angel: <Happy pageName="angel" />,
-        reiki: <Happy pageName="reiki" />,
-        relation: <Happy pageName="relation" />,
-        chakra: <Happy pageName="chakra" />,
+        pranic: <Heal pageName="pranic" />,
+        child: <Heal pageName="child" />,
+        legalmatter: <Heal pageName="legalmatter" />,
+        prosperity: <Heal pageName="prosperity" />,
+        career: <Heal pageName="career" />,
+        medical: <Heal pageName="medical" />,
+        angel: <Heal pageName="angel" />,
+        reiki: <Heal pageName="reiki" />,
+        relation: <Heal pageName="relation" />,
+        feng: <Heal pageName="feng" />,
+        crystal: <Heal pageName="crystal" />,
+        veda: <Heal pageName="veda" />,
+        shamanic: <Heal pageName="shamanic" />,
+        theta: <Heal pageName="theta" />,
+        infinity: <Heal pageName="infinity" />,
+        hypnosis: <Heal pageName="hypnosis" />,
+        energy: <Heal pageName="energy" />,
+        sound: <Heal pageName="sound" />,
+        faith: <Heal pageName="faith" />,
+
+
+        sp1: <Spell pageName="sp1" />,
+        sp2: <Spell pageName="sp2" />,
+        sp3: <Spell pageName="sp3" />,
+        sp4: <Spell pageName="sp4" />,
+        sp5: <Spell pageName="sp5" />,
+        sp6: <Spell pageName="sp6" />,
+        sp7: <Spell pageName="sp7" />,
+        sp8: <Spell pageName="sp8" />,
+        sp9: <Spell pageName="sp9" />,
+        sp10: <Spell pageName="sp10" />,
+        sp11: <Spell pageName="sp11" />,
+        sp12: <Spell pageName="sp12" />,
+        sp13: <Spell pageName="sp13" />,
+        sp14: <Spell pageName="sp14" />,
+        sp15: <Spell pageName="sp15" />,
+        sp16: <Spell pageName="sp16" />,
+        sp17: <Spell pageName="sp17" />,
+        sp18: <Spell pageName="sp18" />,
+        sp19: <Spell pageName="sp19" />,
+        sp20: <Spell pageName="sp20" />,
+        sp21: <Spell pageName="sp21" />,
+
 
         jobpendant: <Index pageName="job" subcategoryName="pendant" />,
         jobcombo: <Index pageName="job" subcategoryName="combo" />,
@@ -175,6 +211,8 @@ export default function ServicePage() {
         tarotpredin: <Tarotpredin />,
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
+
+
     };
 
     const paynow = {
@@ -187,6 +225,9 @@ export default function ServicePage() {
         Componentrender = navmainComponent[path[0]];
     }
     else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
+    else if (path.length === 2 && path[0] === "spelling" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {

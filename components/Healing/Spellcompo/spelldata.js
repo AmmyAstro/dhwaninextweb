@@ -164,7 +164,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp11: {
+    sp11: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -180,7 +180,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp12: {
+    sp12: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -196,7 +196,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp13: {
+    sp13: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -212,7 +212,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp14: {
+    sp14: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -228,7 +228,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp15: {
+    sp15: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -244,7 +244,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp16: {
+    sp16: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -260,7 +260,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp17: {
+    sp17: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -276,7 +276,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp18: {
+    sp18: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -292,7 +292,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-        sp19: {
+    sp19: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -308,7 +308,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-       sp20: {
+    sp20: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },
@@ -324,7 +324,7 @@ export const spelldata = {
             startprice: "2000"
         },
     },
-       sp21: {
+    sp21: {
         firstSection: {
             srcc: "/ds-img/healnw10.jpg",
         },

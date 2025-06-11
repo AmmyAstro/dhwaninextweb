@@ -163,6 +163,166 @@ export const healdata = {
             hli5: "Boosts overall sense of well-being and harmony",
             startprice: "2000"
         },
+    },
+    feng: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Feng-Shui Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    crystal: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Crystal Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    veda: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Ayurveda Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    shamanic: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Shamanic Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    theta: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Theta Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    infinity: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Infinity Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    hypnosis: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Hypnosis Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    energy: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Energy Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    sound: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Sound Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
+    },
+    faith: {
+        firstSection: {
+            srcc: "/ds-img/healnw10.jpg",
+        },
+        secondSection: {
+            hnm: "Faith Healing",
+            hdes: "Reiki Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Reiki Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            hli5: "Boosts overall sense of well-being and harmony",
+            startprice: "2000"
+        },
     }
 }
 

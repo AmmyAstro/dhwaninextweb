@@ -16,7 +16,7 @@ const Index = ({ pageName }) => {
     const pageContent = pageData ? pageData[pageName] : null; 
 
     if (!pageContent) {
-        return <div>Page not found</div>;
+        return <div>Page  found</div>;
     }
 
     const [lengthKey, setLengthKey] = useState("HALF_HOUR");

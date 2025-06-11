@@ -8,7 +8,7 @@ const Index = ({ pageName, subcategoryName }) => {
   const categoryData = allinterdata.find(item => item[pageName]);
 
   if (!categoryData) {
-    return <div>Page not found</div>;
+    return <div>Page  found</div>;
   }
 
   const pageContent = categoryData[pageName]; 

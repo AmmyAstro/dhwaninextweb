@@ -7,13 +7,13 @@ import Healdetail from './Healdetail';
 import toast from 'react-hot-toast';
 import CustomButton from '@/components/Custom/CustomButton';
 
-const Happy = ({ pageName }) => {
+const Heal = ({ pageName }) => {
   const router = useRouter();
   const pageContent = healdata[pageName] || null;
   const [pkgId, setPkgId] = useState(null);
 
   if (!pageContent) {
-    return <div>Page not found</div>;
+    return <div >Page not found</div>;
   }
    const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -27,7 +27,7 @@ const Happy = ({ pageName }) => {
     toast.success('Session selected. Proceeding to booking...');
     setTimeout(() => {
       router.push(`/homepage/inHealing/${pageName}/selectastro`);
-    }, 1000); 
+    }, 1000);  
   };
 
   return (
@@ -46,9 +46,9 @@ const Happy = ({ pageName }) => {
             Book Now
           </CustomButton>
         </div>
-      </div>
+      </div>  
     </div>
   );
 };
 
-export default Happy;
+export default Heal;

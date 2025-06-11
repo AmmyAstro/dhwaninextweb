@@ -3,11 +3,11 @@ import { useRouter } from 'next/navigation';
 import { spelldata } from './spelldata';
 import { useState } from 'react';
 import Imagecom from '@/components/Homepagecomp/Consultations/Concompo/Imagecom';
-import Healdetail from './Healdetail';
+import Healdetail from '../Healcompo/Healdetail';
 import toast from 'react-hot-toast';
 import CustomButton from '@/components/Custom/CustomButton';
 
-const Index = ({ pageName }) => {
+const Spell = ({ pageName }) => {
   const router = useRouter();
   const pageContent = spelldata[pageName] || null;
   const [pkgId, setPkgId] = useState(null);
@@ -51,4 +51,4 @@ const Index = ({ pageName }) => {
   );
 };
 
-export default Index;
+export default Spell;

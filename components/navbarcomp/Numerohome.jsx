@@ -62,7 +62,7 @@ export default function Numerohome() {
                 </div>
 
                 <div className="kundli-sec-side-item w-full  flex flex-col">
-                    {/* <div className="text-black w-[70%] mx-auto mt-2 p-4 bg-purple-100 border-2 border-purple-500 shadow-md rounded-md">
+                    <div className="text-black w-[70%] mx-auto mt-2 p-4 bg-purple-100 border-2 border-purple-500 shadow-md rounded-md">
                         <h2 className="text-xl md:text-2xl text-center font-semibold mb-6">Get Ruling Number Predictions</h2>
                         <form onSubmit={handleSubmit}>
 
@@ -122,71 +122,8 @@ export default function Numerohome() {
                             </div>
                         </form>
 
-                    </div> */}
+                    </div>               
 
-                    <div className="flex justify-center w-[60%] items-center min-h-screen bg-gray-100">
-                  
-                            <div className="bg-purple-200 p-6 rounded-2xl shadow-lg md:w-96 w-[18rem] text-center">
-                                <div className="relative md:w-24 md:h-24 w-20 h-20 rounded-full overflow-hidden border-4 border-yellow-400 mx-auto">
-                                    {/* <img  alt="Astrologer" className="w-full h-full object-cover" /> */}
-                                </div>
-
-                                <h2 className="text-xl font-semibold mt-4">hello</h2>
-
-                                <div className="flex items-center justify-center mt-2">
-                                    <span className="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-lg">
-                                        Chat
-                                    </span>
-                                    <span className="ml-2 text-gray-600 text-sm">
-                                        Wait Time:
-                                    </span>
-                                </div>
-
-                                <p className="text-gray-500 mt-2">
-                                    Thank you! Kindly wait for the astrologer to accept the chat request.
-                                </p>
-
-                          
-                                    <div className="flex justify-between mt-4">
-                                        <button
-                                            // onClick={emitChatAccept}
-                                            className="bg-green-500 text-white px-4 py-2 rounded-full"
-                                        >
-                                            Accept
-                                        </button>
-                                        <button
-                                            // onClick={emitChatReject}
-                                            className="bg-red-500 text-white px-4 py-2 rounded-full"
-                                        >
-                                            Reject
-                                        </button>
-                                    </div>
-                            
-
-                              
-                                    {/* <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-                                        <div className="bg-white p-6 rounded-lg shadow-lg text-center">
-                                            <h2 className="text-xl font-semibold text-red-500">Chat Rejected</h2>
-                                            <p className="text-gray-600 mt-2">
-                                                The astrologer has rejected the chat request.
-                                            </p>
-                                        </div>
-                                    </div> */}
-                            
-
-                         
-                                    {/* <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-                                        <div className="bg-white p-6 rounded-lg shadow-lg text-center">
-                                            <h2 className="text-xl font-semibold text-red-500">Chat End!</h2>
-                                            <p className="text-gray-600 mt-2">
-                                                You didn’t accept the chat request in time. Please try again.
-                                            </p>
-                                        </div>
-                                    </div> */}
-                             
-                            </div>
-                    
-                    </div>
                 </div>
             </div>
 
