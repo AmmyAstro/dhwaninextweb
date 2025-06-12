@@ -1,5 +1,5 @@
 "use client"; // Required for interactive UI in Next.js 13+
-
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaShoppingCart } from "react-icons/fa";
@@ -8,7 +8,9 @@ import { FaShoppingCart } from "react-icons/fa";
 // header background color 
 // bg-[#2f1254] 
 
-export default function Header() {
+export default function Header({ openSignInModal }) {
+
+
   return (
     <header className="head-top p-1 flex  bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
       <div className="dslogo w-1/3 sm:w-1/2 ml-10 sm:ml-0">
@@ -59,12 +61,12 @@ export default function Header() {
           <option value="Eng (EN)" className="text-[#000] sm:text-xs">Eng (EN)</option>
           <option value="Hin (HI)" className="text-[#000] sm:text-xs">Hin (HI)</option>
         </select>
-        <Link
-          href="/homepage/signin"
-          className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
-        >
-          Sign In
-        </Link>
+      <button
+      onClick={openSignInModal}
+      className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
+    >
+      Sign In
+    </button>
         <Link href="#" className="hidden">
         <FaShoppingCart  className="text-[#ffd70a] text-[25px] hidden"/>
         </Link>

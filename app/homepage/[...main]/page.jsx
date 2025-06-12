@@ -49,9 +49,9 @@ import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devot
 import Selectastro from "@/components/Healing/Selectastro";
 import CartPage from "@/components/Healing/Payservice";
 import Spelling from "@/components/Healing/Spellcompo/Spelling";
-import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
+import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 
 
 
@@ -97,7 +97,7 @@ export default function ServicePage() {
         pastlife: <Pastlife />,
         devotional: <Devotional />,
         spelling: <Spelling />,
-        // signin : <SignInModal/>,
+        signin : <SignInModal/>,
     };
 
 
@@ -211,8 +211,6 @@ export default function ServicePage() {
         tarotpredin: <Tarotpredin />,
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
-
-
     };
 
     const paynow = {
