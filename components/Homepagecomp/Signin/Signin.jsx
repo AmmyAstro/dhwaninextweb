@@ -102,7 +102,7 @@ const SignInModal = ({ onClose }) => {
                             </div>
 
                             <button
-                                className="py-2 mt-4 font-medium text-black bg-gray-300 rounded-full w-60 "                             
+                                className="py-2 mt-4 font-medium text-black bg-gray-300 rounded-full w-60 "     
                             >
                                 LOGIN
                             </button>
