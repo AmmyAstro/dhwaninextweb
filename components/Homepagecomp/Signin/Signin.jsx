@@ -41,7 +41,7 @@ const SignInModal = ({ onClose }) => {
                             <input
                                 type="tel"
                                 maxLength={10}
-                                className="flex-1 px-3 py-2 outline-none border border-gray-200 rounded-lg shadow-lg"
+                                className="flex-1 px-3 py-2 outline-none focus-none border border-gray-200 rounded-lg shadow-lg"
                                 placeholder="10 Digits mobile number"
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
