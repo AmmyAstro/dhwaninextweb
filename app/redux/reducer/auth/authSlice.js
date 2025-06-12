@@ -7,8 +7,7 @@ const initialState = {
   otpSent: false,
   loading: false,
   error: null,
-  statusCode:null,
-
+  statusCode: null,
 };
 
 const authSlice = createSlice({
@@ -23,22 +22,23 @@ const authSlice = createSlice({
       state.loading = false;
       state.otpSent = true;
     },
-verifyOtpRequest:(state) =>{
+    verifyOtpRequest: (state) => {
       state.loading = true;
       state.error = null;
     },
- verifyOtpSuccess: (state, action) => {
+    verifyOtpSuccess: (state, action) => {
       state.loading = false;
       state.isLoggedIn = true;
       // state.user = action.payload.user;
       // state.token = action.payload.token;
-      state.statusCode=200;
+      state.statusCode = 200;
+      state.otpSent = false;
     },
     verifyOtpFailure: (state, action) => {
       state.loading = false;
       state.error = action.payload;
       state.isLoggedIn = true;
-      state.statusCode=201;
+      state.statusCode = 201;
     },
     resetStatusCode: (state) => {
       state.statusCode = null;
@@ -62,7 +62,7 @@ export const {
   verifyOtpFailure,
   verifyOtpRequest,
   logout,
-  resetStatusCode
+  resetStatusCode,
 } = authSlice.actions;
 
 export default authSlice.reducer;

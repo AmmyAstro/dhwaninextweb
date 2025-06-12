@@ -32,11 +32,7 @@ function* handleSendOtp(action) {
 }
 
 function* handleVerifyOtp(action) {
-
-
-  
-
-  if (action.payload.otp === "1234") {
+ if (action.payload.otp === "1234") {
     console.log("Verifying OTP", action.payload.otp);
     
     yield put(verifyOtpSuccess());

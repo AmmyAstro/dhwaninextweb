@@ -1,19 +1,36 @@
 "use client"; // Required for interactive UI in Next.js 13+
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaShoppingCart } from "react-icons/fa";
+import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+import toast from "react-hot-toast";
 
-
-// header background color 
-// bg-[#2f1254] 
 
 export default function Header({ openSignInModal }) {
+  const [value,setValue] = useState(false);
+  useEffect(() => {
+    const cartItems = localStorageHelper.getItem("user");
+    if (cartItems) {
+     setValue(true);
+    }
+  })
+
+const LogOut = () =>{
+    localStorageHelper.removeItem("user");
+    toast.success("Logout successfully", {
+      position: "top-center",
+    });
+    setValue(false);
+
+ }
+
+
 
 
   return (
-    <header className="head-top p-1 flex  bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 justify-between items-center w-full  z-50 shadow-lg md:px-5 px-2">
-      <div className="dslogo w-1/3 sm:w-1/2 ml-10 sm:ml-0">
+    <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-5">
+      <div className="w-1/3 ml-10 dslogo sm:w-1/2 sm:ml-0">
         <Link href="/homepage">
           <Image
             src="/ds-img/logo.webp"
@@ -26,7 +43,7 @@ export default function Header({ openSignInModal }) {
         </Link>
       </div>
 
-      <div className="justify-center items-center  hidden sm:hidden  w-1/3">
+      <div className="items-center justify-center hidden w-1/3 sm:hidden">
         <Image
           src="/ds-img/ganeshji.webp"
           width={50}
@@ -37,7 +54,7 @@ export default function Header({ openSignInModal }) {
         />
       </div>
 
-      <div className="sm:flex justify-end gap-4 sm:gap-2 hidden items-center w-1/3 sm:w-1/2">
+      <div className="items-center justify-end hidden w-1/3 gap-4 sm:flex sm:gap-2 sm:w-1/2">
         <Link
           href="#"
           className="max-md:hidden p-1.5 text-[13.5px] sm:text-xs sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
@@ -61,16 +78,31 @@ export default function Header({ openSignInModal }) {
           <option value="Eng (EN)" className="text-[#000] sm:text-xs">Eng (EN)</option>
           <option value="Hin (HI)" className="text-[#000] sm:text-xs">Hin (HI)</option>
         </select>
-      <button
+
+{
+  !value && 
+
+  <button
       onClick={openSignInModal}
+      className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
+   
+    >   Sign In</button>
+}
+{
+        value && 
+        <button
+
+        onClick={LogOut}
+      
       className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
     >
-      Sign In
+      LogOut
     </button>
+      }
         <Link href="#" className="hidden">
         <FaShoppingCart  className="text-[#ffd70a] text-[25px] hidden"/>
         </Link>
-        <div className="user-container relative inline-block">
+        <div className="relative inline-block user-container">
           <Link href="#">
             <Image
               src="/ds-img/user2.webp"
@@ -84,7 +116,7 @@ export default function Header({ openSignInModal }) {
         </div>
       </div>
 
-      <div className="sm:hidden flex justify-end gap-2 items-center   sm:pr-5 ">
+      <div className="flex items-center justify-end gap-2 sm:hidden sm:pr-5 ">
         <Link href={"/homepage/blogComp"} className="p-1 text-[10px] rounded-sm text-[#000] bg-[#f5f5a8]">
           Blogs
         </Link>
@@ -97,14 +129,14 @@ export default function Header({ openSignInModal }) {
         <Link href="#" className="hidden" >
         <FaShoppingCart  className="text-[#ffd70a] text-[25px] "/>
         </Link>
-        <div className="user-container relative inline-block">
+        <div className="relative inline-block user-container">
           <Link href="#">
             <Image
               src="/ds-img/user2.webp"
               width={35}
               height={35}
               alt="User Image"
-              className="user-image w-6 h-6"
+              className="w-6 h-6 user-image"
               loading="lazy"
             />
           </Link>
