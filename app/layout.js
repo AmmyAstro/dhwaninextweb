@@ -11,7 +11,6 @@ import Providers from "./redux/provider";
 
 
 
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],

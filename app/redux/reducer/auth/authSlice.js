@@ -22,16 +22,8 @@ const authSlice = createSlice({
       state.loading = false;
       state.otpSent = true;
     },
-    sendOtpFailure: (state, action) => {
-      state.loading = false;
-      state.error = action.payload;
-    },
-
-    verifyOtpStart: (state) => {
-      state.loading = true;
-      state.error = null;
-    },
-    verifyOtpSuccess: (state, action) => {
+ 
+ verifyOtpSuccess: (state, action) => {
       state.loading = false;
       state.isLoggedIn = true;
       state.user = action.payload.user;
