@@ -41,13 +41,13 @@ const SignInModal = ({ onClose }) => {
                     </div>
 
                     {!showOtp && (
-                        <div className="enter w-3/5   p-8 flex flex-col justify-center items-center gap-4">
+                        <div className="enter w-3/5   p-8 flex flex-col justify-center items-center gap-2">
                             <h3 className="text-xl font-semibold text-center ">Sign-in as Customer</h3>
                             <p className="text-center text-sm text-gray-600 ">
                                 You will receive a 4 digit code for verification
                             </p>
 
-                            <label className="text-sm mb-1 mt-4">Enter your phone number</label>
+                            <label className="text-sm mb-1 mt-1">Enter your phone number</label>
                             <div className="flex items-center  rounded overflow-hidden gap-3">
                                 <span className="bg-gray-100 px-3 py-2 flex items-center text-sm border border-gray-200 rounded-lg shadow-lg">
                                     🇮🇳 +91
@@ -63,7 +63,7 @@ const SignInModal = ({ onClose }) => {
                             </div>
 
                             <button
-                                className="cursor-pointer mt-6 bg-yellow-400 hover:bg-yellow-500 w-[70%] place-self-center text-black font-semibold py-2 rounded-full"
+                                className="cursor-pointer mt-4 bg-yellow-400 hover:bg-yellow-500 w-[70%] place-self-center text-black font-semibold py-2 rounded-full"
                                 onClick={handleGetOTP}
                             >
                                 GET OTP
