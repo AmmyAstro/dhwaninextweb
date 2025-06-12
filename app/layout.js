@@ -3,8 +3,9 @@ import "./globals.css";
 import "swiper/css";
 import "swiper/css/navigation";
 import { Toaster } from 'react-hot-toast';
-import { Provider } from "react-redux";
-import store from "./redux/store";
+import Providers from "./redux/provider";
+
+
 
 // import {Providers} from "./redux/provider";
 
@@ -31,11 +32,11 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-          <Provider store={store}>
+          <Providers>
         {children}
        
         <Toaster position="top-center" reverseOrder={false} />
-        </Provider>
+        </Providers>
       </body>
     </html>
   );
