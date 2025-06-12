@@ -33,13 +33,13 @@ export default function Healing() {
   ];
 
   return (
-    <section className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
-      <div className="ui-group w-full">
-        <div className=" bl-rec text-center flex flex-row items-center gap-5">
+    <section className="relative flex flex-col items-center self-center w-full p-2 sm:p-5">
+      <div className="w-full ui-group">
+        <div className="flex flex-row items-center gap-5 text-center bl-rec">
           <span className="uproline"></span>
 
           <form action="#" method="get">
-            <span className="dash-span-inp flex items-center">
+            <span className="flex items-center dash-span-inp">
               <input
                 type="search"
                 name="search"
@@ -62,11 +62,11 @@ export default function Healing() {
           >
             <div className="block">
 
-              <div className="relative w-full sm:h-50 h-35 overflow-hidden">
+              <div className="relative w-full overflow-hidden sm:h-50 h-35">
                 <Image
                   src={heal.img}
                   alt="healing product"
-                  className="w-full h-full object-cover"
+                  className="object-cover w-full h-full"
                   width={300}
                   height={160}
                   style={{
@@ -76,19 +76,19 @@ export default function Healing() {
                 />
               </div>
 
-              <div className="sm:p-2 p-1">
+              <div className="p-1 sm:p-2">
                 <h3 className="text-[#8a2be2] font-bold text-base  sm:text-lg mb-1">{heal.name}</h3>
 
                 {/* <div className="inline-block bg-white px-4 py-1 rounded-full text-[#333] text-sm font-semibold shadow-md mb-2">
                   ₹{heal.pri} Per Session
                 </div> */}
 
-                <p className="text-xs text-gray-500 hidden sm:block">
+                <p className="hidden text-xs text-gray-500 sm:block">
                   {heal.description.slice(0, 75)}{heal.description.length > 75 ? '...' : ''}
                 </p>
 
-                <div className="mt-1 sm:mt-3 mb-1 flex flex-col lg:flex-row w-full items-center justify-around gap-2 sm:gap-3">
-                  <div className="flex flex-col w-full items-center gap-1">
+                <div className="flex flex-col items-center justify-around w-full gap-2 mt-1 mb-1 sm:mt-3 lg:flex-row sm:gap-3">
+                  <div className="flex flex-col items-center w-full gap-1">
                     <span className="inline-block text-[#8a2be2] bg-white px-2 py-1 rounded-full font-bold text-xs sm:text-base shadow-md">
                       ₹ {heal.pri} <span className="text-[10px] sm:text-xs">Per Session</span>
                     </span>

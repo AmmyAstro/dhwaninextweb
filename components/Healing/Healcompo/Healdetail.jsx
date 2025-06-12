@@ -10,25 +10,25 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
     return (
 
         <div className="flex flex-col gap-2">
-            <h1 className="text-xl sm:text-3xl font-bold text-purple-700 mb-0">{data.hnm}</h1>
-               <div className="flex items-center space-x-2 mt-0">
-                <span className="text-base sm:text-xl font-semibold text-purple-600">Starting From: ₹ {data.startprice}</span>
+            <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-3xl">{data.hnm}</h1>
+               <div className="flex items-center mt-0 space-x-2">
+                <span className="text-base font-semibold text-purple-600 sm:text-xl">Starting From: ₹ {data.startprice}</span>
                 <span className="text-sm text-gray-500">(Per Session)</span>
             </div>
-            <p className="text-gray-600 mb-1 text-sm sm:text-base">
+            <p className="mb-1 text-sm text-gray-600 sm:text-base">
                 {data.hdes}
             </p>
 
-            <div className="flex flex-col gap-1 text-gray-600 items-start space-x-4">
+            <div className="flex flex-col items-start gap-1 space-x-4 text-gray-600">
                 <h4 className="font-semibold">{data.hul} :-</h4>
-                <ul className="list-disc list-inside text-sm">
+                <ul className="text-sm list-disc list-inside">
                     <li>{data.hli1}</li>
                     <li>{data.hli2}</li>
                     <li>{data.hli3}</li>
                     <li>{data.hli4}</li>
                     <li>{data.hli5}</li>
                 </ul>
-                <span className="font-semibold text-sm">The healing session is of 20 minutes.</span>
+                <span className="text-sm font-semibold">The healing session is of 20 minutes.</span>
             </div>
 
             <div className="flex flex-col gap-2 mt-4 text-black">
@@ -41,7 +41,7 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
                             className={`cursor-pointer rounded-2xl border p-2 sm:p-3 text-center shadow transition ${pkgId === p.id
                                 ? 'bg-purple-600 text-white border-purple-600'
                                 : 'bg-purple-100 border-gray-300 text-gray-800'}`}>
-                            <h3 className="sm:text-sm text-xs font-semibold">{p.name}</h3>
+                            <h3 className="text-xs font-semibold sm:text-sm">{p.name}</h3>
                             {p.discount > 0 && (
                                 <span className="text-xs">Save {Math.round(p.discount * 100)}%</span>
                             )}
