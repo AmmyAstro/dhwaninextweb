@@ -12,6 +12,7 @@ import { sendOtpRequest } from '@/app/redux/reducer/auth/authSlice';
 const SignInModal = ({ onClose }) => {
     const [phone, setPhone] = useState('');
     const dispatch = useDispatch();
+    const [showOtp, setShowOtp] = useState(false);
 
     const  { isLoggedIn, user, token, otpSent, loading, error } = useSelector((state) => state.auth);
 
