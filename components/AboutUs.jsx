@@ -7,8 +7,8 @@ export default function AboutUs() {
   return (
     <section className="bg-gradient-to-r from-purple-900  to-purple-900  p-5 mb-[1px]">
       <div
-        className="about-us-da max-w-7xl gap-3 lg:gap-10 flex flex-col sm:flex-column lg:flex-row items-center justify-between justify-self-center ">
-        <div className="image-da  justify-self-center">
+        className="flex flex-col items-center justify-between gap-3 about-us-da max-w-7xl lg:gap-10 sm:flex-column lg:flex-row justify-self-center ">
+        <div className="image-da justify-self-center">
           <Image src="/ds-img/logo.webp" alt="about us image" className="w-43 h-15 sm:w-60 sm:h-20 justify-self-center" unoptimized
             width={200} height={200} />
         </div>
@@ -22,10 +22,10 @@ export default function AboutUs() {
             Meditation.</p>
         </div>
 
-        <div className="subsc-mail flex flex-col items-center   gap-1 sm:gap-2 ">
+        <div className="flex flex-col items-center gap-1 subsc-mail sm:gap-2 ">
           <h5 className="text-[#fff] text-sm sm:text-base font-bold">SUBSCRIBE TO OUR NEWSLETTER</h5>
           <p className="text-[#fff]  text-sm sm:text-base">Get Astrology Updates delivered to your doorstep.</p>
-          <div className="input-search flex items-center w-full">
+          <div className="flex items-center w-full input-search">
             <input className="input-email bg-[#fff] py-2 px-5 w-2/3" type="mail" placeholder="Enter E-mail ID" /> <button
               className="submit-email bg-[#ffd70a] text-[#000] py-2 px-5 w-1/3" type="submit">SUBMIT</button>
           </div>
