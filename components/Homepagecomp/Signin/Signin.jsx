@@ -37,7 +37,7 @@ const SignInModal = ({ onClose }) => {
                 <div className="con-crx relative py-4 flex items-center border-b-white  justify-center px-5 bg-[#3f1069] ">
                     <span className='text-xl font-semibold text-center text-white place-self-center'>Continue with Mobile</span>
                     <RxCrossCircled onClick={onClose}
-                        className='text-white absolute right-[30px] place-content-end font-bold text-xl' />
+                        className='text-white absolute right-[30px] cursor-pointer place-content-end font-bold text-xl' />
                 </div>
                 <div className="flex w-full max-w-2xl overflow-hidden text-black bg-white shadow-lg">
 
@@ -47,41 +47,72 @@ const SignInModal = ({ onClose }) => {
                         <p className="mt-2 text-xs text-center">Please sign-in to create your account and start the journey</p>
                     </div>
 
+                    {!showOtp && (
+                        <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 enter">
+                            <h3 className="text-xl font-semibold text-center ">Sign-in as Customer</h3>
+                            <p className="text-sm text-center text-gray-600 ">
+                                You will receive a 4 digit code for verification
+                            </p>
 
-                    <div className="flex flex-col justify-center w-3/5 p-8">
-                        <h3 className="mb-2 text-xl font-semibold text-center">Sign-in as Customer</h3>
-                        <p className="mb-6 text-sm text-center text-gray-600">
-                            You will receive a 4 digit code for verification
-                        </p>
+                            <label className="mt-4 mb-1 text-sm">Enter your phone number</label>
+                            <div className="flex items-center gap-3 overflow-hidden rounded">
+                                <span className="flex items-center px-3 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg shadow-lg">
+                                    🇮🇳 +91
+                                </span>
+                                <input
+                                    type="tel"
+                                    maxLength={10}
+                                    className="flex-1 px-3 py-2 border border-gray-200 rounded-lg shadow-lg outline-none focus-none"
+                                    placeholder="10 Digits mobile number"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                />
+                            </div>
 
-                        <label className="mb-1 text-sm">Enter your phone number</label>
-                        <div className="flex items-center gap-3 overflow-hidden rounded">
-                            <span className="flex items-center px-3 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg shadow-lg">
-                                🇮🇳 +91
-                            </span>
-                            <input
-                                type="tel"
-                                maxLength={10}
-                                className="flex-1 px-3 py-2 border border-gray-200 rounded-lg shadow-lg outline-none focus-none"
-                                placeholder="10 Digits mobile number"
-                                value={phone}
-                                onChange={(e) => setPhone(e.target.value)}
-                            />
+                            <button
+                                className="cursor-pointer mt-6 bg-yellow-400 hover:bg-yellow-500 w-[70%] place-self-center text-black font-semibold py-2 rounded-full"
+                                onClick={handleGetOTP}
+                            >
+                                GET OTP
+                            </button>
+
+                            <p className="mt-4 text-xs text-center text-gray-500">
+                                By Signing up, you agree to our{' '}
+                                <a href="#" className="text-blue-600 underline">Terms of Use</a> and{' '}
+                                <a href="#" className="text-blue-600 underline">Privacy Policy</a>
+                            </p>
                         </div>
+                    )}
 
-                        <button
-                            className="mt-6 bg-yellow-400 hover:bg-yellow-500 w-[70%] place-self-center text-black font-semibold py-2 rounded-full"
-                            onClick={handleGetOTP} disabled={loading || otpSent}
-                             >
-                            GET OTP
-                        </button>
+                    {showOtp && (
+                        <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 otp">
+                            <div className='text-base font-semibold'><span>OTP sent successfully to</span> <span className='text-base font-bold'>+91- {phone}</span> </div>
+                            <div className="flex mt-4 space-x-4">
+                                {otp.map((digit, index) => (
+                                    <input
+                                        key={index}
+                                        id={`otp-${index}`}
+                                        type="text"
+                                        maxLength="1"
+                                        value={digit}
+                                        onChange={(e) => handleChange(e, index)}
+                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
+                                    />
+                                ))}
+                            </div>
 
-                        <p className="mt-4 text-xs text-center text-gray-500">
-                            By Signing up, you agree to our{' '}
-                            <a href="#" className="text-blue-600 underline">Terms of Use</a> and{' '}
-                            <a href="#" className="text-blue-600 underline">Privacy Policy</a>
-                        </p>
-                    </div>
+                            <button
+                                className="py-2 mt-4 font-medium text-black bg-gray-300 rounded-full w-60 "                             
+                            >
+                                LOGIN
+                            </button>
+
+                            <div className="flex items-center mt-4 space-x-4">
+                                <span className="text-green-600 font-sm">Resend OTP available</span>
+                               <span className='text-red-400'>10s</span>
+                            </div>
+                        </div>
+                    )}
 
                 </div>
             </div>
