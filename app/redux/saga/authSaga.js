@@ -1,4 +1,5 @@
-import { put, takeLatest, delay } from "redux-saga/effects";
+import { put, takeLatest, delay,call } from "redux-saga/effects";
+import axios from "axios";
 import {
   sendOtpRequest,
   sendOtpSuccess,
@@ -9,37 +10,37 @@ import {
 import { API_ENDPOINTS } from "../config/apiConfig";
 const sendOtpApi = (payload) => {
   return axios.post(API_ENDPOINTS.CUSTOMER_LOGIN, payload);
+  
 };
-
 function* handleSendOtp(action) {
-  console.log("Sending OTP", action.payload.phone);
 
-  const phonenumber = action.payload.phone;
-
-  try {
-    // const response = yield call(sendOtpApi, action.payload);
-    if (phonenumber === "9675760189") {
-      console.log("OTP sent successfully");
-      yield put(sendOtpSuccess(phonenumber));
+ try {
+    const response = yield call(sendOtpApi, action.payload);
+    if (response.status === 200 || response.status === 201) {
+      
+      yield put(sendOtpSuccess({otp:response.data.otp}));
+    
+     
     } else {
       yield put(sendOtpFailure("OTP sending failed"));
     }
   } catch (error) {
+    console.error("OTP sending error:", error);
     yield put(
-      verifyOtpFailure(error.response?.data?.message || "Failed to send OTP")
+      sendOtpFailure(error?.response?.data?.message || "Failed to send OTP")
     );
   }
 }
 
+
+
+
+
 function* handleVerifyOtp(action) {
- if (action.payload.otp === "1234") {
-    console.log("Verifying OTP", action.payload.otp);
-    
-    yield put(verifyOtpSuccess());
+ if (action.payload.otpnumber === action.payload.otp) {
+     yield put(verifyOtpSuccess());
   } else {
-    console.log("Invalid 0000", action.payload.otp);
- 
-    yield put(verifyOtpFailure());
+  yield put(verifyOtpFailure());
    
     
   }

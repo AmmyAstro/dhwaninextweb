@@ -96,7 +96,7 @@ const LogOut = () =>{
       
       className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
     >
-      LogOut
+      SignOut
     </button>
       }
         <Link href="#" className="hidden">

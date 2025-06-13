@@ -18,7 +18,7 @@ const SignInModal = ({ onClose }) => {
     const dispatch = useDispatch();
     const [phone, setPhone] = useState("");
     const [otp, setOtp] = useState(["", "", "", ""]);
-    const { isLoggedIn, user, token, otpSent, loading, error, statusCode } =
+    const { isLoggedIn, user, token, otpSent, loading, error, statusCode,otpnumber } =
         useSelector((state) => state.auth);
 
     const handleChange = (e, index) => {
@@ -50,7 +50,10 @@ const SignInModal = ({ onClose }) => {
         if (!/^\d{10}$/.test(phone)) {
             toast.error("Please enter a valid 10-digit mobile number!");
         } else {
-            dispatch(sendOtpRequest({ phone }));
+            const gmail="akash@gmail.com";
+            const name="Guest";
+            const phonenumber=phone;
+            dispatch(sendOtpRequest({ name,phonenumber,gmail }));
             toast.success("OTP sent successfully!", {
                 position: "top-center",
             });
@@ -66,18 +69,20 @@ const SignInModal = ({ onClose }) => {
             toast.error("Please enter the OTP received.");
             return;
         }
-        dispatch(verifyOtpRequest({ phone, otp: otp.join("") }));
+        dispatch(verifyOtpRequest({ phone, otp: otp.join(""), otpnumber }));
     };
     useEffect(() => {
+
+        
         if (statusCode === 200) {
             toast.success("OTP verified successfully!", {
                 position: "top-center",
             });
 
-
-            dispatch(resetStatusCode());
+ dispatch(resetStatusCode());
             onClose();
             localStorageHelper.setItem("user", '1');
+            
         } else if (statusCode === 201) {
             toast.error("Please Enter Valid OTP!", {
                 position: "top-center",
@@ -91,7 +96,7 @@ const SignInModal = ({ onClose }) => {
             <div className="flex flex-col w-full max-w-2xl overflow-hidden text-black bg-white rounded-lg shadow-lg">
                 <div className="relative py-4 flex items-center justify-center bg-[#3f1069]">
                     <span className="text-xl font-semibold text-white">
-                        Continue with Mobile
+                        Continue with Mobile  
                     </span>
                     <RxCrossCircled
                         onClick={onClose}
@@ -110,7 +115,7 @@ const SignInModal = ({ onClose }) => {
                             className="mb-4 w-38 h-15"
                         />
                         <h2 className="text-xl font-bold text-center">
-                            Welcome to Dhwani Astro
+                            Welcome to Dhwani Astro  {otpnumber}
                         </h2>
                         <p className="mt-2 text-xs text-center">
                             Please sign-in to create your account and start the journey
