@@ -13,9 +13,13 @@ import CustomButton from "../Custom/CustomButton";
 export default function Callastro() {
     const router = useRouter();
   
-    const handleChatClick = () => {
-      router.push("/homepage/chatAstro/astroprofile");
-    };
+ 
+  const goToProfille = () => {
+    router.push("/homepage/chatAstro/astroprofile");
+  };
+  const goToReq = () => {
+    router.push("/homepage/chatAstro/ccrequest");
+  };
   const callastro = [
     {
       id: 1,
@@ -139,7 +143,7 @@ export default function Callastro() {
 
       <section className="chatastro-cards-main  items-center flex-wrap gap-3 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around sm:w-[100%] lg:w-[90%] w-[100%]">
         {callastro.map((callass, index) => (
-          <div onClick={handleChatClick} key={index} className="cursor-pointer">
+          <div  key={index} className="cursor-pointer">
             <div
               className="relative h-80 md:h-51  w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image"
             // style={{ backgroundImage: "url('/ds-img/ba2.webp')" }}  
@@ -155,15 +159,17 @@ export default function Callastro() {
 
                   <div className="astro-image-name flex flex-col place-self-center items-center justify-between gap-1 sm:gap-2">
                     <Image
+                    
                       src={callass.src}
                       className="w-22 h-22 sm:w-22 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
                       width={50}
                       height={50}
                       loading="lazy"
                       alt={callass.alt}
+                      onClick={goToProfille}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
-                   <CustomButton onClick={handleChatClick} variant={"green"} className=" transition">
+                      <CustomButton variant={"green"}  onClick={goToReq} className=" transition">
                         {/* <IoCall className="text-xl" /> */}
                         <h5 className="text-[#fff] ">Call</h5>
                       </CustomButton>
@@ -172,7 +178,7 @@ export default function Callastro() {
 
                   <div className="astrologer-price-skill p-1 bg-gradient-to-r from-violet-200 to-purple-200   rounded-lg flex flex-col items-center justify-center">
                     <div className="astro-name-exp flex flex-col items-center gap-1">
-                      <h2 className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
+                      <h2    onClick={goToReq} className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
                         {callass.ulname}
                       </h2>
 
@@ -210,7 +216,7 @@ export default function Callastro() {
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
-                      <CustomButton onClick={handleChatClick} variant={"green"} className=" transition">
+                      <CustomButton onClick={goToProfille} variant={"green"} className=" transition">
                         {/* <IoCall className="text-xl" /> */}
                         <h5 className="text-[#fff] ">Call</h5>
                       </CustomButton>

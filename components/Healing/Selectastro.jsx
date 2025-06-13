@@ -8,7 +8,6 @@ import CustomButton from '../Custom/CustomButton';
 export default function Selectastro() {
     const router = useRouter();
     const params = useParams();
-    // const pageName = params?.main; // <-- this is the dynamic route part like "pranic" or "child"
     const pageName = params?.main?.[1];
 
     

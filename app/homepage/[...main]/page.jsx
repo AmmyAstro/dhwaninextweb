@@ -52,6 +52,7 @@ import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
+import RequestForm from "@/components/Homepagecomp/CCrequest/Ccrequest";
 
 
 
@@ -109,6 +110,7 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
+        ccrequest : <RequestForm />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -226,6 +228,9 @@ export default function ServicePage() {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "spelling" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
+       else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {

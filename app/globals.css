@@ -992,6 +992,83 @@ body {
 }
 
 
+/* Css for chat request section side profile card  */
+  .recent-container {
+    width: 30rem;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+
+  .recent-heading {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+  }
+
+  .profile-card {
+    display: flex;
+    align-items: center;
+    /* margin-bottom: 20px; */
+    padding: 10px;
+    border-left: 4px solid #6b46c1;
+    background-color: #fafafa;
+    border-radius: 8px;
+    transition: background 0.3s;
+    width: 100%;
+        background: linear-gradient(90.6deg, #6b4dbc51 .47%, #f2984a72 137.94%);
+  }
+
+  .profile-card:hover {
+    background-color: #f0eaff;
+  }
+
+  .profile-img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #6b46c1;
+    margin-right: 16px;
+  }
+
+  .profile-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .profile-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+  }
+
+  .profile-time,
+  .profile-address {
+    font-size: 12px;
+    color: #666;
+  }
+
+  .selct-btn {
+    border-radius: 10px;
+    background-color: rgba(0, 128, 0, 0.61);
+    color: white;
+    padding: 8px 17px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    margin-left: 2rem;
+
+  }
+
+
 
 
 
@@ -1164,15 +1241,11 @@ body {
   transition: background 0.3s;
 }
 
-
-
 /* kundli other items  */
 .kundli-other-item {
   padding: 15px 7px ;
 
 }
-
-
 /* download app scanner  */
 .app-img-content {
   width: 98%;

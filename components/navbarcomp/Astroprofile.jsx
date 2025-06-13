@@ -7,7 +7,9 @@ import StarRating from "../Homepagecomp/StarRating";
 
 
 export default function Astroprofile() {
-
+  const goToReq = () => {
+    router.push("/homepage/chatAstro/astroprofile/ccrequest");
+  };
   return (
     <div className=" p-3 md:p-6 md:pt-10 pt-5 w-full ">
       <div className="max-w-6xl mx-auto bg-gradient-to-r from-yellow-100 via-yellow-50 to-yellow-100 p-3 md:p-6 rounded-lg shadow-md">
@@ -71,13 +73,13 @@ export default function Astroprofile() {
               </div>
 
               <div className="mt-6 flex sm:flex-col lg:flex-row items-center justify-center gap-5 text-sm md:text-base">
-                <button className="bg-green-600  text-white px-4 md:py-3 py-1 rounded-lg shadow flex items-center gap-3">
+                <button  onClick={goToReq} className="bg-green-600  text-white px-4 md:py-3 py-1 rounded-lg shadow flex items-center gap-3">
                 <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">  <FiMessageCircle className="text-xl" /><span className="font-semibold"> Start Chat</span></div>
                   <div className="flex items-center gap-3"> <span class="text-sm font-semibold line-through">₹
                     20 /
                     min</span> <span class="as-btn-free font-semibold">Free</span></div></div>
                 </button>
-                <button className="bg-green-600  text-white px-4 md:py-3 py-1 rounded-lg shadow flex items-center gap-3">
+                <button  onClick={goToReq} className="bg-green-600  text-white px-4 md:py-3 py-1 rounded-lg shadow flex items-center gap-3">
                 <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">  <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Start Call</span></div>
                   <div className="flex items-center gap-3"> <span class="text-sm font-semibold line-through">₹
                     20 /

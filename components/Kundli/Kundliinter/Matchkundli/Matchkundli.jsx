@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 import Personal from "@/components/Smcompo/Personal";
+import Dinputdet from "@/components/Smcompo/Dinputdet";
 
 
 
@@ -56,7 +57,7 @@ export default function Matchkundli() {
                     </h5>
                     <section className="basic-details-main w-full">
 
-                        <div className="get-compat flex flex-col gap-5 ">
+                        {/* <div className="get-compat flex flex-col gap-5 ">
                             <div className="compat-patner grid md:grid-cols-2  gap-5">
 
                                 <div className="  md:p-6 p-2 py-3 bg-[#dfc7fd6e] shadow-lg rounded-lg">
@@ -358,14 +359,15 @@ export default function Matchkundli() {
                                         Match Your Kundli
                                     </button></Link>
                             </div>
-                        </div>
+                        </div> */}
+                        <Dinputdet />
 
 
                         <div className="result-compat border border-gray-400 rounded-lg p-5  text-[#000] flex flex-col gap-5 mt-5">
 
                             <div className="flex flex-col gap-2">
                                 <h5 className="text-[#000] text-base text-center"><span className="text-red-400 font-semibold">Kundli Milan & Gun Milan</span> to Check Possibilities of Marriage</h5>
-                                <span className="text-xs md:text-sm text-[#000]">
+                                <span className="text-xs md:text-sm text-[#000]"> 
                                     <p>Kundli milan or kundali matching is an important consideration to make when you decide to get married. Kundli matching, also called Gun matching or Horoscope matching is the first step towards marriage when the parents decide to match the kundlis of the girl and the boy to ensure the couple is compatible. The gun milan exercise has been a part of India's culture for 1000s of years now and continues to be so.</p>
                                     <p>So, if you too are the lucky one who is planning to get married, and hence looking for a horoscope matching with someone you have started liking, then Astrotalk can help you. The Kundali milan online software on Astrotalk has been prepared by the top astrologers of Astrotalk. The software caters to the free Kundli milan needs of the individuals and gives you insights; such as the number of guns matching for the girl and the boy, what they are compatible in, what their future would be like if they get married, and so much more. The online gun milan software can save you time and the hassle of going out to look for an astrologer to get the gun milan exercise done. Also, in case you have any doubts about the free kundali milan offered by Astrotalk, you can always connect with the astrologers on board and get those doubts sorted for yourself.</p>
                                 </span>
