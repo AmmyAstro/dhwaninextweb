@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function CustomInput({ label, error, ...props }) {
+export default function CustomInput({ label,type, error, ...props }) {
   return (
     <div className="mb-1">
       {label && (
@@ -10,6 +10,7 @@ export default function CustomInput({ label, error, ...props }) {
         </label>
       )}
       <input
+      type={type}
         {...props}
         className={`w-[50%] text-sm px-4 py-2  border bg-white placeholder:text-sm placeholder:text-gray-300 rounded-full focus:outline-none focus:ring focus:border-purple-400 ${error ? 'border-red-500' : ''
           } ${props.className || ''}`}

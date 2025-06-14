@@ -11,8 +11,11 @@ import CustomButton from "../Custom/CustomButton";
 export default function Chatastro() {
   const router = useRouter();
 
-  const handleChatClick = () => {
+  const goToProfille = () => {
     router.push("/homepage/chatAstro/astroprofile");
+  };
+  const goToReq = () => {
+    router.push("/homepage/chatAstro/ccrequest");
   };
   const chatastro = [
     {
@@ -140,7 +143,7 @@ export default function Chatastro() {
 
       <section className="chatastro-cards-main  items-center flex-wrap gap-3 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around sm:w-[100%] lg:w-[90%] w-[100%]">
         {chatastro.map((chatas, index) => (
-          <div onClick={handleChatClick} key={index} className="cursor-pointer">
+          <div  key={index} className="cursor-pointer">
             <div
               className="relative h-80 md:h-51  w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image"
             // style={{ backgroundImage: "url('/ds-img/ba2.webp')" }}  
@@ -161,9 +164,10 @@ export default function Chatastro() {
                       height={50}
                       loading="lazy"
                       alt={chatas.alt}
+                       onClick={goToProfille} 
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
-                      <CustomButton variant={"green"} onClick={handleChatClick} className=" transition">
+                      <CustomButton variant={"green"}   onClick={goToReq} className=" transition">
                         <h5 className="text-[#fff]">Chat</h5>
                       </CustomButton>
                     </div>
@@ -171,7 +175,7 @@ export default function Chatastro() {
 
                   <div className="astrologer-price-skill p-1 bg-gradient-to-r from-violet-200 to-purple-200   rounded-lg flex flex-col items-center justify-center">
                     <div className="astro-name-exp flex flex-col items-center gap-1">
-                      <h2 className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
+                      <h2    onClick={goToReq} className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
                         {chatas.ulname}
                       </h2>
 
@@ -209,7 +213,7 @@ export default function Chatastro() {
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"> 
-                    <CustomButton variant={"green"} onClick={handleChatClick} className=" transition">
+                    <CustomButton variant={"green"} onClick={goToProfille} className=" transition">
                         <h5 className="text-[#fff]">Chat</h5>
                       </CustomButton>
                     </div>

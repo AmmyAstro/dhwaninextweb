@@ -9,7 +9,7 @@ export default function Formdcalc({ slug }) {
 
     return (
        
-                <div className="basic-kundli-charts pt-3  flex flex-col gap-3 md:col-span-4 items-center">
+                <div className="basic-kundli-charts pt-3 max-w-7xl  flex flex-col gap-3 md:col-span-4 items-center">
                     <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[95%] md:w-[80%]">
                         <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Test Compatibility</span> - Free Calculator
                         </h5>

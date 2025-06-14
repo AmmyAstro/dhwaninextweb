@@ -176,7 +176,6 @@ export default function Formremedies({ slug }) {
                 </div>
             </div>
             <FAQue />
-            <Callchatsec />
         </section>
     );
 }
