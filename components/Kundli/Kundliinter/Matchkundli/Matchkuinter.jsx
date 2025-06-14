@@ -2,6 +2,11 @@
 import Image from "next/image";
 
 
+
+export default function Matchkuinter() {
+       const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
 const pointarr = [
     {
         id: 1,
@@ -342,8 +347,6 @@ const arraydata = {
         "female_point": 1
     },
 };
-
-export default function Matchkuinter() {
 
     return (
        

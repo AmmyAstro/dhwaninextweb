@@ -1,6 +1,6 @@
 "use client"; 
 
-import Dinputdet from "../Smcompo/Dinputdet";
+import Dinputdet from "../Smcompo/UserDetailsForm";
 
 
 

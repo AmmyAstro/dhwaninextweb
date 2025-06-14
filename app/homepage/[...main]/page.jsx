@@ -53,6 +53,7 @@ import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import RequestForm from "@/components/Homepagecomp/CCrequest/Ccrequest";
+import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
 
 
 
@@ -99,6 +100,7 @@ export default function ServicePage() {
         devotional: <Devotional />,
         spelling: <Spelling />,
         signin : <SignInModal/>,
+        mm : <Matchkundli/>,
     };
 
 

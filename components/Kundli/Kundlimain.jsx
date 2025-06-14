@@ -29,11 +29,7 @@ export default function Kundlimain() {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log("Submitted Data:", formData);
-        alert("Form submitted successfully!");
-    };
+
 
     const months = [
         "January",
