@@ -19,15 +19,14 @@ const authSlice = createSlice({
       state.loading = true;
       state.error = null;
     },
-    sendOtpSuccess: (state,action) => {
+    sendOtpSuccess: (state, action) => {
       state.loading = false;
       state.otpSent = true;
-      state.otpnumber=action.payload.otp;
+      state.otpnumber = action.payload.otp;
     },
     verifyOtpRequest: (state) => {
       state.loading = true;
       state.error = null;
-
     },
     verifyOtpSuccess: (state, action) => {
       state.loading = false;
@@ -35,7 +34,7 @@ const authSlice = createSlice({
       // state.user = action.payload.user;
       // state.token = action.payload.token;
       state.otpSent = false;
-     
+
       state.statusCode = 200;
       state.otpSent = true;
     },
