@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
-import React, { useState, useEffect, useRef } from "react";
-import toast from "react-hot-toast";
+import Image from 'next/image';
+import React, { useState,useRef } from 'react';
+import toast from 'react-hot-toast';
 import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -181,7 +181,7 @@ const SignInModal = ({ onClose }) => {
                             </div>
 
                             <div className="flex mt-4 space-x-4">
-                                {otp.map((digit, index) => (
+                             
                                     <input
                                         key={index}
                                         id={`otp-${index}`}
@@ -192,7 +192,27 @@ const SignInModal = ({ onClose }) => {
                                         onKeyDown={(e) => handleKeyDown(e, index)}
                                         className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
                                     />
-                                ))}
+
+<input
+                                        key={index}
+                                        id={`otp-${index}`}
+                                        type="text"
+                                        maxLength="1"
+                                        value={digit}
+                                        onChange={(e) => handleChange(e, index)}
+                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
+                                    />
+                                     <input
+                                        key={index}
+                                        id={`otp-${index}`}
+                                        type="text"
+                                        maxLength="1"
+                                        value={digit}
+                                        onChange={(e) => handleChange(e, index)}
+                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
+                                    />
+                                    
+                              
                             </div>
 
                             <button
