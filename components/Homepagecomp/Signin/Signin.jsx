@@ -174,12 +174,8 @@ const SignInModal = ({ onClose }) => {
                     )}
 
                     {otpSent && (
-                        <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8">
-                            <div className="text-base font-semibold">
-                                <span>OTP sent successfully to </span>
-                                <span className="font-bold">+91-{phone}</span>
-                            </div>
-
+                        <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 otp">
+                            <div className='text-base font-semibold'><span>OTP sent successfully to</span> <span className='text-base font-bold'>+91- {phone}</span> </div>
                             <div className="flex mt-4 space-x-4">
                              
                                     <input
@@ -190,6 +186,16 @@ const SignInModal = ({ onClose }) => {
                                         value={digit}
                                         onChange={(e) => handleChange(e, index)}
                                         onKeyDown={(e) => handleKeyDown(e, index)}
+                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
+                                    />
+
+<input
+                                        key={index}
+                                        id={`otp-${index}`}
+                                        type="text"
+                                        maxLength="1"
+                                        value={digit}
+                                        onChange={(e) => handleChange(e, index)}
                                         className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
                                     />
 
