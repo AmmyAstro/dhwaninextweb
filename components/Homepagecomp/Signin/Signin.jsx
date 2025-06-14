@@ -1,7 +1,7 @@
 "use client";
 
 import Image from 'next/image';
-import React, { useState,useRef } from 'react';
+import React, { useState,useRef,useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
