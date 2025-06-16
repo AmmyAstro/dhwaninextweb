@@ -49,7 +49,6 @@ export default function AstroCCard({ mode = "chat" }) {
                       alt={astro.alt}
                       onClick={goToProfile}
                     />
-
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
                       <CustomButton variant="green" onClick={goToRequest}>
 

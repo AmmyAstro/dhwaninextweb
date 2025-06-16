@@ -54,14 +54,16 @@ import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import RequestForm from "@/components/Homepagecomp/CCrequest/Ccrequest";
 import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
-
+import Doubleform from "../doubleform/page";
+import AstroCCard from "@/components/navbarcomp/AstroCCard";
+import RePack from "@/components/Smcompo/RePack";
 
 
 export default function ServicePage() {
 
     const params = useParams();
     const path = params.main || "";
-    { console.log(path); }
+   
 
     const navmainComponent = {
         chatAstro: <Chatastro />,
@@ -101,6 +103,8 @@ export default function ServicePage() {
         spelling: <Spelling />,
         signin : <SignInModal/>,
         mm : <Matchkundli/>,
+        doubleform: <Doubleform/>,
+        ccpage: <AstroCCard />
     };
 
 
@@ -113,6 +117,7 @@ export default function ServicePage() {
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
         ccrequest : <RequestForm />,
+        repack : <RePack/>,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,

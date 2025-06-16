@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Personal from "@/components/Smcompo/Personal";
-import UserDetailsForm from "@/components/Smcompo/UserDetailsForm";
 import CustomButton from "@/components/Custom/CustomButton";
+import UserDetFD from "@/components/Smcompo/UserDetFD";
 
 
 
@@ -363,7 +363,7 @@ export default function Matchkundli() {
                         </div> */}
                 <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
                     <div className="flex items-center justify-center gap-4">
-                        <UserDetailsForm
+                        <UserDetFD
                             title="Your Details"
                             formData={formData}
                             handleChange={handleChange}
@@ -374,7 +374,7 @@ export default function Matchkundli() {
                             hours={hours}
                             minutesAndSeconds={minutesAndSeconds}
                         />
-                        <UserDetailsForm
+                        <UserDetFD
                             title="Your Partner's Details"
                             formData={formData}
                             handleChange={handleChange}

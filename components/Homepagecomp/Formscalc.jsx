@@ -2,31 +2,32 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-
 import Personal from "@/components/Smcompo/Personal";
+import UserDetFD from "../Smcompo/UserDetFD";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Formscalc({ slug }) {
-    const [formData, setFormData] = useState({
-        name: "",
-        dobDay: "",
-        dobMonth: "",
-        dobYear: "",
-        birthHour: "",
-        birthMinute: "",
-        birthSecond: "",
-        birthPlace: "",
-    });
-
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
-
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log("Submitted Data:", formData);
-        alert("Form submitted successfully!");
-    };
-
+       const [formData, setFormData] = useState({
+            name: "",
+            dobDay: "",
+            dobMonth: "",
+            dobYear: "",
+            birthHour: "",
+            birthMinute: "",
+            birthSecond: "",
+            birthPlace: "",
+        });
+        const router = useRouter();
+     
+        const handleChange = (e) => {
+            setFormData({ ...formData, [e.target.name]: e.target.value });
+        };
+        const handleSubmit = (formData) => {
+            console.log("Submitted data:", formData);
+        };
+        const goToSingle = () => {
+        router.push(`/homepage/singleform/singleresult/${slug}`);
+        };
     const months = [
         "January",
         "February",
@@ -46,10 +47,7 @@ export default function Formscalc({ slug }) {
     const hours = Array.from({ length: 24 }, (_, i) => i + 1);
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i);
 
-    const router = useRouter();
-    const gotoscalc = () => {
-        router.push(`/homepage/singleform/singleresult/${slug}`);
-    };
+
 
     return (
      
@@ -67,32 +65,18 @@ export default function Formscalc({ slug }) {
                             computer matters.
                         </span>
                     </div>
-                    <div
-                        className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  h-28"
-                        href={"/homepage/tarotmain/tarotpred"}
-                    >
-                        <Image
-                            alt="Image 1"
-                            loading="lazy"
-                            unoptimized
-                            width={35}
-                            height={35}
-                            decoding="async"
-                            data-nimg="1"
-                            className="blur-[2px] bg-center  object-cover w-full h-full"
-                            src={"/prblm/moonsign.jpeg"}
-                        />
-                    </div>
+         
 
-                    <section className="basic-details-main w-full">
-                        <div className="get-compat flex flex-col gap-5 ">
-                            <div className="compat-patner grid md:grid-cols-1  gap-5">
+                    <section className="basic-details-main max-w-5xl place-self-center">
+                          
+                        <div className="get-compat flex items-center justifuy-center flex-col gap-5 ">
+                            {/* <div className="compat-patner grid md:grid-cols-1  gap-5">
                                 <div className="md:w-[60%] w-[92%]  md:p-6 p-2 py-3 bg-purple-200 shadow-lg rounded-lg place-self-center">
                                     <h2 className="md:text-xl text-center text-[#000] font-semibold md:mb-4 mb-2">
                                         To get free report, Fill your details :
                                     </h2>
 
-                                    <form onSubmit={handleSubmit} className="space-y-4">
+                                    <fo rm onSubmit={handleSubmit} className="space-y-4">
                                         <div className="flex flex-col md:flex-row items-start justify-between">
                                             <div className="w-[60%]">
                                                 <label className="block text-xs md:text-sm text-[#666] font-medium">
@@ -212,29 +196,39 @@ export default function Formscalc({ slug }) {
                                         </div>
                                     </form>
                                 </div>
-                            </div>
+                            </div> */}
+                             <UserDetFD
+                            title="Your Details"
+                            formData={formData}
+                            handleChange={handleChange}
+                            handleSubmit={handleSubmit}
+                            days={days}
+                            months={months}
+                            years={years}
+                            hours={hours}
+                            minutesAndSeconds={minutesAndSeconds}
+                        />
                             <div className="btn-kun flex w-full items-center justify-center">
-                                <button
-                                    onClick={gotoscalc}
-                                    type="submit"
-                                    className="md:w-[20rem] text-sm w-[10rem] justify-self-center bg-[#2f1254] text-white p-2 rounded-full hover:bg-[#2f1254a1]"
-                                >
-                                    Click Here
-                                </button>
+                               <CustomButton
+                                                    title="Check Compatibility"
+                                                    onClick={goToSingle}
+                                                    className="mt-4 w-[30%] place-self-center"
+                                                    variant={"purple"}>
+                                                    Check </CustomButton>
                             </div>
                         </div>
 
                         <div className="result-compat border border-gray-400 rounded-lg p-5  text-[#000] flex flex-col gap-5 mt-5">
-                            {/* 
+                            
                             <div className="flex flex-col gap-2">
                                 <h5 className="text-[#000] text-base text-center"><span className="text-red-400 font-semibold">What Is </span> Friendship Calculator?</h5>
                                 <span className="text-xs md:text-sm text-[#000]">
                                     <p>The friendship calculator by date of birth tests your friendship's potential, helping you determine whether you and your friend are meant to be together for a long time. Though there are no fixed parameters to judge a friendship, this calculator is a fun yet insightful way to check the compatibility percentage between you two.</p>
                                     <p>Moreover, the best friend calculator can help you decide if you should be as invested in your friendship as you are. It provides approximate results based on certain astrological concepts that take into consideration names, birth details and zodiac signs. These details are used to analyse trust, loyalty, and love levels between two friends.</p>
                                 </span>
-                            </div> */}
+                            </div>
 
-                            <Personal />
+                            {/* <Personal /> */}
                         </div>
                     </section>
                 </div>

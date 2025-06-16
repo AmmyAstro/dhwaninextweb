@@ -2,17 +2,26 @@ import React from "react";
 import { FaWallet } from "react-icons/fa";
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { HiOutlineSortDescending } from "react-icons/hi";
-
+import { useState } from "react"; 
+import { useRouter } from "next/navigation"; 
 export default function FilterBar({
   title = "Chat With Astrologer",
   balance = 0,
-  onRecharge,
+  // onRecharge,
   onFilter,
   onSort,
   searchValue,
   onSearchChange,
   searchPlaceholder = "Search by Name",
-}) {
+}) 
+{
+          const router = useRouter();
+
+  const onRecharge = () =>{ 
+    router.push(`/homepage/chatAstro/repack`)
+  }
+
+  
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
       <h1 className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold">
@@ -28,7 +37,7 @@ export default function FilterBar({
           </div>
           <div className="recharge-btn">
             <button
-              className="text-xs sm:text-sm py-1.5 px-4 rounded-full border border-b-green-600 text-green-600"
+              className="cursor-pointer text-xs sm:text-sm py-1.5 px-4 rounded-full border border-b-green-600 text-green-600"
               onClick={onRecharge}
             >
               Recharge

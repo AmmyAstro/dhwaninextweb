@@ -1,20 +1,13 @@
 import React from "react";
 import CustomInput from "../Custom/CustomInput";
-import CustomSelect from "../Custom/CustomSelect";
 
-const UserDetailsForm = ({
+const UserDetFD = ({
   title = "Your Details",
   formData,
   handleChange,
   handleSubmit,
-  days = [],
-  months = [],
-  years = [],
-  hours = [],
-  minutesAndSeconds = [],
   namePlaceholder = "Enter your name...",
   birthPlacePlaceholder = "Enter Birth place...",
-
 }) => (
 
   <div className="w-1/2 md:p-6 p-2 py-3 bg-pink-200 shadow-lg rounded-lg">
@@ -143,4 +136,4 @@ const UserDetailsForm = ({
   </div>
 );
 
-export default UserDetailsForm;
+export default UserDetFD;
