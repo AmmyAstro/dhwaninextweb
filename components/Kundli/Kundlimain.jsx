@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
 import Bestsell from "../Smcompo/Bestsell";
 import FAQue from "../FAQue";
@@ -11,11 +10,12 @@ import Callchatsec from "../Smcompo/Callchatsec";
 import Recastro from "../Smcompo/Recastro";
 import Freereport from "../Smcompo/Freereport";
 import CustomButton from "../Custom/CustomButton";
+import UserDetFD from "../Smcompo/UserDetFD";
+import { useRouter } from "next/navigation";
 
 export default function Kundlimain() {
     const [formData, setFormData] = useState({
         name: "",
-        gender: "",
         dobDay: "",
         dobMonth: "",
         dobYear: "",
@@ -24,11 +24,17 @@ export default function Kundlimain() {
         birthSecond: "",
         birthPlace: "",
     });
-
+    const router = useRouter();
+ 
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
-
+    const handleSubmit = (formData) => {
+        console.log("Submitted data:", formData);
+    };
+    const goToKun = () => {
+   router.push("/homepage/inKundli/");
+    };
 
 
     const months = [
@@ -77,7 +83,7 @@ export default function Kundlimain() {
                                 of time in simple terms.
                             </p>
                             <p className="hidden md:block">
-                             
+
                                 One's 'Kundli,' according to Vedic Astrology, is a blueprint
                                 that contains information on major life milestones as well as
                                 the time range in which they will occur. Kundli also believes
@@ -97,175 +103,30 @@ export default function Kundlimain() {
                     <div className="kundli-side flex flex-col md:grid grid-cols-4 gap-5">
 
                         <div className="kundli-section col-span-3 flex flex-col gap-5">
-                            <div className="  p-6 bg-[#dfc7fd6e] shadow-lg rounded-lg">
-                                <h2 className="text-xl text-center text-[#000] font-semibold mb-4">
-                                    Get Your free Janam Kundli
-                                </h2>
-                                <form onSubmit={handleSubmit} className="space-y-4">
-                                    <div className="flex flex-col md:flex-row gap-2 items-start justify-between">
-                                        <div className="w-full">
-                                            <label className="block text-sm text-[#666] font-medium">
-                                                Name:
-                                            </label>
-                                            <input
-                                                type="text"
-                                                name="name"
-                                                value={formData.name}
-                                                onChange={handleChange}
-                                                required
-                                                className=" mt-1 w-full p-2 shadow-lg rounded-full text-sm text-[#666] bg-white outline-0 border-0"
-                                            />
-                                        </div>
+                           <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
+                    <div className="flex items-center justify-center gap-4">
+                        <UserDetFD
+                            title="Get Your Janam Kundli"
+                            formData={formData}
+                            handleChange={handleChange}
+                            handleSubmit={handleSubmit}
+                            days={days}
+                            months={months}
+                            years={years}
+                            hours={hours}
+                            minutesAndSeconds={minutesAndSeconds}
+                        />
+                   
+                    </div>
 
-                                        <div className="w-full">
-                                            <label className="block text-sm text-[#666] font-medium">
-                                                Gender:
-                                            </label>
-                                            <select
-                                                name="gender"
-                                                value={formData.gender}
-                                                onChange={handleChange}
-                                                required
-                                                className=" mt-1 w-[50%] md:w-full p-2 shadow-lg rounded-full text-sm text-[#555] bg-white outline-0 border-0"
-                                            >
-                                                <option value="">Select Gender</option>
-                                                <option value="Male">Male</option>
-                                                <option value="Female">Female</option>
-                                                <option value="Other">Other</option>
-                                            </select>
-                                        </div>
-                                    </div>
+                    <CustomButton
+                        title="Check Compatibility"
+                        onClick={goToKun}
+                        className="mt-4 w-[30%] place-self-center"
+                        variant={"purple"}>
+                        Get Kindli</CustomButton>
 
-                                    <div className="dob-dt flex flex-col md:flex-row gap-2 w-full items-start justify-between">
-                                        <div className="w-full">
-                                            <label className="block text-sm text-[#666] font-medium">
-                                                Date of Birth:
-                                            </label>
-                                            <div className="flex space-x-2">
-                                                <select
-                                                    name="dobDay"
-                                                    value={formData.dobDay}
-                                                    onChange={handleChange}
-                                                    required
-                                                    className="shadow-lg w-1/3 text-sm p-2  text-[#555] rounded-full bg-white outline-0 border-0"
-                                                >
-                                                    <option value="">Day</option>
-                                                    {days.map((day) => (
-                                                        <option key={day} value={day}>
-                                                            {day}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                
-                                                <select
-                                                    name="dobMonth"
-                                                    value={formData.dobMonth}
-                                                    onChange={handleChange}
-                                                    required
-                                                    className=" shadow-lg w-1/3 text-sm p-2  text-[#555] rounded-full bg-white outline-0 border-0"
-                                                >
-                                                    <option value="">Month</option>
-                                                    {months.map((month, index) => (
-                                                        <option key={month} value={index + 1}>
-                                                            {month}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <select
-                                                    name="dobYear"
-                                                    value={formData.dobYear}
-                                                    onChange={handleChange}
-                                                    required
-                                                    className="shadow-lg w-1/3 text-sm p-2  text-[#555] rounded-full bg-white outline-0 border-0"
-                                                >
-                                                    <option value="">Year</option>
-                                                    {years.map((year) => (
-                                                        <option key={year} value={year}>
-                                                            {year}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            </div>
-                                        </div>
-
-                                        <div className="w-full">
-                                            <label className="block text-sm text-[#666] font-medium">
-                                                Birth Time:
-                                            </label>
-                                            <div className="flex space-x-2">
-                                                <select
-                                                    name="birthHour"
-                                                    value={formData.birthHour}
-                                                    onChange={handleChange}
-                                                    required
-                                                    className=" shadow-lg w-1/3 text-sm p-2 bg-white outline-0 border-0 text-[#555] rounded-full"
-                                                >
-                                                    <option value="">HH</option>
-                                                    {hours.map((hour) => (
-                                                        <option key={hour} value={hour}>
-                                                            {hour}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <select
-                                                    name="birthMinute"
-                                                    value={formData.birthMinute}
-                                                    onChange={handleChange}
-                                                    required
-                                                    className=" shadow-lg w-1/3 text-sm p-2 text-[#555] bg-white outline-0 border-0 rounded-full"
-                                                >
-                                                    <option value="">MM</option>
-                                                    {minutesAndSeconds.map((min) => (
-                                                        <option key={min} value={min}>
-                                                            {min}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                                <select
-                                                    name="birthSecond"
-                                                    value={formData.birthSecond}
-                                                    onChange={handleChange}
-                                                    required
-                                                    className="shadow-lg w-1/3 text-sm p-2 text-[#555] bg-white outline-0 border-0 rounded-full"
-                                                >
-                                                    <option value="">SS</option>
-                                                    {minutesAndSeconds.map((sec) => (
-                                                        <option key={sec} value={sec}>
-                                                            {sec}
-                                                        </option>
-                                                    ))}
-                                                </select>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div>
-                                        <label className="block text-sm text-[#666] font-medium">
-                                            Birth Place:
-                                        </label>
-                                        <input
-                                            type="text"
-                                            name="birthPlace"
-                                            value={formData.birthPlace}
-                                            onChange={handleChange}
-                                            required
-                                            className="md:w-full w-50% mt-1 p-2 text-[#666]  rounded-full bg-white outline-0 border-0 shadow-lg"
-                                        />
-                                    </div>
-
-                                    <div className="btn-kun flex w-full items-center justify-center">
-                                     <Link href={"/homepage/inKundli/getKundlipage"}>
-                                     <CustomButton
-                                    //   onClick={goToKundli} 
-                                     variant={"purple"}
-                                            type="submit"
-                                            className="w-[20rem]" >
-                                            Get Your Kundli
-                                        </CustomButton>
-                                         </Link>
-                                    </div>
-                                </form>
-                            </div>
+                </div>
 
                             <div className="kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
                                 <h5 className="md:text-xl text-base font-semibold text-center">Know more about : </h5>
@@ -329,7 +190,7 @@ export default function Kundlimain() {
 
                     </div>
 
-                    <Freereport/>
+                    <Freereport />
 
                     <Recastro />
                 </div>

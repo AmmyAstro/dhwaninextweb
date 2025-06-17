@@ -47,7 +47,7 @@ import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Busi
 import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
 import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
 import Selectastro from "@/components/Healing/Selectastro";
-import CartPage from "@/components/Healing/Payservice";
+import CartPage from "@/components/Healing/CartPage";
 import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
@@ -282,12 +282,16 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
+       else if (path.length === 3 && path[0] === "chatAstro" && path[1] === "repack" && paynow[path[2]]) {
+        Componentrender = paynow[path[2]];
+    }
     else if (path.length === 3 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
+ 
 
 
     return (
