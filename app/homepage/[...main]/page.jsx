@@ -47,20 +47,23 @@ import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Busi
 import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
 import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
 import Selectastro from "@/components/Healing/Selectastro";
-import CartPage from "@/components/Healing/Payservice";
+import CartPage from "@/components/Healing/CartPage";
 import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import RequestForm from "@/components/Homepagecomp/CCrequest/Ccrequest";
-
+import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
+import Doubleform from "../doubleform/page";
+import AstroCCard from "@/components/navbarcomp/AstroCCard";
+import RePack from "@/components/Smcompo/RePack";
 
 
 export default function ServicePage() {
 
     const params = useParams();
     const path = params.main || "";
-    { console.log(path); }
+   
 
     const navmainComponent = {
         chatAstro: <Chatastro />,
@@ -99,6 +102,9 @@ export default function ServicePage() {
         devotional: <Devotional />,
         spelling: <Spelling />,
         signin : <SignInModal/>,
+        mm : <Matchkundli/>,
+        doubleform: <Doubleform/>,
+        ccpage: <AstroCCard />
     };
 
 
@@ -111,6 +117,7 @@ export default function ServicePage() {
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
         ccrequest : <RequestForm />,
+        repack : <RePack/>,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -275,12 +282,16 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
+       else if (path.length === 3 && path[0] === "chatAstro" && path[1] === "repack" && paynow[path[2]]) {
+        Componentrender = paynow[path[2]];
+    }
     else if (path.length === 3 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
+ 
 
 
     return (

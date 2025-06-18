@@ -1,7 +1,7 @@
 "use client"; // Required for interactive UI in Next.js 13+
 import CustomButton from "@/components/Custom/CustomButton";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
-import Dinputdet from "@/components/Smcompo/Dinputdet";
+import Dinputdet from "@/components/Smcompo/UserDetFD";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";

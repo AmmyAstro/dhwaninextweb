@@ -1,4 +1,4 @@
-'use client'
+'use client';
 import Formdcalc from '@/components/Homepagecomp/Formdcalc';
 import { useSearchParams } from 'next/navigation'
 

@@ -1,39 +1,39 @@
 "use client";
 
 import Image from "next/image";
-import { RiArrowRightSLine } from "react-icons/ri"; // import styles from "./NavBar.module.css"
+import { RiArrowRightSLine } from "react-icons/ri";
 
 export default function Footerlinks() {
   const footlink = [
-    { id: 1, ulname: "Horoscope 2024" },
-    { id: 2, ulname: "Today's Horoscope" },
-    { id: 3, ulname: "Today's Love Horoscope" },
-    { id: 4, ulname: "Yesterday's Horoscope" },
-    { id: 5, ulname: "Tomorrow's Horoscope" },
-    { id: 6, ulname: "Weekly Horoscope" },
-    { id: 7, ulname: "Monthly Horoscope" },
-    { id: 8, ulname: "Yearly Horoscope" },
+    { id: 1, ulname: "Horoscope 2025", link: "/homepage/inHoroscope" },
+    { id: 2, ulname: "Today's Horoscope", link: "/homepage/inHoroscope" },
+    { id: 3, ulname: "Today's Love Horoscope", link: "/homepage/inHoroscope" },
+    { id: 4, ulname: "Yesterday's Horoscope", link: "/homepage/inHoroscope" },
+    { id: 5, ulname: "Tomorrow's Horoscope", link: "/homepage/inHoroscope" },
+    { id: 6, ulname: "Weekly Horoscope", link: "/homepage/inHoroscope" },
+    { id: 7, ulname: "Monthly Horoscope", link: "/homepage/inHoroscope" },
+    { id: 8, ulname: "Yearly Horoscope", link: "/homepage/inHoroscope" },
   ];
   const implink = [
-    { id: 1, ulname: "Chat with Astrologer" },
-    { id: 2, ulname: "Talk To Astrologer" },
-    { id: 3, ulname: "Dhwani Store" },
-    { id: 4, ulname: "Kundali" },
-    { id: 5, ulname: "Numerology" },
-    { id: 6, ulname: "Match Making" },
-    { id: 7, ulname: "Blogs" },
-    { id: 8, ulname: "Live Session" },
-    { id: 10, ulname: "Panchang" },
+    { id: 1, ulname: "Chat with Astrologer", link: "/homepage/chatAstro" },
+    { id: 2, ulname: "Talk To Astrologer", link: "/homepage/callAstro" },
+    { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
+    { id: 4, ulname: "Kundali", link: "/homepage/inKundli" },
+    { id: 5, ulname: "Numerology", link: "/homepage/numerohome" },
+    { id: 6, ulname: "Match Making", link: "/homephomepageage/mm" },
+    { id: 7, ulname: "Blogs", link: "/homepage/blogComp" },
+    { id: 8, ulname: "Live Session", link: "/homepage/" },
+    { id: 10, ulname: "Panchang", link: "/homepage/panchangmain" },
   ];
   const othrlinks = [
-    { id: 1, ulname: "Love Calculator" },
-    { id: 2, ulname: "Solar Eclipse 2024" },
-    { id: 3, ulname: "Lunar Eclipse 2024" },
-    { id: 4, ulname: "Festival Calendar 2024" },
-    { id: 5, ulname: "Vrat Calendar 2024" },
-    { id: 6, ulname: "Zodiac Signs" },
-    { id: 7, ulname: "Planetary Transit 2024" },
-    { id: 8, ulname: "Tarot" },
+    { id: 1, ulname: "Love Calculator", link: "/homepage/doubleform", slug: "lovecal" },
+    { id: 2, ulname: "Friendship Calculator", link: "/homepage/doubleform", slug: "friend" },
+    { id: 3, ulname: "Numerology Calculator", link: "/homepage/singleform", slug: "numero" },
+    { id: 4, ulname: "Moon Sign Calculator", link: "/homepage/singleform", slug: "moonsign" },
+    { id: 5, ulname: "Nakshatra Calculator", link: "/homepage/singleform", slug: "nakshatra" },
+    { id: 6, ulname: "Zodiac Compatibility", link: "/homepage/singleform", slug: "zodiaccal" },
+    { id: 7, ulname: "Kundali Milan", link: "/homepage/inKundli" },
+    { id: 8, ulname: "Tarot Reading", link: "/homepage/tarotmain" },
   ];
   return (
     <footer>
@@ -50,7 +50,7 @@ export default function Footerlinks() {
                   <li key={flink.id} className="flex items-center gap-0.5 text-sm">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <a
-                      href="{{ url('horoscope/aries') }}"
+                      href={flink.link}
                       className="text-xs sm:text-sm lg:text-base"
                     >
                       {flink.ulname}
@@ -70,7 +70,7 @@ export default function Footerlinks() {
                   <li key={impli.id} className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <a
-                      href="{{ route('chat.astro') }}"
+                      href={impli.link}
                       className="text-xs sm:text-sm lg:text-base"
                     >
                       {impli.ulname}
@@ -89,9 +89,9 @@ export default function Footerlinks() {
                 {othrlinks.map((otlin) => (
                   <li key={otlin.id} className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a
-                      href="{{ route('chat.astro') }}"
+                    <a href={otlin.slug ? `${otlin.link}?slug=${otlin.slug}` : otlin.link}
                       className="text-xs sm:text-sm lg:text-base"
+
                     >
                       {otlin.ulname}
                     </a>
@@ -111,7 +111,7 @@ export default function Footerlinks() {
                   </a>
                 </li>
                 <li className="flex items-center gap-0.5">
-                  <RiArrowRightSLine className="text-yellow-400 " />{" "}
+                  <RiArrowRightSLine className="text-yellow-400 " />
                   <a
                     href="{{ route('signin') }}"
                     className="text-xs sm:text-sm lg:text-base">
@@ -119,14 +119,14 @@ export default function Footerlinks() {
                   </a>
                 </li>
                 <li className="flex items-center gap-0.5">
-                  <RiArrowRightSLine className="text-yellow-400 " />{" "}
+                  <RiArrowRightSLine className="text-yellow-400 " />
                   <a href="#" target="_blank" className="text-xs sm:text-sm lg:text-base">
                     Astrologers Registration
                   </a>
                 </li>
 
                 <li className="flex items-center gap-0.5">
-                  <RiArrowRightSLine className="text-yellow-400 " />{" "}
+                  <RiArrowRightSLine className="text-yellow-400 " />
                   <a href="{{url('page/disclaimer')}}" target="_blank" className="text-xs sm:text-sm lg:text-base">
                     Disclaimer
                   </a>

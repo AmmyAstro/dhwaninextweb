@@ -28,6 +28,9 @@ import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
 export default function Kundlipage() {
     const params = useParams();
     const path = params.comp || [];
+   const handleSubmit = (formData) => {
+        console.log("Submitted data:", formData);
+    };
 
 
     if (!path || path.length === 0) {
@@ -61,9 +64,9 @@ export default function Kundlipage() {
         lunarwest: <Lunar />,
     };
 
-    const matchkundliinter = {
-        matchKundli: <Matchkuinter />,
-    };
+ const matchkundliinter = {
+    matchKundli: <Matchkuinter handleSubmit={handleSubmit} />,
+};
 
 
     let Componentrender = null;
