@@ -2,10 +2,12 @@ import React from "react";
 import { FaWallet } from "react-icons/fa";
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { HiOutlineSortDescending } from "react-icons/hi";
-import { useState } from "react"; 
-import { useRouter } from "next/navigation"; 
+import { useRouter } from "next/navigation";
+import { callAstroData, chatAstroData } from "../navbarcomp/ccastrodata";
+export const astroData = [...chatAstroData, ...callAstroData];
+
 export default function FilterBar({
-  title = "Chat With Astrologer",
+  title ,
   balance = 0,
   // onRecharge,
   onFilter,
@@ -13,20 +15,22 @@ export default function FilterBar({
   searchValue,
   onSearchChange,
   searchPlaceholder = "Search by Name",
-}) 
-{
-          const router = useRouter();
+  mode ,
+}) {
+  const router = useRouter();
 
-  const onRecharge = () =>{ 
-    router.push(`/homepage/chatAstro/repack`)
+
+  const onRecharge = () => {
+    router.push(`/homepage/${mode}Astro/repack?mode=${mode}`)
   }
 
-  
+
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
       <h1 className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold">
         {title}
       </h1>
+
 
       <div className="ava-search gap-10 sm:gap-2 flex items-center justify-between w-full sm:w-auto pb-2 sm:py-0">
         <div className="avail-bal-rech flex items-center justify-between gap-5 border-purple-500 rounded-lg p-0">

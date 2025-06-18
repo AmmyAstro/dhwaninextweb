@@ -167,7 +167,7 @@ export default function Footerlinks() {
               <ul className="footer_head flex items-start flex-col">
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{ url('about-us') }}" className="text-xs sm:text-sm lg:text-base">About Us </a>
+                  <a href="/homepage/aboutp" className="text-xs sm:text-sm lg:text-base">About Us </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />

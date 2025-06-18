@@ -18,7 +18,7 @@ import Tarotpred from "@/components/navbarcomp/Tarot/Tarotpred";
 import Tarotpredin from "@/components/navbarcomp/Tarot/Tarotpredin";
 import Tarotwish from "@/components/navbarcomp/Tarot/Tarotwish";
 import Tarotwishin from "@/components/navbarcomp/Tarot/Tarotwishin";
-import Astroprofile from "@/components/navbarcomp/Astroprofile";
+import Astroprofile from "../../../components/navbarcomp/Astroprof/[id]/page";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
@@ -57,13 +57,14 @@ import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
 import RePack from "@/components/Smcompo/RePack";
+import AboutP from "@/components/Homepagecomp/FootPages/AboutUs";
 
 
 export default function ServicePage() {
 
     const params = useParams();
     const path = params.main || "";
-   
+
 
     const navmainComponent = {
         chatAstro: <Chatastro />,
@@ -101,10 +102,11 @@ export default function ServicePage() {
         pastlife: <Pastlife />,
         devotional: <Devotional />,
         spelling: <Spelling />,
-        signin : <SignInModal/>,
-        mm : <Matchkundli/>,
-        doubleform: <Doubleform/>,
-        ccpage: <AstroCCard />
+        signin: <SignInModal />,
+        mm: <Matchkundli />,
+        doubleform: <Doubleform />,
+        ccpage: <AstroCCard />,
+        aboutp:<AboutP/>,
     };
 
 
@@ -116,8 +118,8 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
-        ccrequest : <RequestForm />,
-        repack : <RePack/>,
+        ccrequest: <RequestForm />,
+        repack: <RePack />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -237,7 +239,7 @@ export default function ServicePage() {
     else if (path.length === 2 && path[0] === "spelling" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
-       else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
+    else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
@@ -253,6 +255,9 @@ export default function ServicePage() {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "jobprob" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
+    else if (path.length === 2 && path[0] === "ccpage" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
     else if (path.length === 2 && path[0] === "moneyprob" && getKundlibtn[path[1]]) {
@@ -276,13 +281,16 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
+    //    else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
+    //     Componentrender = tarotpredict[path[2]];
+    // }
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotpred" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
-       else if (path.length === 3 && path[0] === "chatAstro" && path[1] === "repack" && paynow[path[2]]) {
+    else if (path.length === 3 && path[0] === "chatAstro"||"callAstro" && path[1] === "repack" && paynow[path[2]]) {
         Componentrender = paynow[path[2]];
     }
     else if (path.length === 3 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
@@ -291,7 +299,7 @@ export default function ServicePage() {
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
- 
+
 
 
     return (

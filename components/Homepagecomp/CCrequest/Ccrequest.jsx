@@ -10,7 +10,7 @@ export default function RequestForm() {
         <div className="  flex  items-start justify-center px-4 my-10 gap-5">
 
             <div className="w-full max-w-5xl bg-white shadow-lg rounded-2xl border border-gray-200 overflow-hidden">
-                <div className="bg-[#2e0854] py-4 px-6 rounded-t-2xl">
+                <div className="bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 py-4 px-6 rounded-t-2xl">
                     <h2 className="text-white text-xl font-semibold text-center">Request to Astrologer</h2>
                 </div>
 
@@ -23,7 +23,7 @@ export default function RequestForm() {
                     <div className="flex flex-col">
                         <label className="text-sm font-medium mb-1 text-gray-700">Mobile <span className="text-red-500">*</span></label>
                         <div className="flex w-full gap-2 items-center  rounded-md overflow-hidden">
-                            <span className="px-2 bg-gray-100 border-b py-1 rounded-full  text-black">🇮🇳 +91</span>
+                            <span className="px-2 w-[30%] bg-gray-100 border-b py-1 rounded-full  text-black">🇮🇳 +91</span>
                             <CustomInput type="tel" placeholder="9319490836" required className="w-full border-b focus:border-none border-gray-500 text-black" />
 
 
@@ -70,7 +70,7 @@ export default function RequestForm() {
                             type="submit"
                             className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold py-2 px-6 rounded-full shadow-md transition"
                         >
-                            Send chat Request to Tarot Esha
+                            Send chat Request to Astrologer
                         </button>
                     </div>
                 </form>

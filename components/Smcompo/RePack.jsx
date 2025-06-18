@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-
+import { useSearchParams } from "next/navigation";
 
 const packs = [
   { name: "MiniTop", price: 50, talktime: 50 },
@@ -17,12 +17,14 @@ const packs = [
 
 const RePack = ({ setShowProDetail }) => {
   const router = useRouter();
+    const searchParams = useSearchParams();
+  const mode = searchParams.get("mode");
 
   const handleSelect = () => {
     if (typeof setShowProDetail === "function") {
       setShowProDetail(false);
     }
-    router.push(`/homepage/chatAstro/repack/paynow?showProDetail=false`);
+    router.push(`/homepage/${mode}Astro/repack/paynow?showProDetail=false`);
   };
 
   return (
@@ -38,7 +40,7 @@ const RePack = ({ setShowProDetail }) => {
           <div className="relative flex items-center justify-between z-10 w-full space-y-4">
             <div className=" text-lg font-semibold text-gray-800">
               <span className="font-semibold text-xl">Add Money to Your Wallet – Select Pack</span>
-            </div>
+            </div> 
             <div className="bg-yellow-400 hover:bg-yellow-500 text-black shadow-xl items-center flex flex-col  font-medium py-2 px-4 rounded-full transition">
               <span>Available Balance <b>:</b></span>
               <span>1000</span>

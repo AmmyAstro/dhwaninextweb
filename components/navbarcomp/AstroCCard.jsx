@@ -4,31 +4,32 @@ import Image from "next/image";
 import { useState } from "react";
 import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
-import FilterBar from "../Smcompo/Filter";
+import { chatAstroData, callAstroData } from "./ccastrodata";
+export const astroData = [...chatAstroData, ...callAstroData];
 
-export default function AstroCCard({ mode = "chat" }) {
+
+export default function AstroCCard({ mode }) {
   const [search, setSearch] = useState("");
   const router = useRouter();
 
-  const goToProfile = () => {
-    router.push(`/homepage/${mode}Astro/astroprofile`);
-  };
+ const goToProfile = (id) => {
+  router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
+};
 
-  const goToRequest = () => {
-    router.push(`/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}`);
-  };
+const goToRequest = () => {
+  router.push(`/homepage/${mode}Astro/ccrequest`);
+};
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
+ const astroData = mode === "call" ? callAstroData : chatAstroData;
 
-  const astroData = mode === "call" ? callAstroData : chatAstroData;
 
   return (
     <section className="relative p-2 sm:p-5 flex w-full flex-col items-center">
 
-
       <section className="chatastro-cards-main items-center flex-wrap gap-3 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around w-full lg:w-[95%]">
-        {astroData.map((astro, index) => (
-          <div key={index} className="cursor-pointer overflow-hidden">
+        {astroData.map(astro => (
+          <div key={astro.id}  className="cursor-pointer overflow-hidden">
             <div className="relative h-80 md:h-51  w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image">
               <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
 
@@ -47,7 +48,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       height={50}
                       loading="lazy"
                       alt={astro.alt}
-                      onClick={goToProfile}
+                     onClick={() => goToProfile(astro.id)}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
                       <CustomButton variant="green" onClick={goToRequest}>
@@ -59,7 +60,7 @@ export default function AstroCCard({ mode = "chat" }) {
                   <div className="astrologer-price-skill p-1 bg-gradient-to-r from-violet-200 to-purple-200   rounded-lg flex flex-col items-center justify-center">
                     <div className="astro-name-exp flex flex-col items-center gap-1">
 
-                      <h2 onClick={goToProfile} className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
+                      <h2 onClick={() => goToProfile(astro.id)} className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
                         {astro.ulname}
                       </h2>
 
@@ -101,7 +102,7 @@ export default function AstroCCard({ mode = "chat" }) {
 
                     <div className="astrologer-price-box flex items-center justify-center w-full pb-2">
                       <span className="mt-2 text-[10px] text-black font-bold sm:text-xs  flex gap-3 items-center justify-center">
-                        {buttonLabel}: ₹{" "}
+                        {buttonLabel}: ₹
                         {mode === "call" ? astro.prcl : astro.prct}/min
                       </span>
                       <span className="line-through text-sm text-red-500">
@@ -126,148 +127,3 @@ export default function AstroCCard({ mode = "chat" }) {
   );
 }
 
-const callAstroData = [
-  {
-    id: 1,
-    src: "/ds-img/sachin.svg",
-    alt: "Astro Image",
-    ulname: "Astro Sachin ",
-    expas: 5,
-    reve: 4.85,
-    ordr: 6600,
-    skill: "Vedic, Tarot, Neumrology",
-    lang: "Hindi, English",
-    prcl: 20,
-    prclf: 30,
-    celeb: "Celebrity",
-  },
-  {
-    id: 2,
-    src: "/ds-img/parth.svg",
-    alt: "Chat",
-    ulname: " Parth",
-    expas: 10,
-    reve: 4.5,
-    ordr: 2000,
-    skill: "Vedic,  Neumrology",
-    lang: "Hindi, Malyalam, Sindi",
-    prcl: 12,
-    prclf: 30,
-    celeb: "Best Vedic",
-  },
-  {
-    id: 3,
-    src: "/ds-img/anvi.svg",
-    alt: "Match",
-    ulname: "Tarot Anvi",
-    expas: 2,
-    reve: 3.85,
-    ordr: 600,
-    skill: "Vedic, Tarot ",
-    lang: "Kannada",
-    prcl: 2,
-    prclf: 30,
-    celeb: "Top Rating",
-  },
-  {
-    id: 4,
-    src: "/ds-img/anshika.svg",
-    alt: "Live",
-    ulname: "Astro Anvi",
-    expas: 8,
-    reve: 4.25,
-    ordr: 5600,
-    skill: "Vedic ",
-    lang: "Hindi, Marathi",
-    prcl: 10,
-    prclf: 30,
-    celeb: "Special",
-  },
-  {
-    id: 5,
-    src: "/ds-img/shefali.svg",
-    alt: "Store",
-    ulname: "Tarot Shefali ",
-    expas: 7,
-    reve: 4.95,
-    ordr: 6100,
-    skill: "Palmistry, Tarot, Neumrology",
-    lang: "Punjabi, English",
-    prcl: 15,
-    prclf: 30,
-    celeb: "Top Choice",
-  },
-];
-
-const chatAstroData = [
-  {
-    id: 1,
-    src: "/ds-img/sachin.svg",
-    alt: "Astro Image",
-    ulname: "Astro Sachin ",
-    expas: 5,
-    reve: 4.85,
-    ordr: 6600,
-    skill: "Vedic, Tarot, Neumrology",
-    lang: "Hindi, English",
-    prct: 10,
-    prctf: 15,
-    celeb: "Celebrity",
-  },
-  {
-    id: 2,
-    src: "/ds-img/parth.svg",
-    alt: "Chat",
-    ulname: " Parth",
-    expas: 10,
-    reve: 4.5,
-    ordr: 2000,
-    skill: "Vedic,  Neumrology",
-    lang: "Hindi, Malyalam, Sindi",
-    prct: 18,
-    prctf: 38,
-    celeb: "Best Vedic",
-  },
-  {
-    id: 3,
-    src: "/ds-img/anvi.svg",
-    alt: "Match",
-    ulname: "Tarot Anvi",
-    expas: 2,
-    reve: 3.85,
-    ordr: 600,
-    skill: "Vedic, Tarot ",
-    lang: "Kannada",
-    prct: 24,
-    prctf: 30,
-    celeb: "Top Rating",
-  },
-  {
-    id: 4,
-    src: "/ds-img/anshika.svg",
-    alt: "Live",
-    ulname: "Astro Anvi",
-    expas: 8,
-    reve: 4.25,
-    ordr: 5600,
-    skill: "Vedic ",
-    lang: "Hindi, Marathi",
-    prct: 20,
-    prctf: 12,
-    celeb: "Special",
-  },
-  {
-    id: 5,
-    src: "/ds-img/shefali.svg",
-    alt: "Store",
-    ulname: "Tarot Shefali ",
-    expas: 7,
-    reve: 4.95,
-    ordr: 6100,
-    skill: "Palmistry, Tarot, Neumrology",
-    lang: "Punjabi, English",
-    prct: 55,
-    prctf: 35,
-    celeb: "Top Choice",
-  },
-];

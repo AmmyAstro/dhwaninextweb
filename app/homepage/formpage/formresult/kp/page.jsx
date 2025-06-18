@@ -1,4 +1,4 @@
-import Kpcard from "@/components/Homepagecomp/Kpcard";
+import Kpcard from "@/components/Homepagecomp/Remedosha/Kpcard";
 
 export default function KPc() {
   return (

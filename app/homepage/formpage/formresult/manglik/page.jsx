@@ -1,4 +1,4 @@
-import Manglik from "@/components/Homepagecomp/Manglik";
+import Manglik from "@/components/Homepagecomp/Remedosha/Manglik";
 
 
 export default function Mangal() {
