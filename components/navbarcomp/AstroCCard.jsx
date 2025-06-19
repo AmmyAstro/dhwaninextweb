@@ -7,29 +7,27 @@ import CustomButton from "../Custom/CustomButton";
 import { chatAstroData, callAstroData } from "./ccastrodata";
 export const astroData = [...chatAstroData, ...callAstroData];
 
-
 export default function AstroCCard({ mode }) {
   const [search, setSearch] = useState("");
   const router = useRouter();
 
- const goToProfile = (id) => {
-  router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
-};
+  const goToProfile = (id) => {
+    router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
+  };
 
-const goToRequest = () => {
-  router.push(`/homepage/${mode}Astro/ccrequest`);
-};
+  const goToRequest = () => {
+    router.push(`/homepage/${mode}Astro/signin`);
+  };
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
- const astroData = mode === "call" ? callAstroData : chatAstroData;
-
+  const astroData = mode === "call" ? callAstroData : chatAstroData;
 
   return (
     <section className="relative p-2 sm:p-5 flex w-full flex-col items-center">
 
       <section className="chatastro-cards-main items-center flex-wrap gap-3 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around w-full lg:w-[95%]">
         {astroData.map(astro => (
-          <div key={astro.id}  className="cursor-pointer overflow-hidden">
+          <div key={astro.id} className="cursor-pointer overflow-hidden">
             <div className="relative h-80 md:h-51  w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image">
               <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
 
@@ -48,11 +46,10 @@ const goToRequest = () => {
                       height={50}
                       loading="lazy"
                       alt={astro.alt}
-                     onClick={() => goToProfile(astro.id)}
+                      onClick={() => goToProfile(astro.id)}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
                       <CustomButton variant="green" onClick={goToRequest}>
-
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
                     </div>
@@ -64,7 +61,6 @@ const goToRequest = () => {
                         {astro.ulname}
                       </h2>
 
-
                       <p className="text-xs text-black font-semibold whitespace-wrap break-all overflow-hidden ">
                         {astro.skill}
                       </p>
@@ -73,8 +69,6 @@ const goToRequest = () => {
                         <FaLanguage className="text-black text-xl" />
                         <p className="text-xs font-semibold text-black">{astro.lang}</p>
                       </div>
-
-
 
                       <div className="lang-bar flex items-center gap-2">
                         <FaLanguage className="text-[#000] text-xl" />
@@ -97,9 +91,6 @@ const goToRequest = () => {
                       </span>
                     </div>
 
-
-
-
                     <div className="astrologer-price-box flex items-center justify-center w-full pb-2">
                       <span className="mt-2 text-[10px] text-black font-bold sm:text-xs  flex gap-3 items-center justify-center">
                         {buttonLabel}: ₹
@@ -109,7 +100,6 @@ const goToRequest = () => {
                         ₹ {mode === "call" ? astro.prclf : astro.prctf}/min
                       </span>
                     </div>
-
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
                       <CustomButton variant="green" onClick={goToRequest}>

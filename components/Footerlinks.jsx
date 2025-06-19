@@ -127,7 +127,7 @@ export default function Footerlinks() {
 
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{url('page/disclaimer')}}" target="_blank" className="text-xs sm:text-sm lg:text-base">
+                  <a href="/homepage/disclaimer"  className="text-xs sm:text-sm lg:text-base">
                     Disclaimer
                   </a>
                 </li>
@@ -171,11 +171,11 @@ export default function Footerlinks() {
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{ url('privacy-policy') }}" className="text-xs sm:text-sm lg:text-base">Privacy Policy </a>
+                  <a href="/homepage/privacyp" className="text-xs sm:text-sm lg:text-base">Privacy Policy </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="{{ url('refund-policy') }}" className="text-xs sm:text-sm lg:text-base">Refund Policy </a>
+                  <a href="/homepage/refundp" className="text-xs sm:text-sm lg:text-base">Refund Policy </a>
                 </li>
               </ul>
             </div>
@@ -187,7 +187,7 @@ export default function Footerlinks() {
 
               <ul className="fot_link flex  flex-col">
                 <li className="foot-li sm:px-[5px]">
-                  <a href="#" className="flex items-center">
+                  <div href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/Privacy.webp"
                       alt="logo image"
@@ -196,11 +196,11 @@ export default function Footerlinks() {
                     <span className="foot-trst-spn flex  items-center">
                       <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
                     </span>
-                  </a>
+                  </div>
                 </li>
 
                 <li className="foot-li sm:px-[5px]">
-                  <a href="#" className="flex items-center">
+                  <div href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/verifide-icon.webp"
                       alt="logo image"
@@ -209,11 +209,11 @@ export default function Footerlinks() {
                     <span className="foot-trst-spn flex  items-center">
                       <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
                     </span>
-                  </a>
+                  </div>
                 </li>
 
                 <li className="foot-li sm:px-[5px]">
-                  <a href="#" className="flex items-center">
+                  <div href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/foot-sure-img.webp"
                       alt="logo image"
@@ -222,7 +222,7 @@ export default function Footerlinks() {
                     <span className="foot-trst-spn flex  items-center">
                       <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
                     </span>
-                  </a>
+                  </div>
                 </li>
               </ul>
             </div>
