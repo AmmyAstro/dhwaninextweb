@@ -28,8 +28,8 @@ export default function FilterBar({
         {title}
       </h1>
 
-      <div className="ava-search gap-10 sm:gap-2 flex items-center justify-between w-full sm:w-auto pb-2 sm:py-0">
-        <div className="avail-bal-rech flex items-center justify-between gap-5 border-purple-500 rounded-lg p-0">
+      <div className="flex items-center justify-between w-full gap-10 pb-2 ava-search sm:gap-2 sm:w-auto sm:py-0">
+        <div className="flex items-center justify-between gap-5 p-0 border-purple-500 rounded-lg avail-bal-rech">
           <div className="avail-bal">
             <h5 className="text-[#000] flex items-center text-sm">
               <FaWallet className="text-xl" /> &nbsp; : ₹ {balance.toFixed(2)}
@@ -45,7 +45,7 @@ export default function FilterBar({
           </div>
         </div>
 
-        <div className="filter-sort-search flex items-center justify-between gap-5">
+        <div className="flex items-center justify-between gap-5 filter-sort-search">
           <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3 w-full md:bg-transparent flex items-center justify-between sm:gap-1">
             <div className="filter-btn">
               <button

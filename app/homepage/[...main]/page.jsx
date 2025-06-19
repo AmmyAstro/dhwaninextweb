@@ -59,6 +59,7 @@ import AstroCCard from "@/components/navbarcomp/AstroCCard";
 import RePack from "@/components/Smcompo/RePack";
 
 
+
 export default function ServicePage() {
 
     const params = useParams();
@@ -105,6 +106,7 @@ export default function ServicePage() {
         mm : <Matchkundli/>,
         doubleform: <Doubleform/>,
         ccpage: <AstroCCard />
+
     };
 
 
@@ -118,6 +120,7 @@ export default function ServicePage() {
         inblog: <Inblog />,
         ccrequest : <RequestForm />,
         repack : <RePack/>,
+        signin : <SignInModal/>,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -240,6 +243,9 @@ export default function ServicePage() {
        else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
+    else if (path.length === 2 && path[0] === "chatAstro" || "callAstro" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
@@ -292,6 +298,7 @@ export default function ServicePage() {
         Componentrender = paynow[path[3]];
     }
  
+   
 
 
     return (
