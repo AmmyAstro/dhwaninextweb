@@ -55,8 +55,8 @@ export default function AstroCCard({ mode = "chat" }) {
     };
   }, [visibleCount, data.length]);
 
-  const goToProfile = () => {
-    router.push(`/homepage/${mode}Astro/astroprofile`);
+  const goToProfile = (id) => {
+    router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
   };
 
   const goToRequest = () => {

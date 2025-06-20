@@ -1,4 +1,4 @@
-import Chinese from "@/components/Homepagecomp/Chinese";
+import Chinese from "@/components/Homepagecomp/Remedosha/Chinese";
 
 
 export default function China() {

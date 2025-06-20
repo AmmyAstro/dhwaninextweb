@@ -8,11 +8,13 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { FaBriefcase, FaLanguage } from "react-icons/fa";
-
+import { useRouter } from "next/navigation";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "../Custom/CustomButton";
 
 export default function Recastro() {
+      const router = useRouter();
+
     const recastro = [
         {
             id: 1,
@@ -128,9 +130,9 @@ export default function Recastro() {
                                 <div className="w-full md:px-10 flex items-center justify-between ">
                                     {/* <button className="text-xs justify-end items-end self-end bg-green-600 text-white md:px-4 md:py-2 px-2 py-1 rounded-lg">Chat</button> */}
                                     <CustomButton type="button" variant={"green"}
-                                        onClick={() => router.push('/your-target-page')} className=""> Chat</CustomButton>
+                                        onClick={() => router.push('/homepage/chatAstro')} className=""> Chat</CustomButton>
                                     <CustomButton type="button" variant={"green"}
-                                        onClick={() => router.push('/your-target-page')} className=""> Call</CustomButton>
+                                        onClick={() => router.push('/homepage/callAstro')} className=""> Call</CustomButton>
                                 </div>
                             </div>
                         </SwiperSlide>

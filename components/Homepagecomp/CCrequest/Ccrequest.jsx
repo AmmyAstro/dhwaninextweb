@@ -73,7 +73,7 @@ export default function RequestForm() {
                             type="submit"
                             className="px-6 py-2 font-semibold text-black transition bg-yellow-400 rounded-full shadow-md hover:bg-yellow-500"
                         >
-                            Send chat Request to Tarot Esha
+                            Send chat Request to Astrologer
                         </button>
                     </div>
                 </form>
