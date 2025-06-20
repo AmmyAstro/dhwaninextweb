@@ -1,110 +1,175 @@
 "use client";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
-import { chatAstroData, callAstroData } from "./ccastrodata";
-export const astroData = [...chatAstroData, ...callAstroData];
+import FilterBar from "../Smcompo/Filter";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+import SignInModal from "../Homepagecomp/Signin/Signin";
 
-export default function AstroCCard({ mode }) {
-  const [search, setSearch] = useState("");
+
+
+
+export default function AstroCCard({ mode = "chat" }) {
+ const [search, setSearch] = useState("");
   const router = useRouter();
+  const dispatch = useDispatch();
 
-  const goToProfile = (id) => {
-    router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
+  const { data = [], loading } = useSelector(
+    (state) => state.astrologerReducer
+  );
+  const [visibleCount, setVisibleCount] = useState(4);
+  const loaderRef = useRef(null);
+
+  const [auth,setAuth] = useState(true);
+
+  useEffect(() => {
+
+    console.log('search',search);
+
+    const storedData = localStorageHelper.getItem("user");
+    
+    if (storedData) {
+      setAuth(false);
+    }
+    dispatch(fetchAstrologers());
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[0];
+      if (entry.isIntersecting && visibleCount < data.length) {
+        setVisibleCount((prev) => prev + 4);
+      }
+    });
+
+    if (loaderRef.current) {
+      observer.observe(loaderRef.current);
+    }
+
+    return () => {
+      if (loaderRef.current) observer.unobserve(loaderRef.current);
+    };
+  }, [visibleCount, data.length]);
+
+  const goToProfile = () => {
+    router.push(`/homepage/${mode}Astro/astroprofile`);
   };
 
   const goToRequest = () => {
-    router.push(`/homepage/${mode}Astro/signin`);
+
+    router.push(
+      `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}`
+    );
   };
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
-  const astroData = mode === "call" ? callAstroData : chatAstroData;
+
+  const astroData = mode === "call";
 
   return (
-    <section className="relative p-2 sm:p-5 flex w-full flex-col items-center">
-
+    <section className="relative flex flex-col items-center w-full p-2 sm:p-5">
       <section className="chatastro-cards-main items-center flex-wrap gap-3 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around w-full lg:w-[95%]">
-        {astroData.map(astro => (
-          <div key={astro.id} className="cursor-pointer overflow-hidden">
-            <div className="relative h-80 md:h-51  w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image">
+        {data.slice(0, visibleCount).map((astro, index) => (
+          <div key={index} className="overflow-hidden cursor-pointer">
+            <div className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-80 md:h-51 sm:p-1 back-astro-image">
               <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
-
                 <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-111">
-                  <span className="bg-[#ffd70a] p-1 text-[9px] text-[#000] w-30 inline-block text-center  px-8">    {astro.celeb}</span>
+                  <span className="bg-[#ffd70a] p-1 text-[9px] text-[#000] w-30 inline-block text-center  px-8">
+                    Top Ranking
+                  </span>
                 </div>
 
-                <div className="astro-image-price-box flex flex-col md:flex-row items-center justify-between gap-2 md:gap-3">
-
-                  <div className="astro-image-name flex flex-col place-self-center items-center justify-between gap-1 sm:gap-2">
-
+                <div className="flex flex-col items-center justify-between gap-2 astro-image-price-box md:flex-row md:gap-3">
+                  <div className="flex flex-col items-center justify-between gap-1 astro-image-name place-self-center sm:gap-2">
                     <Image
-                      src={astro.src}
-                      className="w-22 h-22 sm:w-22 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
+                      src={`/ds-img/${astro.profile_image}`}
+                      className="object-cover border-4 border-yellow-400 rounded-full shadow-md w-22 h-22 sm:w-22 sm:h-22"
                       width={50}
                       height={50}
                       loading="lazy"
-                      alt={astro.alt}
-                      onClick={() => goToProfile(astro.id)}
+                      alt="Astro Image"
+                      onClick={goToProfile}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
-                      <CustomButton variant="green" onClick={goToRequest}>
+
+
+
+                      {
+                        auth ? 
+
+                        <CustomButton variant="green" onClick={SignInModal}>
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
+                        :
+                        <CustomButton variant="green" onClick={goToRequest}>
+                        <h5 className="text-[#fff] ">{buttonLabel}</h5>
+                      </CustomButton>
+
+                      }
+                     
+
+                        
+                       
                     </div>
                   </div>
-                  <div className="astrologer-price-skill p-1 bg-gradient-to-r from-violet-200 to-purple-200   rounded-lg flex flex-col items-center justify-center">
-                    <div className="astro-name-exp flex flex-col items-center gap-1">
-
-                      <h2 onClick={() => goToProfile(astro.id)} className=" sm:mt-1 text-sm text-black  sm:text-base font-bold">
-                        {astro.ulname}
+                  <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill bg-gradient-to-r from-violet-200 to-purple-200">
+                    <div className="flex flex-col items-center gap-1 astro-name-exp">
+                      <h2
+                        onClick={goToProfile}
+                        className="text-sm font-bold text-black sm:mt-1 sm:text-base"
+                      >
+                        {astro.full_name}
                       </h2>
 
-                      <p className="text-xs text-black font-semibold whitespace-wrap break-all overflow-hidden ">
-                        {astro.skill}
+                      <p className="text-xs font-semibold text-black break-all line-clamp-1">
+                        {astro.specialisation}
                       </p>
 
-                      <div className="flex items-center gap-2">
-                        <FaLanguage className="text-black text-xl" />
-                        <p className="text-xs font-semibold text-black">{astro.lang}</p>
-                      </div>
-
-                      <div className="lang-bar flex items-center gap-2">
+                      <div className="flex items-center gap-2 lang-bar">
                         <FaLanguage className="text-[#000] text-xl" />
-                        <p className="text-xs text-black font-semibold whitespace-nowrap overflow-hidden text-ellipsis">
-                          {astro.lang}
+                        <p className="overflow-hidden text-xs font-semibold text-black whitespace-nowrap text-ellipsis">
+                          {astro.languages}
                         </p>
                       </div>
 
-                      <span className="flex flex-wrap justify-center items-center gap-1">
+                      <span className="flex flex-wrap items-center justify-center gap-1">
                         <p className="text-[10px] text-yellow-300 bg-[#00000880] rounded-lg py-1 px-2 w-fit">
-                          Exp: {astro.expas}  Yrs
+                          Exp: {astro.experience} Yrs
                         </p>
                         <p className="text-[10px] bg-[#00000880] rounded-lg py-1 px-2 w-fit flex items-center gap-2">
-                          {astro.reve}
-                          <FaStarHalfAlt className="text-yellow-300 text-xs" />
+                          {astro.rating}
+                          <FaStarHalfAlt className="text-xs text-yellow-300" />
                         </p>
                         <span className="text-[10px] text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
-                          {astro.ordr} <h6>Orders</h6>
+                          2000 <h6>Orders</h6>
                         </span>
                       </span>
                     </div>
 
-                    <div className="astrologer-price-box flex items-center justify-center w-full pb-2">
+                    <div className="flex items-center justify-center w-full pb-2 astrologer-price-box">
                       <span className="mt-2 text-[10px] text-black font-bold sm:text-xs  flex gap-3 items-center justify-center">
-                        {buttonLabel}: ₹
-                        {mode === "call" ? astro.prcl : astro.prct}/min
+                        {buttonLabel}: ₹{" "}
+                        {mode === "chat"
+                          ? astro.disc_chat_charge
+                          : astro.astro_chat_charges}
+                        /min
                       </span>
-                      <span className="line-through text-sm text-red-500">
-                        ₹ {mode === "call" ? astro.prclf : astro.prctf}/min
+                      <span className="text-sm text-red-500 line-through">
+                        ₹{" "}
+                        {mode === "call"
+                          ? astro.disc_call_charge
+                          : astro.disc_call_charge}
+                        /min
                       </span>
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
-                      <CustomButton variant="green" onClick={goToRequest}>
-                        <h5 className="text-white">{buttonLabel}</h5>
-                      </CustomButton>
+                    
+                     
                     </div>
                   </div>
                 </div>
@@ -112,8 +177,38 @@ export default function AstroCCard({ mode }) {
             </div>
           </div>
         ))}
+
+
+
+
+      
+      
       </section>
+
+      {loading && (
+  <div className="flex items-center justify-center h-64" role="status">
+    <svg
+      aria-hidden="true"
+      className="inline w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-yellow-400"
+      viewBox="0 0 100 101"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
+        fill="currentColor"
+      />
+      <path
+        d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
+        fill="currentFill"
+      />
+    </svg>
+    <span className="sr-only">Loading...</span>
+  </div>
+)}
+
+
+      <div ref={loaderRef} className="h-10" />
     </section>
   );
 }
-

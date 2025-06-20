@@ -11,14 +11,14 @@ export default function layout({ children }) {
   const [showSignInModal, setShowSignInModal] = useState(false);
   return (
     <>
-      <div className="head_nav_top_all fixed top-0 left-0 z-333">
+      <div className="fixed top-0 left-0 head_nav_top_all z-333">
         <Header openSignInModal={() => setShowSignInModal(true)} />
         <Navbarmob />
       </div>
-      <div className="lg:pt-36 md:pt-34 sm:pt-34 pt-12 flex justify-center w-full">
+      <div className="flex justify-center w-full pt-12 lg:pt-36 md:pt-34 sm:pt-34">
         {children}
       </div>
-      <Callchatsec  />
+      {/* <Callchatsec  /> */}
       <Footerlinks />
       {showSignInModal && (
         <SignInModal onClose={() => setShowSignInModal(false)} />

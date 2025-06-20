@@ -36,7 +36,7 @@ const authSlice = createSlice({
       state.otpSent = false;
 
       state.statusCode = 200;
-      state.otpSent = true;
+    
     },
     verifyOtpFailure: (state, action) => {
       state.loading = false;

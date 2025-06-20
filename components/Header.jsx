@@ -1,4 +1,4 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client"; 
 import { useState,useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,11 +24,7 @@ const LogOut = () =>{
     setValue(false);
 
  }
-
-
-
-
-  return (
+return (
     <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-5">
       <div className="w-1/3 ml-10 dslogo sm:w-1/2 sm:ml-0">
         <Link href="/homepage">

@@ -57,6 +57,7 @@ import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
 import RePack from "@/components/Smcompo/RePack";
+
 import AboutP from "@/components/Homepagecomp/FootPages/AboutUs";
 import PrivacyP from "@/components/Homepagecomp/FootPages/PrivacyP";
 import RefundP from "@/components/Homepagecomp/FootPages/RefundP";
@@ -105,6 +106,11 @@ export default function ServicePage() {
         pastlife: <Pastlife />,
         devotional: <Devotional />,
         spelling: <Spelling />,
+        signin : <SignInModal/>,
+        mm : <Matchkundli/>,
+        doubleform: <Doubleform/>,
+        ccpage: <AstroCCard />
+
         signin: <SignInModal />,
         mm: <Matchkundli />,
         doubleform: <Doubleform />,
@@ -123,6 +129,9 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
+        ccrequest : <RequestForm />,
+        repack : <RePack/>,
+        signin : <SignInModal/>,
         ccrequest: <RequestForm />,
         repack: <RePack />,
         signin: <SignInModal />,
@@ -254,6 +263,9 @@ export default function ServicePage() {
     else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
+    else if (path.length === 2 && path[0] === "chatAstro" || "callAstro" && getKundlibtn[path[1]]) {
+        Componentrender = getKundlibtn[path[1]];
+    }
     else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
         Componentrender = getKundlibtn[path[1]];
     }
@@ -311,6 +323,8 @@ export default function ServicePage() {
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
+ 
+   
 
 
 

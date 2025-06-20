@@ -1,4 +1,5 @@
 const API_BASE_URL ="http://localhost:5002/api/";
+const API_AUTH_URL = "http://localhost:5003/api/";
 
 
 
@@ -7,7 +8,8 @@ export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
   CALL_HISTORY: `${API_BASE_URL}call-history`,
   LOGIN_DASHBOARD: `${API_BASE_URL}login`,
-  CUSTOMER_LOGIN: `${API_BASE_URL}auth/login`,
+  CUSTOMER_LOGIN: `${API_AUTH_URL}auth/login`,
+  ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
 
 };
 

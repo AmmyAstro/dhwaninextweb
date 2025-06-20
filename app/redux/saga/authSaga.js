@@ -39,13 +39,11 @@ function* handleSendOtp(action) {
 function* handleVerifyOtp(action) {
  if (action.payload.otpnumber === action.payload.otp) {
      yield put(verifyOtpSuccess());
-  } else {
-  yield put(verifyOtpFailure());
+  } else { yield put(verifyOtpFailure());
    
     
   }
 }
-
 export default function* authSaga() {
   yield takeLatest(sendOtpRequest.type, handleSendOtp);
   yield takeLatest(verifyOtpRequest.type, handleVerifyOtp);

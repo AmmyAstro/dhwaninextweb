@@ -17,7 +17,10 @@ import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 const SignInModal = ({ onClose }) => {
     const dispatch = useDispatch();
     const [phone, setPhone] = useState("");
-    const [otp, setOtp] = useState(["", "", "", ""]);
+  
+
+    const length = 4; 
+    const [otp, setOtp] = useState(new Array(length).fill(""));
     const { isLoggedIn, user, token, otpSent, loading, error, statusCode,otpnumber } =
         useSelector((state) => state.auth);
 
@@ -79,9 +82,10 @@ const SignInModal = ({ onClose }) => {
                 position: "top-center",
             });
 
- dispatch(resetStatusCode());
+             dispatch(resetStatusCode());
             onClose();
             localStorageHelper.setItem("user", '1');
+            
             
         } else if (statusCode === 201) {
             toast.error("Please Enter Valid OTP!", {
@@ -178,46 +182,18 @@ const SignInModal = ({ onClose }) => {
                             <div className='text-base font-semibold'><span>OTP sent successfully to</span> <span className='text-base font-bold'>+91- {phone}</span> </div>
                             <div className="flex mt-4 space-x-4">
                              
-                                    <input
-                                        key={index}
-                                        id={`otp-${index}`}
-                                        type="text"
-                                        maxLength="1"
-                                        value={digit}
-                                        onChange={(e) => handleChange(e, index)}
-                                        onKeyDown={(e) => handleKeyDown(e, index)}
-                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
-                                    />
-
-<input
-                                        key={index}
-                                        id={`otp-${index}`}
-                                        type="text"
-                                        maxLength="1"
-                                        value={digit}
-                                        onChange={(e) => handleChange(e, index)}
-                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
-                                    />
-
-<input
-                                        key={index}
-                                        id={`otp-${index}`}
-                                        type="text"
-                                        maxLength="1"
-                                        value={digit}
-                                        onChange={(e) => handleChange(e, index)}
-                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
-                                    />
-                                     <input
-                                        key={index}
-                                        id={`otp-${index}`}
-                                        type="text"
-                                        maxLength="1"
-                                        value={digit}
-                                        onChange={(e) => handleChange(e, index)}
-                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
-                                    />
-                                    
+                     
+      {otp.map((digit, index) => (
+        <input
+          key={index}
+          id={`otp-${index}`}
+          type="text"
+          maxLength="1"
+          value={digit}
+          onChange={(e) => handleChange(e, index)}
+          className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
+        />
+      ))}
                               
                             </div>
 
