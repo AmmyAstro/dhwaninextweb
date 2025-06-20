@@ -21,7 +21,7 @@ export default function AstroCCard({ mode = "chat" }) {
   const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
   );
-  const [visibleCount, setVisibleCount] = useState(4);
+  const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
 
   const [auth,setAuth] = useState(true);
@@ -55,9 +55,9 @@ export default function AstroCCard({ mode = "chat" }) {
     };
   }, [visibleCount, data.length]);
 
-  const goToProfile = (id) => {
-    router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
-  };
+  // const goToProfile = (id) => {
+  //   router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
+  // };
 
   const goToRequest = () => {
 
@@ -92,7 +92,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       height={50}
                       loading="lazy"
                       alt="Astro Image"
-                      onClick={goToProfile}
+                      onClick={()=>router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
@@ -119,7 +119,7 @@ export default function AstroCCard({ mode = "chat" }) {
                   <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill bg-gradient-to-r from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1 astro-name-exp">
                       <h2
-                        onClick={goToProfile}
+                               onClick={()=>router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
                         className="text-sm font-bold text-black sm:mt-1 sm:text-base"
                       >
                         {astro.full_name}
@@ -212,3 +212,7 @@ export default function AstroCCard({ mode = "chat" }) {
     </section>
   );
 }
+
+
+
+
