@@ -47,7 +47,7 @@ import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Busi
 import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
 import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
 import Selectastro from "@/components/Healing/Selectastro";
-import CartPage from "@/components/Healing/CartPage";
+import CartPage from "@/components/Smcompo/Paycomp/CartPage";
 import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
@@ -106,11 +106,10 @@ export default function ServicePage() {
         pastlife: <Pastlife />,
         devotional: <Devotional />,
         spelling: <Spelling />,
-        signin : <SignInModal/>,
-        mm : <Matchkundli/>,
-        doubleform: <Doubleform/>,
-        ccpage: <AstroCCard />
-
+        signin: <SignInModal />,
+        mm: <Matchkundli />,
+        doubleform: <Doubleform />,
+        ccpage: <AstroCCard />,
         signin: <SignInModal />,
         mm: <Matchkundli />,
         doubleform: <Doubleform />,
@@ -129,9 +128,8 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
-        ccrequest : <RequestForm />,
-        repack : <RePack/>,
-        signin : <SignInModal/>,
+        ccrequest: <RequestForm />,
+        signin: <SignInModal />,
         ccrequest: <RequestForm />,
         repack: <RePack />,
         signin: <SignInModal />,
@@ -237,6 +235,8 @@ export default function ServicePage() {
         tarotpredin: <Tarotpredin />,
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
+        paynow: <CartPage />,
+
     };
 
     const paynow = {
@@ -244,7 +244,7 @@ export default function ServicePage() {
     }
 
     let Componentrender = null;
-    m
+
     if (path.length === 1 && navmainComponent[path[0]]) {
         Componentrender = navmainComponent[path[0]];
     }
@@ -305,9 +305,6 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
-    //    else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
-    //     Componentrender = tarotpredict[path[2]];
-    // }
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotpred" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
@@ -323,8 +320,9 @@ export default function ServicePage() {
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
- 
    
+
+
 
 
 

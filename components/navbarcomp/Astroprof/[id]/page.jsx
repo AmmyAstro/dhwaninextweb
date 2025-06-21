@@ -6,7 +6,7 @@ import { BiSolidBadgeCheck, BiSolidPhoneCall } from "react-icons/bi";
 import { FiMessageCircle } from "react-icons/fi";
 import { FaPhoneAlt } from "react-icons/fa";
 import StarRating from "@/components/Homepagecomp/Remedosha/StarRating";
-import { astroData } from "@/components/navbarcomp/AstroCCard";
+// import { astroData } from "@/components/navbarcomp/AstroCCard";
 export default function Astroprofile() {
   const params = useParams();
   const router = useRouter();

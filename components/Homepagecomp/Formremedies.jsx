@@ -108,7 +108,7 @@ export default function Formremedies({ slug }) {
                                                 value={formData.month}
                                                 onChange={handleChange}
                                                 options={["Month", ...months]}
-                                                requ ired
+                                                required
                                                 className="w-1/3"
                                             />
                                             <CustomSelect variant={"full"} 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from 'next/image';
-import React, { useState,useRef,useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
@@ -17,11 +17,11 @@ import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 const SignInModal = ({ onClose }) => {
     const dispatch = useDispatch();
     const [phone, setPhone] = useState("");
-  
 
-    const length = 4; 
+
+    const length = 4;
     const [otp, setOtp] = useState(new Array(length).fill(""));
-    const { isLoggedIn, user, token, otpSent, loading, error, statusCode,otpnumber } =
+    const { isLoggedIn, user, token, otpSent, loading, error, statusCode, otpnumber } =
         useSelector((state) => state.auth);
 
     const handleChange = (e, index) => {
@@ -53,10 +53,10 @@ const SignInModal = ({ onClose }) => {
         if (!/^\d{10}$/.test(phone)) {
             toast.error("Please enter a valid 10-digit mobile number!");
         } else {
-            const gmail="akash@gmail.com";
-            const name="Guest";
-            const phonenumber=phone;
-            dispatch(sendOtpRequest({ name,phonenumber,gmail }));
+            const gmail = "akash@gmail.com";
+            const name = "Guest";
+            const phonenumber = phone;
+            dispatch(sendOtpRequest({ name, phonenumber, gmail }));
             toast.success("OTP sent successfully!", {
                 position: "top-center",
             });
@@ -76,17 +76,17 @@ const SignInModal = ({ onClose }) => {
     };
     useEffect(() => {
 
-        
+
         if (statusCode === 200) {
             toast.success("OTP verified successfully!", {
                 position: "top-center",
             });
 
-             dispatch(resetStatusCode());
+            dispatch(resetStatusCode());
             onClose();
             localStorageHelper.setItem("user", '1');
-            
-            
+
+
         } else if (statusCode === 201) {
             toast.error("Please Enter Valid OTP!", {
                 position: "top-center",
@@ -100,7 +100,7 @@ const SignInModal = ({ onClose }) => {
             <div className="flex flex-col w-full max-w-2xl overflow-hidden text-black bg-white rounded-lg shadow-lg">
                 <div className="relative py-4 flex items-center justify-center bg-[#3f1069]">
                     <span className="text-xl font-semibold text-white">
-                        Continue with Mobile  
+                        Continue with Mobile
                     </span>
                     <RxCrossCircled
                         onClick={onClose}
@@ -155,8 +155,8 @@ const SignInModal = ({ onClose }) => {
 
                             <button
                                 className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
-                                        ? "bg-yellow-300 cursor-not-allowed"
-                                        : "bg-yellow-400 hover:bg-yellow-500"
+                                    ? "bg-yellow-300 cursor-not-allowed"
+                                    : "bg-yellow-400 hover:bg-yellow-500"
                                     }`}
                                 onClick={handleGetOTP}
                                 disabled={loading}
@@ -181,26 +181,26 @@ const SignInModal = ({ onClose }) => {
                         <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 otp">
                             <div className='text-base font-semibold'><span>OTP sent successfully to</span> <span className='text-base font-bold'>+91- {phone}</span> </div>
                             <div className="flex mt-4 space-x-4">
-                             
-                     
-      {otp.map((digit, index) => (
-        <input
-          key={index}
-          id={`otp-${index}`}
-          type="text"
-          maxLength="1"
-          value={digit}
-          onChange={(e) => handleChange(e, index)}
-          className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
-        />
-      ))}
-                              
+
+
+                                {otp.map((digit, index) => (
+                                    <input
+                                        key={index}
+                                        id={`otp-${index}`}
+                                        type="text"
+                                        maxLength="1"
+                                        value={digit}
+                                        onChange={(e) => handleChange(e, index)}
+                                        className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
+                                    />
+                                ))}
+
                             </div>
 
                             <button
                                 className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
-                                        ? "bg-yellow-300 cursor-not-allowed"
-                                        : "bg-yellow-400 hover:bg-yellow-500"
+                                    ? "bg-yellow-300 cursor-not-allowed"
+                                    : "bg-yellow-400 hover:bg-yellow-500"
                                     }`}
                                 onClick={handleVerifyOTP}
                                 disabled={loading}

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
-import FilterBar from "../Smcompo/Filter";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
@@ -28,7 +27,7 @@ export default function AstroCCard({ mode = "chat" }) {
 
   useEffect(() => {
 
-    console.log('search',search);
+   
 
     const storedData = localStorageHelper.getItem("user");
     

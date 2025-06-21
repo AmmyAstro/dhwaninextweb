@@ -17,14 +17,18 @@ const packs = [
 
 const RePack = ({ setShowProDetail }) => {
   const router = useRouter();
-    const searchParams = useSearchParams();
+  const searchParams = useSearchParams();
   const mode = searchParams.get("mode");
 
-  const handleSelect = () => {
+  const handleSelect = (pack) => {
     if (typeof setShowProDetail === "function") {
       setShowProDetail(false);
     }
-    router.push(`/homepage/${mode}Astro/repack/paynow?showProDetail=false`);
+
+    // Passing selected pack info in query parameters
+    router.push(
+      `/homepage/${mode}Astro/repack/paynow?showProDetail=false&pack=${pack.name}&price=${pack.price}&talktime=${pack.talktime}`
+    );
   };
 
   return (
@@ -47,13 +51,12 @@ const RePack = ({ setShowProDetail }) => {
             </div>
           </div>
         </div>
-
       </div>
 
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 ">
         {packs.map((pack, idx) => (
           <div
-            key={idx}
+            key={idx}ll
             className="relative bg-white shadow-lg rounded-xl border border-gray-200 p-5 flex flex-col justify-between overflow-hidden" >
             <span className="rotate-[-42deg] w-28 text-center absolute top-[17px] left-[-27px] bg-gradient-to-r from-yellow-400 to-orange-400 text-[0.6rem]  text-white px-2 py-1 rounded-tr-lg rounded-bl-lg shadow">
               Special Offer
@@ -65,7 +68,7 @@ const RePack = ({ setShowProDetail }) => {
               <p className="text-2xl font-bold text-gray-900">₹ {pack.price}</p>
             </div>
             <button
-              onClick={handleSelect}
+              onClick={() => handleSelect(pack)}
               className="cursor-pointer mt-4 w-full px-4 text-sm bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white py-2 rounded-lg font-medium transition-colors" >
               Select Pack
             </button>

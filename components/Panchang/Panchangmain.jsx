@@ -204,7 +204,7 @@ export default function Panchangmain() {
                             {pancharr.map((pary, index) => (
                                 <div key={index} className="md:grid md:grid-cols-5  flex flex-col text-[#000] gap-5">
                                     <div className="grid col-span-3">
-                                        <div className="flex flex-col rounded-lg border border-purple-200 w-[95%] md:w-full place-self-center">
+                                        <div className="flex flex-col rounded-lg border border-purple-200 w-[95%] md:w-full place-self-start">
                                             <div className="flex items-center justify-center gap-10 p-5">
                                                 <div className="flex  text-xs md:text-sm flex-col bg-purple-200 rounded-lg md:px-10 px-5 py-4 gap-2">
                                                     <span className="flex items-center gap-2"><FaSun className="text-yellow-400 text-2xl" /><span className="font-semibold text-sm">Sunrise</span></span>

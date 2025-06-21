@@ -32,7 +32,7 @@ export default function Pujasugg() {
 
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     {pujaarr.map((parr, index) => (
-                        <section className="basic-details text-[#000] main w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-2">
+                        <section key={index} className="basic-details text-[#000] main w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-2">
                             <span className="text-center font-semibold text-xl">Puja Suggestions</span>
                             <div key={index} className="flex flex-col gap-4 text-[#000]">
                                 <div className="flex flex-col md:flex-row gap-1 text-sm">

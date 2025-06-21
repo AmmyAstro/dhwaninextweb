@@ -232,13 +232,13 @@ export default function Footerlinks() {
                 Get It On Your Device
               </h5>
 
-              <a
-                href="https://play.google.com/store/apps/we?id=com.DhwaniAstro.app"
-                target="_blank"
-              >
+             <div className="flex flex-col gap-5 bg-white p-4 rounded-xl shadow-purple-700 inset-ring-purple-700 inset-shadow-sm inset-shadow-purple-700">
+               <a
+                href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app"
+                target="_blank" >
                 <Image
                   className="dwonload-img"
-                  src="/ds-img/googlelabel.png"
+                  src="/ds-img/and-n.png"
                   alt="Play store"
                   loading="lazy"
                   height={120}
@@ -247,18 +247,18 @@ export default function Footerlinks() {
               </a>
 
               <a
-                href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app"
-                target="_blank"
-              >
+                href="https://apps.apple.com/in/app/dhwaniastro/id6467093479"
+                target="_blank" >
                 <Image
                   className="dwonload-img"
                   src="/ds-img/apd.webp"
-                  alt="Play store"
+                  alt="Apple Store"
                   loading="lazy"
                   height={120}
                   width={120}
                 />
               </a>
+             </div>
             </div>
           </div>
         </div>

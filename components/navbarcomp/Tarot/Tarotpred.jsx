@@ -1,13 +1,9 @@
+'use client'
 import { useEffect, useState } from 'react';
-
 import Image from "next/image";
 import { useRouter } from 'next/navigation';
 import Freereport from "../../Smcompo/Freereport";
 import Recastro from "../../Smcompo/Recastro";
-import FAQue from "../../FAQue";
-import Callchatsec from "../../Smcompo/Callchatsec";
-
-
 
 
 export default function Tarotpred() {
@@ -15,10 +11,10 @@ export default function Tarotpred() {
 
     useEffect(() => {
         const checkScreenSize = () => {
-            setIsMediumScreen(window.innerWidth >= 768); // Tailwind's md breakpoint is 768px
+            setIsMediumScreen(window.innerWidth >= 768); 
         };
 
-        checkScreenSize(); // Initial check
+        checkScreenSize(); 
         window.addEventListener('resize', checkScreenSize);
 
         return () => window.removeEventListener('resize', checkScreenSize);
@@ -26,9 +22,9 @@ export default function Tarotpred() {
 
     const router = useRouter();
 
-    const handleCardClick = (index) => {
+    const handleCardClick = (i) => {
 
-        router.push('/homepage/tarotmain/tarotpred/tarotpredin');
+        router.push(`/homepage/tarotmain/tarotpred/tarotpredin`);
     };
 
     return (
