@@ -27,12 +27,8 @@ export default function AstroCCard({ mode = "chat" }) {
   const [auth,setAuth] = useState(true);
 
   useEffect(() => {
-
-    console.log('search',search);
-
-    const storedData = localStorageHelper.getItem("user");
-    
-    if (storedData) {
+const storedData = localStorageHelper.getItem("user");
+ if (storedData) {
       setAuth(false);
     }
     dispatch(fetchAstrologers());
@@ -59,12 +55,10 @@ export default function AstroCCard({ mode = "chat" }) {
   //   router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
   // };
 
-  const goToRequest = () => {
+  // const goToRequest = () => {
 
-    router.push(
-      `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}`
-    );
-  };
+   
+  // };
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
 
@@ -105,7 +99,9 @@ export default function AstroCCard({ mode = "chat" }) {
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
                         :
-                        <CustomButton variant="green" onClick={goToRequest}>
+                        <CustomButton variant="green" onClick={()=> router.push(
+                          `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}/${astro?.id}`
+                        )}>
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
 
@@ -158,6 +154,8 @@ export default function AstroCCard({ mode = "chat" }) {
                           : astro.astro_chat_charges}
                         /min
                       </span>
+
+                      
                       <span className="text-sm text-red-500 line-through">
                         ₹{" "}
                         {mode === "call"
