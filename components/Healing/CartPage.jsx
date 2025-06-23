@@ -5,7 +5,9 @@ import PriceGST from "../Smcompo/Paycomp/PriceGST";
 import PayOPT from "../Smcompo/Paycomp/PayOPT";
 import RePack from "../Smcompo/RePack";
 
-export default function CartPage() {
+export default function CartPage({rechargedata}) {
+
+
   const searchParams = useSearchParams();
   const [showProDetail, setShowProDetail] = useState(true);
 
@@ -22,7 +24,32 @@ export default function CartPage() {
 
       
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <PriceGST />
+      <div className="p-2 text-white shadow-2xl rounded-xl sm:p-4">
+      <h3 className=" bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)] py-1 px-2 place-self-center w-full rounded-lg text-sm sm:text-lg font-bold mb-2">Per Session</h3>
+      <div className="p-2 space-y-2 text-black bg-white rounded-xl sm:p-4">
+        <div className="flex justify-between">
+          <span className="text-sm font-medium">Amount</span>
+          <span className="text-sm"> {rechargedata?.package_amount}</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-sm font-medium">GST @18%</span>
+          <span className="text-sm"> 918</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-sm font-medium">SGST @9%</span>
+          <span className="text-sm"> 918</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-sm font-medium">Talking Amount</span>
+          <span className="text-sm"> 918</span>
+        </div>
+        <hr />
+        <div className="flex justify-between text-lg font-bold">
+          <span className="text-sm font-medium">Total Payable Amount</span>
+          <span className="text-sm"> 6018</span>
+        </div>
+      </div>
+    </div>
         <PayOPT />
       </div>
     </div>

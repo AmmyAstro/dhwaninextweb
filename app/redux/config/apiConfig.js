@@ -1,5 +1,6 @@
 const API_BASE_URL ="http://localhost:5002/api/";
 const API_AUTH_URL = "http://localhost:5003/api/";
+const PAYMENT_MICRO="http://localhost:5005/api/";
 
 
 
@@ -11,6 +12,7 @@ export const API_ENDPOINTS = {
   CUSTOMER_LOGIN: `${API_AUTH_URL}auth/login`,
   ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
   CUSTOMER_INTAKE_DATA: `${API_AUTH_URL}user/intake_data`,
+  RECHARGE_PACKAGE: `${PAYMENT_MICRO}recharge/pack`,
 
 };
 
