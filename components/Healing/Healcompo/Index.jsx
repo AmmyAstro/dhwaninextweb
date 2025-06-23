@@ -26,7 +26,7 @@ const Heal = ({ pageName }) => {
 
     toast.success('Session selected. Proceeding to booking...');
     setTimeout(() => {
-      router.push(`/homepage/inHealing/${pageName}/selectastro`);
+      router.push(`/homepage/inHealing/${pageName}/selectastro/`);
     }, 1000);  
   };
 

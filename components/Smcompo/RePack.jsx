@@ -56,7 +56,7 @@ const RePack = ({ setShowProDetail }) => {
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 ">
         {packs.map((pack, idx) => (
           <div
-            key={idx}ll
+            key={idx}
             className="relative bg-white shadow-lg rounded-xl border border-gray-200 p-5 flex flex-col justify-between overflow-hidden" >
             <span className="rotate-[-42deg] w-28 text-center absolute top-[17px] left-[-27px] bg-gradient-to-r from-yellow-400 to-orange-400 text-[0.6rem]  text-white px-2 py-1 rounded-tr-lg rounded-bl-lg shadow">
               Special Offer

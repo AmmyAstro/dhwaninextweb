@@ -57,17 +57,18 @@ import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
 import RePack from "@/components/Smcompo/RePack";
-
 import AboutP from "@/components/Homepagecomp/FootPages/AboutUs";
 import PrivacyP from "@/components/Homepagecomp/FootPages/PrivacyP";
 import RefundP from "@/components/Homepagecomp/FootPages/RefundP";
 import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";
+import Userchatscr from "@/components/Smcompo/Userchatscr";
 
 
 export default function ServicePage() {
 
     const params = useParams();
     const path = params.main || "";
+    console.log(path);
 
 
     const navmainComponent = {
@@ -118,6 +119,7 @@ export default function ServicePage() {
         privacyp: <PrivacyP />,
         refundp: <RefundP />,
         disclaimer: <Disclaimer />,
+        userchat: <Userchatscr />,
     };
 
 
@@ -311,7 +313,7 @@ export default function ServicePage() {
     else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
         Componentrender = tarotpredict[path[2]];
     }
-    else if (path.length === 3 && path[0] === "chatAstro" || "callAstro" && path[1] === "repack" && paynow[path[2]]) {
+    else if (path.length === 3 && (path[0] === "chatAstro" || path[0] === "callAstro") && path[1] === "repack" && tarotpredict[path[2]]) {
         Componentrender = paynow[path[2]];
     }
     else if (path.length === 3 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
