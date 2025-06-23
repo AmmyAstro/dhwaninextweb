@@ -9,7 +9,7 @@ export const astroData = [...chatAstroData, ...callAstroData];
 export default function FilterBar({
   title ,
   balance = 0,
-  // onRecharge,
+
   onFilter,
   onSort,
   searchValue,
@@ -35,7 +35,7 @@ export default function FilterBar({
         <div className="flex items-center justify-between gap-5 p-0 border-purple-500 rounded-lg avail-bal-rech">
           <div className="avail-bal">
             <h5 className="text-[#000] flex items-center text-sm">
-              <FaWallet className="text-xl" /> &nbsp; : ₹ {balance.toFixed(2)}
+              <FaWallet className="text-xl" /> &nbsp;  ₹ {balance.toFixed(2)}
             </h5>
           </div>
           <div className="recharge-btn">

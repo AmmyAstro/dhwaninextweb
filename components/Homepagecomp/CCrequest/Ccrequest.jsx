@@ -219,12 +219,14 @@ export default function RequestForm() {
             {intake_data?.map((item, index) => {
               return (
                 <CustomerRequest
+             
                   key={item.id}
                   name={item?.name}
                   location={item?.birth_place}
                   dob={item?.dob}
                   time={item?.btime}
                   index={index}
+                  onClick={sendRequest}
                 />
               );
             })}

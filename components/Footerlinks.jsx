@@ -37,15 +37,15 @@ export default function Footerlinks() {
   ];
   return (
     <footer>
-      <section className="footer-new bg-gradient-to-r from-purple-900  to-purple-900  footer-mb">
+      <section className="footer-new bg-gradient-to-r from-purple-900 to-purple-900 footer-mb">
         <div className="container footer-cont">
-          <div className="ds-imp-links flex flex-wrap items-start justify-around">
-            <div className="horo-links flex flex-col w-1/2 sm:w-1/4 items-center">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+          <div className="flex flex-wrap items-start justify-around ds-imp-links">
+            <div className="flex flex-col items-center w-1/2 horo-links sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Horoscope Links
               </h5>
 
-              <ul className="foot-horo-link text-sm ">
+              <ul className="text-sm foot-horo-link ">
                 {footlink.map((flink) => (
                   <li key={flink.id} className="flex items-center gap-0.5 text-sm">
                     <RiArrowRightSLine className="text-yellow-400 " />
@@ -60,8 +60,8 @@ export default function Footerlinks() {
               </ul>
             </div>
 
-            <div className="imp-links w-1/2 sm:w-1/4 flex flex-col items-center">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+            <div className="flex flex-col items-center w-1/2 imp-links sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Important Links
               </h5>
 
@@ -80,8 +80,8 @@ export default function Footerlinks() {
               </ul>
             </div>
 
-            <div className="imp-links w-1/2 sm:w-1/4 flex flex-col items-center">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+            <div className="flex flex-col items-center w-1/2 imp-links sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Other Links
               </h5>
 
@@ -100,12 +100,12 @@ export default function Footerlinks() {
               </ul>
             </div>
 
-            <div className="imp-links w-1/2 sm:w-1/4 flex flex-col items-center">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+            <div className="flex flex-col items-center w-1/2 imp-links sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Dhwani Astro Links
               </h5>
               <ul className="footer_head">
-                <li className="ft_a text-xs sm:text-sm lg:text-base">
+                <li className="text-xs ft_a sm:text-sm lg:text-base">
                   <a href="#">
                     <b>Astrologer</b>
                   </a>
@@ -135,9 +135,9 @@ export default function Footerlinks() {
             </div>
           </div>
 
-          <div className="foot-con-trst flex flex-wrap items-start  justify-around px-2">
-            <div className="contact_list w-1/2 sm:w-1/4 items-center flex flex-col">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+          <div className="flex flex-wrap items-start justify-around px-2 foot-con-trst">
+            <div className="flex flex-col items-center w-1/2 contact_list sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Contact Us
               </h5>
               <ul className="footer_head">
@@ -159,12 +159,12 @@ export default function Footerlinks() {
               </ul>
             </div>
 
-            <div className="ab-pr-po w-1/2 sm:w-1/4 flex  content-start flex-col items-center  text-end">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+            <div className="flex flex-col items-center content-start w-1/2 ab-pr-po sm:w-1/4 text-end">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Business Information
               </h5>
 
-              <ul className="footer_head flex items-start flex-col">
+              <ul className="flex flex-col items-start footer_head">
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
                   <a href="/homepage/aboutp" className="text-xs sm:text-sm lg:text-base">About Us </a>
@@ -180,12 +180,12 @@ export default function Footerlinks() {
               </ul>
             </div>
 
-            <div className="footer-trust w-1/2 sm:w-1/4 flex items-center flex-col">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+            <div className="flex flex-col items-center w-1/2 footer-trust sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Why We’re Trusted
               </h5>
 
-              <ul className="fot_link flex  flex-col">
+              <ul className="flex flex-col fot_link">
                 <li className="foot-li sm:px-[5px]">
                   <div href="#" className="flex items-center">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
@@ -193,8 +193,8 @@ export default function Footerlinks() {
                       alt="logo image"
                       loading="lazy"
                     />
-                    <span className="foot-trst-spn flex  items-center">
-                      <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
+                    <span className="flex items-center foot-trst-spn">
+                      <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
                     </span>
                   </div>
                 </li>
@@ -206,8 +206,8 @@ export default function Footerlinks() {
                       alt="logo image"
                       loading="lazy"
                     />
-                    <span className="foot-trst-spn flex  items-center">
-                      <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
+                    <span className="flex items-center foot-trst-spn">
+                      <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
                     </span>
                   </div>
                 </li>
@@ -219,16 +219,16 @@ export default function Footerlinks() {
                       alt="logo image"
                       loading="lazy"
                     />
-                    <span className="foot-trst-spn flex  items-center">
-                      <h5 className="foot-h-sp text-xs sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
+                    <span className="flex items-center foot-trst-spn">
+                      <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
                     </span>
                   </div>
                 </li>
               </ul>
             </div>
 
-            <div className="app-down w-1/2 sm:w-1/4 flex items-center justify-start flex-col  gap-2">
-              <h5 className="ab-po-h text-base underline underline-offset-4">
+            <div className="flex flex-col items-center justify-start w-1/2 gap-2 app-down sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
                 Get It On Your Device
               </h5>
 
@@ -266,7 +266,7 @@ export default function Footerlinks() {
 
       <div className="foot-down-app" id="foot-down-app">
         <div className="download-app">
-          <div className="dwn-app-img flex items-center justify-between">
+          <div className="flex items-center justify-between dwn-app-img">
             <Image
               className="dwn-app-image"
               src="/ds-img/logo.webp"
@@ -282,7 +282,7 @@ export default function Footerlinks() {
               <button className="open-btn">App</button>
             </div>
             <span className="dwn-icon">
-              <i className="fa-regular fa-circle-xmark text-white"></i>
+              <i className="text-white fa-regular fa-circle-xmark"></i>
             </span>
           </div>
         </div>

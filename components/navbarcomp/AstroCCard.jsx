@@ -9,6 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import SignInModal from "../Homepagecomp/Signin/Signin";
+import toast from "react-hot-toast";
 
 
 
@@ -51,14 +52,17 @@ const storedData = localStorageHelper.getItem("user");
     };
   }, [visibleCount, data.length]);
 
-  // const goToProfile = (id) => {
-  //   router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
-  // };
+ 
 
-  // const goToRequest = () => {
 
-   
-  // };
+  const astrologeroffline = () =>{
+    toast.error('Astrologer selected by you is offline now so please choose another astrologer.');
+  }
+
+  const astrologerbusy = () =>{
+    toast.success('Astrologer selected by you is Busy now so please choose another astrologer.');
+
+  }
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
 
@@ -77,8 +81,8 @@ const storedData = localStorageHelper.getItem("user");
                   </span>
                 </div>
 
-                <div className="flex flex-col items-center justify-between gap-2 astro-image-price-box md:flex-row md:gap-3">
-                  <div className="flex flex-col items-center justify-between gap-1 astro-image-name place-self-center sm:gap-2">
+                <div className="flex flex-col items-center justify-between w-full gap-2 astro-image-price-box md:flex-row md:gap-3">
+                  <div className="w-[30%] flex flex-col items-center justify-between gap-1 pt-5 astro-image-name place-self-center sm:gap-2">
                     <Image
                       src={`/ds-img/${astro.profile_image}`}
                       className="object-cover border-4 border-yellow-400 rounded-full shadow-md w-22 h-22 sm:w-22 sm:h-22"
@@ -92,18 +96,38 @@ const storedData = localStorageHelper.getItem("user");
 
 
 
-                      {
-                        auth ? 
+                    
 
-                        <CustomButton variant="green" onClick={SignInModal}>
-                        <h5 className="text-[#fff] ">{buttonLabel}</h5>
+
+                      {
+                        astro?.availability == 0 &&
+
+                        <CustomButton variant="red" onClick={astrologeroffline}>
+                        <h5 className="text-[#fff] ">Offline</h5>
                       </CustomButton>
-                        :
+
+
+                      }
+                      
+                       {
+                        astro?.availability == 1 &&
+
                         <CustomButton variant="green" onClick={()=> router.push(
                           `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}/${astro?.id}`
                         )}>
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
+
+
+                      }
+
+{
+                        astro?.availability == 2 &&
+
+                        <CustomButton variant="yellow" onClick={astrologerbusy}>
+                        <h5 className="text-[#fff] ">Busy</h5>
+                      </CustomButton>
+
 
                       }
                      
@@ -112,11 +136,11 @@ const storedData = localStorageHelper.getItem("user");
                        
                     </div>
                   </div>
-                  <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill bg-gradient-to-r from-violet-200 to-purple-200">
-                    <div className="flex flex-col items-center gap-1 astro-name-exp">
+                  <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
+                    <div className="flex flex-col items-center gap-1.5 astro-name-exp">
                       <h2
                                onClick={()=>router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
-                        className="text-sm font-bold text-black sm:mt-1 sm:text-base"
+                        className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"
                       >
                         {astro.full_name}
                       </h2>
@@ -126,34 +150,51 @@ const storedData = localStorageHelper.getItem("user");
                       </p>
 
                       <div className="flex items-center gap-2 lang-bar">
-                        <FaLanguage className="text-[#000] text-xl" />
+                        {/* <FaLanguage className="text-[#000] text-xl" />÷÷ */}
                         <p className="overflow-hidden text-xs font-semibold text-black whitespace-nowrap text-ellipsis">
                           {astro.languages}
                         </p>
                       </div>
 
-                      <span className="flex flex-wrap items-center justify-center gap-1">
-                        <p className="text-[10px] text-yellow-300 bg-[#00000880] rounded-lg py-1 px-2 w-fit">
+                      <span className="flex flex-wrap items-center justify-center gap-1 ">
+                        <p className="text-[11px] text-black border border-purple-300 rounded-lg py-1 px-2 w-fit">
                           Exp: {astro.experience} Yrs
                         </p>
-                        <p className="text-[10px] bg-[#00000880] rounded-lg py-1 px-2 w-fit flex items-center gap-2">
-                          {astro.rating}
-                          <FaStarHalfAlt className="text-xs text-yellow-300" />
-                        </p>
-                        <span className="text-[10px] text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
+                        <span className="text-[11px] text-black border border-purple-300 flex gap-1  p-1 rounded-lg">
                           2000 <h6>Orders</h6>
                         </span>
+                        <p className="text-[11px]  text-black border border-purple-300 rounded-lg py-1 px-2 w-fit flex items-center gap-2">
+                          {astro.rating}
+                          <FaStarHalfAlt className="text-xs text-yellow-500" />
+                          <FaStarHalfAlt className="text-xs text-yellow-500" />
+
+                          <FaStarHalfAlt className="text-xs text-yellow-500" />
+
+                          <FaStarHalfAlt className="text-xs text-yellow-500" />
+
+                        </p>
+                     
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-center w-full pb-2 astrologer-price-box">
-                      <span className="mt-2 text-[10px] text-black font-bold sm:text-xs  flex gap-3 items-center justify-center">
+                    <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
+
+
+                      <span className="flex items-center justify-center gap-3 text-sm font-semibold text-black sm:text-sm">
                         {buttonLabel}: ₹{" "}
+
+
+
+                          
                         {mode === "chat"
                           ? astro.disc_chat_charge
                           : astro.astro_chat_charges}
                         /min
+
+
                       </span>
+
+
 
                       
                       <span className="text-sm text-red-500 line-through">
