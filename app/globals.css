@@ -610,7 +610,7 @@ body {
   background: #b173ff;
   border-radius: 100px;
   padding: .3rem 1rem;
-  width: fit-content;
+  width: 100%;
 }
 
 .foot-li a {

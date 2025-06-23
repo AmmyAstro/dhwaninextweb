@@ -29,7 +29,9 @@ const myday = [
 
 
 export default function Myday() {
-    // const [actFav, setActfav] = useState(0);
+    const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     return (
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
                     <h5 className="text-sm md:text-xl text-[#000] font-semibold">

@@ -187,7 +187,7 @@ export default function Footerlinks() {
 
               <ul className="fot_link flex  flex-col">
                 <li className="foot-li sm:px-[5px]">
-                  <div href="#" className="flex items-center">
+                  <div href="#" className="flex items-center gap-1">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/Privacy.webp"
                       alt="logo image"
@@ -200,8 +200,8 @@ export default function Footerlinks() {
                 </li>
 
                 <li className="foot-li sm:px-[5px]">
-                  <div href="#" className="flex items-center">
-                    <img className="w-5 h-5 sm:w-6 sm:h-6"
+                  <div href="#" className="flex items-center gap-1">
+                    <img className="w-5 h-5 sm:w-6 sm:h-5"
                       src="/ds-img/verifide-icon.webp"
                       alt="logo image"
                       loading="lazy"
@@ -213,7 +213,7 @@ export default function Footerlinks() {
                 </li>
 
                 <li className="foot-li sm:px-[5px]">
-                  <div href="#" className="flex items-center">
+                  <div href="#" className="flex items-center gap-1">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/foot-sure-img.webp"
                       alt="logo image"

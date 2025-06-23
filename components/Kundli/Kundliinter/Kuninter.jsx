@@ -52,9 +52,7 @@ const kundlicards = [
         img: "/ds-img/k6.png",
         named: "How will this year for you?",
         href: "/homepage/inKundli/getKundlipage/varshaphal",
-    },
- 
-  
+    },  
     {
         name: "Nakshatra",
         img: "/ds-img/nak.jpg",
@@ -67,8 +65,6 @@ const kundlicards = [
         named: "Get your Life Report as pdf",
         href: "/homepage/inKundli/getKundlipage/lalkitab",
     },
-
-
     {
         name: "Sade Sati",
         img: "/ds-img/k11a.png",
@@ -81,7 +77,6 @@ const kundlicards = [
         named: "Free Remedies Suggestion Report",
         href:"/homepage/inKundli/getKundlipage/suggestion",
     },
-
     {
         name: "Ascendant Report",
         img: "/ds-img/k5.png",
@@ -104,6 +99,9 @@ const kundlicards = [
 
 
 export default function Kuninter() {
+      const scrollToTop = () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    };
     return (
         <section className="kundli-inter-page w-full gap-10 flex flex-col items-center justify-center md:p-5 p-1">
             <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-1 gap-5 py-0">

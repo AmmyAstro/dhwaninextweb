@@ -25,7 +25,7 @@ export default function Kundlimain() {
         birthPlace: "",
     });
     const router = useRouter();
- 
+
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
@@ -33,7 +33,7 @@ export default function Kundlimain() {
         console.log("Submitted data:", formData);
     };
     const goToKun = () => {
-   router.push("/homepage/inKundli/");
+        router.push("/homepage/inKundli/getKundlipage");
     };
 
 
@@ -59,7 +59,7 @@ export default function Kundlimain() {
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
-                <div className="kundloi-top flex flex-col">
+                <div className="kundloi-top flex flex-col bg-yellow-50 shadow-lg rounded-lg p-5">
                     <h4 className="py-2 md:py-5 text-xl md:text-2xl  text-[#000] text-center font-semibold">
                         KUNDLI FREE ONLINE
                     </h4>
@@ -103,30 +103,31 @@ export default function Kundlimain() {
                     <div className="kundli-side flex flex-col md:grid grid-cols-4 gap-5">
 
                         <div className="kundli-section col-span-3 flex flex-col gap-5">
-                           <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
-                    <div className="flex items-center justify-center gap-4">
-                        <UserDetFD
-                            title="Get Your Janam Kundli"
-                            formData={formData}
-                            handleChange={handleChange}
-                            handleSubmit={handleSubmit}
-                            days={days}
-                            months={months}
-                            years={years}
-                            hours={hours}
-                            minutesAndSeconds={minutesAndSeconds}
-                        />
-                   
-                    </div>
+                            <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
+                                <div className="flex items-center justify-center gap-4">
+                                    <UserDetFD
+                                        title="Get Your Janam Kundli"
+                                        formData={formData}
+                                        handleChange={handleChange}
+                                        handleSubmit={handleSubmit}
+                                        days={days}
+                                        months={months}
+                                        years={years}
+                                        hours={hours}
+                                        minutesAndSeconds={minutesAndSeconds}
+                                        className="w-[100%]"
+                                    />
 
-                    <CustomButton
-                        title="Check Compatibility"
-                        onClick={goToKun}
-                        className="mt-4 w-[30%] place-self-center"
-                        variant={"purple"}>
-                        Get Kindli</CustomButton>
+                                </div>
 
-                </div>
+                                <CustomButton
+                                    title="Check Compatibility"
+                                    onClick={goToKun}
+                                    className="mt-4 w-[30%] place-self-center"
+                                    variant={"purple"}>
+                                    Get Kindli</CustomButton>
+
+                            </div>
 
                             <div className="kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
                                 <h5 className="md:text-xl text-base font-semibold text-center">Know more about : </h5>

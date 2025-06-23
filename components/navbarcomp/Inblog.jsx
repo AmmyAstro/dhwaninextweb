@@ -35,8 +35,8 @@ const categories = [
 ];
 export default function Inblog() {
     return (
-        <section className="blog-inside flex flex-col w-[100%] sm:w-full lg:flex-row  py-5 sm:py-10 sm:px-5 px-3 gap-5">
-            <div className="blogsec-in basis-3/4  flex flex-col items-start justify-start gap-5">
+        <section className="blog-inside flex flex-col items-start justify-center  w-[100%]  sm:w-full lg:flex-row  py-5 sm:py-10 sm:px-5 px-3 gap-5">
+            <div className="blogsec-in  w-[60%]  flex flex-col items-start justify-start gap-5">
                 <div className=" flex  flex-col gap-3 justify-center items-center">
                     <h6 className="text-[#000] text-xl lg:text-2xl font-semibold">
                         Onam Festival 2024: Dates, Rituals and Significance
@@ -149,7 +149,7 @@ export default function Inblog() {
 
                 <Callchatsec />
             </div>
-            <div className="category-sec basis-1/4 flex items-start justify-center">
+            <div className="category-sec w-[25%] flex items-start justify-center">
                 <div className="da-store-card-nw grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-1 gap-5  items-start">
                     <div className="blog-cat-nw">
                         <h6 className=" text-xl font-semibold text-center  text-[#000]">
@@ -183,7 +183,7 @@ export default function Inblog() {
                         </h6>
                         <div className="bl-cat-main-nw grid grid-cols-3 lg:grid-cols-2">
                             {categories.map((categories, index) => (
-                                <Link href="#" key={index} className="text-decoration-none">
+                                <Link href="#" key={index} className="text-decoration-none place-self-center">
                                     <div className="category-nw w-30 flex flex-col  items-center justify-center">
                                         <div className="bl-cat-nw">{categories.smanme}</div>
                                         <h6 className="text-xs font-semibold text-[#000] text-center">

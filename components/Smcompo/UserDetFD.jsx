@@ -10,7 +10,7 @@ const UserDetFD = ({
   birthPlacePlaceholder = "Enter Birth place...",
 }) => (
 
-  <div className="w-1/2 md:p-6 p-2 py-3 bg-pink-200 shadow-lg rounded-lg">
+  <div className="w-1/2 md:p-6 p-2 py-3 bg-purple-200 shadow-lg rounded-lg">
     <h2 className="md:text-xl text-center text-[#000] font-semibold md:mb-4 mb-2">
       {title}
     </h2>

@@ -14,10 +14,7 @@ import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice"
 import { useParams } from "next/navigation";
 
 
-export default function RequestForm() {
-
-
- 
+export default function RequestForm() { 
 
   const { main } = useParams();
   const astro_id = main?.[2]; // "3"

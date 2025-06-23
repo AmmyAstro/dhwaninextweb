@@ -34,12 +34,12 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
           <Providers>
-            <SocketProvider>
+            {/* <SocketProvider> */}
         {children}
        
        
         <Toaster position="top-center" reverseOrder={false} />
-        </SocketProvider>
+        {/* </SocketProvider> */}
         </Providers>
       </body>
     </html>
