@@ -10,6 +10,7 @@ export const API_ENDPOINTS = {
   LOGIN_DASHBOARD: `${API_BASE_URL}login`,
   CUSTOMER_LOGIN: `${API_AUTH_URL}auth/login`,
   ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
+  CUSTOMER_INTAKE_DATA: `${API_AUTH_URL}user/intake_data`,
 
 };
 

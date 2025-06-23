@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
+import FilterBar from "../Smcompo/Filter";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
@@ -20,18 +21,14 @@ export default function AstroCCard({ mode = "chat" }) {
   const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
   );
-  const [visibleCount, setVisibleCount] = useState(4);
+  const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
 
   const [auth,setAuth] = useState(true);
 
   useEffect(() => {
-
-   
-
-    const storedData = localStorageHelper.getItem("user");
-    
-    if (storedData) {
+const storedData = localStorageHelper.getItem("user");
+ if (storedData) {
       setAuth(false);
     }
     dispatch(fetchAstrologers());
@@ -54,16 +51,14 @@ export default function AstroCCard({ mode = "chat" }) {
     };
   }, [visibleCount, data.length]);
 
-  const goToProfile = () => {
-    router.push(`/homepage/${mode}Astro/astroprofile`);
-  };
+  // const goToProfile = (id) => {
+  //   router.push(`/homepage/${mode}Astro/astroprofile/${id}`);
+  // };
 
-  const goToRequest = () => {
+  // const goToRequest = () => {
 
-    router.push(
-      `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}`
-    );
-  };
+   
+  // };
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
 
@@ -91,7 +86,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       height={50}
                       loading="lazy"
                       alt="Astro Image"
-                      onClick={goToProfile}
+                      onClick={()=>router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
@@ -104,7 +99,9 @@ export default function AstroCCard({ mode = "chat" }) {
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
                         :
-                        <CustomButton variant="green" onClick={goToRequest}>
+                        <CustomButton variant="green" onClick={()=> router.push(
+                          `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}/${astro?.id}`
+                        )}>
                         <h5 className="text-[#fff] ">{buttonLabel}</h5>
                       </CustomButton>
 
@@ -118,7 +115,7 @@ export default function AstroCCard({ mode = "chat" }) {
                   <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill bg-gradient-to-r from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1 astro-name-exp">
                       <h2
-                        onClick={goToProfile}
+                               onClick={()=>router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
                         className="text-sm font-bold text-black sm:mt-1 sm:text-base"
                       >
                         {astro.full_name}
@@ -157,6 +154,8 @@ export default function AstroCCard({ mode = "chat" }) {
                           : astro.astro_chat_charges}
                         /min
                       </span>
+
+                      
                       <span className="text-sm text-red-500 line-through">
                         ₹{" "}
                         {mode === "call"
@@ -211,3 +210,7 @@ export default function AstroCCard({ mode = "chat" }) {
     </section>
   );
 }
+
+
+
+

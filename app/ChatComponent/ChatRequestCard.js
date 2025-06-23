@@ -1,0 +1,192 @@
+import { useState, useRef, useEffect, useContext } from "react";
+import { FaCheck, FaTimes, FaUser } from "react-icons/fa";
+import SocketContext from "../context/socketContext";
+import toast from "react-hot-toast";
+import Router, { useRouter } from "next/navigation";
+
+const ChatRequestCard = ({
+  room_Id,
+  astro_Name,
+  user_Id,
+  astroimage,
+  astro_id,
+}) => {
+  const route = useRouter();
+  const socket = useContext(SocketContext);
+  const [status, setStatus] = useState("pending");
+  const [isChatStarted, setIsChatStarted] = useState(false);
+  const [isChatRejected, setIsChatRejected] = useState(false);
+  const [timeLeft, setTimeLeft] = useState(10);
+
+  const timerRef = useRef(null);
+  useEffect(() => {
+    if (!socket) return;
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(timerRef.current);
+
+          socket.emit("autodisconnect", {
+            room_id: room_Id,
+            astroid: astro_id,
+          });
+
+          return 0; // timer hits 0
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timerRef.current);
+  }, [room_Id, astro_id, socket]);
+
+  const stopTimer = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const formatTime = (seconds) => {
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  };
+
+  useEffect(() => {
+    if (!socket) return;
+    socket.on("chat_started_user", (data) => {
+      if (data.roomid === room_Id) {
+        console.log("Chat started by astrologer");
+        setIsChatStarted(true);
+        setTimeLeft(60);
+      }
+    });
+    socket.on("chat_rejected_astrologer", (data) => {
+      stopTimer();
+      if (data.roomid === room_Id) {
+        toast.error("Your chat request rejected");
+        setTimeout(() => {
+          route.push("/homepage/chatAstro");
+        }, 1000);
+      }
+    });
+    socket.on("chat_reject_auto", (data) => {
+      alert("Chat request rejected by astrologer due to timeout.", data);
+      if (data.room_id === room_Id) {
+        toast.error(
+          "You didn’t accept the chat request in time. Please try again."
+        );
+        stopTimer();
+        route.push("/homepage/chatAstro");
+      }
+    });
+
+    socket.on("chat_rejected", (data) => {
+      if (data.roomid === room_Id) {
+        stopTimer();
+
+        toast.error("The astrologer has rejected your chat request.");
+        setTimeout(() => {
+          route.push("/homepage/chatAstro");
+        }, 1000);
+      }
+    });
+
+    return () => {
+      stopTimer();
+      socket.off("chat_started_user");
+      socket.off("chat_rejected_astrologer");
+      socket.off("chat_reject_auto");
+      socket.off("chat_rejected");
+    };
+  }, [socket, room_Id]);
+
+  const handleAccept = () => {
+    setStatus("accepted");
+  };
+
+  const handleReject = () => {
+    socket.emit(
+      "chat_rejected_user",
+      { room_id: room_Id, astroid: astro_id },
+      (res) => console.log("Rejected response:", res)
+    );
+  };
+
+  const astrologerData = {
+    name: astro_Name,
+    subtitle: "Chat",
+    WaitingTime: "1 min",
+    message:
+      "  Thank you! Kindly wait for the astrologer to accept the chat request.",
+    avatar: astroimage,
+  };
+
+  return (
+    <div className="flex items-center justify-center p-4 min-h-96">
+      <div className="w-full max-w-[400px] bg-white rounded-xl shadow-lg p-6 space-y-6 transform transition-all duration-300 hover:shadow-xl">
+        <div className="flex items-start space-x-4">
+          <div className="relative">
+            {astrologerData.avatar ? (
+              <img
+                src={`/ds-img/${astroimage}`}
+                alt={astrologerData.name}
+                className="object-cover w-16 h-16 rounded-full"
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = "";
+                }}
+              />
+            ) : (
+              <div className="flex items-center justify-center w-16 h-16 bg-gray-200 rounded-full">
+                <FaUser className="w-8 h-8 text-gray-400" />
+              </div>
+            )}
+            <div className="absolute w-4 h-4 bg-green-500 border-2 border-white rounded-full -bottom-1 -right-1"></div>
+          </div>
+
+          <div className="flex-1">
+            <h3 className="text-lg font-semibold text-gray-800">
+              {astrologerData.name}
+            </h3>
+            <p className="text-sm text-gray-500">
+              Type: {astrologerData.subtitle}
+            </p>
+            <p className="mt-1 text-xs text-gray-400">
+              Wait Time: {formatTime(timeLeft)}
+            </p>
+          </div>
+        </div>
+
+        <p className="text-sm text-gray-600">{astrologerData.message}</p>
+
+        {isChatStarted ? (
+          <div className="flex space-x-3">
+            <button
+              onClick={handleAccept}
+              aria-label="Accept chat request"
+              className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 transform bg-green-700 rounded-lg hover:bg-yellow-500 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+            >
+              <FaCheck className="w-4 h-4" />
+              <span>Accept</span>
+            </button>
+
+            <button
+              onClick={handleReject}
+              aria-label="Reject chat request"
+              className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 bg-red-400 rounded-lg hover:bg-gray-200 hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
+            >
+              <FaTimes className="w-4 h-4" />
+              <span>Decline</span>
+            </button>
+          </div>
+        ) : (
+          <></>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default ChatRequestCard;

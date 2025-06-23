@@ -111,10 +111,6 @@ export default function ServicePage() {
         mm: <Matchkundli />,
         doubleform: <Doubleform />,
         ccpage: <AstroCCard />,
-        signin: <SignInModal />,
-        mm: <Matchkundli />,
-        doubleform: <Doubleform />,
-        ccpage: <AstroCCard />,
         aboutp: <AboutP />,
         privacyp: <PrivacyP />,
         refundp: <RefundP />,
@@ -130,8 +126,6 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
-        ccrequest: <RequestForm />,
-        signin: <SignInModal />,
         ccrequest: <RequestForm />,
         repack: <RePack />,
         signin: <SignInModal />,
@@ -246,7 +240,7 @@ export default function ServicePage() {
     }
 
     let Componentrender = null;
-
+    
     if (path.length === 1 && navmainComponent[path[0]]) {
         Componentrender = navmainComponent[path[0]];
     }
@@ -322,10 +316,6 @@ export default function ServicePage() {
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
-   
-
-
-
 
 
     return (
