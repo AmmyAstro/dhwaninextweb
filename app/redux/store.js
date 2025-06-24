@@ -7,6 +7,7 @@ import rootSaga from './saga';
 import astrologerSlice from './reducer/astrologer/astrlogerSlice';
 import intakeSlice from './reducer/auth/intakeSlice';
 import packSlice from './reducer/payment/packSlice';
+import rechargeSlice from './reducer/payment/rechargeSlice.js'
 
 
 
@@ -18,6 +19,7 @@ export const store = configureStore({
     astrologerReducer:astrologerSlice,
     intake:intakeSlice,
     packrecharge:packSlice,
+    recharge_payment:rechargeSlice
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),

@@ -31,8 +31,8 @@ const authSlice = createSlice({
     verifyOtpSuccess: (state, action) => {
       state.loading = false;
       state.isLoggedIn = true;
-      // state.user = action.payload.user;
-      // state.token = action.payload.token;
+      state.user = action.payload.user;
+      state.token = action.payload.token;
       state.otpSent = false;
 
       state.statusCode = 200;

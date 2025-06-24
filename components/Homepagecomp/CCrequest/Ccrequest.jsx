@@ -12,16 +12,11 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
-
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 export default function RequestForm() {
-
-
- 
-
   const { main } = useParams();
   const astro_id = main?.[2]; // "3"
-
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
@@ -36,14 +31,31 @@ export default function RequestForm() {
   const [astrologer, setAstrologer] = useState(null);
 
   const dispatch = useDispatch();
+
+  const [user, setUserData] = useState("");
+
+  const userData = localStorageHelper.getItem("user_detail");
+
+
+  useEffect(()=>{
+    dispatch(fetchAstrologers());
+if (userData) {
+setUserData(userData);
+
+}
+
+
+
+  },[])
+
   useEffect(() => {
-    if (!socket) return;
-    const userId = 2020;
-    if (userId) {
-      dispatch(fetchIntakeRequest(userId));
-      dispatch(fetchAstrologers());
-    }
-  }, []);
+    if (!socket || !user?.id) return;
+  
+    console.log("dsadas", user?.id);
+  
+    dispatch(fetchIntakeRequest(user.id));
+   
+  }, [socket, user?.id]);
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
 
@@ -219,7 +231,6 @@ export default function RequestForm() {
             {intake_data?.map((item, index) => {
               return (
                 <CustomerRequest
-             
                   key={item.id}
                   name={item?.name}
                   location={item?.birth_place}
@@ -239,7 +250,7 @@ export default function RequestForm() {
           <ChatRequestCard
             room_Id={roomId}
             astro_Name={astrologer?.full_name || ""}
-            user_Id="2020"
+            user_Id={user?.id}
             astroimage={astrologer?.profile_image || ""}
             astro_id={astrologer?.id || ""}
           />

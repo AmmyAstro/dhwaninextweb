@@ -4,6 +4,8 @@ import Prodetail from "../Smcompo/Paycomp/Prodetail";
 import PriceGST from "../Smcompo/Paycomp/PriceGST";
 import PayOPT from "../Smcompo/Paycomp/PayOPT";
 import RePack from "../Smcompo/RePack";
+import { gst,totalAmount } from "../../app/helper/helper";
+
 
 export default function CartPage({rechargedata}) {
 
@@ -11,11 +13,16 @@ export default function CartPage({rechargedata}) {
   const searchParams = useSearchParams();
   const [showProDetail, setShowProDetail] = useState(true);
 
+const [gstamount,setGstAmount]=useState(gst(rechargedata?.package_amount));
+const total = totalAmount(gstamount, rechargedata?.package_amount);
+
   useEffect(() => {
     if (searchParams.get("showProDetail") === "false") {
       setShowProDetail(false);
     }
   }, [searchParams]);
+
+
 
   return (
     <div className="text-gray-500 lg:w-[80%] w-[100%]   md:p-4 p-2 bg-white rounded-xl shadow-md flex flex-col gap-3 my-2 md:my-8 place-self-center">
@@ -33,24 +40,24 @@ export default function CartPage({rechargedata}) {
         </div>
         <div className="flex justify-between">
           <span className="text-sm font-medium">GST @18%</span>
-          <span className="text-sm"> 918</span>
+          <span className="text-sm">{gstamount}</span>
         </div>
-        <div className="flex justify-between">
+        {/* <div className="flex justify-between">
           <span className="text-sm font-medium">SGST @9%</span>
           <span className="text-sm"> 918</span>
-        </div>
-        <div className="flex justify-between">
+        </div> */}
+        {/* <div className="flex justify-between">
           <span className="text-sm font-medium">Talking Amount</span>
           <span className="text-sm"> 918</span>
-        </div>
+        </div> */}
         <hr />
         <div className="flex justify-between text-lg font-bold">
           <span className="text-sm font-medium">Total Payable Amount</span>
-          <span className="text-sm"> 6018</span>
+          <span className="text-sm">{total}</span>
         </div>
       </div>
     </div>
-        <PayOPT />
+        <PayOPT amount={total} />
       </div>
     </div>
   );

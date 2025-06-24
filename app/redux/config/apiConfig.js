@@ -13,6 +13,8 @@ export const API_ENDPOINTS = {
   ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
   CUSTOMER_INTAKE_DATA: `${API_AUTH_URL}user/intake_data`,
   RECHARGE_PACKAGE: `${PAYMENT_MICRO}recharge/pack`,
+  PAYMENT_DETAIL:`${PAYMENT_MICRO}payment/detail`,
+  OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
 
 };
 

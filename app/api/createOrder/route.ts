@@ -8,6 +8,7 @@ const razorpay = new Razorpay({
 export async function POST(request: Request) {
   try {
   const { amount } = await request.json();
+   
 if (!amount) {
       return new Response(
         JSON.stringify({ error: 'Amount is required' }),

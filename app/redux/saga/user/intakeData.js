@@ -12,12 +12,12 @@ import { fetchIntakeRequest,fetchIntakeSuccess,fetchIntakeFailure } from "../../
     function* fetchCustomerIntakeDataWorker(action) {
         try {
             const response = yield call(intakeData, action.payload);
-            console.log("Response from intake data API:", response);
+          
            
                 yield put(fetchIntakeSuccess(response.data));
             
         } catch (error) {
-            console.error("Error fetching intake data:", error);
+          
             yield put(fetchIntakeFailure(error.message || "Failed to fetch intake data"));
         }
     }
