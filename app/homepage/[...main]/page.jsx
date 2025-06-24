@@ -61,6 +61,8 @@ import PrivacyP from "@/components/Homepagecomp/FootPages/PrivacyP";
 import RefundP from "@/components/Homepagecomp/FootPages/RefundP";
 import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";
 import Userchatscr from "@/components/Smcompo/Userchatscr";
+import Yesterlink from "../Horofootlinks/Yesterlink/page";
+import Tomrolink from "../Horofootlinks/Tomorrow/page";
 
 
 export default function ServicePage() {
@@ -115,6 +117,8 @@ export default function ServicePage() {
         refundp: <RefundP />,
         disclaimer: <Disclaimer />,
         userchat: <Userchatscr />,
+        yesterlink : <Yesterlink/>,
+        tomrolink: <Tomrolink/>,
     };
 
 

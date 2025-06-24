@@ -87,6 +87,31 @@ body {
   width: 110px;
 }
 
+/* Filter css  */
+.sort-button {
+  position: relative;
+  transition: 0.4s;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 8px 0;
+  margin: 0 0px;
+  /* width: 110px; */
+}
+
+.sort-filter-drop {
+  /* display: none; */
+  position: absolute;
+  top: 100%;
+  right: -60px;
+  background-color: #f5f5a8;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  width: 200px;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
 .free-service-drop-n {
   display: none;
   position: absolute;
@@ -101,9 +126,7 @@ body {
   padding: 1rem;
 }
 
-.drop-free-new:hover .free-service-drop-n {
-  display: block;
-}
+
 
 .free-service-drop-n li:hover .free-drp-img {
   filter: brightness(0) invert(1);
