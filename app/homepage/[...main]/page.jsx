@@ -117,8 +117,8 @@ export default function ServicePage() {
         refundp: <RefundP />,
         disclaimer: <Disclaimer />,
         userchat: <Userchatscr />,
-        yesterlink : <Yesterlink/>,
-        tomrolink: <Tomrolink/>,
+        yesterlink: <Yesterlink />,
+        tomrolink: <Tomrolink />,
     };
 
 
@@ -152,7 +152,6 @@ export default function ServicePage() {
         energy: <Heal pageName="energy" />,
         sound: <Heal pageName="sound" />,
         faith: <Heal pageName="faith" />,
-
 
         sp1: <Spell pageName="sp1" />,
         sp2: <Spell pageName="sp2" />,
@@ -248,58 +247,7 @@ export default function ServicePage() {
         Componentrender = navmainComponent[path[0]];
     }
 
-    // else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-
-    // else if (path.length === 2 && path[0] === "spelling" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && (path[0] === "chatAstro" || path[0] === "callAstro") && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "blogComp" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "chatAstro" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "problemLove" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "jobprob" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "ccpage" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "moneyprob" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "health" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "marriage" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "pregnancy" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "education" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
-    // else if (path.length === 2 && path[0] === "inHealing" && getKundlibtn[path[1]]) {
-    //     Componentrender = getKundlibtn[path[1]];
-    // }
+ 
 
 
     const twoLevelKeys = [
