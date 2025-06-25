@@ -1,6 +1,12 @@
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+
 const API_BASE_URL ="http://localhost:5002/api/";
 const API_AUTH_URL = "http://localhost:5003/api/";
 const PAYMENT_MICRO="http://localhost:5005/api/";
+
+
+
+
 
 
 
@@ -15,15 +21,13 @@ export const API_ENDPOINTS = {
   RECHARGE_PACKAGE: `${PAYMENT_MICRO}recharge/pack`,
   PAYMENT_DETAIL:`${PAYMENT_MICRO}payment/detail`,
   OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
+  GET_USER:`${API_AUTH_URL}user/getDetail`,
 
 };
 
 export const getAuthHeaders = () => {
-  const token = localStorage.getItem("access_token");
-  return {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json",
-  };
+  const token = localStorageHelper.getItem("access_token");
+  return token;
 };
 
 export default {API_ENDPOINTS,getAuthHeaders};

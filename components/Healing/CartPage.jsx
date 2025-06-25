@@ -32,7 +32,7 @@ const total = totalAmount(gstamount, rechargedata?.package_amount);
       
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
       <div className="p-2 text-white shadow-2xl rounded-xl sm:p-4">
-      <h3 className=" bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)] py-1 px-2 place-self-center w-full rounded-lg text-sm sm:text-lg font-bold mb-2">Per Session</h3>
+      <h3 className=" bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)] py-1 px-2 place-self-center w-full rounded-lg text-sm sm:text-lg font-bold mb-2">Recharge </h3>
       <div className="p-2 space-y-2 text-black bg-white rounded-xl sm:p-4">
         <div className="flex justify-between">
           <span className="text-sm font-medium">Amount</span>

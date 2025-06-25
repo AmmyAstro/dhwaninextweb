@@ -7,7 +7,10 @@ import { AlertLoading } from "../../../app/common";
 import { useRouter } from "next/navigation";
 import { totalAmount } from "../../../app/helper/helper";
 import { useDispatch, useSelector } from "react-redux";
-import { sendPaymentDetail,resetStatusCode } from "../../../app/redux/reducer/payment/rechargeSlice";
+import {
+  sendPaymentDetail,
+  resetStatusCode,
+} from "../../../app/redux/reducer/payment/rechargeSlice";
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 export default function PayOPT({ amount }) {
   const payAmount = amount || 0;
@@ -32,7 +35,6 @@ export default function PayOPT({ amount }) {
       toast.success("Payment Add successfully!");
       route.push("/homepage/chatAstro");
       dispatch(resetStatusCode());
-
     }
   }, [statusCode]);
 
@@ -82,6 +84,7 @@ export default function PayOPT({ amount }) {
             const paymentId = order.payment_id;
             const totalamount = order.paymentamount;
             const method = order.paymentmethod;
+            
             const res = dispatch(
               sendPaymentDetail({ userId, paymentId, totalamount, method })
             );

@@ -16,7 +16,7 @@ import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 export default function RequestForm() {
   const { main } = useParams();
-  const astro_id = main?.[2]; // "3"
+  const astro_id = main?.[2];
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
