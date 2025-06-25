@@ -10,8 +10,13 @@ import { fetchIntakeRequest,fetchIntakeSuccess,fetchIntakeFailure } from "../../
 
 
     function* fetchCustomerIntakeDataWorker(action) {
+
+        console.log("action",action.payload);
         try {
             const response = yield call(intakeData, action.payload);
+
+
+            console.log("data",response);
           
            
                 yield put(fetchIntakeSuccess(response.data));

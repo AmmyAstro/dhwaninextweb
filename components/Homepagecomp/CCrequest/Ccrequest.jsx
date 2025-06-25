@@ -31,33 +31,34 @@ export default function RequestForm() {
   const [astrologer, setAstrologer] = useState(null);
 
   const dispatch = useDispatch();
+  const storedUserData = localStorageHelper.getItem("user_detail");
+  const [userData, setUserData] = useState(storedUserData);
 
-  const [user, setUserData] = useState("");
-
-  const userData = localStorageHelper.getItem("user_detail");
-
-
-  useEffect(()=>{
-    dispatch(fetchAstrologers());
-if (userData) {
-setUserData(userData);
-
-}
-
-
-
-  },[])
 
   useEffect(() => {
-    if (!socket || !user?.id) return;
+    dispatch(fetchAstrologers());
   
-    console.log("dsadas", user?.id);
-  
-    dispatch(fetchIntakeRequest(user.id));
+    if (userData?.id) {
+
+
+      const userId=userData?.id;
    
-  }, [socket, user?.id]);
+      dispatch(fetchIntakeRequest({userId}));
+    }
+  }, [userData]);
+
+  useEffect(() => {
+
+    if (!socket) return;
+  
+   
+  }, [socket]);
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
+
+  console.log("intake",intake_data);
+
+  
 
   const { data: astrologerRawData = [] } = useSelector(
     (state) => state.astrologerReducer
