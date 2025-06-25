@@ -8,8 +8,8 @@ export default function Footerlinks() {
     { id: 1, ulname: "Horoscope 2025", link: "/homepage/inHoroscope" },
     { id: 2, ulname: "Today's Horoscope", link: "/homepage/inHoroscope" },
     { id: 3, ulname: "Today's Love Horoscope", link: "/homepage/inHoroscope" },
-    { id: 4, ulname: "Yesterday's Horoscope", link: "/homepage/inHoroscope" },
-    { id: 5, ulname: "Tomorrow's Horoscope", link: "/homepage/inHoroscope" },
+    { id: 4, ulname: "Yesterday's Horoscope", link: "/homepage/yesterlink" },
+    { id: 5, ulname: "Tomorrow's Horoscope", link: "/homepage/tomrolink" },
     { id: 6, ulname: "Weekly Horoscope", link: "/homepage/inHoroscope" },
     { id: 7, ulname: "Monthly Horoscope", link: "/homepage/inHoroscope" },
     { id: 8, ulname: "Yearly Horoscope", link: "/homepage/inHoroscope" },
@@ -187,7 +187,7 @@ export default function Footerlinks() {
 
               <ul className="flex flex-col fot_link">
                 <li className="foot-li sm:px-[5px]">
-                  <div href="#" className="flex items-center">
+                  <div href="#" className="flex items-center gap-1">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/Privacy.webp"
                       alt="logo image"
@@ -200,8 +200,8 @@ export default function Footerlinks() {
                 </li>
 
                 <li className="foot-li sm:px-[5px]">
-                  <div href="#" className="flex items-center">
-                    <img className="w-5 h-5 sm:w-6 sm:h-6"
+                  <div href="#" className="flex items-center gap-1">
+                    <img className="w-5 h-5 sm:w-6 sm:h-5"
                       src="/ds-img/verifide-icon.webp"
                       alt="logo image"
                       loading="lazy"
@@ -213,7 +213,7 @@ export default function Footerlinks() {
                 </li>
 
                 <li className="foot-li sm:px-[5px]">
-                  <div href="#" className="flex items-center">
+                  <div href="#" className="flex items-center gap-1">
                     <img className="w-5 h-5 sm:w-6 sm:h-6"
                       src="/ds-img/foot-sure-img.webp"
                       alt="logo image"
@@ -232,13 +232,13 @@ export default function Footerlinks() {
                 Get It On Your Device
               </h5>
 
-              <a
-                href="https://play.google.com/store/apps/we?id=com.DhwaniAstro.app"
-                target="_blank"
-              >
+             <div className="flex flex-col gap-5 bg-white p-4 rounded-xl shadow-purple-700 inset-ring-purple-700 inset-shadow-sm inset-shadow-purple-700">
+               <a
+                href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app"
+                target="_blank" >
                 <Image
                   className="dwonload-img"
-                  src="/ds-img/googlelabel.png"
+                  src="/ds-img/and-n.png"
                   alt="Play store"
                   loading="lazy"
                   height={120}
@@ -247,18 +247,18 @@ export default function Footerlinks() {
               </a>
 
               <a
-                href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app"
-                target="_blank"
-              >
+                href="https://apps.apple.com/in/app/dhwaniastro/id6467093479"
+                target="_blank" >
                 <Image
                   className="dwonload-img"
                   src="/ds-img/apd.webp"
-                  alt="Play store"
+                  alt="Apple Store"
                   loading="lazy"
                   height={120}
                   width={120}
                 />
               </a>
+             </div>
             </div>
           </div>
         </div>

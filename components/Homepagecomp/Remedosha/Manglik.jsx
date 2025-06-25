@@ -1,4 +1,4 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client"; 
 
 const doshaarr = [
     {
@@ -62,7 +62,7 @@ export default function Manglik() {
                             <div className=" position-relative flex flex-col mt-4 gap-4">
                                 <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
                                     {doshaarr.map((mang, index) => (
-                                        <div className="flex flex-col items-start gap-1">
+                                        <div key={index} className="flex flex-col items-start gap-1">
                                             <div className="text-[#000] md:text-sm text-sm mt-2 flex items-center gap-3">
                                                 <span className=" font-semibold">
                                                     Effectiveness of Manglik Dosha
@@ -90,8 +90,8 @@ export default function Manglik() {
                                 </div>
 
                                 <div className="male-based text-[#000] flex flex-col gap-4 text-sm">
-                                    {/* {malemang?.map((malemang, index) => ( */}
-                                        <div>
+                                    {malemang?.map((malemang, index) => (
+                                        <div key={index}>
                                             <div className="bg-gray-100 flex flex-col gap-1 rounded-lg p-4">
                                                 <div className="flex flex-col items-start text-sm">
                                                     <span className="font-semibold">
@@ -134,7 +134,7 @@ export default function Manglik() {
                                                 </div>
                                             </div>
                                         </div>
-                                    {/* ))} */}
+                                  ))} 
                                 </div>
                             </div>
                         </div>

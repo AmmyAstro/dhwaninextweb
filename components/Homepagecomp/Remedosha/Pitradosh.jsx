@@ -31,7 +31,7 @@ export default function Pitradosh() {
                             <div className=" position-relative flex flex-col mt-4 gap-4">
                                 <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
                                     {doshaarr.map((pit, index) => (
-                                         <div className="flex flex-col items-start gap-1">
+                                         <div key={index} className="flex flex-col items-start gap-1">
                                          <div className="text-[#000] md:text-sm text-sm mt-2 flex flex-col items-start gap-1">
                                              <span className=" font-semibold">
                                                  What is Pitra Dosh :

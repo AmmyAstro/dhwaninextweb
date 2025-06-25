@@ -1,4 +1,3 @@
-
 "use client"
 
 import { useParams } from "next/navigation";
@@ -47,7 +46,7 @@ import Businesscon from "@/components/Homepagecomp/Consultations/Astrologyy/Busi
 import Pastlife from "@/components/Homepagecomp/Consultations/Astrologyy/Pastlife";
 import Devotional from "@/components/Homepagecomp/Consultations/Astrologyy/Devotional";
 import Selectastro from "@/components/Healing/Selectastro";
-import CartPage from "@/components/Healing/CartPage";
+import CartPage from "@/components/Smcompo/Paycomp/CartPage";
 import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
@@ -61,13 +60,16 @@ import AboutP from "@/components/Homepagecomp/FootPages/AboutUs";
 import PrivacyP from "@/components/Homepagecomp/FootPages/PrivacyP";
 import RefundP from "@/components/Homepagecomp/FootPages/RefundP";
 import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";
-
+import Userchatscr from "@/components/Smcompo/Userchatscr";
+import Yesterlink from "../Horofootlinks/Yesterlink/page";
+import Tomrolink from "../Horofootlinks/Tomorrow/page";
 
 
 export default function ServicePage() {
 
     const params = useParams();
     const path = params.main || "";
+    console.log(path);
 
 
     const navmainComponent = {
@@ -114,6 +116,9 @@ export default function ServicePage() {
         privacyp: <PrivacyP />,
         refundp: <RefundP />,
         disclaimer: <Disclaimer />,
+        userchat: <Userchatscr />,
+        yesterlink : <Yesterlink/>,
+        tomrolink: <Tomrolink/>,
     };
 
 
@@ -229,6 +234,8 @@ export default function ServicePage() {
         tarotpredin: <Tarotpredin />,
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
+        paynow: <CartPage />,
+
     };
 
     const paynow = {
@@ -236,82 +243,101 @@ export default function ServicePage() {
     }
 
     let Componentrender = null;
-    
+
     if (path.length === 1 && navmainComponent[path[0]]) {
         Componentrender = navmainComponent[path[0]];
     }
-    else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "chatAstro" || "callAstro" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "spelling" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "chatAstro" || "callAstro" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "blogComp" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "chatAstro" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "problemLove" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "jobprob" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "ccpage" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "moneyprob" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "health" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "marriage" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "pregnancy" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "education" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 2 && path[0] === "inHealing" && getKundlibtn[path[1]]) {
-        Componentrender = getKundlibtn[path[1]];
-    }
-    else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
-        Componentrender = tarotpredict[path[2]];
-    }
-    //    else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
-    //     Componentrender = tarotpredict[path[2]];
+
+    // else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
     // }
-    else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotpred" && tarotpredict[path[2]]) {
-        Componentrender = tarotpredict[path[2]];
+    // else if (path.length === 2 && path[0] === "inKundli" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+
+    // else if (path.length === 2 && path[0] === "spelling" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "callAstro" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && (path[0] === "chatAstro" || path[0] === "callAstro") && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "tarotmain" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "blogComp" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "chatAstro" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "problemLove" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "jobprob" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "ccpage" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "moneyprob" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "health" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "marriage" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "pregnancy" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "education" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+    // else if (path.length === 2 && path[0] === "inHealing" && getKundlibtn[path[1]]) {
+    //     Componentrender = getKundlibtn[path[1]];
+    // }
+
+
+    const twoLevelKeys = [
+        "inKundli", "spelling", "callAstro", "chatAstro", "tarotmain", "blogComp",
+        "problemLove", "jobprob", "ccpage", "moneyprob", "health", "marriage",
+        "pregnancy", "education", "inHealing"
+    ];
+
+    if (
+        path.length === 2 &&
+        twoLevelKeys.includes(path[0]) &&
+        getKundlibtn[path[1]]
+    ) {
+        Componentrender = getKundlibtn[path[1]];
     }
-    else if (path.length === 3 && path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
-        Componentrender = tarotpredict[path[2]];
+
+
+
+
+    if (path.length === 3) {
+        if (path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
+            Componentrender = tarotpredict[path[2]];
+        }
+        else if (path[0] === "tarotmain" && path[1] === "tarotpred" && tarotpredict[path[2]]) {
+            Componentrender = tarotpredict[path[2]];
+        }
+        else if (path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
+            Componentrender = tarotpredict[path[2]];
+        }
+        else if (
+            (path[0] === "chatAstro" || path[0] === "callAstro") && path[1] === "repack" && paynow[path[2]]) {
+            Componentrender = paynow[path[2]];
+        }
+        else if (path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
+            Componentrender = tarotpredict[path[2]];
+        }
     }
-    else if (path.length === 3 && path[0] === "chatAstro" || "callAstro" && path[1] === "repack" && paynow[path[2]]) {
-        Componentrender = paynow[path[2]];
-    }
-    else if (path.length === 3 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
-        Componentrender = tarotpredict[path[2]];
-    }
+
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }

@@ -15,32 +15,38 @@ export default function Freereport() {
         {
             id: 1,
             src: "/ds-img/dating.gif",
-            name: "Love Horoscope",
+            name: "Love Calculator",
+            link: "/homepage/doubleform", slug: "lovecal"
         },
         {
             id: 2,
             src: "/ds-img/mars.gif",
             name: "Manglik Dosha ",
+            link: "/homepage/formpage", slug: "manglik",
         },
         {
             id: 3,
             src: "/ds-img/solar-system.gif",
             name: "Gochar Phal (Transit)",
+            link: "/homepage/formpage", slug: "transitwest",
         },
         {
             id: 4,
             src: "/ds-img/uranus.gif",
-            name: "Sade Sati  Report",
+            name: "Sade Sati Report",
+            link: "/homepage/formpage", slug: "sadesati",
         },
         {
             id: 5,
             src: "/ds-img/horoscope.gif",
             name: "Year Analysis ",
+            link: "/homepage/formpage", slug: "varshaphal",
         },
         {
             id: 6,
             src: "/ds-img/taurus.gif",
             name: "Ascendant Report ",
+            link: "/homepage/formpage", slug: "ascendant",
         },
     ];
 
@@ -103,7 +109,12 @@ export default function Freereport() {
                 >
                     {freereport.map((freere) => (
                         <SwiperSlide key={freere.id} style={{ width: "100%" }}>
-                            <Link href={"#"} className="p-3 border-2 border-stone-500 rounded-lg flex flex-col md:flex-row  items-center justify-between w-40 md:w-full mt-2">
+                            <Link
+                                href={{
+                                    pathname: freere.link,
+                                    query: { slug: freere.slug },
+                                }}
+                                className="p-3 border-2 border-stone-500 rounded-lg flex flex-col md:flex-row  items-center justify-between w-40 md:w-full mt-2">
                                 <Image className=" w-15 h-15 md:w-20 md:h-20" width={50} height={50} src={freere.src} alt="report images" unoptimized />
 
                                 <div className="">

@@ -5,6 +5,8 @@ import toast from 'react-hot-toast';
 import { useRouter } from 'next/navigation';
 import { IoCall, IoVideocam } from "react-icons/io5";
 import Sumout from './Sumout';
+import Astrolo from '../Consultations/Concompo/Astrolog';
+import Forminp from '../Consultations/Concompo/Forminp';
 
 export default function Muhurata() {
   const [showPopup, setShowPopup] = useState(true);
@@ -173,7 +175,7 @@ export default function Muhurata() {
           {showAstroPage && (
             <div className="astro-page w-full flex  items-center justify-center place-self-center text-black">
               <div className="flex flex-col gap-5 w-[80%] items-center justify-center place-self-center py-5">
-                <div className="flex flex-col w-full ">
+                {/* <div className="flex flex-col w-full ">
                   <h5 className='text-xl font-semibold py-2'>Basic Details :</h5>
                   <form className="space-y-4 grid md:grid-cols-2 ">
                     <div className="flex flex-col items-start justify-between">
@@ -250,8 +252,10 @@ export default function Muhurata() {
 
                   </form>
 
-                </div>
-                <div className="flex flex-col">
+                </div> */}
+
+
+                {/* <div className="flex flex-col">
                   <h5 className="text-xl text-black py-3 text-center font-semibold">Select Best Astrologers for Muhurata Consultation</h5>
                   <div className="grid md:grid-cols-4 grid-cols-2 gap-3">
                     {[1, 2, 3, 4].map((_, i) => (
@@ -267,7 +271,11 @@ export default function Muhurata() {
                       </div>
                     ))}
                   </div>
-                </div>
+                </div> */}
+                <Astrolo />
+
+                <Forminp />
+
 
                 <div className="flex justify-between items-center pt-4 border-t text-sm md:text-sm place-self-end gap-10">
                   <button onClick={handleGoBack} className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">

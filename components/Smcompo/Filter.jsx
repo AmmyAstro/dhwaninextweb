@@ -5,9 +5,13 @@ import { HiOutlineSortDescending } from "react-icons/hi";
 import { useRouter } from "next/navigation";
 import { callAstroData, chatAstroData } from "../navbarcomp/ccastrodata";
 export const astroData = [...chatAstroData, ...callAstroData];
+import Link from "next/link";
+import Image from "next/image";
+import { useState } from 'react';
+import CustomButton from "../Custom/CustomButton";
 
 export default function FilterBar({
-  title ,
+  title,
   balance = 0,
 
   onFilter,
@@ -15,7 +19,7 @@ export default function FilterBar({
   searchValue,
   onSearchChange,
   searchPlaceholder = "Search by Name",
-  mode ,
+  mode,
 }) {
   const router = useRouter();
 
@@ -23,6 +27,65 @@ export default function FilterBar({
   const onRecharge = () => {
     router.push(`/homepage/${mode}Astro/repack?mode=${mode}`)
   }
+
+
+  // Filter button
+  const [showPopup, setShowPopup] = useState(false);
+  const [activeTab, setActiveTab] = useState("Skills");
+  const [selectedFilters, setSelectedFilters] = useState({
+    Skills: [],
+    Languages: [],
+    Rating: [],
+    Experience: [],
+    Price:[],
+  });
+
+  const data = {
+    Skills: [
+      "Vedic", "Tarot", "KP & Horary Astrology", "Lal Kitab", "Numerology", "Vastu", "Prashna",
+      "Palmistry", "Naadi", "Pendulum Dowsing", "Fengshui", "Psychic Reading & Healing",
+      "Love & Relationship", "Career in Education"
+    ],
+    Languages: ["English", "Hindi", "Tamil", "Bengali", "Gujarati", "Telugu"],
+    Rating: ["1 Star", "2 Star", "3 Star", "4 Star", "5 Star"],
+    Experience: ["0-5 Year", "5-10 Years", "10-15 Years", "15-20 Years", "20-25 Years"],
+    Price:["0-20","21-40","41-60","61-80"],
+  };
+
+  const toggleFilter = (tab, item) => {
+    const current = selectedFilters[tab] || [];
+    const updated = current.includes(item)
+      ? current.filter(i => i !== item)
+      : [...current, item];
+    setSelectedFilters(prev => ({ ...prev, [tab]: updated }));
+  };
+
+  const resetFilters = () => {
+    setSelectedFilters({ Skills: [], Languages: [], Rating: [] });
+  };
+
+  // Sort button
+  const [isSortOpen, setIsSortOpen] = useState(false);
+  const [selected, setSelected] = useState("popularity");
+
+  const sortOptions = [
+    { id: "popularity", label: "Popularity" },
+    { id: "expHigh", label: "Experience : High to Low" },
+    { id: "expLow", label: "Experience : Low to High" },
+    { id: "priceHigh", label: "Price : High to Low" },
+    { id: "priceLow", label: "Price : Low to High" },
+    { id: "ratingHigh", label: "Rating : High to Low" },
+    { id: "ratingLow", label: "Rating : Low to High" },
+  ];
+
+  const handleSortSelect = (id) => {
+    setSelected(id);
+    setIsSortOpen(false);
+  };
+
+
+
+
 
 
   return (
@@ -50,26 +113,103 @@ export default function FilterBar({
 
         <div className="flex items-center justify-between gap-5 filter-sort-search">
           <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3 w-full md:bg-transparent flex items-center justify-between sm:gap-1">
-            <div className="filter-btn">
+            <div className="filter-btn relative">
               <button
                 className="text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
-                onClick={onFilter}
-              >
+                onClick={() => setShowPopup(true)} >
                 <IoFilterOutline className="text-[#000]" />
                 <h5 className="text-[#000]">Filter</h5>
               </button>
+
+              {showPopup && (
+                <div className="bg-gradient-to-r from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200] z-30 bg-white shadow-lg rounded-lg p-4 space-y-3 w-100">
+                  <div className="bg-white w-[100%] max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
+
+                    <button
+                      onClick={() => setShowPopup(false)}
+                      className="absolute top-2 right-3 text-gray-500 hover:text-black text-xl font-bold"
+                    >
+                      ×
+                    </button>
+
+                    <div className="flex flex-col h-[350px] w-full ">
+                      <div className="flex items-start h-[350px] w-full ">
+                        <div className="w-1/3 h-fit bg-gray-100 border-r p-2 space-y-1">
+                          {Object.keys(data).map((tab) => (
+                            <button
+                              key={tab}
+                              onClick={() => setActiveTab(tab)}
+                              className={`block w-full rounded-lg px-4 py-2 text-left font-medium text-sm ${activeTab === tab
+                                ? "bg-purple-900 text-white"
+                                : "text-purple-900 hover:bg-purple-100"
+                                }`}
+                            >
+                              {tab.toUpperCase()}
+                            </button>
+                          ))}
+                        </div>
+
+                        <div className="w-2/3  h-[295px] p-4 ps-7 overflow-y-auto  gap-5 content-start justify-start">
+                          {data[activeTab].map((item, index) => (
+                            <label key={index} className="flex items-start space-x-2 mb-2 cursor-pointer">
+                              <input
+                                type="checkbox"
+                                checked={selectedFilters[activeTab].includes(item)}
+                                onChange={() => toggleFilter(activeTab, item)}
+                                className="form-checkbox text-purple-400 rounded-full"
+                              />
+                              <span className="text-sm text-gray-800">{item}</span>
+                            </label>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className=" bottom-0 left-0 w-full flex justify-end gap-5 items-center px-6 py-3 border-t bg-white">
+  
+                        <CustomButton
+                          onClick={resetFilters}
+                          variant={"red"}
+                          className=""
+                        >Reset</CustomButton>
+
+                        <CustomButton onClick={() => { setShowPopup(false) }}
+                          variant={"green"}
+                        >Apply</CustomButton>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              )}
             </div>
-            <div className="sort-btn">
+
+            <div className="sort-btn relative">
               <button
-                className="text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
-                onClick={onSort}
+                className="sort-button text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
+                onClick={() => setIsSortOpen(prev => !prev)}
               >
                 <HiOutlineSortDescending className="text-[#000]" />
                 <h5 className="text-[#000]">Sort</h5>
               </button>
+              {isSortOpen && (
+                <div className=" bg-gradient-to-r from-yellow-100 to-yellow-200 absolute top-full mt-2 left-0 z-30 bg-white shadow-lg rounded-lg p-4 space-y-3 w-64">
+                  {sortOptions.map(option => (
+                    <label key={option.id} className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="sort"
+                        value={option.id}
+                        checked={selected === option.id}
+                        onChange={() => handleSortSelect(option.id)}
+                        className="form-radio text-blue-500"
+                      />
+                      <span className="text-sm text-gray-800">{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
-
           <div className="search-astro h-[2rem] w-[8rem] sm:w-[8rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
             <input
               type="text"
