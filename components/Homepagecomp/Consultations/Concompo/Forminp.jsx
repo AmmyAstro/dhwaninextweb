@@ -1,10 +1,11 @@
 
 "use client";
+import CustomInput from '@/components/Custom/CustomInput';
 import { useState } from 'react';
 
 export default function Forminp({ data }) {
 
-  
+
     const [formData, setFormData] = useState({
         namee: '',
         dob: '',
@@ -19,103 +20,90 @@ export default function Forminp({ data }) {
     });
     return (
 
-        <div className="flex flex-col w-full ">
-            <h5 className="text-xl font-semibold py-2">Basic Details :</h5>
-            <form className="space-y-4 grid md:grid-cols-2 ">
+        <div className="flex flex-col w-full border border-gray-200 rounded-lg shadow-lg px-10 py-5">
+            <h5 className="text-xl font-semibold text-center py-2">Basic Details :</h5>
+            <form className="space-y-2 grid md:grid-cols-2 place-content-center  gap-5">
                 <div className="flex flex-col items-start justify-between">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Your Name <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        value={formData.namee}
-                        onChange={(e) =>
-                            setFormData({ ...formData, namee: e.target.value })
-                        }
+                    <CustomInput
+                        label="Your Name"
                         type="text"
                         placeholder="Write your good name"
-                        className="w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm"
+                        value={formData.namee}
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%] "
                     />
                 </div>
 
                 <div className="flex flex-col items-start justify-between">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Date of Birth <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        value={formData.dob}
-                        onChange={(e) =>
-                            setFormData({ ...formData, dob: e.target.value })
-                        }
+
+                    <CustomInput
+                        label="  Date of Birth"
                         type="date"
-                        className="text-sm text-black w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1"
+                        value={formData.dob}
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%] "
                     />
                 </div>
 
                 <div className="flex flex-col items-start justify-between">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Time of Birth <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        value={formData.tob}
-                        onChange={(e) =>
-                            setFormData({ ...formData, tob: e.target.value })
-                        }
+
+                    <CustomInput
+                        label="Time of Birth"
                         type="time"
-                        className="w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1"
+                        value={formData.tob}
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%] "
                     />
                 </div>
 
                 <div className="flex flex-col items-start ">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Place of Birth <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        value={formData.pob}
-                        onChange={(e) =>
-                            setFormData({ ...formData, pob: e.target.value })
-                        }
+
+                    <CustomInput
+                        label=" Place of Birth"
                         type="text"
-                        placeholder="Write City/Town, State, Country of Birth"
-                        className="w-[100%] md:w-[70%] border border-gray-300 rounded-lg p-1 placeholder:text-gray-400 placeholder:text-sm"
+                        value={formData.pob}
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%] "
+                        placeholder="Write City/Town, State, Country of Birth"
                     />
                 </div>
 
                 <div className="flex flex-col  items-start ">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Email Address <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        value={formData.mail}
-                        onChange={(e) =>
-                            setFormData({ ...formData, mail: e.target.value })
-                        }
+                    <CustomInput
+                        label=" Email Address"
                         type="email"
-                        placeholder="Enter your email address"
-                        className="placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  rounded-md p-1"
+                        value={formData.mail}
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%] "
+                        placeholder="Enter your email address"
                     />
                 </div>
                 <div className="flex flex-col">
                     <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
                         Phone Number <span className="text-red-500">*</span>
                     </label>
-                    <div className="flex">
-                        <select className="border border-gray-300  rounded-l-md p-1 text-sm bg-white">
-                            <option value="+91">🇮🇳</option>
+                    <div className="flex gap-2">
+                        <select className="border border-gray-600  rounded-l-md p-1 text-base bg-white w-15 mb-1">
+                            <option value="+91">IN</option>
                         </select>
-                        <input
-                            value={formData.num}
-                            onChange={(e) =>
-                                setFormData({ ...formData, num: e.target.value })
-                            }
-                            type="text"
-                            placeholder="081234 56789"
-                            className=" placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  border-l-0 rounded-r-md p-1"
+                        <CustomInput
+                            type="tel"
+                            value={formData.mail}
+                            // onChange={handleChange}
+                            bgredcolor="white"
                             required
+                            className="w-[100%] md:w-[80%] rounded-l-md "
+                            placeholder="123456789"
                         />
                     </div>
                 </div>
@@ -136,6 +124,7 @@ export default function Forminp({ data }) {
                                     className="border  border-gray-300 form-checkbox  rounded"
                                     required
                                 />
+
                                 {gender}
                             </label>
                         ))}
@@ -143,34 +132,29 @@ export default function Forminp({ data }) {
                 </div>
 
                 <div className="flex flex-col">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Native Place Of Birth
-                        <span className="text-red-500">*</span>
-                    </label>
-                    <input
+
+                    <CustomInput
+                        label="  Native Place Of Birth"
                         value={formData.npb}
-                        onChange={(e) =>
-                            setFormData({ ...formData, npb: e.target.value })
-                        }
                         type="text"
-                        placeholder="Please fill your place of Birth"
-                        className="placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  rounded-md p-1"
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%]  "
+                        placeholder="Please fill your place of Birth"
                     />
                 </div>
                 <div className="flex flex-col">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Native Current City <span className="text-red-500">*</span>
-                    </label>
-                    <input
-                        value={formData.ncc}
-                        onChange={(e) =>
-                            setFormData({ ...formData, ncc: e.target.value })
-                        }
+
+                    <CustomInput
+                        label="  Native Current City"
+                        value={formData.npb}
                         type="text"
-                        placeholder="please fill current city"
-                        className="placeholder:text-sm w-[100%] md:w-[70%] border border-gray-300  rounded-md p-1"
+                        // onChange={handleChange}
+                        bgredcolor="white"
                         required
+                        className="w-[100%] md:w-[80%]  "
+                        placeholder="Please fill current city"
                     />
                 </div>
 

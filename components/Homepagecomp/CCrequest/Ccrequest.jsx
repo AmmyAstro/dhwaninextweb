@@ -4,7 +4,7 @@ import Image from "next/image";
 import CustomInput from "@/components/Custom/CustomInput";
 import CustomSelect from "@/components/Custom/CustomSelect";
 import { useDispatch, useSelector } from "react-redux";
-
+import { useSearchParams } from "next/navigation";
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
 import { CustomerRequest, AlertLoading } from "@/app/common";
 import toast from "react-hot-toast";
@@ -15,14 +15,19 @@ import { useParams } from "next/navigation";
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 export default function RequestForm() {
-  const { main } = useParams();
-  const astro_id = main?.[2]; // "3"
+  // const { main } = useParams();
+  // const astro_id = main?.[2]; // "3"
+
+   const searchParams = useSearchParams();
+  const astro_id = searchParams.get("astro_id");
+
+  console.log("astro_id:", astro_id);
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [dob, setDob] = useState("");
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState(""); 
   const [occupation, setOccupation] = useState("");
   const [disabled, setDisabled] = useState(false);
   const [request, setRequest] = useState(false);
@@ -244,19 +249,20 @@ export default function RequestForm() {
             })}
           </div>
 
-                    <div className="profile-card">
-                        <Image src="/ds-img/anvi.svg" alt="Priya Verma" width={60} height={60} className="profile-img" />
-                        <div className="profile-info ">
-                            <span className="profile-name">Priya Verma</span>
-                            <span className="profile-time">10-08-1998</span>
-                            <span className="profile-address">Delhi, India</span>
-                        </div>
-                    </div>
-                </div>
-
-
+             <div className="profile-card">
+            <Image src="/ds-img/anvi.svg" alt="Priya Verma" width={60} height={60} className="profile-img" />
+            <div className="profile-info">
+              <span className="profile-name">Priya Verma</span>
+              <span className="profile-time">10-08-1998</span>
+              <span className="profile-address">Delhi, India</span>
             </div>
-
+          </div>
         </div>
-    );
+      ) : (
+        <div className="text-center py-10">
+          <h2 className="text-xl font-semibold text-green-600">Request Sent Successfully!</h2>
+        </div>
+      )}
+    </div>
+  );
 }

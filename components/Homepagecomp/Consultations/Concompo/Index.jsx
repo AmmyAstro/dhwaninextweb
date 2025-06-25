@@ -97,7 +97,7 @@ const Index = ({ pageName }) => {
 
                         <Forminp data={pageContent.fifthSection} />
 
-                        <div className="flex justify-between items-center pt-4 border-t text-sm md:text-sm place-self-end gap-10">
+                        <div className="flex justify-between items-center pt-4 text-sm md:text-sm place-self-end gap-10">
                             <CustomButton variant={"red"}
                                 onClick={handleGoBack}
                                 className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
@@ -116,7 +116,6 @@ const Index = ({ pageName }) => {
                 <Sumout />
             }
         </div>
-
     );
 };
 

@@ -52,14 +52,14 @@ export default function AstroCCard({ mode = "chat" }) {
     };
   }, [visibleCount, data.length]);
 
- 
 
 
-  const astrologeroffline = () =>{
+
+  const astrologeroffline = () => {
     toast.error('Astrologer selected by you is offline now so please choose another astrologer.');
   }
 
-  const astrologerbusy = () =>{
+  const astrologerbusy = () => {
     toast.success('Astrologer selected by you is Busy now so please choose another astrologer.');
 
   }
@@ -94,54 +94,35 @@ export default function AstroCCard({ mode = "chat" }) {
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
-
-
-                    
-
-
                       {
                         astro?.availability == 0 &&
-
                         <CustomButton variant="red" onClick={astrologeroffline}>
-                        <h5 className="text-[#fff] ">Offline</h5>
-                      </CustomButton>
-
-
+                          <h5 className="text-[#fff] ">Offline</h5>
+                        </CustomButton>
                       }
-                      
-                       {
+
+                      {
                         astro?.availability == 1 &&
-
-                        <CustomButton variant="green" onClick={()=> router.push(
-                          `/homepage/${mode}Astro/${mode === "call" ? "ccallrequest" : "ccrequest"}/${astro?.id}`
+                        <CustomButton variant="green" onClick={() => router.push(`/homepage/${mode}Astro/ccrequest?astro_id=${astro?.id}`
                         )}>
-                        <h5 className="text-[#fff] ">{buttonLabel}</h5>
-                      </CustomButton>
-
-
+                          <h5 className="text-[#fff] ">{buttonLabel}</h5>
+                        </CustomButton>
                       }
 
-{
+                      {
                         astro?.availability == 2 &&
-
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                        <h5 className="text-[#fff] ">Busy</h5>
-                      </CustomButton>
-
-
+                          <h5 className="text-[#fff] ">Busy</h5>
+                        </CustomButton>
                       }
-
-
-
 
                     </div>
                   </div>
                   <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1.5 astro-name-exp">
                       <h2
-                               onClick={()=>router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
-                        className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"
-                      >
+                        onClick={() => router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
+                        className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]">
                         {astro.full_name}
                       </h2>
 
@@ -150,7 +131,6 @@ export default function AstroCCard({ mode = "chat" }) {
                       </p>
 
                       <div className="flex items-center gap-2 lang-bar">
-                        {/* <FaLanguage className="text-[#000] text-xl" />÷÷ */}
                         <p className="overflow-hidden text-xs font-semibold text-black whitespace-nowrap text-ellipsis">
                           {astro.languages}
                         </p>
@@ -173,7 +153,7 @@ export default function AstroCCard({ mode = "chat" }) {
                           <FaStarHalfAlt className="text-xs text-yellow-500" />
 
                         </p>
-                     
+
                       </span>
                     </div>
 
@@ -181,25 +161,13 @@ export default function AstroCCard({ mode = "chat" }) {
 
 
                       <span className="flex items-center justify-center gap-3 text-sm font-semibold text-black sm:text-sm">
-                        {buttonLabel}: ₹{" "}
-
-
-
-                          
-                        {mode === "chat"
+                        {buttonLabel}: ₹{mode === "chat"
                           ? astro.disc_chat_charge
                           : astro.astro_chat_charges}
-                        /min
+                        /min</span>
 
-
-                      </span>
-
-
-
-                      
                       <span className="text-sm text-red-500 line-through">
-                        ₹{" "}
-                        {mode === "call"
+                        ₹ {mode === "call"
                           ? astro.disc_call_charge
                           : astro.disc_call_charge}
                         /min
@@ -207,8 +175,6 @@ export default function AstroCCard({ mode = "chat" }) {
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
-
-
                     </div>
                   </div>
                 </div>
@@ -216,11 +182,6 @@ export default function AstroCCard({ mode = "chat" }) {
             </div>
           </div>
         ))}
-
-
-
-
-
 
       </section>
 
