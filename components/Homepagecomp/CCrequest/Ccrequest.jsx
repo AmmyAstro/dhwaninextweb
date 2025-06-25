@@ -12,13 +12,11 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
-
-export default function RequestForm() { 
-
+export default function RequestForm() {
   const { main } = useParams();
   const astro_id = main?.[2]; // "3"
-
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
@@ -33,16 +31,34 @@ export default function RequestForm() {
   const [astrologer, setAstrologer] = useState(null);
 
   const dispatch = useDispatch();
+  const storedUserData = localStorageHelper.getItem("user_detail");
+  const [userData, setUserData] = useState(storedUserData);
+
+
   useEffect(() => {
-    if (!socket) return;
-    const userId = 2020;
-    if (userId) {
-      dispatch(fetchIntakeRequest(userId));
-      dispatch(fetchAstrologers());
+    dispatch(fetchAstrologers());
+  
+    if (userData?.id) {
+
+
+      const userId=userData?.id;
+   
+      dispatch(fetchIntakeRequest({userId}));
     }
-  }, []);
+  }, [userData]);
+
+  useEffect(() => {
+
+    if (!socket) return;
+  
+   
+  }, [socket]);
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
+
+  console.log("intake",intake_data);
+
+  
 
   const { data: astrologerRawData = [] } = useSelector(
     (state) => state.astrologerReducer
@@ -222,6 +238,7 @@ export default function RequestForm() {
                   dob={item?.dob}
                   time={item?.btime}
                   index={index}
+                  onClick={sendRequest}
                 />
               );
             })}
@@ -234,7 +251,7 @@ export default function RequestForm() {
           <ChatRequestCard
             room_Id={roomId}
             astro_Name={astrologer?.full_name || ""}
-            user_Id="2020"
+            user_Id={user?.id}
             astroimage={astrologer?.profile_image || ""}
             astro_id={astrologer?.id || ""}
           />

@@ -1,7 +1,10 @@
 "use client";
 import React from "react";
 
-function CustomerRequest({ name, dob, location, index }) {
+function CustomerRequest({ name, dob, location, index,onClick }) {
+
+
+  
   const bgColors = [
     "bg-blue-500",
     "bg-fuchsia-500",
@@ -15,7 +18,7 @@ function CustomerRequest({ name, dob, location, index }) {
 
   return (
     <div>
-      <div className="grid grid-cols-1 gap-5">
+      <div className="grid grid-cols-1 gap-5"  onClick={onClick}>
         <div className="flex items-center gap-4 p-4 bg-purple-300 border rounded-lg shadow-md profile-card">
           <div
             className={`flex items-center justify-center rounded-full text-white font-bold uppercase ${getColorClass(
@@ -35,6 +38,7 @@ function CustomerRequest({ name, dob, location, index }) {
           </div>
 
           <button className="px-4 py-2 text-white transition bg-blue-500 rounded selct-btn hover:bg-blue-600">
+         
             Select
           </button>
         </div>

@@ -10,14 +10,14 @@ import toast from "react-hot-toast";
 export default function Header({ openSignInModal }) {
   const [value,setValue] = useState(false);
   useEffect(() => {
-    const cartItems = localStorageHelper.getItem("user");
+    const cartItems = localStorageHelper.getItem("access_token");
     if (cartItems) {
      setValue(true);
     }
   })
 
 const LogOut = () =>{
-    localStorageHelper.removeItem("user");
+    localStorageHelper.removeItem("access_token");
     toast.success("Logout successfully", {
       position: "top-center",
     });
