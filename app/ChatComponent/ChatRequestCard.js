@@ -3,6 +3,9 @@ import { FaCheck, FaTimes, FaUser } from "react-icons/fa";
 import SocketContext from "../context/socketContext";
 import toast from "react-hot-toast";
 import Router, { useRouter } from "next/navigation";
+import UserChat from "./UserChat";
+
+
 
 const ChatRequestCard = ({
   room_Id,
@@ -17,6 +20,8 @@ const ChatRequestCard = ({
   const [isChatStarted, setIsChatStarted] = useState(false);
   const [isChatRejected, setIsChatRejected] = useState(false);
   const [timeLeft, setTimeLeft] = useState(10);
+
+  const [showchat,setShowChat]=useState(false);
 
   const timerRef = useRef(null);
   useEffect(() => {
@@ -93,17 +98,38 @@ const ChatRequestCard = ({
       }
     });
 
+
+    socket.on("user_conformation_chat", (data) => {
+      if (data.roomid === room_Id) {
+        console.log("Chat started received:", data);
+         stopTimer();
+
+         setTimeout(() => {
+          setShowChat(true);
+        }, 500);
+
+        
+      }
+    });
+    
+
     return () => {
       stopTimer();
       socket.off("chat_started_user");
       socket.off("chat_rejected_astrologer");
       socket.off("chat_reject_auto");
       socket.off("chat_rejected");
+      socket.off("user_conformation_chat");
     };
   }, [socket, room_Id]);
 
+
+
+
   const handleAccept = () => {
-    setStatus("accepted");
+    socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
+      console.log("Chat accepted response:", response);
+    });
   };
 
   const handleReject = () => {
@@ -124,8 +150,22 @@ const ChatRequestCard = ({
   };
 
   return (
-    <div className="flex items-center justify-center p-4 min-h-96">
-      <div className="w-full max-w-[400px] bg-white rounded-xl shadow-lg p-6 space-y-6 transform transition-all duration-300 hover:shadow-xl">
+    <div className="flex items-center justify-center w-full px-10">
+{
+  showchat ? 
+
+<UserChat 
+  room_Id={room_Id} 
+  astro_Name={astro_Name} 
+  astro_Image={astroimage} 
+  chattime="10"
+  user_Id={user_Id} 
+  astroid={astro_id} 
+/>
+
+:
+ <div className="h-[60vh] flex items-center justify-center">
+   <div className="w-full max-w-[450px] border border-gray-200 bg-white rounded-xl shadow-lg p-6 space-y-6 transform transition-all duration-300 hover:shadow-xl">
         <div className="flex items-start space-x-4">
           <div className="relative">
             {astrologerData.avatar ? (
@@ -185,7 +225,21 @@ const ChatRequestCard = ({
           <></>
         )}
       </div>
+ </div>
+
+
+
+}
+
+    
+
+ 
+  
+
+
     </div>
+    
+         
   );
 };
 

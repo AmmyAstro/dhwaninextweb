@@ -46,12 +46,8 @@ export default function Astronewcard() {
 
       const astrologerlist=data?.filter((item)=>item.availability ===  1);
 
-
-
-
-
-      const chatredirect = (astroid) =>{
-        alert("text");
+ const chatredirect = (astroid) =>{
+     
       
         const mode="chat";
       router.push(`/homepage/${mode}Astro/astroprofile/${astroid}`);
