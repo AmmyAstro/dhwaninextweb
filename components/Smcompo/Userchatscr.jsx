@@ -712,6 +712,7 @@ import Image from "next/image";
 import { MdDoneAll, MdAttachment } from "react-icons/md";
 import { FiSend } from "react-icons/fi";
 import { useState } from "react";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Userchatscr() {
     const [message, setMessage] = useState("");
@@ -742,22 +743,38 @@ export default function Userchatscr() {
     return (
         <div className="md:w-3/5 w-full top-0 bg-white shadow-lg rounded-lg md:p-4 p-2 flex flex-col md:h-[81vh] h-[100vh] pt-5 mx-auto">
             {/* Header */}
-            <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
-                <div className="flex items-center md:gap-4 gap-2">
-                    <Image src="/chatimg/bg.png" alt="Logo" width={40} height={40} className="md:w-10 w-7 h-auto" />
-                    <div className="flex flex-col text-white text-sm">
-                        <span className="md:text-[14px] text-[12px] font-semibold">Astrologer Name</span>
-                        <span className="text-yellow-400 text-[10px]">Typing Status...</span>
+            <div className="flex flex-col">
+                <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-t-lg">
+                    <div className="flex items-center md:gap-4 gap-2">
+                        <Image src="/chatimg/bg.png" alt="Logo" width={40} height={40} className="md:w-10 w-7 h-auto rounded-full" />
+                        <div className="flex flex-col text-white text-sm">
+                            <span className="md:text-[14px] text-[12px] font-semibold">Astrologer Name</span>
+                            <span className="text-yellow-400 text-[10px]">Typing Status...</span>
+                        </div>
+                    </div>
+                    <div className="time-end flex items-center gap-3">
+                        <div className="flex items-center gap-2">
+                            <span className="text-yellow-400 font-semibold text-[10px]">Balance :</span>
+                            <span className="border  text-yellow-400  ouline-none shadow-lg rounded-full px-2 py-1 text-[10px]">Time</span>
+                        </div>
+                        <button className="bg-yellow-400 text-black border-2 border-yellow-400 ouline-none shadow-lg  px-4 py-1 rounded-full text-xs font-semibold">
+                            End
+                        </button>
                     </div>
                 </div>
-                <div className="time-end flex items-center gap-3">
-                    <div className="flex items-center gap-2">
-                        <span className="text-yellow-400 font-semibold text-[10px]">Balance :</span>
-                        <span className="border  text-yellow-400  ouline-none shadow-lg rounded-full px-2 py-1 text-[10px]">Time</span>
+                <div className="flex items-cenyer text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
+                    <div className="flex flex-col gap">
+                        <span className="text-[12px] text-red-500 font-semibold ">Your balance is running low (under 5 mins). Recharge quickly?</span>
+                        <span className="text-[11px] text-black font-light "><b>Note:</b> Majority of users recharge with at least 10 minutes.</span>
+
                     </div>
-                    <button className="bg-yellow-400 text-black border-2 border-yellow-400 ouline-none shadow-lg  px-4 py-1 rounded-full text-xs font-semibold">
-                        End
-                    </button>
+                    <div className="flex items-cener justify-center gap-3">
+                        <CustomButton variant={"redc"}>50</CustomButton>
+                        <CustomButton variant={"redc"}>100</CustomButton>
+                        <CustomButton variant={"redc"} className="">200</CustomButton>
+                        <CustomButton variant={"redc"} className=" ">500</CustomButton>
+
+                    </div>
                 </div>
             </div>
 
@@ -806,19 +823,19 @@ export default function Userchatscr() {
                                     <div className="time-check flex items-center gap-1 self-end">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
-                                        <div className="msgs-det flex flex-col gap-1">
+                                    <div className="msgs-det flex flex-col gap-1">
                                         <span>{msg}</span>
                                     </div>
                                     <div className="time-check flex items-center gap-1 self-end">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
-                                        <div className="msgs-det flex flex-col gap-1">
+                                    <div className="msgs-det flex flex-col gap-1">
                                         <span>{msg}</span>
                                     </div>
                                     <div className="time-check flex items-center gap-1 self-end">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
-                                        <div className="msgs-det flex flex-col gap-1">
+                                    <div className="msgs-det flex flex-col gap-1">
                                         <span>{msg}</span>
                                     </div>
                                     <div className="time-check flex items-center gap-1 self-end">
