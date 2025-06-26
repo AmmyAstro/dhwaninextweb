@@ -10,6 +10,7 @@ import "swiper/css/pagination";
 
 import { IoCall } from "react-icons/io5";
 import { IoIosChatbubbles } from "react-icons/io";
+import { useRouter } from "next/navigation";
 import {
     FaStarHalfAlt,
     FaUserPlus,
@@ -21,94 +22,57 @@ import { MdOutlineGroups } from "react-icons/md";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "./Custom/CustomButton";
+import { useDispatch,useSelector } from "react-redux";
+import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice";
+
+import { useEffect } from "react";
+
+
+
+
+
+
+
 
 export default function Astronewcard() {
-    const astrocardarray = [
-        {
-            id: 1,
-            src: "/ds-img/sachin.svg",
-            alt: "Astro Image",
-            ulname: "Astro Sachin ",
-            expas: 5,
-            reve: 4.85,
-            ordr: 6600,
-            skill: "Vedic, Tarot, Neumrology",
-            lang: "Hindi, English",
-            prcl: 20,
-            prct: 10,
-            prclf: 30,
-            prctf: 15,
-        },
-        {
-            id: 2,
-            src: "/ds-img/parth.svg",
-            alt: "Chat",
-            ulname: " Parth",
-            expas: 10,
-            reve: 4.5,
-            ordr: 2000,
-            skill: "Vedic,  Neumrology",
-            lang: "Hindi, Malyalam, Sindi",
-            prcl: 12,
-            prct: 18,
-            prclf: 30,
-            prctf: 38,
-        },
-        {
-            id: 3,
-            src: "/ds-img/anvi.svg",
-            alt: "Match",
-            ulname: "Tarot Anvi",
-            expas: 2,
-            reve: 3.85,
-            ordr: 600,
-            skill: "Vedic, Tarot ",
-            lang: "Kannada",
-            prcl: 2,
-            prct: 24,
-            prclf: 30,
-            prctf: 307,
-        },
-        {
-            id: 4,
-            src: "/ds-img/anshika.svg",
-            alt: "Live",
-            ulname: "Astro Anvi",
-            expas: 8,
-            reve: 4.25,
-            ordr: 5600,
-            skill: "Vedic ",
-            lang: "Hindi, Marathi",
-            prcl: 10,
-            prct: 20,
-            prclf: 30,
-            prctf: 302,
-        },
-        {
-            id: 5,
-            src: "/ds-img/shefali.svg",
-            alt: "Store",
-            ulname: "Tarot Shefali ",
-            expas: 7,
-            reve: 4.95,
-            ordr: 6100,
-            skill: "Palmistry, Tarot, Neumrology",
-            lang: "Punjabi, English",
-            prcl: 15,
-            prct: 55,
-            prclf: 30,
-            prctf: 35,
-        },
-    ];
+
+    const dispatch=useDispatch();
+    const router = useRouter();
+    const { data = [], loading } = useSelector(
+        (state) => state.astrologerReducer
+      );
+
+
+
+      const astrologerlist=data?.filter((item)=>item.availability ===  1);
+
+
+
+
+
+      const chatredirect = (astroid) =>{
+        alert("text");
+      
+        const mode="chat";
+      router.push(`/homepage/${mode}Astro/astroprofile/${astroid}`);
+      }
+
+
+
+   
+useEffect(()=>{
+        dispatch(fetchAstrologers());
+      },[])
+ 
 
     return (
-        <section className=" w-full flex-col items-center self-center sm:max-w-7xl">
-            <div className="flex flex-col items-center justify-center sm:max-w-7xl   p-4">
+        <section className="flex-col items-center self-center w-full sm:max-w-7xl">
+            <div className="flex flex-col items-center justify-center p-4 sm:max-w-7xl">
                 <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
                     • Consult with our <strong>Top Premium Astrologers</strong> •
                 </h1>
-                <div className="user-sign-up py-2  relative grid w-full  items-start justify-center grid-cols-4 sm:grid-cols-4 lg:grid-cols-4 gap-1 sm:gap-6 z-10 mt-3 shadow-lg">
-                    <div className="service-card-sign rounded-xl p-1 sm:p-3 text-center flex flex-col items-center justify-center gap-2">
+                <div className="relative z-10 grid items-start justify-center w-full grid-cols-4 gap-1 py-2 mt-3 shadow-lg user-sign-up sm:grid-cols-4 lg:grid-cols-4 sm:gap-6">
+                    <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
                         <FaUserPlus className="icreact bg-violet-400 " />
                         <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
                             Sign Up with <br />
@@ -116,7 +80,7 @@ export default function Astronewcard() {
                         </h3>
                     </div>
 
-                    <div className="service-card-sign rounded-xl p-1 sm:p-3 text-center flex flex-col items-center justify-center gap-2">
+                    <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
                         <FaMoneyBillAlt className="icreact bg-purple-300 text-[#000" />
                         <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
                             Put Money in <br />
@@ -124,7 +88,7 @@ export default function Astronewcard() {
                         </h3>
                     </div>
 
-                    <div className="service-card-sign rounded-xl p-1 sm:p-3 text-center flex flex-col items-center justify-center gap-2">
+                    <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
                         <MdOutlineGroups className="icreact bg-fuchsia-300" />
                         <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
                             Click on <br />
@@ -132,7 +96,7 @@ export default function Astronewcard() {
                         </h3>
                     </div>
 
-                    <div className="service-card-sign rounded-xl p-1 sm:p-3 text-center flex flex-col items-center justify-center gap-2">
+                    <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
                         <FaGrinStars className="icreact bg-violet-400" />
                         <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
                             <strong>Rate & Review</strong> <br />
@@ -142,7 +106,7 @@ export default function Astronewcard() {
                 </div>
             </div>
 
-            <div className="astrocard-swipe sm:max-w-7xl  p-4 relative">
+            <div className="relative p-4 astrocard-swipe sm:max-w-7xl">
                 {/* Custom Navigation Buttons */}
                 <div className="absolute top-1/2 left-[-0px] sm:left-[-1px] lg:left-[-50px] transform -translate-y-1/2 z-50">
                     <button className="swiper-button-prev-astro">‹</button>
@@ -190,64 +154,64 @@ export default function Astronewcard() {
                         },
                     }}
                 >
-                    {astrocardarray.map((ascard, index) => (
+                    {astrologerlist?.map((astro, index) => (
                         <SwiperSlide key={index}>
                             <Link href="#">
                                 <div
-                                    className="relative h-77 lg:h-80 sm:h-88 w-full p-1 sm:p-1 rounded-lg overflow-hidden shadow-lg bg-cover bg-center back-astro-image"
+                                    className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-77 lg:h-80 sm:h-88 sm:p-1 back-astro-image"
                                     style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
                                 >
                                     <div className="absolute inset-0 bg-[#00000030] bg-opacity-0"></div>
 
                                     <div className="relative h-[100%] p-2 flex rounded-lg flex-col backdrop-blur-none  items-center text-white bg-gradient-to-r  from-[#f4eaffc9] via-[#e1e7fda8] to-[#f3e8ffb8]">
-                                        <div className="astro-image-price-box flex flex-col items-start justify-start gap-2 ">
-                                            <div className="astro-image-name flex  sm:flex-row place-self-center items-center justify-between gap-1 sm:gap-2">
+                                        <div className="flex flex-col items-start justify-start gap-2 astro-image-price-box ">
+                                            <div className="flex items-center justify-between gap-1 astro-image-name sm:flex-row place-self-center sm:gap-2">
                                                 <Image
-                                                    src={ascard.src}
-                                                    className="w-16 h-16 sm:w-22 sm:h-22 rounded-full border-4 border-yellow-400 shadow-md object-cover"
+                                                src={`/ds-img/${astro.profile_image}`}
+                                                    className="object-cover w-16 h-16 border-4 border-yellow-400 rounded-full shadow-md sm:w-22 sm:h-22"
                                                     width={50}
                                                     height={50}
                                                     loading="lazy"
-                                                    alt={ascard.alt}
+                                                    alt={astro.full_name}
                                                 />
 
                                             </div>
 
-                                            <div className="astrologer-price-skill md:p-2 p-1 bg-gradient-to-r from-violet-200 to-purple-200   rounded-lg flex flex-col items-center justify-center">
-                                                <div className="astro-name-exp flex flex-col items-center gap-1">
-                                                    <h2 className=" sm:mt-1 text-sm sm:text-base font-bold text-black">
-                                                        {ascard.ulname}
+                                            <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill md:p-2 bg-gradient-to-r from-violet-200 to-purple-200">
+                                                <div className="flex flex-col items-center gap-1 astro-name-exp">
+                                                    <h2 className="text-sm font-bold text-black sm:mt-1 sm:text-base">
+                                                    {astro?.full_name}
                                                     </h2>
 
                                                     <p className="text-[10px] md:text-xs text-black whitespace-nowrap overflow-hidden text-ellipsis">
-                                                        {ascard.skill}
+                                                    {astro?.specialisation}
                                                     </p>
-                                                    <div className="lang-bar flex items-center gap-2">
+                                                    <div className="flex items-center gap-2 lang-bar">
                                                         <FaLanguage className="text-[#000] text-xl" />
                                                         <p className="text-[10px] md:text-xs text-black  whitespace-nowrap overflow-hidden text-ellipsis">
-                                                            {ascard.lang}
+                                                        {astro?.languages}
                                                         </p>
                                                     </div>
 
-                                                    <span className="flex flex-wrap justify-center items-center gap-1">
+                                                    <span className="flex flex-wrap items-center justify-center gap-1">
                                                         <p className="text-[10px] md:text-xs text-yellow-300 bg-[#00000880] rounded-lg py-1 px-2 w-fit">
-                                                            Exp: {ascard.expas} Yrs
+                                                            Exp: {astro?.experience} Yrs
                                                         </p>
                                                         <p className="text-[10px] md:text-xs bg-[#00000880] text-yellow-300 rounded-lg py-1 px-2 w-fit flex items-center gap-2">
-                                                            {ascard.reve}
-                                                            <FaStarHalfAlt className="text-yellow-300 text-xs" />
+                                                        {astro?.rating}
+                                                            <FaStarHalfAlt className="text-xs text-yellow-300" />
                                                         </p>
-                                                        <span className="text-[10px] md:text-xs text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
+                                                        {/* <span className="text-[10px] md:text-xs text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
                                                             {ascard.ordr} <h6>Orders</h6>
-                                                        </span>
+                                                        </span> */}
                                                     </span>
                                                 </div>
 
-                                                <div className="astrologer-price-box flex items-center justify-center w-full pb-2">
+                                                <div className="flex items-center justify-center w-full pb-2 astrologer-price-box">
                                                     <p className="mt-2 text-[10px] sm:text-xs  font-semibold flex gap-1 items-center justify-center">
-                                                        <span className="text-black">Price : ₹ {ascard.prct}/min</span>
+                                                        <span className="text-black">Price : ₹ {astro?.disc_chat_charge}/min</span>
                                                         <span className="text-red-400 text-[10px]  sm:text-xs line-through">
-                                                            ₹ {ascard.prctf}/min
+                                                            ₹ {astro?.astro_chat_charges}/min
                                                         </span>
                                                     </p>
                                                 </div>
@@ -255,11 +219,24 @@ export default function Astronewcard() {
                                               
                                             </div>
                                         </div>
-                                        <div className="mt-1 md:mt-3 flex space-x-4 justify-around w-full">
-                                            <CustomButton variant={"gcircle"} className="">
-                                                <IoCall className="text-xl" />
-                                            </CustomButton>
-                                            <CustomButton variant={"gcircle"} className="">
+                                        <div className="flex justify-around w-full mt-1 space-x-4 md:mt-3">
+                                            {
+
+astro?.availability == 1 && 
+<CustomButton variant={"gcircle"} className="" 
+ onClick={()=>chatredirect(astro?.id)}
+>
+<IoCall className="text-xl" />
+</CustomButton>
+
+
+                                            }
+                                          
+
+
+                                            <CustomButton variant={"gcircle"} className=""
+                                             onClick={()=>chatredirect(astro?.id)}
+                                            >
                                                 <IoIosChatbubbles className="text-xl" />
                                             </CustomButton>
                                         </div>

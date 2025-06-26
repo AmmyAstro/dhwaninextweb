@@ -13,6 +13,8 @@ import {
   resetStatusCode,
 } from "@/app/redux/reducer/auth/authSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+import { getUserFetch } from "../../../app/redux/reducer/auth/userSlice";
+
 
 const SignInModal = ({ onClose }) => {
   const dispatch = useDispatch();
@@ -60,7 +62,7 @@ const SignInModal = ({ onClose }) => {
     if (!/^\d{10}$/.test(phone)) {
       toast.error("Please enter a valid 10-digit mobile number!");
     } else {
-      const gmail = "akash@gmail.com";
+      const gmail = "";
       const name = "Guest";
       const phonenumber = phone;
       const otp = otpnumber;
@@ -94,6 +96,7 @@ const SignInModal = ({ onClose }) => {
       onClose();
       localStorageHelper.setItem("access_token",token);
       localStorageHelper.setItem("user_detail",user);
+      dispatch(getUserFetch());
     } else if (statusCode === 201) {
       toast.error("Please Enter Valid OTP!", {
         position: "top-center",

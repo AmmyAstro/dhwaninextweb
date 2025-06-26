@@ -4,6 +4,9 @@ import CartPage from "../Healing/CartPage";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPack } from "../../app/redux/reducer/payment/packSlice";
+import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
+import { localStorageHelper } from "../../src/helpers/localStorageHelper";
+
 
 const RePack = ({ setShowProDetail }) => {
   const dispatch = useDispatch();
@@ -11,12 +14,24 @@ const RePack = ({ setShowProDetail }) => {
   const [pack, setPack] = useState("");
 
   const { packData = [], loading } = useSelector((state) => state.packrecharge);
+  const { loading: packLoading , userData } = useSelector((state) => state.getuserDetail);
 
   const handleSelect = (id) => {
     const singldata = packData?.find((item) => item.id === id);
     setPack(singldata);
     setCart(true);
   };
+
+  useEffect(() => {
+    const token = localStorageHelper.getItem("access_token");
+
+    if (token) {
+    dispatch(getUserFetch());
+    
+    } else {
+    
+    }
+  }, []);
 
   useEffect(() => {
     dispatch(fetchPack());
@@ -40,12 +55,22 @@ const RePack = ({ setShowProDetail }) => {
                     Add Money to Wallet
                   </span>
                 </div>
-                <div className="flex flex-col items-center px-4 py-2 font-medium text-black transition bg-yellow-400 rounded-full shadow-xl hover:bg-yellow-500">
+
+                {
+                  packLoading ? 
+
+<div className="flex flex-col items-center px-4 py-2 font-medium text-black transition bg-yellow-400 rounded-full shadow-xl hover:bg-yellow-500">
                   <span>
                     Available balance <b>:</b>
                   </span>
-                  <span> ₹ 00</span>
+                  <span> ₹ {userData?.balance_amount}.00</span>
                 </div>
+                  :
+
+<></>
+
+                }
+                
               </div>
             </div>
           </div>

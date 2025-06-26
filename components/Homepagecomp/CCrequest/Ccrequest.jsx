@@ -15,13 +15,8 @@ import { useParams } from "next/navigation";
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 export default function RequestForm() {
-  // const { main } = useParams();
-  // const astro_id = main?.[2]; // "3"
-
-   const searchParams = useSearchParams();
-  const astro_id = searchParams.get("astro_id");
-
-  console.log("astro_id:", astro_id);
+  const { main } = useParams();
+  const astro_id = main?.[2];
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");

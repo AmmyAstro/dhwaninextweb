@@ -5,10 +5,17 @@ import Link from "next/link";
 import { FaShoppingCart } from "react-icons/fa";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import toast from "react-hot-toast";
+import { resetPaymentStatus } from "../app/redux/reducer/auth/userSlice";
+import { useDispatch } from "react-redux";
+
+
 
 
 export default function Header({ openSignInModal }) {
   const [value,setValue] = useState(false);
+
+  const dispatch= useDispatch();
+  
   useEffect(() => {
     const cartItems = localStorageHelper.getItem("access_token");
     if (cartItems) {
@@ -21,6 +28,8 @@ const LogOut = () =>{
     toast.success("Logout successfully", {
       position: "top-center",
     });
+
+    dispatch(resetPaymentStatus());
     setValue(false);
 
  }

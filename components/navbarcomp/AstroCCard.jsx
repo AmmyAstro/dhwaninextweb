@@ -11,9 +11,6 @@ import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import SignInModal from "../Homepagecomp/Signin/Signin";
 import toast from "react-hot-toast";
 
-
-
-
 export default function AstroCCard({ mode = "chat" }) {
   const [search, setSearch] = useState("");
   const router = useRouter();
@@ -52,17 +49,17 @@ export default function AstroCCard({ mode = "chat" }) {
     };
   }, [visibleCount, data.length]);
 
-
-
-
   const astrologeroffline = () => {
-    toast.error('Astrologer selected by you is offline now so please choose another astrologer.');
-  }
+    toast.error(
+      "Astrologer selected by you is offline now so please choose another astrologer."
+    );
+  };
 
   const astrologerbusy = () => {
-    toast.success('Astrologer selected by you is Busy now so please choose another astrologer.');
-
-  }
+    toast.success(
+      "Astrologer selected by you is Busy now so please choose another astrologer."
+    );
+  };
 
   const buttonLabel = mode === "call" ? "Call" : "Chat";
 
@@ -75,7 +72,7 @@ export default function AstroCCard({ mode = "chat" }) {
           <div key={index} className="overflow-hidden cursor-pointer">
             <div className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-80 md:h-51 sm:p-1 back-astro-image">
               <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
-                <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-111">
+                <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
                   <span className="bg-[#ffd70a] p-1 text-[9px] text-[#000] w-30 inline-block text-center  px-8">
                     Top Ranking
                   </span>
@@ -90,39 +87,54 @@ export default function AstroCCard({ mode = "chat" }) {
                       height={50}
                       loading="lazy"
                       alt="Astro Image"
-                      onClick={() => router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
+                      onClick={() =>
+                        router.push(
+                          `/homepage/${mode}Astro/astroprofile/${astro?.id}`
+                        )
+                      }
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
-
-                      {
-                        astro?.availability == 0 &&
-                        <CustomButton variant="red" onClick={astrologeroffline}>
+                      {astro?.availability == 0 && (
+                        <CustomButton
+                          variant="redo"
+                          onClick={astrologeroffline}
+                        >
                           <h5 className="text-[#fff] ">Offline</h5>
                         </CustomButton>
-                      }
+                      )}
 
-                      {
-                        astro?.availability == 1 &&
-                        <CustomButton variant="green" onClick={() => router.push(`/homepage/${mode}Astro/ccrequest?astro_id=${astro?.id}`
-                        )}>
+                      {astro?.availability == 1 && (
+                        <CustomButton
+                          variant="green"
+                          onClick={() =>
+                            router.push(
+                              `/homepage/${mode}Astro/${
+                                mode === "call" ? "ccrequest" : "ccrequest"
+                              }/${astro?.id}`
+                            )
+                          }
+                        >
                           <h5 className="text-[#fff] ">{buttonLabel}</h5>
                         </CustomButton>
-                      }
+                      )}
 
-                      {
-                        astro?.availability == 2 &&
+                      {astro?.availability == 2 && (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
                           <h5 className="text-[#fff] ">Busy</h5>
                         </CustomButton>
-                      }
-
+                      )}
                     </div>
                   </div>
                   <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1.5 astro-name-exp">
                       <h2
-                        onClick={() => router.push(`/homepage/${mode}Astro/astroprofile/${astro?.id}`)}
-                        className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]">
+                        onClick={() =>
+                          router.push(
+                            `/homepage/${mode}Astro/astroprofile/${astro?.id}`
+                          )
+                        }
+                        className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"
+                      >
                         {astro.full_name}
                       </h2>
 
@@ -132,7 +144,7 @@ export default function AstroCCard({ mode = "chat" }) {
 
                       <div className="flex items-center gap-2 lang-bar">
                         <p className="overflow-hidden text-xs font-semibold text-black whitespace-nowrap text-ellipsis">
-                          {astro.languages}
+                          {astro?.languages}
                         </p>
                       </div>
 
@@ -151,20 +163,18 @@ export default function AstroCCard({ mode = "chat" }) {
                           <FaStarHalfAlt className="text-xs text-yellow-500" />
 
                           <FaStarHalfAlt className="text-xs text-yellow-500" />
-
                         </p>
-
                       </span>
                     </div>
 
                     <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
-
-
                       <span className="flex items-center justify-center gap-3 text-sm font-semibold text-black sm:text-sm">
-                        {buttonLabel}: ₹{mode === "chat"
+                        {buttonLabel}: ₹{" "}
+                        {mode === "chat"
                           ? astro.disc_chat_charge
                           : astro.astro_chat_charges}
-                        /min</span>
+                        /min
+                      </span>
 
                       <span className="text-sm text-red-500 line-through">
                         ₹ {mode === "call"
@@ -174,15 +184,13 @@ export default function AstroCCard({ mode = "chat" }) {
                       </span>
                     </div>
 
-                    <div className=" md:hidden flex space-x-4 justify-around w-[80%]">
-                    </div>
+                    <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         ))}
-
       </section>
 
       {loading && (
@@ -207,12 +215,7 @@ export default function AstroCCard({ mode = "chat" }) {
         </div>
       )}
 
-
       <div ref={loaderRef} className="h-10" />
     </section>
   );
 }
-
-
-
-
