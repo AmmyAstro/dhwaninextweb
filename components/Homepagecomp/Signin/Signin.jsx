@@ -33,18 +33,48 @@ const SignInModal = ({ onClose }) => {
     otpnumber,
   } = useSelector((state) => state.auth);
 
+  // const handleChange = (e, index) => {
+  //   const value = e.target.value.replace(/\D/, "");
+  //   if (!value) return;
+
+  //   const newOtp = [...otp];
+  //   newOtp[index] = value;
+  //   setOtp(newOtp);
+
+  //   if (index < 3) {
+  //     document.getElementById(`otp-${index + 1}`)?.focus();
+  //   }
+  // };
+
   const handleChange = (e, index) => {
-    const value = e.target.value.replace(/\D/, "");
+    const value = e.target.value;
+
     if (!value) return;
 
     const newOtp = [...otp];
-    newOtp[index] = value;
-    setOtp(newOtp);
 
-    if (index < 3) {
-      document.getElementById(`otp-${index + 1}`)?.focus();
+    if (value.length > 1) {
+      const digits = value.split("").slice(0, otp.length - index);
+      for (let i = 0; i < digits.length; i++) {
+        newOtp[index + i] = digits[i];
+      }
+      setOtp(newOtp);
+
+      const nextIndex = index + digits.length;
+      if (nextIndex < otp.length) {
+        document.getElementById(`otp-${nextIndex}`)?.focus();
+      }
+    }
+     else {
+      newOtp[index] = value.replace(/\D/, "");
+      setOtp(newOtp);
+
+      if (value && index < otp.length - 1) {
+        document.getElementById(`otp-${index + 1}`)?.focus();
+      }
     }
   };
+
 
   const handleKeyDown = (e, index) => {
     if (e.key === "Backspace") {
@@ -86,7 +116,7 @@ const SignInModal = ({ onClose }) => {
     dispatch(verifyOtpRequest({ phonenumber, otp: otp.join("") }));
   };
   useEffect(() => {
-  
+
     if (statusCode === 200) {
       toast.success("OTP verified successfully!", {
         position: "top-center",
@@ -94,8 +124,8 @@ const SignInModal = ({ onClose }) => {
 
       dispatch(resetStatusCode());
       onClose();
-      localStorageHelper.setItem("access_token",token);
-      localStorageHelper.setItem("user_detail",user);
+      localStorageHelper.setItem("access_token", token);
+      localStorageHelper.setItem("user_detail", user);
       dispatch(getUserFetch());
     } else if (statusCode === 201) {
       toast.error("Please Enter Valid OTP!", {
@@ -164,11 +194,10 @@ const SignInModal = ({ onClose }) => {
               </div>
 
               <button
-                className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${
-                  loading
-                    ? "bg-yellow-300 cursor-not-allowed"
-                    : "bg-yellow-400 hover:bg-yellow-500"
-                }`}
+                className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
+                  ? "bg-yellow-300 cursor-not-allowed"
+                  : "bg-yellow-400 hover:bg-yellow-500"
+                  }`}
                 onClick={handleGetOTP}
                 disabled={loading}
               >
@@ -202,6 +231,7 @@ const SignInModal = ({ onClose }) => {
                     type="text"
                     maxLength="1"
                     value={digit}
+                    onKeyDown={(e) => handleKeyDown(e, index)}
                     onChange={(e) => handleChange(e, index)}
                     className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
                   />
@@ -209,11 +239,10 @@ const SignInModal = ({ onClose }) => {
               </div>
 
               <button
-                className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${
-                  loading
-                    ? "bg-yellow-300 cursor-not-allowed"
-                    : "bg-yellow-400 hover:bg-yellow-500"
-                }`}
+                className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
+                  ? "bg-yellow-300 cursor-not-allowed"
+                  : "bg-yellow-400 hover:bg-yellow-500"
+                  }`}
                 onClick={handleVerifyOTP}
                 disabled={loading}
               >
