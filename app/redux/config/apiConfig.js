@@ -3,6 +3,7 @@ import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 const API_BASE_URL ="http://localhost:5002/api/";
 const API_AUTH_URL = "http://localhost:5003/api/";
 const PAYMENT_MICRO="http://localhost:5005/api/";
+const CHAT_MICRO="http://localhost:8001/api/";
 
 
 
@@ -22,6 +23,7 @@ export const API_ENDPOINTS = {
   PAYMENT_DETAIL:`${PAYMENT_MICRO}payment/detail`,
   OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
   GET_USER:`${API_AUTH_URL}user/getDetail`,
+  CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
 
 };
 

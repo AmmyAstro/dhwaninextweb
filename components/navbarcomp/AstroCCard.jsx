@@ -181,12 +181,7 @@ export default function AstroCCard({ mode = "chat" }) {
                         /min
                       </span>
 
-                      <span className="text-sm text-red-500 line-through">
-                        ₹ {mode === "call"
-                          ? astro.disc_call_charge
-                          : astro.disc_call_charge}
-                        /min
-                      </span>
+                   
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>

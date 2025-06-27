@@ -20,6 +20,14 @@ import {
 } from "../redux/reducer/payment/rechargeSlice";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import toast from "react-hot-toast";
+import CustomButton from "../../components/Custom/CustomButton";
+import {
+  sendTempChatRequest,
+  StatusCodereset,
+} from "../redux/reducer/chat/TempSlice";
+import { useRouter } from "next/navigation";
+import { FaCheckDouble,FaUpload } from "react-icons/fa";
+
 
 const UserChat = ({
   room_Id,
@@ -29,8 +37,11 @@ const UserChat = ({
   user_Id,
   astroid,
 }) => {
+  const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
+
+  const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
@@ -62,12 +73,17 @@ const UserChat = ({
   const astro_id = astroid;
 
   const [user, setUserData] = useState("");
+  const intervalRef = useRef(null);
 
   const [loading, setLoading] = useState(false);
 
   const initialTime = time ? parseFloat(time) * 60 : 0;
 
   const [timeLeft, setTimeLeft] = useState(initialTime);
+
+  const [amount, setAmount] = useState(0);
+
+  // time
 
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
@@ -77,6 +93,37 @@ const UserChat = ({
       "0"
     )}`;
   };
+
+  const startTimer = () => {
+    if (intervalRef.current) return;
+
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+  };
+
+  const stopTime = () => {
+    clearInterval(intervalRef.current);
+
+    intervalRef.current = null;
+  };
+
+  useEffect(() => {
+    startTimer();
+
+    return () => {
+      clearInterval(intervalRef.current);
+    };
+  }, []);
+
+  //   end
 
   const userData = localStorageHelper.getItem("user_detail");
   useEffect(() => {
@@ -128,7 +175,7 @@ const UserChat = ({
 
           setTimeout(() => {
             setCompletedChat(false);
-            window.location.replace("/user/chat-history");
+            router.push("/homepage/callAstro");
           }, 3000);
         } else {
           console.error("API Error:", result);
@@ -144,8 +191,7 @@ const UserChat = ({
         setShowPopup(true);
         setTimeout(() => {
           setShowPopup(false);
-          window.location.replace("/");
-          //  window.location.replace('/expert/dashboard');
+          router.push("/homepage/callAstro");
         }, 3000);
       }
     });
@@ -158,7 +204,7 @@ const UserChat = ({
 
         setTimeout(() => {
           setCompletedChat(false);
-          window.location.replace("/user/chat-history");
+          router.push("/homepage/callAstro");
         }, 6000);
       }
     });
@@ -179,16 +225,11 @@ const UserChat = ({
       setTypingStatus(data.typing ? `${data.user_name} is typing...` : "");
     });
 
-    const timer = setInterval(() => {
-      setTimeLeft((prevTime) => (prevTime > 0 ? prevTime - 1 : 0));
-    }, 1000);
-
     return () => {
       socket.off("receive_message");
       socket.off("leave_chat");
       socket.off("typing");
       socket.off("complted_chat");
-      clearInterval(timer);
     };
   }, [roomId]);
 
@@ -221,49 +262,46 @@ const UserChat = ({
       });
     }, 2000);
   };
-  const handleSubmitReview = async () => {
-    try {
-      const response = await fetch("/api/compltedchatreview", {
-        method: "POST",
-        credentials: "include",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          session_id: roomId,
-          rating: rating,
-          ratingMassage: reviewText,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (response.ok) {
-        setReview(false);
-        setReviewmsg(true);
-        setTimeout(() => {
-          setReviewmsg(false);
-          window.location.replace("/user/chat-history");
-        }, 3000);
-      } else {
-        console.error("API Error:", result);
-      }
-    } catch (error) {
-      console.error("Error calling API:", error);
-    }
-  };
 
   useEffect(() => {
     if (statusCode === 200) {
+      const astro_price = 4;
+      const chat_id = room_Id;
+      const astro_id = astroid;
+      const chat_time = timeLeft || 0;
+      const full_chat_time = parseInt(time, 10) * 60 || 0;
+      const payment_amount = amount || 0;
+
+      dispatch(
+        sendTempChatRequest({
+          chat_id,
+          astro_id,
+          chat_time,
+          astro_price,
+          full_chat_time,
+          payment_amount,
+        })
+      );
+
       setLoading(false);
-      toast.success("Payment Add successfully! Enjoy Chat ");
-      dispatch(resetStatusCode());
     }
   }, [statusCode]);
 
+  useEffect(() => {
+    if (status_Code === 201) {
+      startTimer();
+      setLoading(false);
+      setTimeLeft(dueTime);
+      toast.success("Payment Add successfully! Enjoy Chat ");
+      customer_recharge_complted();
+      dispatch(resetStatusCode());
+      dispatch(StatusCodereset());
+    }
+  }, [status_Code]);
+
   const closereview = () => {
     setReview(false);
-    window.location.replace("/user/chat-history");
+    router.push("/homepage/callAstro");
   };
 
   const sendMessage = () => {
@@ -272,8 +310,6 @@ const UserChat = ({
       const received_id = astro_id;
       const messageToSend = message;
       let imageToSend = null;
-
-      const sendToAPI = async (imageBase64 = null) => {};
 
       const handleSend = (imageBase64 = null) => {
         socket.emit("send_message", {
@@ -284,10 +320,6 @@ const UserChat = ({
           image: imageBase64,
         });
 
-        // Send via API
-        // sendToAPI(imageBase64);
-
-        // Add to local message list
         setMessages((prevMessages) => [
           ...prevMessages,
           {
@@ -357,6 +389,8 @@ const UserChat = ({
   };
 
   const endChat = () => {
+ 
+
     setShowConfirmModal(true);
   };
 
@@ -379,15 +413,37 @@ const UserChat = ({
     setShowConfirmModal(false);
   };
 
+
+  
   // payment user
 
-  const handleCheckout = async () => {
+  const customer_recharge = () => {
+    socket.emit("customer_recharge", { room_id: roomId }, (response) => {
+      console.log("Leave chat response:", response);
+    });
+  };
+
+  const customer_recharge_complted = () => {
+    socket.emit(
+      "customer_recharge_complted",
+      { room_id: roomId, due_time: dueTime },
+      (response) => {
+        console.log("Leave chat response:", response);
+      }
+    );
+  };
+
+
+  const handleCheckout = async (amount) => {
     try {
       setLoading(true);
+      stopTime();
+      setAmount(amount);
+      customer_recharge();
       const res = await fetch("/api/createOrder", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: 100 }),
+        body: JSON.stringify({ amount: amount }),
       });
 
       const order = await res.json();
@@ -425,7 +481,7 @@ const UserChat = ({
             const totalamount = order.paymentamount;
             const method = order.paymentmethod;
 
-            const res = dispatch(
+            dispatch(
               sendPaymentDetail({ userId, paymentId, totalamount, method })
             );
           } else {
@@ -460,64 +516,101 @@ const UserChat = ({
       />
 
       <div className=" w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col md:h-[80vh] h-[100vh]">
-        {/* Header */}
-        <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
-          <div className="flex items-center gap-2 md:gap-4">
-            <img
-              src={`/ds-img/${astroImage}`}
-              alt="Logo"
-              className="h-auto md:w-10 w-7"
-            />
-            <div className="flex flex-col text-sm text-white">
-              <span className="md:text-[14px] text-[12px] font-semibold">
-                {astroName}
-              </span>
-              <span
-                className="md:text-[14px] text-[12px] font-semibold"
-                onClick={handleCheckout}
+        <div className="flex flex-col">
+          <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
+            <div className="flex items-center gap-2 md:gap-4">
+              <img
+                src={`/ds-img/${astroImage}`}
+                alt="Logo"
+                className="h-auto md:w-10 w-7"
+              />
+              <div className="flex flex-col text-sm text-white">
+                <span className="md:text-[14px] text-[12px] font-semibold">
+                  {astroName}
+                </span>
+
+                <span className="text-yellow-400 text-[10px]">
+                  {typingStatus || "Online"}
+                </span>
+              </div>
+            </div>
+            <div className="flex items-center gap-3 time-end">
+              <div className="flex items-center gap-2">
+                <span className="text-yellow-400 font-semibold text-[10px]">
+                  Time :
+                </span>
+
+                {hide ? (
+                  <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">
+                    Stop
+                  </span>
+                ) : (
+                  <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">
+                    {formatTime(timeLeft)} Sec
+                  </span>
+                )}
+              </div>
+              <button
+                className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg"
+                onClick={endChat}
               >
-                100
-              </span>
-              <span className="text-yellow-400 text-[10px]">
-                {typingStatus || "Online"}
-              </span>
+                End
+              </button>
             </div>
           </div>
-          <div className="flex items-center gap-3 time-end">
-            <div className="flex items-center gap-2">
-              <span className="text-yellow-400 font-semibold text-[10px]">
-                Time :
-              </span>
 
-              {hide ? (
-                <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">
-                  Stop
-                </span>
-              ) : (
-                <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">
-                  {formatTime(timeLeft)} Sec
-                </span>
-              )}
+          <div className="flex items-center text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
+            <div className="flex flex-col gap">
+              <span className="text-[12px] text-red-500 font-semibold ">
+                Your balance is running low (under 5 mins). Recharge quickly?
+              </span>
+              <span className="text-[11px] text-black font-light ">
+                <b>Note:</b> Majority of users recharge with at least 10
+                minutes.
+              </span>
             </div>
-            <button
-              className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg"
-              onClick={endChat}
-            >
-              End
-            </button>
+            <div className="flex justify-center gap-3 items-cener">
+              <CustomButton variant={"redc"} onClick={() => handleCheckout(50)}>
+                ₹ 50
+              </CustomButton>
+              <CustomButton
+                variant={"redc"}
+                onClick={() => handleCheckout(100)}
+              >
+                ₹ 100
+              </CustomButton>
+              <CustomButton
+                variant={"redc"}
+                className=""
+                onClick={() => handleCheckout(200)}
+              >
+                {" "}
+                ₹ 200
+              </CustomButton>
+              <CustomButton
+                variant={"redc"}
+                className=""
+                onClick={() => handleCheckout(500)}
+              >
+                {" "}
+                ₹ 500
+              </CustomButton>
+            </div>
           </div>
         </div>
+
+        {/* Header */}
 
         {/* Chat Messages */}
         <div className="relative flex-grow">
           <div className="absolute inset-0 flex items-center justify-center">
             <div
               className="w-full h-full bg-center bg-cover opacity-50"
-              style={{ backgroundImage: "url('../../chatimg/bg-dsw.webp')" }}
+              style={{ backgroundImage: "url('../bg-dsw.webp')" }}
             ></div>
           </div>
 
-          <div className="relative p-2 space-y-2">
+          <div className="relative p-2 space-y-2 overflow-y-scroll h-[50vh]">
             <div className="flex flex-col gap-2 msgs-boxs">
               {messages.map((msg, index) => (
                 <div
@@ -548,6 +641,8 @@ const UserChat = ({
                     </span>
                     <span className="text-gray-500 text-[10px]">
                       <i className="text-blue-400 fa-solid fa-check-double"></i>
+                      <FaCheckDouble size={8} style={{ color: "#32CD32" }}/>
+
                     </span>
                   </div>
                 </div>
@@ -603,22 +698,24 @@ const UserChat = ({
               id="image-upload"
             />
             <label htmlFor="image-upload" className="cursor-pointer">
-              <i className="text-purple-400 fa-solid fa-paperclip"></i>
+            <FaUpload size={18} style={{ color: "#2f1254" }} />
             </label>
           </div>
+         
+
           <button
             onClick={sendMessage}
-            className="px-6 py-0 text-xs text-white bg-green-500 rounded-full hover:bg-green-600"
+            className="px-6 py-0 text-xs text-white bg-pink-500 rounded-full bold-full"
           >
-            <i className="text-white fa-regular fa-paper-plane"></i>
+            Send
           </button>
         </div>
 
         {/* End Chat Confirmation Modal */}
         {showConfirmModal && (
-          <div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50">
+          <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
             <div className="p-6 bg-white rounded-lg shadow-lg">
-              <p className="text-sm text-center">
+              <p className="text-sm text-center text-black">
                 Are you sure you want to end the chat?
               </p>
               <div className="flex justify-center gap-4 mt-4">
@@ -708,7 +805,7 @@ const UserChat = ({
               </div>
 
               <textarea
-                className="w-full p-2 mb-4 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-red-400"
+                className="w-full p-2 mb-4 text-gray-800 border border-gray-300 rounded-md resize-none placeholder:text-gray-600 focus:outline-none focus:ring-2 "
                 rows="3"
                 placeholder="Write your review here..."
                 value={reviewText}
@@ -716,10 +813,7 @@ const UserChat = ({
               />
 
               <div className="flex flex-col gap-3 mt-4">
-                <button
-                  onClick={handleSubmitReview}
-                  className="px-4 py-2 font-semibold text-white bg-green-500 rounded hover:bg-green-600"
-                >
+                <button className="px-4 py-2 font-semibold text-white bg-green-500 rounded hover:bg-green-600">
                   Submit Review
                 </button>
               </div>

@@ -64,7 +64,8 @@ import Userchatscr from "@/components/Smcompo/Userchatscr";
 import Yesterlink from "../Horofootlinks/Yesterlink/page";
 import Tomrolink from "../Horofootlinks/Tomorrow/page";
 import RequestForm from "../chatrequest/[chatid]/page";
-
+import Todaylink from "../Horofootlinks/Today/page";
+import Monthlylink from "../Horofootlinks/Monthly/page";
 
 
 export default function ServicePage() {

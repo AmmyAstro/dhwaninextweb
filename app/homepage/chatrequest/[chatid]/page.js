@@ -22,7 +22,7 @@ export default function RequestForm({ params }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [dob, setDob] = useState("");
-  const [time, setTime] = useState(""); 
+  const [time, setTime] = useState("");
   const [occupation, setOccupation] = useState("");
   const [disabled, setDisabled] = useState(false);
   const [request, setRequest] = useState(false);
@@ -152,15 +152,15 @@ export default function RequestForm({ params }) {
                   Gender <span className="text-red-500">*</span>
                 </label>
 
-                        <CustomSelect variant={"full"}
-                            name="Gender"
-                            // value={formData.day}
-                            // onChange={handleChange}
-                            options={[ ,...gender]}
-                            required
-                            className="w-full text-black border border-gray-500 focus:border-none"
-                        />
-                    </div>
+                <CustomSelect variant={"full"}
+                  name="Gender"
+                  // value={formData.day}
+                  // onChange={handleChange}
+                  options={[, ...gender]}
+                  required
+                  className="w-full text-black border border-gray-500 focus:border-none"
+                />
+              </div>
 
               <div className="flex flex-col">
                 <CustomInput
@@ -232,14 +232,14 @@ export default function RequestForm({ params }) {
             })}
           </div>
 
-             <div className="profile-card">
+          {/* <div className="profile-card">
             <Image src="/ds-img/anvi.svg" alt="Priya Verma" width={60} height={60} className="profile-img" />
             <div className="profile-info">
               <span className="profile-name">Priya Verma</span>
               <span className="profile-time">10-08-1998</span>
               <span className="profile-address">Delhi, India</span>
             </div>
-          </div>
+          </div> */}
         </div>
       ) : (
         <div className="w-[70%] place-self-center">

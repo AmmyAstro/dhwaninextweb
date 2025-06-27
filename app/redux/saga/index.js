@@ -6,7 +6,7 @@ import intakeSaga from './user/intakeData';
 import packSaga from './paymentSaga/packSaga';
 import paymentdetailSaga from './paymentSaga/paymentdetailSaga';
 import getUserSaga from './user/getUserSaga';
-
+import tempSaga from './chatSaga/tempSaga';
 
 
 
@@ -17,7 +17,8 @@ export default function* rootSaga() {
     intakeSaga(), 
     packSaga(),
     paymentdetailSaga(),
-    getUserSaga()
+    getUserSaga(),
+    tempSaga()
 
 
   ]);
