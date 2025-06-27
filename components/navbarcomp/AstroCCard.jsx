@@ -141,7 +141,6 @@ export default function AstroCCard({ mode = "chat" }) {
                       </p>
 
                       <div className="flex items-center gap-2 lang-bar">
-                        {/* <FaLanguage className="text-[#000] text-xl" />÷÷ */}
                         <p className="overflow-hidden text-xs font-semibold text-black whitespace-nowrap text-ellipsis">
                           {astro?.languages}
                         </p>
@@ -182,7 +181,12 @@ export default function AstroCCard({ mode = "chat" }) {
                         /min
                       </span>
 
-                    
+                      <span className="text-sm text-red-500 line-through">
+                        ₹ {mode === "call"
+                          ? astro.disc_call_charge
+                          : astro.disc_call_charge}
+                        /min
+                      </span>
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>

@@ -87,6 +87,18 @@ body {
   width: 110px;
 }
 
+
+/* user profile dropdown css  */
+.user-drp-img{
+      filter: brightness(0) invert(1);
+}
+.user-drp-hvr:hover .user-drp-img{
+        filter: none;
+}
+.user-drp-hvr:hover .user-drp-txt{
+    color: #662895;
+}
+
 /* Filter css  */
 .sort-button {
   position: relative;

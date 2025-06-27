@@ -6,13 +6,10 @@ import { RiArrowRightSLine } from "react-icons/ri";
 export default function Footerlinks() {
   const footlink = [
     { id: 1, ulname: "Horoscope 2025", link: "/homepage/inHoroscope" },
-    { id: 2, ulname: "Today's Horoscope", link: "/homepage/inHoroscope" },
-    { id: 3, ulname: "Today's Love Horoscope", link: "/homepage/inHoroscope" },
+    { id: 2, ulname: "Today's Horoscope", link: "/homepage/todaylink" },
     { id: 4, ulname: "Yesterday's Horoscope", link: "/homepage/yesterlink" },
     { id: 5, ulname: "Tomorrow's Horoscope", link: "/homepage/tomrolink" },
-    { id: 6, ulname: "Weekly Horoscope", link: "/homepage/inHoroscope" },
-    { id: 7, ulname: "Monthly Horoscope", link: "/homepage/inHoroscope" },
-    { id: 8, ulname: "Yearly Horoscope", link: "/homepage/inHoroscope" },
+    { id: 7, ulname: "Monthly Horoscope", link: "/homepage/monthlylink" },
   ];
   const implink = [
     { id: 1, ulname: "Chat with Astrologer", link: "/homepage/chatAstro" },
@@ -40,25 +37,7 @@ export default function Footerlinks() {
       <section className="footer-new bg-gradient-to-r from-purple-900 to-purple-900 footer-mb">
         <div className="container footer-cont">
           <div className="flex flex-wrap items-start justify-around ds-imp-links">
-            <div className="flex flex-col items-center w-1/2 horo-links sm:w-1/4">
-              <h5 className="text-base underline ab-po-h underline-offset-4">
-                Horoscope Links
-              </h5>
-
-              <ul className="text-sm foot-horo-link ">
-                {footlink.map((flink) => (
-                  <li key={flink.id} className="flex items-center gap-0.5 text-sm">
-                    <RiArrowRightSLine className="text-yellow-400 " />
-                    <a
-                      href={flink.link}
-                      className="text-xs sm:text-sm lg:text-base"
-                    >
-                      {flink.ulname}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          
 
             <div className="flex flex-col items-center w-1/2 imp-links sm:w-1/4">
               <h5 className="text-base underline ab-po-h underline-offset-4">
@@ -94,6 +73,26 @@ export default function Footerlinks() {
 
                     >
                       {otlin.ulname}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+              <div className="flex flex-col items-center w-1/2 horo-links sm:w-1/4">
+              <h5 className="text-base underline ab-po-h underline-offset-4">
+                Horoscope Links
+              </h5>
+
+              <ul className="text-sm foot-horo-link ">
+                {footlink.map((flink) => (
+                  <li key={flink.id} className="flex items-center gap-0.5 text-sm">
+                    <RiArrowRightSLine className="text-yellow-400 " />
+                    <a
+                      href={flink.link}
+                      className="text-xs sm:text-sm lg:text-base"
+                    >
+                      {flink.ulname}
                     </a>
                   </li>
                 ))}

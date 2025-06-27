@@ -10,7 +10,7 @@ export default function Astrolo({ data }) {
     return (
         <div className="flex flex-col">
             <h5 className="text-xl text-black py-1 text-center font-semibold">
-                Select Best Astrologers for Muhurata Consultation
+                Select Best Astrologers for Consultation
             </h5>
             <div className="grid md:grid-cols-4 grid-cols-2 gap-3">
                 {data.map((ascar, i) => (
