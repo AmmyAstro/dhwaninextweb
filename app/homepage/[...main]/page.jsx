@@ -9,7 +9,7 @@ import Dhservices from "@/components/navbarcomp/Dhservices";
 import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/navbarcomp/Blogcomp";
-import Panchangmain from "@/components/Panchang/Panchangmain";
+import Panchangmain from "@/components/navbarcomp/Panchang/Panchangmain";
 import Tarot from "@/components/navbarcomp/Tarot/Tarotmain";
 import Tarotyesno from "@/components/navbarcomp/Tarot/Tarotyesno";
 import Tarotyesnoin from "@/components/navbarcomp/Tarot/Tarotyesnoin";

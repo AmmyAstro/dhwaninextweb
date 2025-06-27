@@ -5,6 +5,7 @@ import { HiOutlineSortDescending } from "react-icons/hi";
 import { useRouter } from "next/navigation";
 import { callAstroData, chatAstroData } from "../navbarcomp/ccastrodata";
 export const astroData = [...chatAstroData, ...callAstroData];
+import { RxCrossCircled } from "react-icons/rx";
 
 import { useState } from "react";
 import CustomButton from "../Custom/CustomButton";
@@ -39,7 +40,7 @@ export default function FilterBar({
     const token = localStorageHelper.getItem("access_token");
 
     if (token) {
-    dispatch(getUserFetch());
+      dispatch(getUserFetch());
       setUser(token);
     } else {
       setUser(null);
@@ -134,7 +135,7 @@ export default function FilterBar({
           <div className="avail-bal">
             {loading ? (
               <h5 className="text-[#000] flex items-center text-sm">
-                <FaWallet className="text-xl" /> &nbsp; ₹{" "}
+                <FaWallet className="text-xl" /> &nbsp; ₹
                 {userData?.balance_amount}.00
               </h5>
             ) : (
@@ -167,9 +168,8 @@ export default function FilterBar({
                   <div className="bg-white w-[100%] max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
                     <button
                       onClick={() => setShowPopup(false)}
-                      className="absolute text-xl font-bold text-gray-500 top-2 right-3 hover:text-black"
-                    >
-                      ×
+                      className="absolute text-xl font-bold text-gray-500 top-2 right-3 hover:text-black">
+                      <RxCrossCircled />
                     </button>
 
                     <div className="flex flex-col h-[350px] w-full ">
@@ -179,11 +179,10 @@ export default function FilterBar({
                             <button
                               key={tab}
                               onClick={() => setActiveTab(tab)}
-                              className={`block w-full rounded-lg px-4 py-2 text-left font-medium text-sm ${
-                                activeTab === tab
+                              className={`block w-full rounded-lg px-4 py-2 text-left font-medium text-sm ${activeTab === tab
                                   ? "bg-purple-900 text-white"
                                   : "text-purple-900 hover:bg-purple-100"
-                              }`}
+                                }`}
                             >
                               {tab.toUpperCase()}
                             </button>

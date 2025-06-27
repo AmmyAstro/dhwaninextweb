@@ -2,11 +2,13 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaShoppingCart } from "react-icons/fa";
+import { FaShoppingCart, FaWallet, FaSignOutAlt } from "react-icons/fa";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import toast from "react-hot-toast";
 import { resetPaymentStatus } from "../app/redux/reducer/auth/userSlice";
 import { useDispatch } from "react-redux";
+import { RxDashboard } from "react-icons/rx";
+import { BiSupport } from "react-icons/bi";
 
 export default function Header({ openSignInModal }) {
   //  user profile
@@ -46,7 +48,7 @@ export default function Header({ openSignInModal }) {
     setValue(false);
   };
   return (
-    <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-5">
+    <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-18">
       <div className="w-1/3 ml-10 dslogo sm:w-1/2 sm:ml-0">
         <Link href="/homepage">
           <Image
@@ -105,7 +107,6 @@ export default function Header({ openSignInModal }) {
             onClick={openSignInModal}
             className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
           >
-            {" "}
             Sign In
           </button>
         )}
@@ -140,60 +141,36 @@ export default function Header({ openSignInModal }) {
                     href={"/homepage/inHoroscope"}
                     className="free-drp-a flex items-center"
                   >
-                    <Image
-                      className="user-drp-img"
-                      src="/ds-img/horoscope.webp"
-                      width={35}
-                      height={35}
-                      alt="free image"
-                    />
+                    <RxDashboard className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">
                       Dashboard
                     </p>
                   </Link>
                 </li>
-            <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
+                <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
                     href={"/homepage/numerohome"}
                     className="free-drp-a flex items-center "
                   >
-                    <Image
-                      className="user-drp-img"
-                      src="/ds-img/numerology.webp"
-                      width={35}
-                      height={35}
-                      alt="free image"
-                    />
+                    <FaWallet className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">Wallet</p>
                   </Link>
                 </li>
-               <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
-                  <Link
-                    href={"/homepage/inKundli"}
-                    className="free-drp-a flex items-center "
-                  >
-                    <Image
-                      className="user-drp-img"
-                      src="/ds-img/kundli.webp"
-                      width={35}
-                      height={35}
-                      alt="free image"
-                    />
-                    <p className="user-drp-txt text-[#fff] text-sm font-semibold">Settings</p>
-                  </Link>
-                </li>
-             <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
+                <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">  
                   <Link
                     href={"/homepage/inKundli/getKundlipage/matchHoro"}
                     className="free-drp-a flex items-center"
                   >
-                    <Image
-                      className="user-drp-img"
-                      src="/ds-img/menu-match.webp"
-                      width={35}
-                      height={35}
-                      alt="free image"
-                    />
+                   <BiSupport  className="user-drp-img text-xl text-purple-900 font-semibold" />
+                    <p className="user-drp-txt text-[#fff] text-sm font-semibold">Support Chat</p>
+                  </Link>
+                </li>
+                <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
+                  <Link
+                    href={"/homepage/inKundli/getKundlipage/matchHoro"}
+                    className="free-drp-a flex items-center"
+                  >
+                    <FaSignOutAlt className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">Sign Out</p>
                   </Link>
                 </li>

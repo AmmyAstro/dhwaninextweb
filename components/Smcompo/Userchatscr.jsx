@@ -769,10 +769,10 @@ export default function Userchatscr() {
 
                     </div>
                     <div className="flex items-cener justify-center gap-3">
-                        <CustomButton variant={"redc"}>50</CustomButton>
-                        <CustomButton variant={"redc"}>100</CustomButton>
-                        <CustomButton variant={"redc"} className="">200</CustomButton>
-                        <CustomButton variant={"redc"} className=" ">500</CustomButton>
+                        <CustomButton variant={"redc"}>₹ 50</CustomButton>
+                        <CustomButton variant={"redc"}>₹ 100</CustomButton>
+                        <CustomButton variant={"redc"} className="">₹ 200</CustomButton>
+                        <CustomButton variant={"redc"} className=" ">₹ 500</CustomButton>
 
                     </div>
                 </div>
