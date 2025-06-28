@@ -51,7 +51,7 @@ import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
-import RequestForm from "@/components/Homepagecomp/CCrequest/Ccrequest";
+
 import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
@@ -63,6 +63,7 @@ import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";
 import Userchatscr from "@/components/Smcompo/Userchatscr";
 import Yesterlink from "../Horofootlinks/Yesterlink/page";
 import Tomrolink from "../Horofootlinks/Tomorrow/page";
+import RequestForm from "../chatrequest/[chatid]/page";
 import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
 
@@ -133,7 +134,7 @@ export default function ServicePage() {
         tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
-        ccrequest: <RequestForm />,
+        chat: <RequestForm />,
         repack: <RePack />,
         signin: <SignInModal />,
 

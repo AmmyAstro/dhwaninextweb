@@ -49,6 +49,10 @@ export default function AstroCCard({ mode = "chat" }) {
     };
   }, [visibleCount, data.length]);
 
+  const handleClick = (id) => {
+ router.push(`/homepage/chatrequest/${id}`);
+  };
+
   const astrologeroffline = () => {
     toast.error(
       "Astrologer selected by you is offline now so please choose another astrologer."
@@ -106,13 +110,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       {astro?.availability == 1 && (
                         <CustomButton
                           variant="green"
-                          onClick={() =>
-                            router.push(
-                              `/homepage/${mode}Astro/${
-                                mode === "call" ? "ccrequest" : "ccrequest"
-                              }/${astro?.id}`
-                            )
-                          }
+                          onClick={() =>handleClick(astro?.id) }
                         >
                           <h5 className="text-[#fff] ">{buttonLabel}</h5>
                         </CustomButton>
@@ -168,20 +166,22 @@ export default function AstroCCard({ mode = "chat" }) {
                     </div>
 
                     <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
-                      <span className="flex items-center justify-center gap-3 text-sm font-semibold text-black sm:text-sm">
-                        {buttonLabel}: ₹{" "}
+                    <span className="text-base font-semibold text-red-500 line-through">
+                        ₹
+                        {mode === "call"
+                          ? astro.disc_call_charge
+                          : astro.disc_call_charge}
+                    
+                      </span>
+                      <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
+                      ₹
                         {mode === "chat"
                           ? astro.disc_chat_charge
                           : astro.astro_chat_charges}
                         /min
                       </span>
 
-                      <span className="text-sm text-red-500 line-through">
-                        ₹ {mode === "call"
-                          ? astro.disc_call_charge
-                          : astro.disc_call_charge}
-                        /min
-                      </span>
+                   
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>

@@ -617,23 +617,23 @@
 //   }, []);
 
 //   return (
-//     <div className="flex w-full justify-center items-center min-h-screen bg-gray-100">
+//     <div className="flex items-center justify-center w-full min-h-screen bg-gray-100">
 //       <div className="md:w-3/5 w-full bg-white shadow-lg rounded-lg md:p-4 p-2 flex flex-col md:h-[90vh] h-[100vh] pt-5">
 //         {/* Header */}
 //         <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
-//           <div className="flex items-center md:gap-4 gap-2">
-//             <Image src="/chatimg/bg.png" alt="Logo" width={40} height={40} className="md:w-10 w-7 h-auto" />
-//             <div className="flex flex-col text-white text-sm">
+//           <div className="flex items-center gap-2 md:gap-4">
+//             <Image src="/chatimg/bg.png" alt="Logo" width={40} height={40} className="h-auto md:w-10 w-7" />
+//             <div className="flex flex-col text-sm text-white">
 //               <span className="md:text-[14px] text-[12px] font-semibold">Astrologer Name</span>
 //               <span className="text-yellow-400 text-[10px]">Typing Status...</span>
 //             </div>
 //           </div>
-//           <div className="time-end flex items-center gap-3">
+//           <div className="flex items-center gap-3 time-end">
 //             <div className="flex items-center gap-2">
 //               <span className="text-yellow-400 font-semibold text-[10px]">Balance :</span>
 //               <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">Time</span>
 //             </div>
-//             <button className="bg-yellow-400 text-black border border-red-500 px-3 py-1 rounded-lg text-xs font-semibold">
+//             <button className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg">
 //               End
 //             </button>
 //           </div>
@@ -642,41 +642,41 @@
 //         {/* Chat Container */}
 //         <div
 //           ref={chatContainerRef}
-//           className="flex-grow relative overflow-y-auto p-4 space-y-2 scrollbar-hide"
+//           className="relative flex-grow p-4 space-y-2 overflow-y-auto scrollbar-hide"
 //         >
 //           <div className="absolute inset-0 flex items-center justify-center">
 //             <div
-//               className="w-full h-full bg-cover bg-center opacity-50"
+//               className="w-full h-full bg-center bg-cover opacity-50"
 //               style={{ backgroundImage: "url('/chatimg/bg-dsw.webp')" }}
 //             ></div>
 //           </div>
 
 //           {/* Messages */}
-//           <div className="relative p-4 space-y-2 z-10">
-//             <div className="msgs-boxs flex flex-col gap-2">
+//           <div className="relative z-10 p-4 space-y-2">
+//             <div className="flex flex-col gap-2 msgs-boxs">
 //               {[...Array(10)].map((_, i) => (
-//                 <div key={i} className="flex flex-col self-start bg-yellow-100 rounded-lg px-3 py-2 text-black text-xs w-fit gap-0">
+//                 <div key={i} className="flex flex-col self-start gap-0 px-3 py-2 text-xs text-black bg-yellow-100 rounded-lg w-fit">
 //                   <span>Welcome to Dhwani Astro</span>
-//                   <div className="time-check flex items-center gap-1 self-end">
+//                   <div className="flex items-center self-end gap-1 time-check">
 //                     <span className="text-gray-500 text-[10px]">12:30 AM</span>
 //                   </div>
 //                 </div>
 //               ))}
 
-//               <div className="flex flex-col self-start bg-yellow-100 rounded-lg px-3 py-2 text-black text-xs w-fit gap-0">
+//               <div className="flex flex-col self-start gap-0 px-3 py-2 text-xs text-black bg-yellow-100 rounded-lg w-fit">
 //                 <span>Astrologer will join in 10 secs.</span>
-//                 <div className="time-check flex items-center gap-1 self-end">
+//                 <div className="flex items-center self-end gap-1 time-check">
 //                   <span className="text-gray-500 text-[10px]">12:30 AM</span>
 //                 </div>
 //               </div>
 
-//               <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black text-xs w-fit gap-1">
+//               <div className="flex flex-col self-end gap-1 px-3 py-2 text-xs text-black bg-purple-200 rounded-lg w-fit">
 //                 <span className="flex items-center gap-2"> <span>Name :</span> <span>Happy</span></span>
 //                 <span className="flex items-center gap-2"> <span>Gender :</span> <span>Male</span></span>
 //                 <span className="flex items-center gap-2"> <span>DOB :</span> <span>12-03-1990</span></span>
 //                 <span className="flex items-center gap-2"> <span>TOB :</span> <span>11:12:50 AM</span></span>
 //                 <span className="flex items-center gap-2"> <span>Place :</span> <span>Jhajjar, Haryana, India</span></span>
-//                 <div className="time-check flex items-center gap-1 self-end">
+//                 <div className="flex items-center self-end gap-1 time-check">
 //                   <span className="text-gray-500 text-[10px]">12:30 AM</span>
 //                   <i className="fa-solid fa-check-double text-blue-400 text-[10px]"></i>
 //                 </div>
@@ -687,19 +687,19 @@
 
 //         {/* Message Input */}
 //         <div className="flex gap-2 p-2 border-t">
-//           <div className="inp-attach border rounded-full gap-2 items-center flex px-5 w-full">
+//           <div className="flex items-center w-full gap-2 px-5 border rounded-full inp-attach">
 //             <input
 //               type="text"
 //               placeholder="Type your message..."
 //               className="flex-grow px-2 py-1 md:py-2 focus:outline-none"
 //             />
-//             <div className="right-items flex items-center gap-5">
+//             <div className="flex items-center gap-5 right-items">
 //               <Image src="/chatimg/kundli.webp" width={20} height={20} alt="kundli" className="w-4 h-4 md:w-7 md:h-7" />
-//               <i className="fa-solid fa-paperclip text-purple-400"></i>
+//               <i className="text-purple-400 fa-solid fa-paperclip"></i>
 //             </div>
 //           </div>
-//           <button className="bg-green-500 text-white px-6 py-0 text-xs rounded-full hover:bg-green-600">
-//             <i className="fa-regular fa-paper-plane text-white"></i>
+//           <button className="px-6 py-0 text-xs text-white bg-green-500 rounded-full hover:bg-green-600">
+//             <i className="text-white fa-regular fa-paper-plane"></i>
 //           </button>
 //         </div>
 //       </div>
@@ -745,19 +745,19 @@ export default function Userchatscr() {
             {/* Header */}
             <div className="flex flex-col">
                 <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-t-lg">
-                    <div className="flex items-center md:gap-4 gap-2">
-                        <Image src="/chatimg/bg.png" alt="Logo" width={40} height={40} className="md:w-10 w-7 h-auto rounded-full" />
-                        <div className="flex flex-col text-white text-sm">
+                    <div className="flex items-center gap-2 md:gap-4">
+                        <Image src="/chatimg/bg.png" alt="Logo" width={40} height={40} className="h-auto rounded-full md:w-10 w-7" />
+                        <div className="flex flex-col text-sm text-white">
                             <span className="md:text-[14px] text-[12px] font-semibold">Astrologer Name</span>
                             <span className="text-yellow-400 text-[10px]">Typing Status...</span>
                         </div>
                     </div>
-                    <div className="time-end flex items-center gap-3">
+                    <div className="flex items-center gap-3 time-end">
                         <div className="flex items-center gap-2">
                             <span className="text-yellow-400 font-semibold text-[10px]">Balance :</span>
                             <span className="border  text-yellow-400  ouline-none shadow-lg rounded-full px-2 py-1 text-[10px]">Time</span>
                         </div>
-                        <button className="bg-yellow-400 text-black border-2 border-yellow-400 ouline-none shadow-lg  px-4 py-1 rounded-full text-xs font-semibold">
+                        <button className="px-4 py-1 text-xs font-semibold text-black bg-yellow-400 border-2 border-yellow-400 rounded-full shadow-lg ouline-none">
                             End
                         </button>
                     </div>
@@ -768,29 +768,29 @@ export default function Userchatscr() {
                         <span className="text-[11px] text-black font-light "><b>Note:</b> Majority of users recharge with at least 10 minutes.</span>
 
                     </div>
-                    <div className="flex items-cener justify-center gap-3">
+                    <div className="flex justify-center gap-3 items-cener">
                         <CustomButton variant={"redc"}>₹ 50</CustomButton>
-                        <CustomButton variant={"redc"}>₹ 100</CustomButton>
-                        <CustomButton variant={"redc"} className="">₹ 200</CustomButton>
-                        <CustomButton variant={"redc"} className=" ">₹ 500</CustomButton>
+                        <CustomButton variant={"redc"}>100</CustomButton>
+                        <CustomButton variant={"redc"} className="">200</CustomButton>
+                        <CustomButton variant={"redc"} className="">500</CustomButton>
 
                     </div>
                 </div>
             </div>
 
             {/* Chat Body */}
-            <div className="flex-grow relative overflow-y-auto">
+            <div className="relative flex-grow overflow-y-auto">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
-                        className="w-full h-full bg-cover bg-center opacity-50"
+                        className="w-full h-full bg-center bg-cover opacity-50"
                         style={{ backgroundImage: "url('/chatimg/bg-dsw.webp')" }}
                     ></div>
                 </div>
                 <div className="relative p-4 space-y-2">
-                    <div className="msgs-boxs flex flex-col gap-2">
+                    <div className="flex flex-col gap-2 msgs-boxs">
                         {/* User Message */}
                         <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1">
-                            <div className="msgs-det flex flex-col gap-1">
+                            <div className="flex flex-col gap-1 msgs-det">
                                 <span className="flex items-center gap-2">
                                     <span>Name : </span> <span>Happy</span>
                                 </span>
@@ -807,38 +807,38 @@ export default function Userchatscr() {
                                     <span>Place : </span> <span>Jhajjar, Haryana, India</span>
                                 </span>
                             </div>
-                            <div className="time-check flex items-center gap-1 self-end">
+                            <div className="flex items-center self-end gap-1 time-check">
                                 <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                 <MdDoneAll className="text-blue-400" size={14} />
                             </div>
                         </div>
 
                         {/* Astrologer Messages */}
-                        <div className="astro-msgs-left flex flex-col gap-2">
+                        <div className="flex flex-col gap-2 astro-msgs-left">
                             {["Welcome to Dhwani Astro", "Astrologer will join in 10 secs.", "Please share your questions in the meanwhile."].map((msg, idx) => (
                                 <div key={idx} className="flex flex-col self-start bg-yellow-100 rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-0">
-                                    <div className="msgs-det flex flex-col gap-1">
+                                    <div className="flex flex-col gap-1 msgs-det">
                                         <span>{msg}</span>
                                     </div>
-                                    <div className="time-check flex items-center gap-1 self-end">
+                                    <div className="flex items-center self-end gap-1 time-check">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
-                                    <div className="msgs-det flex flex-col gap-1">
+                                    <div className="flex flex-col gap-1 msgs-det">
                                         <span>{msg}</span>
                                     </div>
-                                    <div className="time-check flex items-center gap-1 self-end">
+                                    <div className="flex items-center self-end gap-1 time-check">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
-                                    <div className="msgs-det flex flex-col gap-1">
+                                    <div className="flex flex-col gap-1 msgs-det">
                                         <span>{msg}</span>
                                     </div>
-                                    <div className="time-check flex items-center gap-1 self-end">
+                                    <div className="flex items-center self-end gap-1 time-check">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
-                                    <div className="msgs-det flex flex-col gap-1">
+                                    <div className="flex flex-col gap-1 msgs-det">
                                         <span>{msg}</span>
                                     </div>
-                                    <div className="time-check flex items-center gap-1 self-end">
+                                    <div className="flex items-center self-end gap-1 time-check">
                                         <span className="text-gray-500 text-[10px]">12:30 AM</span>
                                     </div>
                                 </div>
@@ -850,23 +850,23 @@ export default function Userchatscr() {
 
             {/* Message Input */}
             <div className="flex gap-2 p-2 border-t">
-                <div className="inp-attach border rounded-full gap-2 items-center flex px-5 w-full">
+                <div className="flex items-center w-full gap-2 px-5 border rounded-full inp-attach">
                     <input
                         type="text"
                         placeholder="Type your message..."
-                        className="flex-grow px-2 md:py-2 py-1 focus:outline-none border-none "
+                        className="flex-grow px-2 py-1 border-none md:py-2 focus:outline-none "
                         value={message}
                         onChange={e => setMessage(e.target.value)}
                         onKeyDown={e => e.key === "Enter" && handleSend()}
                         disabled={isLoading}
                     />
-                    <div className="right-items flex items-center gap-5">
+                    <div className="flex items-center gap-5 right-items">
                         <Image src="/chatimg/kundli.webp" width={20} height={20} className="w-4 h-4 md:w-7 md:h-7" alt="" />
-                        <MdAttachment className="rotate-140 text-purple-300" size={22} />
+                        <MdAttachment className="text-purple-300 rotate-140" size={22} />
                     </div>
                 </div>
                 <button
-                    className="bg-green-500 text-white px-6 py-0 text-xs rounded-full hover:bg-green-600"
+                    className="px-6 py-0 text-xs text-white bg-green-500 rounded-full hover:bg-green-600"
                     onClick={handleSend}
                     disabled={isLoading}
                 >
@@ -875,7 +875,7 @@ export default function Userchatscr() {
             </div>
 
             {/* Error Message */}
-            {error && <div className="text-red-500 text-xs p-2">{error}</div>}
+            {error && <div className="p-2 text-xs text-red-500">{error}</div>}
         </div>
     );
 }

@@ -12,17 +12,17 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
-import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
 
-export default function RequestForm() {
-  const { main } = useParams();
-  const astro_id = main?.[2];
+export default function RequestForm({ params }) {
+  const { chatid } = useParams();
+  const astro_id = chatid;
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [dob, setDob] = useState("");
-  const [time, setTime] = useState(""); 
+  const [time, setTime] = useState("");
   const [occupation, setOccupation] = useState("");
   const [disabled, setDisabled] = useState(false);
   const [request, setRequest] = useState(false);
@@ -30,35 +30,24 @@ export default function RequestForm() {
   const [alert, setAlert] = useState(false);
   const [astrologer, setAstrologer] = useState(null);
 
+  const [user, setUser] = useState("");
+
   const dispatch = useDispatch();
-  const storedUserData = localStorageHelper.getItem("user_detail");
-  const [userData, setUserData] = useState(storedUserData);
-
-
   useEffect(() => {
-    dispatch(fetchAstrologers());
-  
-    if (userData?.id) {
-
-
-      const userId=userData?.id;
-   
-      dispatch(fetchIntakeRequest({userId}));
+    const storedData = localStorageHelper.getItem("user_detail");
+    if (storedData) {
+      setUser(storedData?.id);
     }
-  }, [userData]);
+    dispatch(fetchAstrologers());
+    dispatch(fetchIntakeRequest());
+  }, []);
 
   useEffect(() => {
-
     if (!socket) return;
-  
-   
   }, [socket]);
+
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
-
-  console.log("intake",intake_data);
-
-  
 
   const { data: astrologerRawData = [] } = useSelector(
     (state) => state.astrologerReducer
@@ -92,7 +81,6 @@ export default function RequestForm() {
       toast.error("Please enter a valid Input");
     } else {
       setAlert(true);
-
       socket.emit("chat_request", {
         message: "John Doe has sent a chat request!",
         userName: "John Doe",
@@ -103,11 +91,11 @@ export default function RequestForm() {
         location: "San Francisco, CA",
         phoneNumber: "+1-555-123-4567",
         room_id: roomId,
-        astro_id: "1740",
-        user_id: "user_789xyz",
+        astro_id: "1723",
+        user_id: "1111",
         is_promotional: true,
-        astro_name: "Astro Sophia",
-        maximum_time: 30, // in minutes
+        astro_name: "akash",
+        maximum_time: 30,
       });
       setTimeout(() => {
         setAlert(false);
@@ -120,9 +108,9 @@ export default function RequestForm() {
 
   const gender = ["Male", "Female", "Other"];
   return (
-    <div>
+    <div className="w-full">
       {!request ? (
-        <div className="flex items-start justify-center gap-5 px-4 my-10 ">
+        <div className="flex items-start justify-center gap-5 px-10 my-10 ">
           <div className="w-full max-w-5xl overflow-hidden bg-white border border-gray-200 shadow-lg rounded-2xl">
             <div className="bg-[#2e0854] py-4 px-6 rounded-t-2xl">
               <h2 className="text-xl font-semibold text-center text-white">
@@ -164,15 +152,15 @@ export default function RequestForm() {
                   Gender <span className="text-red-500">*</span>
                 </label>
 
-                        <CustomSelect variant={"full"}
-                            name="Gender"
-                            // value={formData.day}
-                            // onChange={handleChange}
-                            options={[ ,...gender]}
-                            required
-                            className="w-full border focus:border-none border-gray-500 text-black"
-                        />
-                    </div>
+                <CustomSelect variant={"full"}
+                  name="Gender"
+                  // value={formData.day}
+                  // onChange={handleChange}
+                  options={[, ...gender]}
+                  required
+                  className="w-full text-black border border-gray-500 focus:border-none"
+                />
+              </div>
 
               <div className="flex flex-col">
                 <CustomInput
@@ -244,18 +232,24 @@ export default function RequestForm() {
             })}
           </div>
 
-             <div className="profile-card">
+          {/* <div className="profile-card">
             <Image src="/ds-img/anvi.svg" alt="Priya Verma" width={60} height={60} className="profile-img" />
             <div className="profile-info">
               <span className="profile-name">Priya Verma</span>
               <span className="profile-time">10-08-1998</span>
               <span className="profile-address">Delhi, India</span>
             </div>
-          </div>
+          </div> */}
         </div>
       ) : (
-        <div className="text-center py-10">
-          <h2 className="text-xl font-semibold text-green-600">Request Sent Successfully!</h2>
+        <div className="w-[70%] place-self-center">
+          <ChatRequestCard
+            room_Id={roomId}
+            astro_Name={astrologer?.full_name || ""}
+            user_Id={user?.id}
+            astroimage={astrologer?.profile_image || ""}
+            astro_id={astrologer?.id || ""}
+          />
         </div>
       )}
     </div>
