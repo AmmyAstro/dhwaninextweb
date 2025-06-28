@@ -7,6 +7,10 @@ import packSaga from './paymentSaga/packSaga';
 import paymentdetailSaga from './paymentSaga/paymentdetailSaga';
 import getUserSaga from './user/getUserSaga';
 import tempSaga from './chatSaga/tempSaga';
+import chatrequestSaga from './chatSaga/chatrequestSaga';
+import completedchatSaga from './chatSaga/completedchatSaga';
+
+
 
 
 
@@ -18,7 +22,9 @@ export default function* rootSaga() {
     packSaga(),
     paymentdetailSaga(),
     getUserSaga(),
-    tempSaga()
+    tempSaga(),
+    chatrequestSaga(),
+    completedchatSaga()
 
 
   ]);

@@ -10,6 +10,8 @@ import packSlice from './reducer/payment/packSlice';
 import rechargeSlice from './reducer/payment/rechargeSlice.js'
 import userSlice from './reducer/auth/userSlice.js'
 import TempChat from './reducer/chat/TempSlice.js';
+import sendRequestSlice from './reducer/chat/sendRequestSlice.js';
+import chatCompletSlice from "./reducer/chat/chatCompletSlice.js";
 
 
 
@@ -23,7 +25,9 @@ export const store = configureStore({
     packrecharge:packSlice,
     recharge_payment:rechargeSlice,
     getuserDetail:userSlice,
-    temp_chat:TempChat
+    temp_chat:TempChat,
+    send_request_chat:sendRequestSlice,
+    chat_completed:chatCompletSlice
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),

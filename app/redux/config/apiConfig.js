@@ -24,6 +24,8 @@ export const API_ENDPOINTS = {
   OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
   GET_USER:`${API_AUTH_URL}user/getDetail`,
   CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
+  NEW_CHAT_REQUEST:`${CHAT_MICRO}chat/request`,
+  COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
 
 };
 
