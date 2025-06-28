@@ -9,7 +9,7 @@ export default function Tarot() {
 
     return (
         <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center px-2">
-            <div className="kundloi-top flex flex-col px-3">
+            <div className="kundloi-top flex flex-col  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                 <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
                     <span className="text-red-500">"Tarot Reading " </span>
                 </h5>

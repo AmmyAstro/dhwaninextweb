@@ -37,7 +37,7 @@ export default function Horoscope() {
     return (
         <section className="horo-sec-main py-5">
             <div className="horoscope-main md:w-[90%] w-[95%] justify-self-center flex flex-col gap-5">
-                <div className="text-[#000] md:p-5 p-2">
+                <div className="text-[#000] md:p-5  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-[#2f1254] text-xl sm:text-2xl text-center font-semibold">• About <strong>Horoscope</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
                         Horoscopes can assist you in overcoming obstacles, identifying

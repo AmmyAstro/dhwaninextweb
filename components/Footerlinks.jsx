@@ -166,15 +166,15 @@ export default function Footerlinks() {
               <ul className="flex flex-col items-start footer_head">
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="/homepage/aboutp" className="text-xs sm:text-sm lg:text-base">About Us </a>
+                  <a href="/aboutp" className="text-xs sm:text-sm lg:text-base">About Us </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="/homepage/privacyp" className="text-xs sm:text-sm lg:text-base">Privacy Policy </a>
+                  <a href="/privacyp" className="text-xs sm:text-sm lg:text-base">Privacy Policy </a>
                 </li>
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="/homepage/refundp" className="text-xs sm:text-sm lg:text-base">Refund Policy </a>
+                  <a href="/refundp" className="text-xs sm:text-sm lg:text-base">Refund Policy </a>
                 </li>
               </ul>
             </div>

@@ -66,7 +66,7 @@ export default function Remecalc() {
 
 
           <div className="flex flex-col  items-center gap-0 justify-start">
-            <div className="boxname h-[1.5rem] w-[40%] bg-purple-400 rounded-full flex items-center justify-center">
+            <div className="boxname h-[1.5rem] w-[40%] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-full flex items-center justify-center">
               <h4 className="text-white  transform origin-center text-base font-bold capitalize">
                 DOSHA
               </h4>

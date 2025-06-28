@@ -75,7 +75,7 @@ export const allmaindata = [
             href: "/homepage/problemLove/luvmala",
           },
         ],
-        heading: "Dhwani Astro <strong>Education Related Products & Services </strong>"
+        heading: "• Dhwani Astro <strong>Love Related Products & Services </strong> •"
       },
       thirdSection:
       {
@@ -107,7 +107,7 @@ export const allmaindata = [
             href: "https://shop.dhwaniastro.com/products/love-vashikaran-puja-yanja-bring-back-lost-love-with-powerful-rituals?_pos=1&_sid=05296fcd5&_ss=r&variant=45949232742618",
           }
         ],
-        heading: "Dhwani Astro <strong>Puja & Havans for Education </strong>"
+        heading: "• Dhwani Astro <strong>Puja & Havans for Love </strong> •"
       }
     }
   },
@@ -177,7 +177,7 @@ export const allmaindata = [
           },
 
         ],
-        heading: "Dhwani Astro Job Related Pyramids and Yantras "
+        heading: "• Dhwani Astro <strong> Job Related Pyramids and Yantras </strong>•"
       },
       thirdSection: {
         cards: [
@@ -214,7 +214,7 @@ export const allmaindata = [
             href: "https://shop.dhwaniastro.com/products/group-e-puja-saraswati-homam-with-108-beej-mantra-jap-on-basant-panchami?_pos=1&_psq=group&_ss=e&_v=1.0",
           }
         ],
-        heading: "something for puja"
+        heading: "• Dhwani Astro <strong>Puja & Havans for Job </strong> •"
       },
     }
   },

@@ -248,7 +248,7 @@ export default function ServicePage() {
 
     let Componentrender = null;
 
-    if (path.length === 1 && navmainComponent[path[0]]) {
+    if (path.length === 0 && navmainComponent[path[0]]) {
         Componentrender = navmainComponent[path[0]];
     }
 

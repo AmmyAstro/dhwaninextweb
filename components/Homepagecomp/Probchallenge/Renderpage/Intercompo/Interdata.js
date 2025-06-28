@@ -5,7 +5,7 @@ export const allinterdata = [
     {
         love: {
             yantra: {
-                heading: "• Dhwani Astro Love & Relationship Products Related Pyramids and Yantras •",
+                heading: "• Dhwani Astro Love & <strong>Relationship Related Pyramids and Yantras</strong> •",
                 cards: [
                     {
                         srcc: "/prblm/luvpyra1.jpg",
@@ -101,7 +101,7 @@ export const allinterdata = [
                         href: "  https://shop.dhwaniastro.com/products/rose-quartz-black-sulemani-bracelet-combo-abhimantrit-certified?_pos=50&_sid=f702ac15b&_ss=r   ",
                     },
                 ],
-                heading: "• Dhwani Astro Love & Relationship Combo Products•"
+                heading: "• Dhwani Astro strong>Love & Relationship Combo Products</strong>•"
             },
             ring: {
                 cards: [
@@ -130,7 +130,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-rings/products/removes-depression-anger-anxiety-clear-quartz-ring-abhimantrit-certified",
                     },
                 ],
-                heading: "• Dhwani Astro Love & Relationship Realted Rings •"
+                heading: "• Dhwani Astro Love & <strong>Relationship Realted Rings</strong> •"
             },
             zibu: {
                 cards: [
@@ -151,7 +151,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/natural-seven-chakra-zibu-symbol-coin-abhimantrit-certified?_pos=6&_sid=cc9d9da12&_ss=r",
                     },
                 ],
-                heading: "• Dhwani Astro Love & Relationship Related Zibu Stones •"
+                heading: "• Dhwani Astro Love & <strong>Relationship Related Zibu Stones</strong> •"
             },
             brass: {
                 cards: [
@@ -229,7 +229,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/vastu-1/products/brass-parrot-multi-colour-with-stone-work-abhimantrit",
                     },
                 ],
-                heading: "• Dhwani Astro Love & Relationship Crystal Idols •"
+                heading: "• Dhwani Astro Love & strong>Relationship Crystal Idols</strong> •"
             },
             mala: {
                 cards: [
@@ -258,7 +258,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/mala/products/green-aventurine-jap-mala-abhimantrit-certified",
                     },
                 ],
-                heading: "• Dhwani Astro Love & Relationship Divine Mala •"
+                heading: "• Dhwani Astro Love & <strong> Relationship Divine Mala  </strong>•"
             }
         }
     },
@@ -332,7 +332,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/pendants/products/natural-clear-quartz-pencil-pendant-abhimantrit-certified",
                     },
                 ],
-                heading: "• Dhwani Astro Job Related Pendants •"
+                heading: "• Dhwani Astro strong>Job Related Pendants</strong> •"
             },
             yantra: {
                 cards: [
@@ -385,7 +385,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/vastu-1/products/pure-brass-fish-sculpture-abhimantrit",
                     },
                 ],
-                heading: "• Dhwani Astro Job Related Yantras & Pyramids •"
+                heading: "• Dhwani Astro <strong>Job Related Yantras & Pyramids</strong> •"
             },
             combo: {
                 cards: [
@@ -430,7 +430,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/pregnancy-bracelet-red-aventurine-bracelet-abhimantrit-certified-copy?_pos=63&_sid=3f26a1335&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Job Combos Products",
+                heading: "Dhwani Astro <strong>Job Combos Products</strong>",
             },
             ring: {
                 cards: [
@@ -459,7 +459,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-rings/products/removes-depression-anger-anxiety-clear-quartz-ring-abhimantrit-certified",
                     },
                 ],
-                heading: "• Dhwani Astro Job Realted Rings •",
+                heading: "• Dhwani Astro <strong> Job Realted Rings<st/rong> •",
             },
             tree: {
                 cards: [
@@ -520,7 +520,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-tree/products/protects-from-evil-effects-and-brings-positive-energy-tree-gomti-chakra-rudraksh-tree-abhimantrit",
                     },
                 ],
-                heading: "• Dhwani Astro Job Related Crystal Trees •"
+                heading: "• Dhwani Astro <strong>Job Related Crystal Trees</strong> •"
             },
             idol: {
                 cards: [
@@ -573,7 +573,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/vastu-1/products/brass-banana-tree-abhimantrit",
                     },
                 ],
-                heading: "• Dhwani Astro Job Related Crystal Idols •"
+                heading: "• Dhwani Astro <strong>Job Related Crystal Idols</strong> •"
             },
             mala: {
                 cards: [
@@ -610,7 +610,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/mala/products/seven-chakra-jap-mala-abhimantrit-certified",
                     },
                 ],
-                heading: "• Dhwani Astro Job Divine Mala •"
+                heading: "• Dhwani Astro <strong>Job Divine Mala</strong> •"
             }
         }
     },
@@ -668,7 +668,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/pendants/products/natural-clear-quartz-pencil-pendant-abhimantrit-certified",
                     },
                 ],
-                heading: " Dhwani Astro Money Related Pendants"
+                heading: "• Dhwani Astro <strong>Money Related Pendants</strong> •"
             },
             yantra: {
                 cards: [
@@ -793,7 +793,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/abundance-wealth-business-1/products/premium-kailash-dhan-raksha-yantra-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Money Realted Pyramids"
+                heading: "• Dhwani Astro <strong>Money Realted Pyramids</strong> •"
             },
             ring: {
                 cards: [
@@ -830,7 +830,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-rings/products/promotes-wealth-attraction-money-growth-green-aventurine-ring-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Money Realted Rings "
+                heading: "• Dhwani Astro <strong>Money Realted Rings </strong> •"
             },
             combo: {
                 cards: [
@@ -883,7 +883,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/health-and-wealth-golden-pyrite-good-health-well-being-bracelet-abhimantrit-certified?_pos=2&_sid=4903358c6&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Money Related Combos"
+                heading: "• Dhwani Astro <strong>Money Related Combos</strong> •"
             },
             idols: {
                 cards: [
@@ -1040,7 +1040,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/vastu-1/products/pure-brass-bullock-cart-with-double-bull-abhimantrit",
                     },
                 ],
-                heading: "Dhwani Astro Money Brass Idols"
+                heading: "• Dhwani Astro <strong>Money Brass Idols</strong> •"
             },
             zibu: {
                 cards: [
@@ -1069,7 +1069,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/natural-seven-chakra-zibu-symbol-coin-abhimantrit-certified?_pos=6&_sid=cc9d9da12&_ss=r",
                     },
                     {
-                        srcc: "/prblm/zibu2.png",
+                        srcc: "/prblm/zibu2.jpg",
                         nm: "Kuber Potli - Abhimantrit",
                         old: "₹ 1,499",
                         pr: "₹ 1,049",
@@ -1077,7 +1077,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/pyrite/products/kuber-potli-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Money Related Zibu Stones"
+                heading: "• Dhwani Astro <strong>Money Related Zibu Stones</strong> •"
             },
             tree: {
                 cards: [
@@ -1154,7 +1154,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-tree/products/protects-from-evil-effects-and-brings-positive-energy-tree-gomti-chakra-rudraksh-tree-abhimantrit",
                     },
                 ],
-                heading: "Dhwani Astro Money Related Crystal Trees "
+                heading: "• Dhwani Astro <strong>Money Related Crystal Trees</strong> •"
             },
             crystal: {
                 cards: [
@@ -1223,7 +1223,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/turtle-with-shri-yantra-abhimantrit?_pos=3&_sid=3d1f8db5a&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro  Money Crystal Idols"
+                heading: "• Dhwani Astro  <strong>Money Crystal Idols</strong> •"
             },
             mala: {
                 cards: [
@@ -1253,7 +1253,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Money Divine Mala"
+                heading: "• Dhwani Astro <strong> Money Divine Mala</strong> • "
             }
         }
     },
@@ -1328,7 +1328,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Health Related Pendants"
+                heading: "•  Dhwani Astro <strong>Health Related Pendants</strong> •"
             },
             pyramid: {
                 cards: [
@@ -1357,7 +1357,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/natural-seven-chakra-bonded-tower-abhimantrit?_pos=27&_sid=e0333f809&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Health Related Pyramids and Yantras"
+                heading: "•  Dhwani Astro <strong>Health Related Pyramids and Yantras</strong> • "
             },
             ring: {
                 cards: [
@@ -1386,7 +1386,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-rings/products/removes-depression-anger-anxiety-clear-quartz-ring-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Health Realted Rings"
+                heading: "• Dhwani Astro <strong>Health Realted Rings</strong> • "
             },
             tree: {
                 cards: [
@@ -1456,7 +1456,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Health Related Crystal Trees "
+                heading: "• Dhwani Astro <strong>Health Related Crystal Trees </strong> •"
             },
             combo: {
                 cards: [
@@ -1485,7 +1485,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/couple-bracelet-amazonite-bracelet-abhimantrit-certified?_pos=9&_sid=14a4dbb2a&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Health Combos"
+                heading: "• Dhwani Astro <strong>Health Related Combos</strong> • "
             },
             mala: {
                 cards: [
@@ -1554,7 +1554,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/mala/products/aura-crystal-jap-mala-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Health Related Divine Mala"
+                heading: "• Dhwani Astro <strong>Health Related Divine Mala</strong> •"
             },
         }
     },
@@ -1645,7 +1645,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Pregnancy Related Pendants "
+                heading: "• Dhwani Astro <strong>Pregnancy Related Pendants</strong> •"
             },
             combo: {
                 cards: [
@@ -1682,7 +1682,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/turquoise/products/rose-quartz-turquoise-bracelet-combo-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Pregnancy Related Combos"
+                heading: "• Dhwani Astro <strong>Pregnancy Related Combos</strong> •"
             },
             mala: {
                 cards: [
@@ -1712,7 +1712,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/mala/products/seven-chakra-jap-mala-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Pregnancy Related Divine Mala"
+                heading: "• Dhwani Astro <strong>Pregnancy Related Divine Mala</strong> •"
             },
             ring: {
                 cards: [
@@ -1741,7 +1741,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-rings/products/removes-depression-anger-anxiety-clear-quartz-ring-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Pregnancy Realted Rings "
+                heading: "• Dhwani Astro <strong>Pregnancy Realted Rings </strong> •"
             },
             tree: {
                 cards: [
@@ -1810,7 +1810,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-tree/products/attract-luck-enhance-intuition-improve-health-skin-amethsyt-tree-abhimantrit",
                     },
                 ],
-                heading: "Dhwani Astro Pregnancy Related Crystal Stones Trees"
+                heading: "• Dhwani Astro <strong>Pregnancy Related Crystal Stones Trees</strong> •"
             }
         }
     },
@@ -1845,7 +1845,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/natural-stone-clear-quartz-ganesh-4-cm-abhimantrit?_pos=26&_sid=9c435bb33&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Education Crystal Idols"
+                heading: "• Dhwani Astro <strong>Education Crystal Idols</strong> •"
             },
             mala: {
                 cards: [
@@ -1882,7 +1882,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/mala/products/seven-chakra-jap-mala-abhimantrit-certified",
                     },
                 ],
-                heading: "Dhwani Astro Education Divine Mala"
+                heading: "• Dhwani Astro <strong>Education Divine Mala</strong> •"
             },
             pendant: {
                 cards: [
@@ -1952,7 +1952,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Education Related Pendants "
+                heading: "• Dhwani Astro <strong>Education Related Pendants </strong> •"
             },
             pen: {
                 cards: [
@@ -1989,7 +1989,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/malachite-and-amethyst-pen-abhimantrit?_pos=3&_sid=a5ff0e56a&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Education Realted Products "
+                heading: "• Dhwani Astro <strong>Education Realted Products</strong> •"
             },
             ring: {
                 cards: [
@@ -2027,7 +2027,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Education Realted Rings"
+                heading: "• Dhwani Astro <strong>Education Realted Rings</strong> •"
             },
             tree: {
                 cards: [
@@ -2088,7 +2088,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/crystal-tree/products/protects-from-evil-effects-and-brings-positive-energy-tree-gomti-chakra-rudraksh-tree-abhimantrit",
                     },
                 ],
-                heading: "Dhwani Astro Education Related Crystal Trees"
+                heading: "• Dhwani Astro <strong>Education Related Crystal Trees</strong> •"
             },
             yantra: {
                 cards: [
@@ -2141,7 +2141,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/collections/vastu-1/products/pure-brass-fish-sculpture-abhimantrit",
                     },
                 ],
-                heading: "Dhwani Astro Education Yantras & Pyramids"
+                heading: "• Dhwani Astro <strong>Education Yantras & Pyramids</strong> •"
             }
 
         }
@@ -2176,7 +2176,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/couple-bracelet-amazonite-bracelet-abhimantrit-certified?_pos=9&_sid=14a4dbb2a&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Marriage Combos "
+                heading: "• Dhwani Astro <strong>Marriage Related Combos</strong> •"
             },
             ring: {
                 cards: [
@@ -2206,7 +2206,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Marriage Realted Rings "
+                heading: "• Dhwani Astro <strong>Marriage Realted Rings</strong>• "
             },
             tree: {
                 cards: [
@@ -2276,7 +2276,7 @@ export const allinterdata = [
                     },
 
                 ],
-                heading: "Dhwani Astro Marriage Related Crystal Trees "
+                heading: "• Dhwani Astro <strong>Marriage Related Crystal Trees </strong> •"
             },
             yantra: {
                 cards: [
@@ -2355,7 +2355,7 @@ export const allinterdata = [
                         href: "https://shop.dhwaniastro.com/products/citrine-pyramid-abhimantrit?_pos=2&_sid=9762bfd23&_ss=r",
                     },
                 ],
-                heading: "Dhwani Astro Marriage Yantras & Pyramids"
+                heading: "• Dhwani Astro <strong>Marriage Yantras & Pyramids</strong> •"
             }
         }
     }

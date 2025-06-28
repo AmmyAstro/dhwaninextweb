@@ -153,7 +153,7 @@ export default function Panchangmain() {
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="kundloi-top flex flex-col px-3">
+                <div className="kundloi-top flex flex-col  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
                         <span className="text-red-500">"Today's Panchang : </span>
                         (AAJ KA PANCHANG)"
@@ -459,12 +459,12 @@ export default function Panchangmain() {
                                 Best Muhurata"
                             </h5>
                             <div className="basic-list">
-                                <div className="basic-li md:grid md:grid-cols-4 grid  grid-cols-2 bg-purple-200 rounded-lg border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
+                                <div className="basic-li md:grid md:grid-cols-4 grid  grid-cols-2 bg-purple-200 shadow-lg rounded-lg border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
                                     {pancharray.map((panch) => (
                                         <div
                                             key={panch.id}
                                             onClick={() => setpanchTab(panch.id)}
-                                            className={`panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-1 md:text-base lg:py-1 rounded-lg ${panchTab === panch.id ? "bg-purple-400 text-white " : "text-black"
+                                            className={`panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-1 md:text-base lg:py-2 rounded-lg ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
                                                 }`}                                        >
                                             <Image
                                                 src={panch.src}

@@ -50,7 +50,7 @@ export default function Header({ openSignInModal }) {
   return (
     <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-18">
       <div className="w-1/3 ml-10 dslogo sm:w-1/2 sm:ml-0">
-        <Link href="/homepage">
+        <Link href="/">
           <Image
             src="/ds-img/logo.webp"
             width={160}
@@ -138,7 +138,7 @@ export default function Header({ openSignInModal }) {
               <ul className="user-profile-dropdown gap-4 space-y-3 bg-[#ffffff29] shadow-xl rounded-lg p-2">
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
-                    href={"/homepage/inHoroscope"}
+                    href={"https://customer-dashboard-kohl.vercel.app/dashboard"}
                     className="free-drp-a flex items-center"
                   >
                     <RxDashboard className="user-drp-img text-xl text-purple-900 font-semibold" />

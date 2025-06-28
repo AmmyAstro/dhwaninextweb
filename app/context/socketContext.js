@@ -32,9 +32,9 @@ export const SocketProvider = ({ children }) => {
     };
   }, []);
 
-  if (loading) {
-    return <div>Connecting...</div>;
-  }
+  // if (loading) {
+  //   return <div>Connecting...</div>;
+  // }
 
   return (
     <SocketContext.Provider value={socket}>

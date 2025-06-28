@@ -14,15 +14,15 @@ export default function Zodiaccal() {
     return (
 
                 <div className="basic-kundli-charts md:pt-3 pt-0  flex flex-col gap-2 md:col-span-4 items-center">
-                    <div className="h-f-par flex flex-col gap-2 md:gap-4 items-center justify-center place-self-center w-[95%] md:w-[80%]">
+                    <div className="h-f-par flex flex-col gap-2 md:gap-4 items-center justify-center place-self-center w-[95%] md:w-[100%] bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                         <h5 className="text-base md:text-xl text-[#000] font-semibold"><span className="text-red-500">Zodiac Compatibility </span> - Prediction Calculator
                         </h5>
                         <span className="text-[#000] md:text-base text-sm">The response includes your zodiac sign, your partner's zodiac sign, a compatibility report describing the strengths and weaknesses of the relationship, and a compatibility percentage.</span>
                     </div>
-                    <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full h-22 md:h-35"
+                    {/* <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full h-22 md:h-35"
                         href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className=" blur-[2px] prblm-image bg-center bg-cover"
                             src={"/prblm/compati.jpeg"} />
-                    </div>
+                    </div> */}
 
 
                     <div className="max-w-full mt-3 mx-auto p-4 bg-white rounded-2xl shadow md:space-y-2 space-y-2">

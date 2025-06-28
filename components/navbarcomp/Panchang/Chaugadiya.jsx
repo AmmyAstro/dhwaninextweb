@@ -128,7 +128,8 @@ export default function Chaugadiya() {
                             className="basic-details text-[#000] main w-full flex flex-col gap-2 border border-purple-100 rounded-lg px-2 md:px-4 py-2"
                         >
                             <div className="flex flex-col gap-2">
-                                <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
+                            <div className="flex flex-col gap-4  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+                                    <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
                                     <span className="text-red-500">"CHOGHADIYA CHART : </span>
                                     (AAJ KA CHOGHADIYA CHART)"
                                 </h5>
@@ -145,6 +146,7 @@ export default function Chaugadiya() {
                                         journeys, business deals, and religious activities.
                                     </span>
                                 </div>
+                            </div>
 
                                 <div className="astrology-remedies-section h-[18rem] overflow-hidden rounded-lg flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
                                     <div className="absolute inset-0 flex items-center justify-center">
