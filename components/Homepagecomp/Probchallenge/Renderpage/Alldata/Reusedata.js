@@ -37,7 +37,7 @@ export const allmaindata = [
           {
             name: "Yantras & Pyramids for Love ",
             img: "/prblm/lovepyra.png",
-            href: "/homepage/problemLove/luvpyra",
+            href: "/problemLove/luvpyra",
           },
           {
             name: "Love Crystal Tree ",
@@ -47,12 +47,12 @@ export const allmaindata = [
           {
             name: "Bracelet & Pendant Love Combo ",
             img: "/prblm/luvbrccm.jpg",
-            href: "/homepage/problemLove/luvcombo",
+            href: "/problemLove/luvcombo",
           },
           {
             name: "Love Ring ",
             img: "/prblm/eduring.jpg",
-            href: "/homepage/problemLove/luvring",
+            href: "/problemLove/luvring",
           },
           {
             name: "Love Healing Oil ",
@@ -62,17 +62,17 @@ export const allmaindata = [
           {
             name: "Love Zibu Stones ",
             img: "/prblm/jibumain.png",
-            href: "/homepage/problemLove/luvzibu",
+            href: "/problemLove/luvzibu",
           },
           {
             name: "Love Crystals & Brass Idols ",
             img: "/prblm/brass3.jpg",
-            href: "/homepage/problemLove/luvbrass",
+            href: "/problemLove/luvbrass",
           },
           {
             name: "Love Divine Mala",
             img: "/prblm/mala1.jpg",
-            href: "/homepage/problemLove/luvmala",
+            href: "/problemLove/luvmala",
           },
         ],
         heading: "• Dhwani Astro <strong>Love Related Products & Services </strong> •"
@@ -135,7 +135,7 @@ export const allmaindata = [
           {
             img: "/prblm/jobpen.jpg",
             name: "Job Pendants",
-            href: "/homepage/jobprob/jobpendant",
+            href: "/jobprob/jobpendant",
           },
 
           {
@@ -147,33 +147,33 @@ export const allmaindata = [
           {
             name: "Yantras & Pyramids for Job ",
             img: "/prblm/jobyan.jpg",
-            href: "/homepage/jobprob/jobyantra",
+            href: "/jobprob/jobyantra",
           },
 
           {
             name: "Bracelet & Pendant Job Combo ",
             img: "/prblm/jobcomb.jpg",
-            href: "/homepage/jobprob/jobcombo",
+            href: "/jobprob/jobcombo",
           },
           {
             name: "Job Ring ",
             img: "/prblm/eduring.jpg",
-            href: "/homepage/jobprob/jobring",
+            href: "/jobprob/jobring",
           },
           {
             name: "Job Crystal Tree ",
             img: "/prblm/jobtree1.jpeg",
-            href: "/homepage/jobprob/jobtree",
+            href: "/jobprob/jobtree",
           },
           {
             name: "Job Brass & Crystal Idols ",
             img: "/prblm/cq2.jpg",
-            href: "/homepage/jobprob/jobidol",
+            href: "/jobprob/jobidol",
           },
           {
             name: "Job Divine Mala",
             img: "/prblm/mala4.jpg",
-            href: "/homepage/jobprob/jobmala",
+            href: "/jobprob/jobmala",
           },
 
         ],
@@ -242,7 +242,7 @@ export const allmaindata = [
           {
             img: "/prblm/moneypen.jpg",
             name: "Money Pendants",
-            href: "/homepage/moneyprob/moneypen",
+            href: "/moneyprob/moneypen",
           },
           {
             img: "/prblm/moneypy.jpeg",
@@ -252,22 +252,22 @@ export const allmaindata = [
           {
             name: "Yantras & Pyramids for Money ",
             img: "/prblm/moneypyra.png",
-            href: "/homepage/moneyprob/moneypyra",
+            href: "/moneyprob/moneypyra",
           },
           {
             name: "Money Ring ",
             img: "/prblm/eduring.jpg",
-            href: "/homepage/moneyprob/moneyring",
+            href: "/moneyprob/moneyring",
           },
           {
             name: " Money & Wealth Combo ",
             img: "/prblm/moneycomb.jpg",
-            href: "/homepage/moneyprob/moneycombo",
+            href: "/moneyprob/moneycombo",
           },
           {
             name: " Money Brass Idols ",
             img: "/prblm/moneybrass.jpeg",
-            href: "/homepage/moneyprob/moneyidol",
+            href: "/moneyprob/moneyidol",
           },
           {
             name: "Money Healing Oil ",
@@ -277,22 +277,22 @@ export const allmaindata = [
           {
             name: "Money Zibu Stones ",
             img: "/prblm/jibumain.png",
-            href: "/homepage/moneyprob/moneyzibu",
+            href: "/moneyprob/moneyzibu",
           },
           {
             name: "Money Crystal Trees ",
             img: "/prblm/jobtree1.jpeg",
-            href: "/homepage/moneyprob/moneytree",
+            href: "/moneyprob/moneytree",
           },
           {
             name: "Money Crystal Idols ",
             img: "/prblm/crystal1.jpg",
-            href: "/homepage/moneyprob/moneycrystal",
+            href: "/moneyprob/moneycrystal",
           },
           {
             name: "Money Divine Mala ",
             img: "/prblm/mala7.jpg",
-            href: "/homepage/moneyprob/moneymala",
+            href: "/moneyprob/moneymala",
           },
         ],
         heading: " • Dhwani Astro <strong>Money Related Products & Services </strong> •"
@@ -416,7 +416,7 @@ export const allmaindata = [
           {
             img: "/prblm/healp2.jpg",
             name: "Health Pendants",
-            href: "/homepage/health/healthpendant",
+            href: "/health/healthpendant",
           },
           {
             img: "/prblm/healp3.jpeg",
@@ -427,7 +427,7 @@ export const allmaindata = [
           {
             name: " Health & Well Being Combo ",
             img: "/prblm/healcomb.jpg",
-            href: "/homepage/health/healthcombo",
+            href: "/health/healthcombo",
 
           },
           {
@@ -438,22 +438,22 @@ export const allmaindata = [
           {
             name: "Health Ring ",
             img: "/prblm/ring2.jpg",
-            href: "/homepage/health/healthring",
+            href: "/health/healthring",
           },
           {
             name: "Health Pyramid & Yantras ",
             img: "/prblm/pyra3.jpg",
-            href: "/homepage/health/healthpyra",
+            href: "/health/healthpyra",
           },
           {
             name: "Health Crystal Tree ",
             img: "/prblm/tree4.jpg",
-            href: "/homepage/health/healthtree",
+            href: "/health/healthtree",
           },
           {
             name: "Health Divine Mala ",
             img: "/prblm/mala8.jpg",
-            href: "/homepage/health/healthmala",
+            href: "/health/healthmala",
           },
 
         ],
@@ -555,7 +555,7 @@ export const allmaindata = [
           {
             img: "/prblm/heali1.jpg",
             name: "Pregnancy Pendants",
-            href: "/homepage/pregnancy/pregpendant",
+            href: "/pregnancy/pregpendant",
           },
           {
             img: "/prblm/pregkav.jpg",
@@ -565,12 +565,12 @@ export const allmaindata = [
           {
             name: "Pregnancy Ring ",
             img: "/prblm/eduring.jpg",
-            href: "/homepage/pregnancy/pregring",
+            href: "/pregnancy/pregring",
           },
           {
             name: " Pregnancy Combo ",
             img: "/prblm/pregcombo.jpg",
-            href: "/homepage/pregnancy/pregcombo"
+            href: "/pregnancy/pregcombo"
           },
           {
             name: " Pregnancy Yantra & Pyramid ",
@@ -580,12 +580,12 @@ export const allmaindata = [
           {
             name: " Pregnancy Crystal Tree ",
             img: "/prblm/tree4.jpg",
-            href: "/homepage/pregnancy/pregtree",
+            href: "/pregnancy/pregtree",
           },
           {
             name: " Pregnancy Divine Mala ",
             img: "/prblm/mala2.jpg",
-            href: "/homepage/pregnancy/pregmala",
+            href: "/pregnancy/pregmala",
           },
         ],
         heading: "• Dhwani Astro <strong>Pregnancy Related Products & Services </strong>•"
@@ -653,7 +653,7 @@ export const allmaindata = [
           {
             img: "/prblm/jobpen.jpg",
             name: "Education Pendants",
-            href: "/homepage/education/jobpendant",
+            href: "/education/jobpendant",
           },
           {
             name: " Education Combo ",
@@ -663,7 +663,7 @@ export const allmaindata = [
           {
             name: " Education Yantra & Pyramid ",
             img: "/prblm/pregyantra.jpg",
-            href: "/homepage/education/eduyantra",
+            href: "/education/eduyantra",
           },
           {
             name: " Healing Oil Study ",
@@ -673,27 +673,27 @@ export const allmaindata = [
           {
             name: " Education Rings ",
             img: "/prblm/edri.jpg",
-            href: "/homepage/education/edurings"
+            href: "/education/edurings"
           },
           {
             img: "/prblm/edutower.jpg",
             name: "Education Products",
-            href: "/homepage/education/edupro",
+            href: "/education/edupro",
           },
           {
             name: "Education Crystal Tree ",
             img: "/prblm/jobtree1.jpeg",
-            href: "/homepage/education/jobtree",
+            href: "/education/jobtree",
           },
           {
             name: "Education Crystal Idols ",
             img: "/prblm/cq2.jpg",
-            href: "/homepage/education/jobidol",
+            href: "/education/jobidol",
           },
           {
             name: "Education Divine Mala",
             img: "/prblm/mala4.jpg",
-            href: "/homepage/education/edumala",
+            href: "/education/edumala",
           },
         ],
         heading: "• Dhwani Astro <strong>Education Related Products & Services </strong>•"
@@ -782,17 +782,17 @@ export const allmaindata = [
           {
             name: " Marriage Combo ",
             img: "/prblm/marcombo.jpg",
-            href: "/homepage/marriage/marcombo"
+            href: "/marriage/marcombo"
           },
           {
             name: " Marriage Yantra & Pyramid ",
             img: "/prblm/marpyra.jpg",
-            href: "/homepage/marriage/marpyra"
+            href: "/marriage/marpyra"
           },
           {
             name: "Marriage Ring ",
             img: "/prblm/eduring.jpg",
-            href: "/homepage/marriage/marrings",
+            href: "/marriage/marrings",
           },
 
           {
@@ -803,7 +803,7 @@ export const allmaindata = [
           {
             name: " Marriage Crystal Tree ",
             img: "/prblm/tree4.jpg",
-            href: "/homepage/marriage/martree"
+            href: "/marriage/martree"
           },
         ],
         heading: " • Dhwani Astro <strong>Marriage Related Products & Services </strong>•"

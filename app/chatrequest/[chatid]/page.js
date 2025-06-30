@@ -12,7 +12,7 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
-import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();

@@ -19,7 +19,8 @@ export default function Selectastro() {
 
 
     const payNow = () => {
-        router.push(`/homepage/inHealing/${pageName}/selectastro/paynow`);
+           const basePath = params?.main?.[0];
+       router.push(`/${basePath}/${pageName}/selectastro/paynow`);
     };
    
 

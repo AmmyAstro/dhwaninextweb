@@ -36,7 +36,7 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10 }) {
 
           {/* Quantity */}
           <div className="flex items-center justify-center w-1/3 ">
-            <div className="flex items-center gap-2 p-1 bg-white border rounded shadow-sm sm:gap-3 sm:p-2 w-fit">
+            <div className="flex items-center gap-2 p-1 bg-white border border-gray-300 rounded-full shadow-sm sm:gap-3 sm:p-2 w-fit">
               <input
                 type="hidden"
                 id="qty"
@@ -52,15 +52,15 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10 }) {
 
               <button
                 onClick={minusQty}
-                className="w-4 h-4 text-sm font-semibold bg-purple-100 rounded sm:w-6 sm:h-6 hover:bg-purple-200 sm:text-lg sm:font-bold"> - </button>
+                className="w-4 h-4 text-sm font-semibold bg-purple-100 rounded-xl sm:w-6 sm:h-6 hover:bg-purple-200 sm:text-lg sm:font-bold"> - </button>
 
               <span
                 id="viewQtys"
-                className="px-2 py-1 text-xs text-center text-gray-700 bg-gray-100 border rounded sm:px-4 sm:text-sm"> {qty} </span>
+                className="px-2 py-1 text-xs text-center text-gray-700 bg-gray-100 border border-gray-200 rounded-xl sm:px-4 sm:text-sm"> {qty} </span>
 
               <button
                 onClick={plusQty}
-                className="w-4 h-4 text-sm font-semibold bg-purple-100 rounded sm:w-6 sm:h-6 hover:bg-purple-200 sm:text-lg sm:font-bold"> + </button>
+                className="w-4 h-4 text-sm font-semibold bg-purple-100 rounded-xl sm:w-6 sm:h-6 hover:bg-purple-200 sm:text-lg sm:font-bold"> + </button>
             </div>
           </div>
 

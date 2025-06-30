@@ -5,32 +5,32 @@ import { RiArrowRightSLine } from "react-icons/ri";
 
 export default function Footerlinks() {
   const footlink = [
-    { id: 1, ulname: "Horoscope 2025", link: "/homepage/inHoroscope" },
-    { id: 2, ulname: "Today's Horoscope", link: "/homepage/todaylink" },
-    { id: 4, ulname: "Yesterday's Horoscope", link: "/homepage/yesterlink" },
-    { id: 5, ulname: "Tomorrow's Horoscope", link: "/homepage/tomrolink" },
-    { id: 7, ulname: "Monthly Horoscope", link: "/homepage/monthlylink" },
+    { id: 1, ulname: "Horoscope 2025", link: "/inHoroscope" },
+    { id: 2, ulname: "Today's Horoscope", link: "/todaylink" },
+    { id: 4, ulname: "Yesterday's Horoscope", link: "/yesterlink" },
+    { id: 5, ulname: "Tomorrow's Horoscope", link: "/tomrolink" },
+    { id: 7, ulname: "Monthly Horoscope", link: "/monthlylink" },
   ];
   const implink = [
-    { id: 1, ulname: "Chat with Astrologer", link: "/homepage/chatAstro" },
-    { id: 2, ulname: "Talk To Astrologer", link: "/homepage/callAstro" },
+    { id: 1, ulname: "Chat with Astrologer", link: "/chatAstro" },
+    { id: 2, ulname: "Talk To Astrologer", link: "/callAstro" },
     { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
-    { id: 4, ulname: "Kundali", link: "/homepage/inKundli" },
-    { id: 5, ulname: "Numerology", link: "/homepage/numerohome" },
-    { id: 6, ulname: "Match Making", link: "/homephomepageage/mm" },
-    { id: 7, ulname: "Blogs", link: "/homepage/blogComp" },
-    { id: 8, ulname: "Live Session", link: "/homepage/" },
-    { id: 10, ulname: "Panchang", link: "/homepage/panchangmain" },
+    { id: 4, ulname: "Kundali", link: "/inKundli" },
+    { id: 5, ulname: "Numerology", link: "/numerohome" },
+    { id: 6, ulname: "Match Making", link: "/mm" },
+    { id: 7, ulname: "Blogs", link: "/blogComp" },
+    { id: 8, ulname: "Live Session", link: "/" },
+    { id: 10, ulname: "Panchang", link: "/panchangmain" },
   ];
   const othrlinks = [
-    { id: 1, ulname: "Love Calculator", link: "/homepage/doubleform", slug: "lovecal" },
-    { id: 2, ulname: "Friendship Calculator", link: "/homepage/doubleform", slug: "friend" },
-    { id: 3, ulname: "Numerology Calculator", link: "/homepage/singleform", slug: "numero" },
-    { id: 4, ulname: "Moon Sign Calculator", link: "/homepage/singleform", slug: "moonsign" },
-    { id: 5, ulname: "Nakshatra Calculator", link: "/homepage/singleform", slug: "nakshatra" },
-    { id: 6, ulname: "Zodiac Compatibility", link: "/homepage/singleform", slug: "zodiaccal" },
-    { id: 7, ulname: "Kundali Milan", link: "/homepage/inKundli" },
-    { id: 8, ulname: "Tarot Reading", link: "/homepage/tarotmain" },
+    { id: 1, ulname: "Love Calculator", link: "/doubleform", slug: "lovecal" },
+    { id: 2, ulname: "Friendship Calculator", link: "/doubleform", slug: "friend" },
+    { id: 3, ulname: "Numerology Calculator", link: "/singleform", slug: "numero" },
+    { id: 4, ulname: "Moon Sign Calculator", link: "/singleform", slug: "moonsign" },
+    { id: 5, ulname: "Nakshatra Calculator", link: "/singleform", slug: "nakshatra" },
+    { id: 6, ulname: "Zodiac Compatibility", link: "/singleform", slug: "zodiaccal" },
+    { id: 7, ulname: "Kundali Milan", link: "/inKundli" },
+    { id: 8, ulname: "Tarot Reading", link: "/tarotmain" },
   ];
   return (
     <footer>
@@ -126,7 +126,7 @@ export default function Footerlinks() {
 
                 <li className="flex items-center gap-0.5">
                   <RiArrowRightSLine className="text-yellow-400 " />
-                  <a href="/homepage/disclaimer"  className="text-xs sm:text-sm lg:text-base">
+                  <a href="/disclaimer"  className="text-xs sm:text-sm lg:text-base">
                     Disclaimer
                   </a>
                 </li>

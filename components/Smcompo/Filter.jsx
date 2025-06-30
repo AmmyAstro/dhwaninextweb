@@ -33,7 +33,7 @@ export default function FilterBar({
 
   const [user, setUser] = useState("");
   const onRecharge = () => {
-    router.push(`/homepage/${mode}Astro/repack?mode=${mode}`);
+    router.push(`/${mode}Astro/repack?mode=${mode}`);
   };
 
   useEffect(() => {

@@ -103,7 +103,7 @@ export default function Tarotpredin() {
 
 
                                     <div className="mt-6">
-                                        <Link href={"/homepage/tarotmain/tarotpred"} className="flex items-center justify-center">
+                                        <Link href={"/tarotmain/tarotpred"} className="flex items-center justify-center">
                                             <button className="bg-purple-700 text-sm md:text-base text-white px-5 py-2 rounded hover:bg-purple-800 transition place-self-center">
                                                 Pick Another Card
                                             </button>

@@ -26,8 +26,8 @@ const Spell = ({ pageName }) => {
 
     toast.success('Session selected. Proceeding to booking...');
     setTimeout(() => {
-      router.push(`/homepage/inHealing/${pageName}/selectastro`);
-    }, 1000); 
+      router.push(`/spelling/${pageName}/selectastro`);
+    }, 1000);
   };
 
   return (

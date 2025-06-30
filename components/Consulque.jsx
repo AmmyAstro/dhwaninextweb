@@ -11,42 +11,42 @@ export default function Consulque() {
       ulname: "Astrology Consultaion",
       src: "/ds-img/horoscope.webp",
       pri: "₹ 800",
-      href: "/homepage/astrology"
+      href: "/astrology"
     },
     {
       id: 2,
       ulname: "Medical Astrology Consultaion",
       src: "/ds-img/om.webp",
       pri: "₹ 7800",
-      href: "/homepage/medical"
+      href: "/medical"
     },
     {
       id: 3,
       ulname: "Premium Healing",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
-      href: "/homepage/premium"
+      href: "/premium"
     },
     {
       id: 4,
       ulname: "Business Growth Consultation",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
-      href: "/homepage/businesscon"
+      href: "/businesscon"
     },
     {
       id: 5,
       ulname: "Past Life Karma Analysis",
       src: "/ds-img/heal2.webp",
       pri: "₹ 1200",
-      href: "/homepage/pastlife"
+      href: "/pastlife"
     },
     {
       id: 6,
       ulname: "Devotional & Bhakti-Based Consultations",
       src: "/ds-img/mandala.webp",
       pri: "₹ 1800",
-      href: "/homepage/devotional"
+      href: "/devotional"
     },
   ];
 

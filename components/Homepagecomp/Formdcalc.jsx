@@ -28,7 +28,7 @@ export default function Formdcalc({ slug }) {
             console.log("Submitted data:", formData);
         };
         const goToDoub = () => {
-         router.push(`/homepage/doubleform/doubleresult/${slug}`);
+         router.push(`/doubleform/doubleresult/${slug}`);
         };
     const months = [
         "January",

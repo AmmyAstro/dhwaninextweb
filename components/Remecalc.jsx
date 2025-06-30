@@ -4,30 +4,30 @@ import Image from "next/image";
 import Link from "next/link";
 
 const remedbox = [
-  { id: 1, ulname: "Gemstones", src: "/ds-img/diamond.png", link: "/homepage/formpage", slug: "gemfol" },
-  { id: 2, ulname: "Puja & Anusthan", src: "/ds-img/onpooja.webp", link: "/homepage/formpage", slug: "pujafol" },
-  { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png", link: "/homepage/formpage", slug: "rudrafol" },
-  { id: 4, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/homepage/formpage", slug: "lalkitab" },
-  { id: 5, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/homepage/formpage", slug: "kp" },
-  { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/homepage/formpage", slug: "chinese" },
+  { id: 1, ulname: "Gemstones", src: "/ds-img/diamond.png", link: "/formpage", slug: "gemfol" },
+  { id: 2, ulname: "Puja & Anusthan", src: "/ds-img/onpooja.webp", link: "/formpage", slug: "pujafol" },
+  { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png", link: "/formpage", slug: "rudrafol" },
+  { id: 4, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/formpage", slug: "lalkitab" },
+  { id: 5, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/formpage", slug: "kp" },
+  { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/formpage", slug: "chinese" },
 
 ];
 const remdosha = [
-  { id: 1, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/homepage/formpage", slug: "sadesati" },
-  { id: 2, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/homepage/formpage", slug: "kalsharp" },
-  { id: 3, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/homepage/formpage", slug: "manglik" },
-  { id: 4, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/homepage/formpage", slug: "pitra" },
+  { id: 1, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/formpage", slug: "sadesati" },
+  { id: 2, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/formpage", slug: "kalsharp" },
+  { id: 3, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/formpage", slug: "manglik" },
+  { id: 4, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
 ];
 const calbox = [
-  { id: 1, ulname: " Friendship Calculator", src: "/ds-img/ology.webp", link: "/homepage/doubleform", slug: "friend" },
-  { id: 2, ulname: "Personal DD/MM/YY", src: "/ds-img/calend.webp", link: "/homepage/singleform", slug: "personalnum" },
-  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/homepage/singleform", slug: "numero" },
-  { id: 4, ulname: "Moon Sign Calculator", src: "/ds-img/moonsign.webp", link: "/homepage/singleform", slug: "moonsign" },
-  { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/homepage/singleform", slug: "nakshatra" },
-  { id: 6, ulname: "Love Calculator", src: "/ds-img/wedding-cost.webp", link: "/homepage/doubleform", slug: "lovecal" },
-  { id: 7, ulname: " Kundali Milan", src: "/ds-img/not-compatible.png", link: "/homepage/doubleform", slug: "kundlical" },
-  { id: 8, ulname: "Zodiac Compatibility ", src: "/ds-img/astrologylove.png", link: "/homepage/singleform", slug: "zodiaccal" },
-  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/homepage/singleform", slug: "moonbio" },
+  { id: 1, ulname: " Friendship Calculator", src: "/ds-img/ology.webp", link: "/doubleform", slug: "friend" },
+  { id: 2, ulname: "Personal DD/MM/YY", src: "/ds-img/calend.webp", link: "/singleform", slug: "personalnum" },
+  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/singleform", slug: "numero" },
+  { id: 4, ulname: "Moon Sign Calculator", src: "/ds-img/moonsign.webp", link: "/singleform", slug: "moonsign" },
+  { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/singleform", slug: "nakshatra" },
+  { id: 6, ulname: "Love Calculator", src: "/ds-img/wedding-cost.webp", link: "/doubleform", slug: "lovecal" },
+  { id: 7, ulname: " Kundali Milan", src: "/ds-img/not-compatible.png", link: "/doubleform", slug: "kundlical" },
+  { id: 8, ulname: "Zodiac Compatibility ", src: "/ds-img/astrologylove.png", link: "/singleform", slug: "zodiaccal" },
+  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/singleform", slug: "moonbio" },
 ];
 export default function Remecalc() {
 

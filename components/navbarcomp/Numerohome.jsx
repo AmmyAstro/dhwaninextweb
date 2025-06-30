@@ -47,7 +47,7 @@ export default function Numerohome() {
     const router = useRouter();
 
     const gotoNumero = () => {
-        router.push("/homepage/inKundli/getKundlipage/numerokundli");
+        router.push("/inKundli/getKundlipage/numerokundli");
     };
 
     return (
@@ -97,7 +97,7 @@ export default function Numerohome() {
                                         value={formData.month}
                                         onChange={handleChange}
                                         options={["Month", ...months]}
-                                        requ ired
+                                        required
                                         className=" "
                                     />
                                     <CustomSelect variant={"half"}

@@ -40,7 +40,7 @@ export default function Formremedies({ slug }) {
     const router = useRouter();
 
     const gotoGem = () => {
-        router.push(`/homepage/formpage/formresult/${slug}`);
+        router.push(`/formpage/formresult/${slug}`);
     };
 
     return (

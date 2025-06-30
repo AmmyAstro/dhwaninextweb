@@ -29,7 +29,7 @@ export default function Matchkundli() {
         console.log("Submitted data:", formData);
     };
     const goToMatch = () => {
-   router.push("/homepage/inKundli/getKundlipage/matchHoro/matchKundli");
+   router.push("/inKundli/getKundlipage/matchHoro/matchKundli");
     };
 
 

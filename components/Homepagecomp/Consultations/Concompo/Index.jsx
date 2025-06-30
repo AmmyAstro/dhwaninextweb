@@ -37,18 +37,7 @@ const Index = ({ pageName }) => {
     const rawPrice = BASE_PRICE * sessionLen.multiplier * pkg.sessions;
     const finalPrice = rawPrice * (1 - pkg.discount);
 
-    const [formData, setFormData] = useState({
-        namee: "",
-        dob: "",
-        tob: "",
-        pob: "",
-        mail: "",
-        num: "",
-        gender: "",
-        npb: "",
-        cc: "",
-        txt: "",
-    });
+
 
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
