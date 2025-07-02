@@ -17,7 +17,7 @@ import Tarotpred from "@/components/navbarcomp/Tarot/Tarotpred";
 import Tarotpredin from "@/components/navbarcomp/Tarot/Tarotpredin";
 import Tarotwish from "@/components/navbarcomp/Tarot/Tarotwish";
 import Tarotwishin from "@/components/navbarcomp/Tarot/Tarotwishin";
-import Astroprofile from "../../components/navbarcomp/Astroprof/[id]/page";
+import Astroprofile from "../../components/navbarcomp/Astroprof/[id]/page"; 
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
@@ -125,8 +125,7 @@ export default function ServicePage() {
         todaylink: <Todaylink />,
         monthlylink: <Monthlylink />,
     };
-
-
+  
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
         tarotyesno: <Tarotyesno />,
@@ -239,8 +238,6 @@ export default function ServicePage() {
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
         paynow: <CartPage />,
-
-
     };
 
     const paynow = {
@@ -252,9 +249,6 @@ export default function ServicePage() {
     if (path.length === 1 && navmainComponent[path[0]]) {
         Componentrender = navmainComponent[path[0]];
     }
-
-
-
 
     const twoLevelKeys = [
         "inKundli", "spelling", "callAstro", "chatAstro", "tarotmain", "blogComp",
@@ -269,9 +263,6 @@ export default function ServicePage() {
     ) {
         Componentrender = getKundlibtn[path[1]];
     }
-
-
-
 
     if (path.length === 3) {
         if (path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {

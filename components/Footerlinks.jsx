@@ -7,20 +7,20 @@ export default function Footerlinks() {
   const footlink = [
     { id: 1, ulname: "Horoscope 2025", link: "/inHoroscope" },
     { id: 2, ulname: "Today's Horoscope", link: "/todaylink" },
-    { id: 4, ulname: "Yesterday's Horoscope", link: "/yesterlink" },
-    { id: 5, ulname: "Tomorrow's Horoscope", link: "/tomrolink" },
-    { id: 7, ulname: "Monthly Horoscope", link: "/monthlylink" },
+    { id: 4, ulname: "Yesterday's Horoscope", link: "/yesterlink"},
+    { id: 5, ulname: "Tomorrow's Horoscope", link: "/tomrolink"},
+    { id: 7, ulname: "Monthly Horoscope", link: "/monthlylink"},
   ];
   const implink = [
-    { id: 1, ulname: "Chat with Astrologer", link: "/chatAstro" },
-    { id: 2, ulname: "Talk To Astrologer", link: "/callAstro" },
-    { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
-    { id: 4, ulname: "Kundali", link: "/inKundli" },
-    { id: 5, ulname: "Numerology", link: "/numerohome" },
-    { id: 6, ulname: "Match Making", link: "/mm" },
-    { id: 7, ulname: "Blogs", link: "/blogComp" },
-    { id: 8, ulname: "Live Session", link: "/" },
-    { id: 10, ulname: "Panchang", link: "/panchangmain" },
+    { id: 1, ulname: "Chat with Astrologer", link: "/chatAstro"},
+    { id: 2, ulname: "Talk To Astrologer", link: "/callAstro"},
+    { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/"},
+    { id: 4, ulname: "Kundali", link: "/inKundli"},
+    { id: 5, ulname: "Numerology", link: "/numerohome"},
+    { id: 6, ulname: "Match Making", link: "/mm"},
+    { id: 7, ulname: "Blogs", link: "/blogComp"},
+    { id: 8, ulname: "Live Session", link: "/"},
+    { id: 10, ulname: "Panchang", link: "/panchangmain"},
   ];
   const othrlinks = [
     { id: 1, ulname: "Love Calculator", link: "/doubleform", slug: "lovecal" },

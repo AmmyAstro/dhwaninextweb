@@ -6,7 +6,6 @@ import Freereport from "@/components/Smcompo/Freereport";
 import Kundliother from "@/components/Smcompo/Kunother";
 import Recastro from "@/components/Smcompo/Recastro";
 import Sidebanner from "@/components/Smcompo/Sidebanner";
-import Ytvideo from "@/components/Smcompo/Ytvideo";
 
 export default function layout({ children }) {
   return (

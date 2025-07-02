@@ -139,7 +139,7 @@ export default function Formscalc({ slug }) {
                                                      onChange={handleChange}
                                                      options={["MM", ...minutesAndSeconds]}
                                                      required
-                                                     className="shadow-lg h-[5rem]  md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
+                                                     className="shadow-lg  md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
                                                  />
                                              </div>
                                          </div>

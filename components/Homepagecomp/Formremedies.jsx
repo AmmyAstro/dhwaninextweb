@@ -3,39 +3,43 @@ import { useState } from 'react';
 import Freereport from '../Smcompo/Freereport';
 import Recastro from '../Smcompo/Recastro';
 import FAQue from '../FAQue';
-import Callchatsec from '../Smcompo/Callchatsec';
 import { useRouter } from "next/navigation";
 import CustomButton from '../Custom/CustomButton';
 import CustomInput from '../Custom/CustomInput';
 import CustomSelect from '../Custom/CustomSelect';
-
+import { useDispatch } from 'react-redux';
+import { submitFormSaga } from '@/app/redux/reducer/formInput/formInputSlice';
 
 export default function Formremedies({ slug }) {
+    const dispatch = useDispatch();
     const [formData, setFormData] = useState({
         name: '',
         day: '',
         month: '',
         year: '',
-        birthplace:'',
+        birthHour: '',
+        birthMinute: '',
+        birthplace: '',
         type: 'Cheiro / Chaldean',
     });
+        const handleChange = (e) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
     const currentYear = new Date().getFullYear();
     const months = [
         "January", "February", "March", "April", "May", "June",
         "July", "August", "September", "October", "November", "December"
-    ]; 
+    ];
     const days = Array.from({ length: 31 }, (_, i) => (i + 1).toString());
     const years = Array.from({ length: currentYear - 1960 + 1 }, (_, i) => (currentYear - i).toString());
     const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'));
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, '00'));
-    const handleChange = (e) => {
-        setFormData({ ...formData, [e.target.name]: e.target.value });
-    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log('Form Data:', formData);
+      dispatch(submitFormSaga({ ...formData, slug }));
     };
-   
+
 
     const router = useRouter();
 
@@ -53,7 +57,7 @@ export default function Formremedies({ slug }) {
                 </div>
 
                 <div className="kundli-sec-side-item w-full ">
-                    <div className="flex flex-col gap-5 items-center justify-center"> 
+                    <div className="flex flex-col gap-5 items-center justify-center">
                         <div className="md:w-[70%] w-[90%] place-self-center  md:p-6 p-2 py-3 bg-[#dfc7fd6e] shadow-lg rounded-lg">
                             <h2 className="md:text-xl text-center text-[#000] font-semibold md:mb-4 mb-2">
                                 Enter your details to get your Horoscope Prediction
@@ -62,9 +66,9 @@ export default function Formremedies({ slug }) {
                             <form onSubmit={handleSubmit} className="space-y-4">
                                 <div className="flex flex-col md:flex-row items-start justify-between">
                                     <div className="w-full">
-                                
+
                                         <CustomInput
-                                            label="Name" 
+                                            label="Name"
                                             type="text"
                                             name="name"
                                             placeholder="Enter Your Name "
@@ -91,7 +95,7 @@ export default function Formremedies({ slug }) {
                                                 required
                                                 className="w-1/3 text-black"
                                             />
-                                            <CustomSelect variant={"full"}  
+                                            <CustomSelect variant={"full"}
                                                 name="month"
                                                 value={formData.month}
                                                 onChange={handleChange}
@@ -99,7 +103,7 @@ export default function Formremedies({ slug }) {
                                                 required
                                                 className="w-1/3 text-black"
                                             />
-                                            <CustomSelect variant={"full"} 
+                                            <CustomSelect variant={"full"}
                                                 name="year"
                                                 value={formData.year}
                                                 onChange={handleChange}
@@ -124,33 +128,33 @@ export default function Formremedies({ slug }) {
                                                 placeholder="HH"
                                                 className="shadow-lg  md:text-sm text-xs md:p-2 p-1.5 bg-white outline-0 border-0 text-[#555] rounded-full"
                                             />
-                                            <CustomSelect  variant={"half"}
+                                            <CustomSelect variant={"half"}
                                                 name="birthMinute"
                                                 value={formData.birthMinute}
                                                 onChange={handleChange}
                                                 options={["MM", ...minutesAndSeconds]}
                                                 required
-                                                className="shadow-lg h-[5rem]  md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
+                                                className="shadow-lg   md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
                                             />
                                         </div>
                                     </div>
                                 </div>
 
                                 <div className="w-full">
-                                         <CustomInput
-                                            label="Birth Place"
-                                            type="text"
-                                            name="birthplace"
-                                            placeholder="Enter your place of birth... "
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            bgredcolor="white"
-                                            required
-                                        // error={formData.name === '' ? 'Name is required' : ''}
-                                        />
+                                    <CustomInput
+                                        label="Birth Place"
+                                        type="text"
+                                        name="birthplace"
+                                        placeholder="Enter your place of birth... "
+                                        value={formData.name}
+                                        onChange={handleChange}
+                                        bgredcolor="white"
+                                        required
+                                    // error={formData.name === '' ? 'Name is required' : ''}
+                                    />
                                 </div>
                             </form>
-                            
+
                         </div>
                         <div className="flex space-x-4 justify-center w-[70%]">
                             <CustomButton variant={"purple"}
