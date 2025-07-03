@@ -1,10 +1,10 @@
 "use client";
 import React, { useEffect, useState, useContext } from "react";
-import Image from "next/image";
+
 import CustomInput from "@/components/Custom/CustomInput";
 import CustomSelect from "@/components/Custom/CustomSelect";
 import { useDispatch, useSelector } from "react-redux";
-import { useSearchParams } from "next/navigation";
+
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
 import { CustomerRequest, AlertLoading } from "@/app/common";
 import toast from "react-hot-toast";
@@ -12,7 +12,8 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
-import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
+import { sendChatRequest } from "../../../redux/reducer/chat/sendRequestSlice";
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
@@ -26,7 +27,7 @@ export default function RequestForm({ params }) {
   const [occupation, setOccupation] = useState("");
   const [disabled, setDisabled] = useState(false);
   const [request, setRequest] = useState(false);
-  const [roomId, setRoomId] = useState("AKASH1235");
+  const [roomId, setRoomId] = useState("");
   const [alert, setAlert] = useState(false);
   const [astrologer, setAstrologer] = useState(null);
 
@@ -36,7 +37,7 @@ export default function RequestForm({ params }) {
   useEffect(() => {
     const storedData = localStorageHelper.getItem("user_detail");
     if (storedData) {
-      setUser(storedData?.id);
+      setUser(storedData);
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
@@ -60,6 +61,12 @@ export default function RequestForm({ params }) {
     }
   }, [astrologerData]);
 
+  const {
+    loading: dataloading,
+    chatData = [],
+    chatStatusCode,
+  } = useSelector((state) => state.send_request_chat);
+
   useEffect(() => {
     const intakesingledata = data?.intakedata?.[0] || null;
 
@@ -81,30 +88,61 @@ export default function RequestForm({ params }) {
       toast.error("Please enter a valid Input");
     } else {
       setAlert(true);
-      socket.emit("chat_request", {
-        message: "John Doe has sent a chat request!",
-        userName: "John Doe",
-        gender: "Male",
-        dateOfBirth: "1990-01-15",
-        timeOfBirth: "14:30",
-        occupation: "Software Engineer",
-        location: "San Francisco, CA",
-        phoneNumber: "+1-555-123-4567",
-        room_id: roomId,
-        astro_id: "1723",
-        user_id: "1111",
-        is_promotional: true,
-        astro_name: "akash",
-        maximum_time: 30,
-      });
-      setTimeout(() => {
-        setAlert(false);
-        setRequest(true);
-      }, 500);
-
+      const expert_id = parseInt(astro_id);
+      const user_name = name || "";
+      const request_type = "chat";
+      const astro_charge = astrologer?.disc_chat_charge || 0;
+      const user_amount = user?.balance_amount || 0;
+      dispatch(
+        sendChatRequest({
+          expert_id,
+          user_name,
+          request_type,
+          astro_charge,
+          user_amount,
+        })
+      );
       setDisabled(true);
     }
   };
+
+  useEffect(() => {
+    if (chatStatusCode === 200) {
+      setRoomId(chatData?.chatId);
+      const messageData = {
+        message: " sent a chat request!",
+        userName: name || "Unknown",
+        gender: "Male",
+        dateOfBirth: dob || "",
+        timeOfBirth: time || "",
+        occupation: occupation || "Unknown",
+        location: "San Francisco, CA",
+        phoneNumber: phone || "",
+        room_id: chatData?.chatId || "",
+        astro_id: astro_id || "",
+        user_id: user?.id || "",
+        is_promotional: true,
+        astro_name: astrologer?.full_name || "",
+        maximum_time: chatData?.chatTime || 0,
+      };
+
+      socket.emit("chat_request", messageData);
+      setTimeout(() => {
+        setRequest(true);
+      }, 500);
+    }
+  }, [
+    chatData,
+    chatStatusCode,
+    name,
+    dob,
+    time,
+    occupation,
+    phone,
+    astro_id,
+    astrologer,
+    user,
+  ]);
 
   const gender = ["Male", "Female", "Other"];
   return (
@@ -152,7 +190,8 @@ export default function RequestForm({ params }) {
                   Gender <span className="text-red-500">*</span>
                 </label>
 
-                <CustomSelect variant={"full"}
+                <CustomSelect
+                  variant={"full"}
                   name="Gender"
                   // value={formData.day}
                   // onChange={handleChange}
@@ -227,19 +266,11 @@ export default function RequestForm({ params }) {
                   time={item?.btime}
                   index={index}
                   onClick={sendRequest}
+                
                 />
               );
             })}
           </div>
-
-          {/* <div className="profile-card">
-            <Image src="/ds-img/anvi.svg" alt="Priya Verma" width={60} height={60} className="profile-img" />
-            <div className="profile-info">
-              <span className="profile-name">Priya Verma</span>
-              <span className="profile-time">10-08-1998</span>
-              <span className="profile-address">Delhi, India</span>
-            </div>
-          </div> */}
         </div>
       ) : (
         <div className="w-[70%] place-self-center">
@@ -249,9 +280,14 @@ export default function RequestForm({ params }) {
             user_Id={user?.id}
             astroimage={astrologer?.profile_image || ""}
             astro_id={astrologer?.id || ""}
+            chat_time={chatData?.chatTime}
+            experts_price={astrologer?.disc_chat_charge}
+            
           />
         </div>
       )}
+
+      <AlertLoading show={dataloading} title="Please Wait" />
     </div>
   );
 }

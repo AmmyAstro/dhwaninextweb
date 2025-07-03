@@ -13,20 +13,22 @@ const ChatRequestCard = ({
   user_Id,
   astroimage,
   astro_id,
+  chat_time,
+  experts_price
 }) => {
+
+
+
   const route = useRouter();
   const socket = useContext(SocketContext);
   const [status, setStatus] = useState("pending");
   const [isChatStarted, setIsChatStarted] = useState(false);
-  const [isChatRejected, setIsChatRejected] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(10);
-
-  const [showchat,setShowChat]=useState(false);
-
-  const timerRef = useRef(null);
+const [timeLeft, setTimeLeft] = useState(60);
+const [showchat,setShowChat]=useState(false);
+const timerRef = useRef(null);
   useEffect(() => {
-    if (!socket) return;
-    timerRef.current = setInterval(() => {
+if (!socket) return;
+timerRef.current = setInterval(() => {
       setTimeLeft((prevTime) => {
         if (prevTime <= 1) {
           clearInterval(timerRef.current);
@@ -158,9 +160,10 @@ const ChatRequestCard = ({
   room_Id={room_Id} 
   astro_Name={astro_Name} 
   astro_Image={astroimage} 
-  chattime="10"
+  chattime={chat_time}
   user_Id={user_Id} 
   astroid={astro_id} 
+  astro_price={experts_price}
 />
 
 :

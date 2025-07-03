@@ -26,7 +26,11 @@ import {
   StatusCodereset,
 } from "../redux/reducer/chat/TempSlice";
 import { useRouter } from "next/navigation";
-import { FaCheckDouble,FaUpload } from "react-icons/fa";
+import { FaCheckDouble, FaUpload } from "react-icons/fa";
+import {
+  sendRequestChat,
+  chatCodeReset,
+} from "../redux/reducer/chat/chatCompletSlice";
 
 
 const UserChat = ({
@@ -36,10 +40,13 @@ const UserChat = ({
   chattime,
   user_Id,
   astroid,
+  astro_price
 }) => {
   const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
+
+  const {responseData,chatCode} = useSelector((state)=>state.chat_completed);
 
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
   const socket = useContext(SocketContext);
@@ -77,11 +84,10 @@ const UserChat = ({
 
   const [loading, setLoading] = useState(false);
 
-  const initialTime = time ? parseFloat(time) * 60 : 0;
-
+  const initialTime = time || 0;
   const [timeLeft, setTimeLeft] = useState(initialTime);
-
   const [amount, setAmount] = useState(0);
+  const [lowalert, setLowAlert] = useState(false);
 
   // time
 
@@ -104,9 +110,28 @@ const UserChat = ({
           intervalRef.current = null;
           return 0;
         }
+        if (prevTime === 90) {
+          chatOpenPopup();
+        }
+        if (prevTime === 60) {
+          chatOpenPopup();
+        }
+        if (prevTime === 0) {
+          handleConfirmEndChat();
+        }
+
         return prevTime - 1;
       });
     }, 1000);
+  };
+
+  const chatOpenPopup = () => {
+    setLowAlert(true);
+  };
+
+  const lowBalance = () => {
+    setLowAlert(false);
+    startTimer();
   };
 
   const stopTime = () => {
@@ -197,17 +222,26 @@ const UserChat = ({
     });
 
     socket.on("complted_chat", async (data) => {
-      if (data.roomId === roomId) {
-        setLeaveMessage("The Chat Session Successfully Completed, Thank You!");
-        setReview(true);
-        setHide(true);
 
-        setTimeout(() => {
-          setCompletedChat(false);
-          router.push("/homepage/callAstro");
-        }, 6000);
+
+      if (data.roomId === roomId) {
+
+        const sessionId =roomId;
+        const expert_id= astro_id;
+        const astro_amount=astro_price;
+     
+        const chatTime=timeLeft || 0;
+        dispatch(sendRequestChat({sessionId,astro_amount,expert_id,chatTime}));
+        setLeaveMessage("The Chat Session Successfully Completed, Thank You!");
+
+   
+
+      
       }
     });
+
+
+   
 
     socket.on("receive_message", (data) => {
       setMessages((prevMessages) => [
@@ -232,6 +266,22 @@ const UserChat = ({
       socket.off("complted_chat");
     };
   }, [roomId]);
+
+  useEffect(()=>{
+
+    if(chatCode === 200){
+      setReview(true);
+      setHide(true);
+      setTimeout(() => {
+        setCompletedChat(false);
+        router.push("/homepage/callAstro");
+      }, 6000);
+
+    }
+
+    
+
+  },[])
 
   useEffect(() => {
     if (messageEndRef.current) {
@@ -265,7 +315,7 @@ const UserChat = ({
 
   useEffect(() => {
     if (statusCode === 200) {
-      const astro_price = 4;
+      const astro_price = astro_price;
       const chat_id = room_Id;
       const astro_id = astroid;
       const chat_time = timeLeft || 0;
@@ -389,8 +439,6 @@ const UserChat = ({
   };
 
   const endChat = () => {
- 
-
     setShowConfirmModal(true);
   };
 
@@ -413,8 +461,6 @@ const UserChat = ({
     setShowConfirmModal(false);
   };
 
-
-  
   // payment user
 
   const customer_recharge = () => {
@@ -432,7 +478,6 @@ const UserChat = ({
       }
     );
   };
-
 
   const handleCheckout = async (amount) => {
     try {
@@ -641,8 +686,7 @@ const UserChat = ({
                     </span>
                     <span className="text-gray-500 text-[10px]">
                       <i className="text-blue-400 fa-solid fa-check-double"></i>
-                      <FaCheckDouble size={8} style={{ color: "#32CD32" }}/>
-
+                      <FaCheckDouble size={8} style={{ color: "#32CD32" }} />
                     </span>
                   </div>
                 </div>
@@ -698,10 +742,9 @@ const UserChat = ({
               id="image-upload"
             />
             <label htmlFor="image-upload" className="cursor-pointer">
-            <FaUpload size={18} style={{ color: "#2f1254" }} />
+              <FaUpload size={18} style={{ color: "#2f1254" }} />
             </label>
           </div>
-         
 
           <button
             onClick={sendMessage}
@@ -710,6 +753,29 @@ const UserChat = ({
             Send
           </button>
         </div>
+
+        {lowalert && (
+          <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
+            <div className="p-6 bg-white rounded-lg shadow-lg">
+              <h2 className="text-xl font-semibold text-red-500">
+                Your wallet balance is low.
+              </h2>
+              <p className="mt-2 text-gray-600">
+                Please recharge your wallet to continue chatting with the
+                astrologer.
+              </p>
+
+              <div className="flex justify-center gap-4 mt-4">
+                <button
+                  className="px-4 py-2 text-white bg-green-500 rounded-md"
+                  onClick={lowBalance}
+                >
+                  Ok
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* End Chat Confirmation Modal */}
         {showConfirmModal && (
@@ -737,14 +803,6 @@ const UserChat = ({
         )}
 
         {/* Popup for leave_chat */}
-        {showPopup && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-            <div className="p-6 text-center bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">Chat Ended</h2>
-              <p className="mt-2 text-gray-600">{leaveMessage}</p>
-            </div>
-          </div>
-        )}
 
         {completedChat && (
           <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
