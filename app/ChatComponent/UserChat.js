@@ -32,7 +32,6 @@ import {
   chatCodeReset,
 } from "../redux/reducer/chat/chatCompletSlice";
 
-
 const UserChat = ({
   room_Id,
   astro_Name,
@@ -40,13 +39,15 @@ const UserChat = ({
   chattime,
   user_Id,
   astroid,
-  astro_price
+  astro_price,
 }) => {
   const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
 
-  const {responseData,chatCode} = useSelector((state)=>state.chat_completed);
+  const { responseData, chatCode } = useSelector(
+    (state) => state.chat_completed
+  );
 
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
   const socket = useContext(SocketContext);
@@ -222,26 +223,18 @@ const UserChat = ({
     });
 
     socket.on("complted_chat", async (data) => {
-
-
       if (data.roomId === roomId) {
+        const sessionId = roomId;
+        const expert_id = astro_id;
+        const astro_amount = astro_price;
 
-        const sessionId =roomId;
-        const expert_id= astro_id;
-        const astro_amount=astro_price;
-     
-        const chatTime=timeLeft || 0;
-        dispatch(sendRequestChat({sessionId,astro_amount,expert_id,chatTime}));
+        const chatTime = timeLeft || 0;
+        dispatch(
+          sendRequestChat({ sessionId, astro_amount, expert_id, chatTime })
+        );
         setLeaveMessage("The Chat Session Successfully Completed, Thank You!");
-
-   
-
-      
       }
     });
-
-
-   
 
     socket.on("receive_message", (data) => {
       setMessages((prevMessages) => [
@@ -267,21 +260,16 @@ const UserChat = ({
     };
   }, [roomId]);
 
-  useEffect(()=>{
-
-    if(chatCode === 200){
+  useEffect(() => {
+    if (chatCode === 200) {
       setReview(true);
       setHide(true);
       setTimeout(() => {
         setCompletedChat(false);
         router.push("/homepage/callAstro");
       }, 6000);
-
     }
-
-    
-
-  },[])
+  }, []);
 
   useEffect(() => {
     if (messageEndRef.current) {
