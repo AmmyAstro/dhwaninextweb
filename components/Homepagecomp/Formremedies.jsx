@@ -1,5 +1,7 @@
 "use client";
 import { useState } from 'react';
+import { useEffect } from "react";
+
 import Freereport from '../Smcompo/Freereport';
 import Recastro from '../Smcompo/Recastro';
 import FAQue from '../FAQue';
@@ -7,11 +9,13 @@ import { useRouter } from "next/navigation";
 import CustomButton from '../Custom/CustomButton';
 import CustomInput from '../Custom/CustomInput';
 import CustomSelect from '../Custom/CustomSelect';
-import { useDispatch } from 'react-redux';
-import { submitFormSaga } from '@/app/redux/reducer/formInput/formInputSlice';
+import { useSelector, useDispatch } from "react-redux";
+import { submitFormRequest  } from "../../app/redux/reducer/astrology-api/lalkitabSlice";
 
 export default function Formremedies({ slug }) {
     const dispatch = useDispatch();
+        const router = useRouter();
+
     const [formData, setFormData] = useState({
         name: '',
         day: '',
@@ -22,7 +26,7 @@ export default function Formremedies({ slug }) {
         birthplace: '',
         type: 'Cheiro / Chaldean',
     });
-        const handleChange = (e) => {
+    const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
     const currentYear = new Date().getFullYear();
@@ -35,17 +39,22 @@ export default function Formremedies({ slug }) {
     const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'));
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, '00'));
 
+    const { success, loading } = useSelector((state) => state.lalkitab);
+
+    useEffect(() => {
+        if (success) {
+            router.push(`/formpage/formresult/${slug}`);
+            dispatch(resetSuccess());
+        }
+    }, [success, dispatch, router, slug]);
     const handleSubmit = (e) => {
+   
         e.preventDefault();
-      dispatch(submitFormSaga({ ...formData, slug }));
+        dispatch(submitFormRequest({ formData, slug }));
     };
 
 
-    const router = useRouter();
 
-    const gotoGem = () => {
-        router.push(`/formpage/formresult/${slug}`);
-    };
 
     return (
         <section className="kundli-main-page py-5">
@@ -63,7 +72,7 @@ export default function Formremedies({ slug }) {
                                 Enter your details to get your Horoscope Prediction
                             </h2>
 
-                            <form onSubmit={handleSubmit} className="space-y-4">
+                            <form onSubmit={handleSubmit} className="space-y-4 text-gray-500">
                                 <div className="flex flex-col md:flex-row items-start justify-between">
                                     <div className="w-full">
 
@@ -146,23 +155,27 @@ export default function Formremedies({ slug }) {
                                         type="text"
                                         name="birthplace"
                                         placeholder="Enter your place of birth... "
-                                        value={formData.name}
+                                        value={formData.birthplace}
                                         onChange={handleChange}
                                         bgredcolor="white"
                                         required
                                     // error={formData.name === '' ? 'Name is required' : ''}
                                     />
                                 </div>
+
+                                <div className="flex space-x-4 justify-center w-[100%]">
+                                    <CustomButton variant={"purple"}
+                                        type="button"
+                                        onClick={handleSubmit}
+                                        className="shadow w-[30%]">
+                                        SUBMIT
+                                    </CustomButton>
+                                </div>
+
                             </form>
 
                         </div>
-                        <div className="flex space-x-4 justify-center w-[70%]">
-                            <CustomButton variant={"purple"}
-                                type="submit" onClick={gotoGem}
-                                className="shadow w-[30%]">
-                                SUBMIT
-                            </CustomButton>
-                        </div>
+
                     </div>
                     <Freereport />
                     <Recastro />

@@ -25,7 +25,9 @@ export const API_ENDPOINTS = {
   CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
   NEW_CHAT_REQUEST:`${CHAT_MICRO}chat/request`,
   COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
-  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
+
+
+  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}v1/lalkitab_horoscope`,
 
 };
 

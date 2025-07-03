@@ -1,26 +1,29 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice } from '@reduxjs/toolkit';
 
 const formInputSlice = createSlice({
-  name: 'form',
+  name: 'formInput',
   initialState: {
-    data: {},
-    status: null,
-    error: null,
+    formData: {
+      name: '',
+      day: '',
+      month: '',
+      year: '',
+      birthHour: '',
+      birthMinute: '',
+      birthplace: '',
+      type: 'Cheiro / Chaldean',
+    },
   },
   reducers: {
-    submitFormSaga: (state, action) => {
-      state.status = 'loading';
+    setFormData: (state, action) => {
+      state.formData = { ...state.formData, ...action.payload };
     },
-    submitFormSuccess: (state, action) => {
-      state.status = 'succeeded';
-      state.data = action.payload;
-    },
-    submitFormFailure: (state, action) => {
-      state.status = 'failed';
-      state.error = action.payload;
+    resetFormData: (state) => {
+      state.formData = initialState.formData;
     },
   },
 });
 
-export const { submitFormSaga, submitFormSuccess, submitFormFailure } = formInputSlice.actions;
+export const { setFormData, resetFormData } = formInputSlice.actions;
+export const selectFormData = (state) => state.formInput.formData;
 export default formInputSlice.reducer;

@@ -12,8 +12,8 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
-import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
-import { sendChatRequest } from "../../../redux/reducer/chat/sendRequestSlice";
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+import { sendChatRequest } from "../../../app/redux/reducer/chat/sendRequestSlice";
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();

@@ -12,22 +12,27 @@ import userSlice from './reducer/auth/userSlice.js'
 import TempChat from './reducer/chat/TempSlice.js';
 import sendRequestSlice from './reducer/chat/sendRequestSlice.js';
 import chatCompletSlice from "./reducer/chat/chatCompletSlice.js";
-
-
+import lalkitabSlice from './reducer/astrology-api/lalkitabSlice.js';
+import formInputReducer from './reducer/formInput/formInputSlice.js';
 
 const sagaMiddleware = createSagaMiddleware();
 
 export const store = configureStore({
   reducer: {
     auth: authSlice,
-    astrologerReducer:astrologerSlice,
-    intake:intakeSlice,
-    packrecharge:packSlice,
-    recharge_payment:rechargeSlice,
-    getuserDetail:userSlice,
-    temp_chat:TempChat,
-    send_request_chat:sendRequestSlice,
-    chat_completed:chatCompletSlice
+    astrologerReducer: astrologerSlice,
+    intake: intakeSlice,
+    packrecharge: packSlice,
+    recharge_payment: rechargeSlice,
+    getuserDetail: userSlice,
+    temp_chat: TempChat,
+    send_request_chat: sendRequestSlice,
+    chat_completed: chatCompletSlice,
+
+    // api reducers by amrender 
+    formInput: formInputReducer,
+    lalkitab: lalkitabSlice,
+
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({ thunk: false }).concat(sagaMiddleware),
