@@ -6,7 +6,6 @@ import {
   getUserSuccess,
   getUserFetch,
 } from "../../reducer/auth/userSlice";
-import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
 
 
 const get_user_detail = async (action) => {

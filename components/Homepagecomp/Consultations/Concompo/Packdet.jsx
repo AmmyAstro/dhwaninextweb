@@ -15,7 +15,7 @@ export default function Packdet({ data , onNext, astrologerTypes }) {
     const [pkgId, setPkgId] = useState("single");
     const [contyp, setContyp] = useState(null);
 
-
+scrollToTop();
     const sessionLen = SESSION_LENGTHS[lengthKey];
     const pkg = PACKAGES.find((p) => p.id === pkgId);
 

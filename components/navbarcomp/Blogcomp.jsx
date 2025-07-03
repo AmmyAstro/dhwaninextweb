@@ -13,6 +13,7 @@ import {
     FaHeart,
 } from "react-icons/fa";
 import Callchatsec from "../Smcompo/Callchatsec";
+import CustomButton from "../Custom/CustomButton";
 
 export default function Blogcomp() {
     const blogarray = [
@@ -90,7 +91,7 @@ export default function Blogcomp() {
     };
 
     return (
-        <section className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
+        <section className=" relative p-2 sm:p-5 w-[90%] flex  flex-col items-center self-center ">
             <div className="ui-group w-full">
                 <div className=" bl-rec text-center flex flex-row items-center gap-5">
                     <span className="uproline"></span>
@@ -172,9 +173,10 @@ export default function Blogcomp() {
                                                 href="/homepage/blogComp/inblog"
                                                 className="flex items-center justify-center py-2"
                                             >
-                                                <button className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
+                                                {/* <button className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
                                                     Read Blog
-                                                </button>
+                                                </button> */}
+                                                <CustomButton variant={"btngrad"}>Read Blog</CustomButton>
                                             </Link>
                                             <div className="review_upper_image-nw">
                                                 <FaEye className="text-[#fff] text-xs" />

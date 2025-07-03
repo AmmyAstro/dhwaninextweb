@@ -25,7 +25,7 @@ export default function Tarotwish() {
 
     const handleCardClick = (index) => {
 
-        router.push('/homepage/tarotmain/tarotpred/tarotwishin');
+        router.push('/tarotmain/tarotpred/tarotwishin');
     };
 
     return (

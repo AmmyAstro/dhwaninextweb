@@ -12,13 +12,13 @@ export default function Navbarmob() {
   const [isFreeOpen, setIsFreeOpen] = useState(false);
 
   const navbaritems = [
-    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/homepage/chatAstro" },
-    { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/homepage/callAstro" },
-    { id: 3, src: "/ds-img/tarotx.png", alt: "Tarot", ulname: "Tarot Reading", href: "/homepage/tarotmain" },
+    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/chatAstro" },
+    { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/callAstro" },
+    { id: 3, src: "/ds-img/tarotx.png", alt: "Tarot", ulname: "Tarot Reading", href: "/tarotmain" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "https://shop.dhwaniastro.com/collections/kavach" },
-    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/homepage/inHealing" },
+    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/inHealing" },
     { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
-    { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/homepage/dhServices" },
+    { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/dhServices" },
   ];
 
   const dhwaniStoreItems = [
@@ -30,11 +30,11 @@ export default function Navbarmob() {
   ];
 
   const freeServicesItems = [
-    { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/homepage/inHoroscope" },
-    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "#" },
-    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/homepage/inKundli" },
-    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/homepage/inKundli" },
-    { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "#" },
+    { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
+    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/numerohome" },
+    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli" },
+    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchHoro" },
+    { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
   ];
 
 
@@ -231,7 +231,7 @@ export default function Navbarmob() {
             </Link>
             <ul className="free-service-drop-n">
               <li>
-                <Link href={"/homepage/inHoroscope"} className="free-drp-a flex items-center ">
+                <Link href={"/inHoroscope"} className="free-drp-a flex items-center ">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/horoscope.webp"
@@ -243,7 +243,7 @@ export default function Navbarmob() {
                 </Link>
               </li>
               <li>
-                <Link href={"/homepage/numerohome"} className="free-drp-a flex items-center ">
+                <Link href={"/numerohome"} className="free-drp-a flex items-center ">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/numerology.webp"
@@ -255,7 +255,7 @@ export default function Navbarmob() {
                 </Link>
               </li>
               <li>
-                <Link href={"/homepage/inKundli"} className="free-drp-a flex items-center ">
+                <Link href={"/inKundli"} className="free-drp-a flex items-center ">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/kundli.webp"
@@ -267,7 +267,7 @@ export default function Navbarmob() {
                 </Link>
               </li>
               <li>
-                <Link href={"/homepage/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
+                <Link href={"/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/menu-match.webp"
@@ -279,7 +279,7 @@ export default function Navbarmob() {
                 </Link>
               </li>
               <li>
-                <Link href={"/homepage/panchangmain"} className="free-drp-a flex items-center">
+                <Link href={"/panchangmain"} className="free-drp-a flex items-center">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/panchang.webp"

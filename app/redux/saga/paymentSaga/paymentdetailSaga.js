@@ -6,7 +6,7 @@ import {
   PaymentAddSuccess,
   PaymentDetailFail,
 } from "../../reducer/payment/rechargeSlice";
-import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
+// import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 const sendPayment_Detail = async (payload) => {
   const token = localStorageHelper.getItem("access_token");

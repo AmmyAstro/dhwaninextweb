@@ -4,8 +4,45 @@
 import Image from "next/image";
 import { useState } from 'react';
 
-export default function Astrolo({ data }) {
+export default function Astrolo() {
+    const data = [
+        {
+            src: "/ds-img/user2.png",
+            ulname: "Provide me the Best Astrologer"
+        },
+        {
+            src: "/ds-img/sachin.svg",
+            ulname: "Astro Ammy ",
+            ordr: "6600 Orders",
+            expas: "10 Years",
+        },
+        {
+            src: "/ds-img/parth.svg",
+            ulname: " Satyam",
+            expas: "10 Years",
+            ordr: "600 Orders",
+        },
+        {
+            src: "/ds-img/anvi.svg",
+            ulname: "Tarot Sukanya",
+            expas: "2 Years",
+            ordr: "600 Orders",
+        },
+        {
 
+            src: "/ds-img/anshika.svg",
+            ulname: "Astro Yatinder",
+            expas: "8 Years",
+            ordr: "5600 Orders",
+        },
+        {
+
+            src: "/ds-img/shefali.svg",
+            ulname: "Tarot Nikhil ",
+            expas: "7 Years",
+            ordr: "6100 Orders",
+        }
+    ]
 
     return (
         <div className="flex flex-col">

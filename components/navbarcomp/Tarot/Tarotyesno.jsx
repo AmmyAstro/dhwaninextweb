@@ -25,7 +25,7 @@ export default function Tarotyesno() {
 
     const handleCardClick = (index) => {
 
-        router.push('/homepage/tarotmain/tarotyesno/tarotyesnoin');
+        router.push('/tarotmain/tarotyesno/tarotyesnoin');
     };
 
     return (

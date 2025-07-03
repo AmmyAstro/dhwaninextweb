@@ -6,12 +6,11 @@ const PAYMENT_MICRO="http://localhost:5005/api/";
 const CHAT_MICRO="http://localhost:8001/api/";
 
 
+// ---------------------------
+// API baseURL for the application by Amremder
+// ---------------------------
+const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
 
-
-
-
-
-// micro service
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
   CALL_HISTORY: `${API_BASE_URL}call-history`,
@@ -24,8 +23,12 @@ export const API_ENDPOINTS = {
   OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
   GET_USER:`${API_AUTH_URL}user/getDetail`,
   CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
+
   NEW_CHAT_REQUEST:`${CHAT_MICRO}chat/request`,
   COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
+
+  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
+
 
 };
 

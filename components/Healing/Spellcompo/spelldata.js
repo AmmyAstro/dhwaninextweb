@@ -3,7 +3,7 @@
 export const spelldata = {
     sp1: {
         firstSection: {
-            srcc: "/ds-img/healnw.jpg",
+            srcc: "/prblm/sp1.jpg",
         },
         secondSection: {
             hnm: "Love Spell",
@@ -19,7 +19,7 @@ export const spelldata = {
     },
     sp2: {
         firstSection: {
-            srcc: "/ds-img/healnw2.png",
+            srcc: "/prblm/sp2.jpg",
         },
         secondSection: {
             hnm: "Career Spell",
@@ -37,7 +37,7 @@ export const spelldata = {
 
     sp3: {
         firstSection: {
-            srcc: "/ds-img/healnw3.jpg",
+            srcc: "/prblm/sp3.jpg",
         },
         secondSection: {
             hnm: "Blessing Spell",
@@ -54,7 +54,7 @@ export const spelldata = {
 
     sp4: {
         firstSection: {
-            srcc: "/ds-img/healnw4.png",
+            srcc: "/prblm/sp4.jpg",
         },
         secondSection: {
             hnm: "Protection Spell",
@@ -70,7 +70,7 @@ export const spelldata = {
     },
     sp5: {
         firstSection: {
-            srcc: "/ds-img/healnw5.png",
+            srcc: "/prblm/sp5.jpg",
         },
         secondSection: {
             hnm: "Love Honey Spell",
@@ -86,7 +86,7 @@ export const spelldata = {
     },
     sp6: {
         firstSection: {
-            srcc: "/ds-img/healnw6.png",
+            srcc: "/prblm/sp6.jpg",
         },
         secondSection: {
             hnm: "Family Protection and Blessing Spell",
@@ -102,7 +102,7 @@ export const spelldata = {
     },
     sp7: {
         firstSection: {
-            srcc: "/ds-img/healnw7.jpg",
+            srcc: "/prblm/sp7.jpg",
         },
         secondSection: {
             hnm: "Finance Spell",
@@ -118,7 +118,7 @@ export const spelldata = {
     },
     sp8: {
         firstSection: {
-            srcc: "/ds-img/healnw8.jpg",
+            srcc: "/prblm/sp8.jpg",
         },
         secondSection: {
             hnm: "Call My Love Back Spell",
@@ -134,7 +134,7 @@ export const spelldata = {
     },
     sp9: {
         firstSection: {
-            srcc: "/ds-img/healnw9.jpg",
+            srcc: "/prblm/sp3.jpg",
         },
         secondSection: {
             hnm: "Forever Love Spell",
@@ -150,7 +150,7 @@ export const spelldata = {
     },
     sp10: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp9.jpg",
         },
         secondSection: {
             hnm: "Divine Marriage & Blessing Spell",
@@ -166,7 +166,7 @@ export const spelldata = {
     },
     sp11: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp13.jpg",
         },
         secondSection: {
             hnm: "Aura Cleansing and Peace Spell",
@@ -182,7 +182,7 @@ export const spelldata = {
     },
     sp12: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp14.jpg",
         },
         secondSection: {
             hnm: "Promotion & Growth Spell",
@@ -198,7 +198,7 @@ export const spelldata = {
     },
     sp13: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp11.jpg",
         },
         secondSection: {
             hnm: "Evil Eye Removal Spell",
@@ -214,7 +214,7 @@ export const spelldata = {
     },
     sp14: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp10.jpg",
         },
         secondSection: {
             hnm: "Money Magnet Spell",
@@ -230,7 +230,7 @@ export const spelldata = {
     },
     sp15: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp15.jpg",
         },
         secondSection: {
             hnm: "Success Attraction Spell",
@@ -246,7 +246,7 @@ export const spelldata = {
     },
     sp16: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp5.jpg",
         },
         secondSection: {
             hnm: "Jealousy Removal Spell",
@@ -262,7 +262,7 @@ export const spelldata = {
     },
     sp17: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp16.jpg",
         },
         secondSection: {
             hnm: "Get Your Dream Job",
@@ -278,7 +278,7 @@ export const spelldata = {
     },
     sp18: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp17.jpg",
         },
         secondSection: {
             hnm: "Business Boom Spell",
@@ -294,7 +294,7 @@ export const spelldata = {
     },
     sp19: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp18.jpg",
         },
         secondSection: {
             hnm: "Lost Love Manifestation Spell",
@@ -310,7 +310,7 @@ export const spelldata = {
     },
     sp20: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp19.jpg",
         },
         secondSection: {
             hnm: "Interview Success Spell",
@@ -326,7 +326,7 @@ export const spelldata = {
     },
     sp21: {
         firstSection: {
-            srcc: "/ds-img/healnw10.jpg",
+            srcc: "/prblm/sp20.jpg",
         },
         secondSection: {
             hnm: "Impression & Confidence Spell",

@@ -78,7 +78,7 @@ export default function Tarotwishin() {
                                             {twishinarray.map((tiny, index) => (
 
 
-                                                <div>
+                                                <div key={index} className="flex flex-col gap-3">
                                                     <div className="flex flex-col md:flex-row md:items-center items-start gap-1 md:gap-5"><h4 className="font-semibold">You have selected card : </h4> <span className="font-semibold text-xl">Card Name</span></div>
                                                     <div className="flex flex-col gap-2">
                                                         <h5>Make a Wish Tarot Reading :</h5>
@@ -95,7 +95,7 @@ export default function Tarotwishin() {
 
 
                                             <div className="mt-6">
-                                                <Link href={"/homepage/tarotmain/tarotpred"} className="flex items-center justify-center">
+                                                <Link href={"/tarotmain/tarotpred"} className="flex items-center justify-center">
                                                     <button className="bg-purple-700 text-sm md:text-base text-white px-5 py-2 rounded hover:bg-purple-800 transition">
                                                         Pick Another Card
                                                     </button>

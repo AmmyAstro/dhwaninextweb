@@ -6,10 +6,10 @@ import React, {
   useContext,
 } from "react";
 
-import Zoom from "react-medium-image-zoom";
-import "react-medium-image-zoom/dist/styles.css";
+// import Zoom from "react-medium-image-zoom";
+// import "react-medium-image-zoom/dist/styles.css";
 
-import imageCompression from "browser-image-compression";
+// import imageCompression from "browser-image-compression";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";

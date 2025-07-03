@@ -10,7 +10,7 @@ export default function Dhservices() {
     {
       name: "Healing",
       img: "/ds-img/ser1.webp",
-      href: "/homepage/inHealing",
+      href: "/inHealing",
     },
     {
       name: "Puja",
@@ -20,27 +20,27 @@ export default function Dhservices() {
     {
       name: "Face Reading",
       img: "/ds-img/ser3.webp",
-      href: "/homepage/Inhealing",
+      href: "/Inhealing",
     },
     {
       name: "Past Life Regression",
       img: "/ds-img/ser4.webp",
-      href: "/homepage/Inhealing",
+      href: "/Inhealing",
     },
     {
       name: "Spells",
       img: "/ds-img/ser5.webp",
-      href: "/homepage/spelling"
+      href: "/spelling"
     },
     {
       name: "Birth Time Rectification",
       img: "/ds-img/ser6.webp",
-      href: "/homepage/Inhealing",
+      href: "/Inhealing",
     },
     {
       name: "Pendulum Dowsing",
       img: "/ds-img/ser7.webp",
-      href: "/homepage/Inhealing",
+      href: "/Inhealing",
     },
   ];
 

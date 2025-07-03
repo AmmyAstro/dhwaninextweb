@@ -1,10 +1,8 @@
 import Image from "next/image";
-import Link from "next/link";
 import Freereport from "../../Smcompo/Freereport";
 import Recastro from "../../Smcompo/Recastro";
-import FAQue from "../../FAQue";
-import Callchatsec from "../../Smcompo/Callchatsec";
-
+import CustomButton from "@/components/Custom/CustomButton";
+import { useRouter } from 'next/navigation';
 
 const tyesnoinarray = [
     {
@@ -14,7 +12,7 @@ const tyesnoinarray = [
     }
 ]
 export default function Tarotyesnoin() {
-
+const Router = useRouter();
 
     return (
     
@@ -72,7 +70,7 @@ export default function Tarotyesnoin() {
 
                                         <div className="md:ml-6 flex flex-col justify-between text-[#000]">
                                             {tyesnoinarray.map((tiny, index) => (
-                                                <div>
+                                                <div key={index} className="flex flex-col gap-3">
                                                     <h2 className="text-xl font-semibold mb-2">{tiny.name}</h2>
                                                     <p className="text-lg font-bold text-green-700 mb-2">{tiny.value}</p>
                                                     <p className="text-gray-700 text-sm md:text-base leading-relaxed">
@@ -82,12 +80,10 @@ export default function Tarotyesnoin() {
                                             ))}
 
 
-                                            <div className="mt-6">
-                                                <Link href={"/homepage/tarotmain/tarotyesno"} className="flex items-center justify-center">
-                                                    <button className="bg-purple-700 text-sm md:text-base text-white px-5 py-2 rounded hover:bg-purple-800 transition">
-                                                        Pick Another Card
-                                                    </button>
-                                                </Link>
+                                            <div className="mt-6  flex items-center justify-center">
+                                                <CustomButton variant={"purple"} onClick={() => {Router.push("/tarotmain/tarotyesno")}} className="place-items-center">
+                                                    Pick Another Card
+                                                </CustomButton>
                                             </div>
                                         </div>
                                     </div>

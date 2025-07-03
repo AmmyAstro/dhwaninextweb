@@ -9,7 +9,7 @@ import Dhservices from "@/components/navbarcomp/Dhservices";
 import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/navbarcomp/Blogcomp";
-import Panchangmain from "@/components/Panchang/Panchangmain";
+import Panchangmain from "@/components/navbarcomp/Panchang/Panchangmain";
 import Tarot from "@/components/navbarcomp/Tarot/Tarotmain";
 import Tarotyesno from "@/components/navbarcomp/Tarot/Tarotyesno";
 import Tarotyesnoin from "@/components/navbarcomp/Tarot/Tarotyesnoin";
@@ -17,7 +17,7 @@ import Tarotpred from "@/components/navbarcomp/Tarot/Tarotpred";
 import Tarotpredin from "@/components/navbarcomp/Tarot/Tarotpredin";
 import Tarotwish from "@/components/navbarcomp/Tarot/Tarotwish";
 import Tarotwishin from "@/components/navbarcomp/Tarot/Tarotwishin";
-import Astroprofile from "../../../components/navbarcomp/Astroprof/[id]/page";
+import Astroprofile from "../../components/navbarcomp/Astroprof/[id]/page"; 
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
@@ -51,7 +51,6 @@ import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
-
 import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
@@ -66,6 +65,7 @@ import Tomrolink from "../Horofootlinks/Tomorrow/page";
 import RequestForm from "../chatrequest/[chatid]/page";
 import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
+
 
 
 export default function ServicePage() {
@@ -122,11 +122,10 @@ export default function ServicePage() {
         userchat: <Userchatscr />,
         yesterlink: <Yesterlink />,
         tomrolink: <Tomrolink />,
-        todaylink:<Todaylink/>,
-        monthlylink : <Monthlylink/>,
+        todaylink: <Todaylink />,
+        monthlylink: <Monthlylink />,
     };
-
-
+  
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
         tarotyesno: <Tarotyesno />,
@@ -239,7 +238,6 @@ export default function ServicePage() {
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
         paynow: <CartPage />,
-
     };
 
     const paynow = {
@@ -252,13 +250,10 @@ export default function ServicePage() {
         Componentrender = navmainComponent[path[0]];
     }
 
- 
-
-
     const twoLevelKeys = [
         "inKundli", "spelling", "callAstro", "chatAstro", "tarotmain", "blogComp",
         "problemLove", "jobprob", "ccpage", "moneyprob", "health", "marriage",
-        "pregnancy", "education", "inHealing"
+        "pregnancy", "education", "inHealing", "inKundli"
     ];
 
     if (
@@ -268,9 +263,6 @@ export default function ServicePage() {
     ) {
         Componentrender = getKundlibtn[path[1]];
     }
-
-
-
 
     if (path.length === 3) {
         if (path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
@@ -289,9 +281,18 @@ export default function ServicePage() {
         else if (path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
             Componentrender = tarotpredict[path[2]];
         }
+        else if (path[0] === "spelling" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
+            Componentrender = tarotpredict[path[2]];
+        }
+        else if (path[0] === "inKundli" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
+            Componentrender = tarotpredict[path[2]];
+        }
     }
 
     else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
+        Componentrender = paynow[path[3]];
+    }
+    else if (path.length === 4 && path[0] === "spelling" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
         Componentrender = paynow[path[3]];
     }
 

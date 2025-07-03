@@ -3,7 +3,11 @@
 import CustomInput from '@/components/Custom/CustomInput';
 import { useState } from 'react';
 
-export default function Forminp({ data }) {
+export default function Forminp({  }) {
+const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+};
 
 
     const [formData, setFormData] = useState({
@@ -25,11 +29,12 @@ export default function Forminp({ data }) {
             <form className="space-y-2 grid md:grid-cols-2 place-content-center  gap-5">
                 <div className="flex flex-col items-start justify-between">
                     <CustomInput
+                    name="namee"
                         label="Your Name"
                         type="text"
                         placeholder="Write your good name"
                         value={formData.namee}
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%] "
@@ -39,10 +44,11 @@ export default function Forminp({ data }) {
                 <div className="flex flex-col items-start justify-between">
 
                     <CustomInput
+                    name="dob"
                         label="  Date of Birth"
                         type="date"
                         value={formData.dob}
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%] "
@@ -52,10 +58,11 @@ export default function Forminp({ data }) {
                 <div className="flex flex-col items-start justify-between">
 
                     <CustomInput
+                        name="tob"
                         label="Time of Birth"
                         type="time"
                         value={formData.tob}
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%] "
@@ -65,10 +72,11 @@ export default function Forminp({ data }) {
                 <div className="flex flex-col items-start ">
 
                     <CustomInput
+                        name="pob"
                         label=" Place of Birth"
                         type="text"
                         value={formData.pob}
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%] "
@@ -78,10 +86,11 @@ export default function Forminp({ data }) {
 
                 <div className="flex flex-col  items-start ">
                     <CustomInput
+                        name="mail"
                         label=" Email Address"
                         type="email"
                         value={formData.mail}
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%] "
@@ -97,9 +106,11 @@ export default function Forminp({ data }) {
                             <option value="+91">IN</option>
                         </select>
                         <CustomInput
+                            name="num"
                             type="tel"
-                            value={formData.mail}
-                            // onChange={handleChange}
+                            value={formData.num}
+                            pattern="[0-9]{10}"
+                            onChange={handleChange}
                             bgredcolor="white"
                             required
                             className="w-[100%] md:w-[80%] rounded-l-md "
@@ -116,6 +127,7 @@ export default function Forminp({ data }) {
                         {["Male", "Female", "Others"].map((gender) => (
                             <label key={gender} className="flex items-center gap-2">
                                 <input
+                                    name="gender"
                                     value={formData.gender}
                                     onChange={(e) =>
                                         setFormData({ ...formData, gender: e.target.value })
@@ -134,10 +146,11 @@ export default function Forminp({ data }) {
                 <div className="flex flex-col">
 
                     <CustomInput
+                        name="npb"
                         label="  Native Place Of Birth"
                         value={formData.npb}
                         type="text"
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%]  "
@@ -147,10 +160,11 @@ export default function Forminp({ data }) {
                 <div className="flex flex-col">
 
                     <CustomInput
+                        name="cc"
                         label="  Native Current City"
-                        value={formData.npb}
+                        value={formData.cc}
                         type="text"
-                        // onChange={handleChange}
+                        onChange={handleChange}
                         bgredcolor="white"
                         required
                         className="w-[100%] md:w-[80%]  "

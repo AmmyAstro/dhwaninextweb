@@ -19,7 +19,7 @@ const Index = ({ pageName }) => {
             <div className="container flex flex-col gap-8">
                 <Consultcompo data={pageContent.fiirstSection} />
                 <Procards data={pageContent.secondSection.cards} heading={pageContent.secondSection.heading} />
-                <Pujacards data={pageContent.thirdSection.cards} heading={pageContent.secondSection.heading} />
+                <Pujacards data={pageContent.thirdSection.cards} heading={pageContent.thirdSection.heading} />
             </div>
         </section>
     );

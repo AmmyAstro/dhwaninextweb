@@ -47,13 +47,13 @@ export default function Numerohome() {
     const router = useRouter();
 
     const gotoNumero = () => {
-        router.push("/homepage/inKundli/getKundlipage/numerokundli");
+        router.push("/inKundli/getKundlipage/numerokundli");
     };
 
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="text-[#000] md:p-5 p-2">
+                <div className="text-[#000] md:p-5  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-[#2f1254] text-xl sm:text-2xl text-center font-semibold">• About <strong>Numerology</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
                         The divine technique of evaluating many parts of one's life and predicting the future using numbers is known as numerology. It basically builds a link between the frequency of these numbers and certain events that happen to a person. It also correlates numbers with English alphabets in order to decipher their numerological meaning and the impact of one's name, address, and other personal information on one's life.
@@ -97,7 +97,7 @@ export default function Numerohome() {
                                         value={formData.month}
                                         onChange={handleChange}
                                         options={["Month", ...months]}
-                                        requ ired
+                                        required
                                         className=" "
                                     />
                                     <CustomSelect variant={"half"}

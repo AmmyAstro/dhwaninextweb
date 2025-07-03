@@ -33,7 +33,7 @@ export default function Kundlimain() {
         console.log("Submitted data:", formData);
     };
     const goToKun = () => {
-        router.push("/homepage/inKundli/getKundlipage");
+        router.push("/inKundli/getKundlipage");
     };
 
 

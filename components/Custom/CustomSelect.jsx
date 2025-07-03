@@ -4,7 +4,7 @@ const variantClasses = {
   full: 'w-full text-sm sm:text-base px-4 py-1 border border border-gray-300 placeholder:text-gray-600 bg-white rounded-full focus:outline-none focus:ring focus:border-purple-400',
 };
 
-export default function CustomSelect({...props}) {
+export default function CustomSelect({ ...props }) {
   const { name, value, onChange, options = [], required, error, className = "", variant } = props;
   return (
     <div className="mb-2 w-full">
@@ -17,10 +17,10 @@ export default function CustomSelect({...props}) {
       >
         {options.map((opt, idx) => (
           <option
-           key={opt}
-        value={opt === "Day" ? "" : opt}
-        style={opt === "Day" ? { color: "red" } : {}}
-        disabled={opt === "Day"}
+            key={idx}
+            value={opt === "Day" ? "" : opt}
+            style={opt === "Day" ? { color: "red" } : {}}
+            disabled={opt === "Day"}
           >
             {opt}
           </option>

@@ -28,7 +28,7 @@ export default function Formdcalc({ slug }) {
             console.log("Submitted data:", formData);
         };
         const goToDoub = () => {
-         router.push(`/homepage/doubleform/doubleresult/${slug}`);
+         router.push(`/doubleform/doubleresult/${slug}`);
         };
     const months = [
         "January",
@@ -51,8 +51,8 @@ export default function Formdcalc({ slug }) {
 
     return (
 
-        <div className="basic-kundli-charts pt-3 max-w-7xl  flex flex-col gap-3 md:col-span-4 items-center">
-            <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[95%] md:w-[80%]">
+        <div className="basic-kundli-charts pt-3 max-w-6xl  flex flex-col gap-3 md:col-span-4 items-center">
+            <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[95%] md:w-[100%] bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                 <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Test Compatibility</span> - Free Calculator
                 </h5>
                 <span className="text-[#000] text-sm">Generate a brief report on the dynamics of a dynamics between two individuals.
@@ -89,7 +89,7 @@ export default function Formdcalc({ slug }) {
                     </div>
 
                     <CustomButton
-                        title="Check Compatibility"
+                        title="Check Compatibility"  
                         onClick={goToDoub}
                         className="mt-4 w-[30%] place-self-center"
                         variant={"purple"}>

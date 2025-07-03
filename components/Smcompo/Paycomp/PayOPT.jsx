@@ -5,13 +5,12 @@ import { useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import { AlertLoading } from "../../../app/common";
 import { useRouter } from "next/navigation";
-import { totalAmount } from "../../../app/helper/helper";
 import { useDispatch, useSelector } from "react-redux";
 import {
   sendPaymentDetail,
   resetStatusCode,
 } from "../../../app/redux/reducer/payment/rechargeSlice";
-import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 export default function PayOPT({ amount }) {
   const payAmount = amount || 0;
 

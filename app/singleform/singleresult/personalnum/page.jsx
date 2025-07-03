@@ -41,7 +41,7 @@ export default function Personalnum() {
     return (
     
                 <div className="basic-kundli-charts   flex flex-col gap-2 md:col-span-4 items-center">
-                    <div className="h-f-par flex flex-col gap-4 items-center justify-center place-self-center w-[100%]">
+                    <div className="h-f-par flex flex-col gap-4 items-center justify-center place-self-center w-[100%] bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                         <h5 className="text-base md:text-xl text-[#000] font-semibold"><span className="text-red-500">Personal Day / Month / Year </span> - Prediction Calculator
                         </h5>
                         <span className="text-[#000] md:text-base text-sm">Your personal day / month / year number and provides a daily report based on it. The report includes advice on self-compassion, forgiveness, and being prepared for unexpected events. It also emphasizes the importance of maintaining a balance in legal and computer matters.</span>
