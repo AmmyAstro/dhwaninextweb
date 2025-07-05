@@ -49,7 +49,7 @@ export default function FilterBar({
 
   useEffect(() => {
     if (userData) {
-      console.log("User Data fetched:", userData);
+    
     }
   }, [userData]);
 

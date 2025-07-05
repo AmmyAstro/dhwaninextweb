@@ -13,7 +13,7 @@ const temp_order = async (payload) => {
 const headers = {
      Authorization: `${token}`
     };
-    console.log("data",payload);
+ 
   return await axios.post(API_ENDPOINTS.CHAT_TEMP_ORDER, payload,{headers});
 };
 

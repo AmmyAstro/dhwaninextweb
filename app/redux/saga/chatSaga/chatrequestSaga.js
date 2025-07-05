@@ -20,7 +20,7 @@ function* send_new_request(action) {
     const response = yield call(send_request, action.payload);
 
 
-console.log("jjj",response);
+
     if (response?.data.message) {
       yield put(sendChatReqAdd(response?.data));
     } else {
