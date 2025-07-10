@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { FaXTwitter } from "react-icons/fa6";
 import {
     FaGrinHearts,
@@ -14,6 +13,7 @@ import {
 } from "react-icons/fa";
 import Callchatsec from "../Smcompo/Callchatsec";
 import CustomButton from "../Custom/CustomButton";
+import Searchtop from "../Smcompo/Searchtop";
 
 export default function Blogcomp() {
     const blogarray = [
@@ -91,45 +91,28 @@ export default function Blogcomp() {
     };
 
     return (
-        <section className=" relative p-2 sm:p-5 w-[90%] flex  flex-col items-center self-center ">
-            <div className="ui-group w-full">
-                <div className=" bl-rec text-center flex flex-row items-center gap-5">
-                    <span className="uproline"></span>
-
-                    <form action="#" method="get">
-                        <span className="dash-span-inp flex items-center">
-                            <input
-                                type="search"
-                                name="search"
-                                className="dash-inp outline-0 border-0 placeholder:text-[#777] placeholder:text-xs"
-                                placeholder="Search services here...."
-                            />
-                            <IoSearch className="text-[#000]" />
-                        </span>
-                    </form>
-                    <span className="uproline"></span>
-                </div>
-            </div>
+        <section className=" relative p-0 pt-4 sm:pt-0 sm:p-5 w-[90%] flex  flex-col items-center self-center ">
+        <Searchtop />
 
             <section className="blog-category-main flex flex-col lg:flex-row w-[100%] md:w-[90%] lg:w-full py-5 gap-5">
 
                 <div className="blog-sec-callchat flex flex-col gap-5  basis-3/4 items-center justify-start">
-                    <div className="blog-main-box grid grid-cols-2 md:grid-cols-3  gap-5 content-start">
+                    <div className="blog-main-box grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-5 content-start">
                         {blogarray.map((blg, index) => (
                             <div key={index} className="blog-and-gem  ">
                                 <div className="blogdanger-nw">
-                                    <div className="blog-bx-nw gap-2  flex   flex-col">
-                                        <Link href="#">
+                                    <div className="blog-bx-nw gap-2  grid grid-cols-5  ">
+                                        <Link href="#" className="col-span-2 ">
                                             <Image
                                                 src={blg.src}
                                                 alt="image here"
                                                 width={100}
                                                 height={100}
-                                                className="bl-img-nw h-42"
+                                                className="bl-img-nw md:h-42 h-26"
                                             />
                                         </Link>
 
-                                        <div className="bl-con-nw  flex flex-col  justify-between">
+                                        <div className="bl-con-nw col-span-3 flex flex-col  justify-between">
                                             <h1>
                                                 <Link href="#" className="decoration-none">
                                                     <h6 className="text-xs md:text-sm text-center text-[#4c307a]">{blg.ulname}</h6>
@@ -144,8 +127,8 @@ export default function Blogcomp() {
                                                 </span>
                                             </div>
 
-                                            <div className="bldate-nw blog-date-card flex flex-col md:flex-row items-start justify-between ">
-                                                <span className="bldat1-nw flex items-center justify-center place-self-center flex-col gap-2">
+                                            <div className="bldate-nw blog-date-card hidden md:flex flex-col md:flex-row items-start justify-between ">
+                                                <span className="bldat1-nw  hidden md:flex items-center justify-center place-self-center flex-col gap-2">
                                                     <span className="bl-d-t-nw flex items-center text-[#000] gap-1">
                                                         <FaCalendarAlt className="text-[12px]" />
                                                         <span className="text-xs sm:text-xs">{blg.dat}</span>
@@ -171,11 +154,9 @@ export default function Blogcomp() {
 
                                             <Link
                                                 href="/homepage/blogComp/inblog"
-                                                className="flex items-center justify-center py-2"
+                                                className=" items-center justify-center py-2 hidden sm:flex"
                                             >
-                                                {/* <button className="bl-btn-nw px-2 py-1 text-xs rounded-full text-[#000]">
-                                                    Read Blog
-                                                </button> */}
+                                           
                                                 <CustomButton variant={"btngrad"}>Read Blog</CustomButton>
                                             </Link>
                                             <div className="review_upper_image-nw">

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
+import CustomInput from "../Custom/CustomInput";
 
 export default function Healing() {
   const healing = [
@@ -39,12 +40,13 @@ export default function Healing() {
           <span className="uproline"></span>
 
           <form action="#" method="get">
-            <span className="flex items-center dash-span-inp">
-              <input
+            <span className="dash-span-inp w-[23rem] rounded-full bg-white flex items-center">
+
+              <CustomInput
                 type="search"
                 name="search"
-                className="dash-inp outline-0 border-0 placeholder:text-[#777] placeholder:text-xs"
-                placeholder="Search services here...."
+                className="dash-inp focus:none text-black focus:ring-0 outline-0 border-0 placeholder:text-[#666] placeholder:text-xs"
+                placeholder="Looking for something? Just type it..."
               />
               <IoSearch className="text-[#000]" />
             </span>

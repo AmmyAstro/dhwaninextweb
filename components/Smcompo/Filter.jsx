@@ -12,6 +12,7 @@ import CustomButton from "../Custom/CustomButton";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
+import CustomInput from "../Custom/CustomInput";
 
 export default function FilterBar({
   title,
@@ -153,7 +154,7 @@ export default function FilterBar({
         </div>
 
         <div className="flex items-center justify-between gap-5 filter-sort-search">
-          <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3 w-full md:bg-transparent flex items-center justify-between sm:gap-1">
+          <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3  md:bg-transparent flex items-center justify-center sm:gap-3">
             <div className="relative filter-btn">
               <button
                 className="text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
@@ -266,12 +267,13 @@ export default function FilterBar({
                 </div>
               )}
             </div>
+
           </div>
-          <div className="search-astro h-[2rem] w-[8rem] sm:w-[8rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
-            <input
+          <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
+            <CustomInput
               type="text"
               placeholder={searchPlaceholder}
-              className="w-full text-[#000] p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[10px]"
+              className="w-full text-[#000] p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[12px]"
               value={searchValue}
               onChange={onSearchChange}
             />

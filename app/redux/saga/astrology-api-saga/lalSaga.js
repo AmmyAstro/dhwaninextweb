@@ -6,7 +6,7 @@ import {
 } from '../../reducer/astrology-api/lalkitabSlice';
 import axios from 'axios';
 import { API_ENDPOINTS } from '../../config/apiConfig';
-
+import { localStorageHelper } from '../../../../src/helpers/localStorageHelper';
 
 
 const sendapi = (payload) => {
@@ -24,10 +24,10 @@ function* handleFormSubmit(action) {
     console.log("Form Data:", formData);
 
     const res = yield call(axios.post, API_ENDPOINTS.LAL_KITAB, payload, {
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Basic ${btoa(process.env.NEXT_PUBLIC_ASTRO_USER_ID + ':' + process.env.NEXT_PUBLIC_ASTRO_API_KEY)}`
-      }
+    headers: {
+    "Authorization": localStorageHelper.getAuthHeader(),
+    "Content-Type": "application/json"
+  }
     });
 
     if (res.data) {

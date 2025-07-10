@@ -58,8 +58,8 @@ export default function Formremedies({ slug }) {
 
     return (
         <section className="kundli-main-page py-5">
-            <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="text-[#000] md:p-5 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg p-5 rounded-lg">
+            <div className=" w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
+                <div className="text-[#000] md:p-5 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg p-4 mx-4 rounded-lg">
                     <h5 className="text-[#2f1254] text-md sm:text-2xl text-center font-semibold">• Get Prediction according to <strong>Your Horoscope</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
                         Astrology plays a powerful role in guiding our lives. It helps us understand our strengths, challenges, and the timing of important events. Just like how planets affect nature, they also influence our thoughts, health, emotions, and destiny. Through astrology, we can find solutions to life’s problems using tools like gemstones. These stones carry natural energies that connect with our body and mind. When chosen correctly based on your birth chart, gemstones can bring positive changes—such as better health, mental peace, career growth, and protection from negativity. In this way, astrology becomes a practical guide for a better, more balanced life.                    </p>
@@ -80,7 +80,7 @@ export default function Formremedies({ slug }) {
                                             label="Name"
                                             type="text"
                                             name="name"
-                                            placeholder="Enter Your Name "
+                                            placeholder="Enter vghfhgg Name "
                                             value={formData.name}
                                             onChange={handleChange}
                                             bgredcolor="white"
@@ -102,7 +102,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["Day", ...days]}
                                                 required
-                                                className="w-1/3 text-black"
+                                                className="w-1/3 text-[#555]"
                                             />
                                             <CustomSelect variant={"full"}
                                                 name="month"
@@ -110,7 +110,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["Month", ...months]}
                                                 required
-                                                className="w-1/3 text-black"
+                                                className="w-1/3 text-[#555]"
                                             />
                                             <CustomSelect variant={"full"}
                                                 name="year"
@@ -118,7 +118,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["Year", ...years]}
                                                 required
-                                                className="w-1/3 text-black"
+                                                className="w-1/3 text-[#555]"
                                             />
                                         </div>
                                     </div>
@@ -135,7 +135,7 @@ export default function Formremedies({ slug }) {
                                                 options={["HH", ...hours]}
                                                 required
                                                 placeholder="HH"
-                                                className="shadow-lg  md:text-sm text-xs md:p-2 p-1.5 bg-white outline-0 border-0 text-[#555] rounded-full"
+                                                className="shadow-lg  text-[#555]"
                                             />
                                             <CustomSelect variant={"half"}
                                                 name="birthMinute"
@@ -143,7 +143,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["MM", ...minutesAndSeconds]}
                                                 required
-                                                className="shadow-lg   md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
+                                                className="shadow-lg  text-[#555]"
                                             />
                                         </div>
                                     </div>

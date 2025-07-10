@@ -57,7 +57,7 @@ export default function FAQue() {
                     className={`rounded-lg p-3 flex justify-between w-full text-xs sm:text-sm lg:text-base font-medium focus:outline-none toggle-faq ${faq.bgColor}`}
                     onClick={() => toggleFAQ(index)}
                   >
-                    <span className="text-[#000] ">{faq.question}</span>
+                    <span className="text-[#000] text-start">{faq.question}</span>
                     <span className="icon text-[#000]">{openIndex === index ? "-" : "+"}</span>
                   </button>
                   {openIndex === index && (

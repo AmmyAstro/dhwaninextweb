@@ -26,28 +26,28 @@ export default function Downapp() {
 
           </div>
                                 
-          <div className="down-app-scan   rounded-lg p-1 md:p-5  flex sm:flex-col gap-1 items-center justify-between">
+          <div className="down-app-scan   rounded-lg p-1 md:p-5  flex flex-col gap-1 items-center justify-between">
             <h1 className="text-[#000] text-[20px] align-center"> <span className="text-xl sm:text-3xl font-bold">Scan</span><span
               className="text-[#2f1254] text-2xl sm:text-4xl  font-bold"> QR</span>  To Get the App</h1>
 
-            <div className="grid sm:grid-cols-2 gap-10 z-10">
+            <div className="grid grid-cols-2 gap-10 z-10">
               <div className="flex flex-col items-center justify-center">
                 <div className="scan-image">
                   <Image className="w-53 md:35 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/scanner-app.webp" alt="scanner image" unoptimized
                     loading="lazy" width={50} height={50} />
                 </div>
                 <Link href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app" target="_blank" className="download-ios-ps cursor-pointer">
-                  <Image className="w-35 h-12 sm:w-40 sm:h-14 cursor-pointer" src="/ds-img/and-n.png" unoptimized alt="playstore image" loading="lazy"
+                  <Image className="w-35 h-17 sm:w-42 sm:h-19 cursor-pointer" src="/ds-img/gply.png" unoptimized alt="playstore image" loading="lazy"
                     width={50} height={50} />
                 </Link>
               </div>
-              <div className="flex flex-col items-center justify-center">
+              <div className="flex flex-col items-center gap-4 justify-center">
                 <div className="scan-image">
-                  <Image className="w-53 md:35 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/ios2.png" alt="scanner image" unoptimized
+                  <Image className="w-53 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/ios2.png" alt="scanner image" unoptimized
                     loading="lazy" width={50} height={50} />
                 </div>
                 <Link href="https://apps.apple.com/in/app/dhwaniastro/id6467093479" target="_blank" className="download-ios-ps cursor-pointer">
-                  <Image className="w-35 h-12 sm:w-40 sm:h-14" src="/ds-img/apd.webp" unoptimized alt="playstore image" loading="lazy"
+                  <Image className="w-35 h-11 sm:w-40 sm:h-14" src="/ds-img/apd.webp" unoptimized alt="playstore image" loading="lazy"
                     width={50} height={50} />
                 </Link>
               </div>
