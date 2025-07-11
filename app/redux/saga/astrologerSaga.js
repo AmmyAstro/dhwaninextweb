@@ -15,9 +15,12 @@ function* fetchAstrologersWorker() {
 
   try {
     const response = yield call(asteologerdata); 
-  
+
    yield put(fetchAstrologersSuccess(response.data));
   } catch (error) {
+
+    
+    
     yield put(fetchAstrologersFailure(error.message));
   }
 }
