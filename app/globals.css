@@ -191,7 +191,7 @@ body {
 
 .user-sign-up {
   border: 1px solid #00000030;
-  border-radius: 10px;
+  /* border-radius: 10px; */
 }
 
 /* Astro services  */

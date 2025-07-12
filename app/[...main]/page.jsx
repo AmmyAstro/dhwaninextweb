@@ -17,7 +17,7 @@ import Tarotpred from "@/components/navbarcomp/Tarot/Tarotpred";
 import Tarotpredin from "@/components/navbarcomp/Tarot/Tarotpredin";
 import Tarotwish from "@/components/navbarcomp/Tarot/Tarotwish";
 import Tarotwishin from "@/components/navbarcomp/Tarot/Tarotwishin";
-import Astroprofile from "../../components/navbarcomp/Astroprof/[id]/page"; 
+import Astroprofile from "../../components/navbarcomp/Astroprof/[id]/page";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
@@ -65,7 +65,7 @@ import Tomrolink from "../Horofootlinks/Tomorrow/page";
 import RequestForm from "../chatrequest/[chatid]/page";
 import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
-
+import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 
 
 export default function ServicePage() {
@@ -125,7 +125,7 @@ export default function ServicePage() {
         todaylink: <Todaylink />,
         monthlylink: <Monthlylink />,
     };
-  
+
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
         tarotyesno: <Tarotyesno />,
@@ -136,6 +136,8 @@ export default function ServicePage() {
         chat: <RequestForm />,
         repack: <RePack />,
         signin: <SignInModal />,
+        astrowaitpop: <AstrowaitPop />,
+
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,

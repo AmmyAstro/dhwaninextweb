@@ -1,8 +1,8 @@
 "use client";
 
+import CustomInput from "@/components/Custom/CustomInput";
 import Image from "next/image";
 import Link from "next/link";
-
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 
 export default function Spelling() {
@@ -33,24 +33,25 @@ export default function Spelling() {
 
     return (
         <section className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
-            <div className="ui-group w-full">
-                <div className=" bl-rec text-center flex flex-row items-center gap-5">
-                    <span className="uproline"></span>
-
-                    <form action="#" method="get">
-                        <span className="dash-span-inp flex items-center">
-                            <input
-                                type="search"
-                                name="search"
-                                className="dash-inp outline-0 border-0 placeholder:text-[#777] placeholder:text-xs"
-                                placeholder="Search services here...."
-                            />
-                            <IoSearch className="text-[#000]" />
-                        </span>
-                    </form>
-                    <span className="uproline"></span>
-                </div>
+         <div className="w-full ui-group">
+            <div className="flex flex-row items-center gap-5 text-center bl-rec">
+              <span className="uproline"></span>
+    
+              <form action="#" method="get">
+                <span className="dash-span-inp w-[23rem] rounded-full bg-white flex items-center">
+    
+                  <CustomInput
+                    type="search"
+                    name="search"
+                    className="dash-inp focus:none text-black focus:ring-0 outline-0 border-0 placeholder:text-[#666] placeholder:text-xs"
+                    placeholder="Looking for something? Just type it..."
+                  />
+                  <IoSearch className="text-[#000]" />
+                </span>
+              </form>
+              <span className="uproline"></span>
             </div>
+          </div>
 
             <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
                 {spelling.map((spell, index) => (

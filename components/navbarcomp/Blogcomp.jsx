@@ -101,7 +101,7 @@ export default function Blogcomp() {
                         {blogarray.map((blg, index) => (
                             <div key={index} className="blog-and-gem  ">
                                 <div className="blogdanger-nw">
-                                    <div className="blog-bx-nw gap-2  grid grid-cols-5  ">
+                                    <div className="blog-bx-nw gap-2  grid grid-cols-5   md:flex flex-col">
                                         <Link href="#" className="col-span-2 ">
                                             <Image
                                                 src={blg.src}

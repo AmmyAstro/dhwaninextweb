@@ -22,7 +22,7 @@ import { MdOutlineGroups } from "react-icons/md";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "./Custom/CustomButton";
-import { useDispatch,useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice";
 
 import { useEffect } from "react";
@@ -36,30 +36,30 @@ import { useEffect } from "react";
 
 export default function Astronewcard() {
 
-    const dispatch=useDispatch();
+    const dispatch = useDispatch();
     const router = useRouter();
     const { data = [], loading } = useSelector(
         (state) => state.astrologerReducer
-      );
+    );
 
 
 
-      const astrologerlist=data?.filter((item)=>item.availability ===  1);
+    const astrologerlist = data?.filter((item) => item.availability === 1);
 
- const chatredirect = (astroid) =>{
-     
-      
-        const mode="chat";
-      router.push(`/homepage/${mode}Astro/astroprofile/${astroid}`);
-      }
+    const chatredirect = (astroid) => {
 
 
+        const mode = "chat";
+        router.push(`/homepage/${mode}Astro/astroprofile/${astroid}`);
+    }
 
-   
-useEffect(()=>{
+
+
+
+    useEffect(() => {
         dispatch(fetchAstrologers());
-      },[])
- 
+    }, [])
+
 
     return (
         <section className="flex-col items-center self-center w-full sm:max-w-7xl">
@@ -67,7 +67,7 @@ useEffect(()=>{
                 <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
                     • Consult with our <strong>Top Premium Astrologers</strong> •
                 </h1>
-                <div className="relative z-10 grid items-start justify-center w-full grid-cols-4 gap-1 py-2 mt-3 shadow-lg user-sign-up sm:grid-cols-4 lg:grid-cols-4 sm:gap-6">
+                <div className="relative z-10 rounded-full grid items-start justify-center w-full grid-cols-4 gap-1 py-2 mt-3 shadow-lg user-sign-up sm:grid-cols-4 lg:grid-cols-4 sm:gap-6">
                     <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
                         <FaUserPlus className="icreact bg-violet-400 " />
                         <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
@@ -117,8 +117,8 @@ useEffect(()=>{
                     navigation={{
                         nextEl: ".swiper-button-next-astro",
                         prevEl: ".swiper-button-prev-astro",
-                    }}       
-                       // pagination={{ clickable: true }}
+                    }}
+                    // pagination={{ clickable: true }}
                     autoplay={false}
                     loop={true}
                     className="mySwiperhoro"
@@ -163,7 +163,7 @@ useEffect(()=>{
                                         <div className="flex flex-col items-start justify-start gap-2 astro-image-price-box ">
                                             <div className="flex items-center justify-between gap-1 astro-image-name sm:flex-row place-self-center sm:gap-2">
                                                 <Image
-                                                src={`/ds-img/${astro.profile_image}`}
+                                                    src={`/ds-img/${astro.profile_image}`}
                                                     className="object-cover w-16 h-16 border-4 border-yellow-400 rounded-full shadow-md sm:w-22 sm:h-22"
                                                     width={50}
                                                     height={50}
@@ -176,16 +176,16 @@ useEffect(()=>{
                                             <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill md:p-2 bg-gradient-to-r from-violet-200 to-purple-200">
                                                 <div className="flex flex-col items-center gap-1 astro-name-exp">
                                                     <h2 className="text-sm font-bold text-black sm:mt-1 sm:text-base">
-                                                    {astro?.full_name}
+                                                        {astro?.full_name}
                                                     </h2>
 
                                                     <p className="text-[10px] md:text-xs text-black whitespace-nowrap overflow-hidden text-ellipsis">
-                                                    {astro?.specialisation}
+                                                        {astro?.specialisation}
                                                     </p>
                                                     <div className="flex items-center gap-2 lang-bar">
                                                         <FaLanguage className="text-[#000] text-xl" />
                                                         <p className="text-[10px] md:text-xs text-black  whitespace-nowrap overflow-hidden text-ellipsis">
-                                                        {astro?.languages}
+                                                            {astro?.languages}
                                                         </p>
                                                     </div>
 
@@ -194,7 +194,7 @@ useEffect(()=>{
                                                             Exp: {astro?.experience} Yrs
                                                         </p>
                                                         <p className="text-[10px] md:text-xs bg-[#00000880] text-yellow-300 rounded-lg py-1 px-2 w-fit flex items-center gap-2">
-                                                        {astro?.rating}
+                                                            {astro?.rating}
                                                             <FaStarHalfAlt className="text-xs text-yellow-300" />
                                                         </p>
                                                         {/* <span className="text-[10px] md:text-xs text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
@@ -211,27 +211,21 @@ useEffect(()=>{
                                                         </span>
                                                     </p>
                                                 </div>
-
-                                              
                                             </div>
                                         </div>
                                         <div className="flex justify-around w-full mt-1 space-x-4 md:mt-3">
                                             {
 
-astro?.availability == 1 && 
-<CustomButton variant={"gcircle"} className="" 
- onClick={()=>chatredirect(astro?.id)}
->
-<IoCall className="text-xl" />
-</CustomButton>
-
-
+                                                astro?.availability == 1 &&
+                                                <CustomButton variant={"gcircle"} className=""
+                                                    onClick={() => chatredirect(astro?.id)}
+                                                >
+                                                    <IoCall className="text-xl" />
+                                                </CustomButton>
                                             }
-                                          
-
 
                                             <CustomButton variant={"gcircle"} className=""
-                                             onClick={()=>chatredirect(astro?.id)}
+                                                onClick={() => chatredirect(astro?.id)}
                                             >
                                                 <IoIosChatbubbles className="text-xl" />
                                             </CustomButton>
