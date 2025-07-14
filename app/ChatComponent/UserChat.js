@@ -29,8 +29,12 @@ import { useRouter } from "next/navigation";
 import { FaCheckDouble, FaUpload } from "react-icons/fa";
 import {
   sendRequestChat,
-  chatCodeReset,
+  chatCode_Reset,
 } from "../redux/reducer/chat/chatCompletSlice";
+
+
+
+
 
 
 const UserChat = ({
@@ -40,15 +44,28 @@ const UserChat = ({
   chattime,
   user_Id,
   astroid,
-  astro_price
+  astro_price,
 }) => {
+
+
+  
+
+
+
   const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
 
-  const {responseData,chatCode} = useSelector((state)=>state.chat_completed);
+  const { responseData, chatCode } = useSelector(
+    (state) => state.chat_completed
+  );
+
+
+
 
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
+
+  
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
@@ -216,32 +233,20 @@ const UserChat = ({
         setShowPopup(true);
         setTimeout(() => {
           setShowPopup(false);
-          router.push("/homepage/callAstro");
+          router.push("/chatAstro");
         }, 3000);
       }
     });
 
     socket.on("complted_chat", async (data) => {
-
-
       if (data.roomId === roomId) {
-
-        const sessionId =roomId;
-        const expert_id= astro_id;
-        const astro_amount=astro_price;
-     
-        const chatTime=timeLeft || 0;
-        dispatch(sendRequestChat({sessionId,astro_amount,expert_id,chatTime}));
-        setLeaveMessage("The Chat Session Successfully Completed, Thank You!");
-
-   
-
+        const sessionId = roomId;
+        const expert_id = astro_id;
+        const astro_amount = astro_price;
+          dispatch(sendRequestChat({ sessionId,astro_amount,expert_id  }) );
       
       }
     });
-
-
-   
 
     socket.on("receive_message", (data) => {
       setMessages((prevMessages) => [
@@ -265,24 +270,28 @@ const UserChat = ({
       socket.off("typing");
       socket.off("complted_chat");
     };
-  }, [roomId]);
+  }, [roomId,astro_price]);
 
-  useEffect(()=>{
-
-    if(chatCode === 200){
+  useEffect(() => {
+    if (chatCode===200){
+      // Step 1: Show review UI
       setReview(true);
       setHide(true);
-      setTimeout(() => {
+  
+     
+      dispatch(chatCode_Reset()); 
+     
+  
+
+      const timeout = setTimeout(() => {
         setCompletedChat(false);
-        router.push("/homepage/callAstro");
-      }, 6000);
+        router.push("/chatAstro");
+      }, 5000);
+  
 
+      return () => clearTimeout(timeout);
     }
-
-    
-
-  },[])
-
+  }, [chatCode, dispatch, router]);
   useEffect(() => {
     if (messageEndRef.current) {
       messageEndRef.current.scrollIntoView({
@@ -351,7 +360,7 @@ const UserChat = ({
 
   const closereview = () => {
     setReview(false);
-    router.push("/homepage/callAstro");
+    router.push("/chatAstro");
   };
 
   const sendMessage = () => {
@@ -465,7 +474,7 @@ const UserChat = ({
 
   const customer_recharge = () => {
     socket.emit("customer_recharge", { room_id: roomId }, (response) => {
-      console.log("Leave chat response:", response);
+     
     });
   };
 
@@ -474,7 +483,7 @@ const UserChat = ({
       "customer_recharge_complted",
       { room_id: roomId, due_time: dueTime },
       (response) => {
-        console.log("Leave chat response:", response);
+     
       }
     );
   };

@@ -80,7 +80,7 @@ export default function Formremedies({ slug }) {
                                             label="Name"
                                             type="text"
                                             name="name"
-                                            placeholder="Enter vghfhgg Name "
+                                            placeholder="Enter Your Name "
                                             value={formData.name}
                                             onChange={handleChange}
                                             bgredcolor="white"

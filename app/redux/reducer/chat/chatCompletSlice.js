@@ -13,7 +13,7 @@ const chatCompletSlice = createSlice({
     sendRequestChat: (state) => {
       state.loading = true;
     },
-    sendRequestChat: (state, action) => {
+    chatCompleted: (state, action) => {
       state.loading = false;
       state.responseData = action.payload;
       state.chatCode = 200;
@@ -22,9 +22,8 @@ const chatCompletSlice = createSlice({
       state.loading = false;
       state.responseData = action.payload;
     },
-    chatCodeReset: (action, state) => {
-      state.loading = false;
-      state.chatCode = null;
+    chatCode_Reset: (state) => {
+     state.chatCode = null;
     },
   },
 });
@@ -33,6 +32,6 @@ export const {
   sendRequestChat,
   chatCompleted,
   chatCompletedFail,
-  chatCodeReset,
+  chatCode_Reset,
 } = chatCompletSlice.actions;
 export default chatCompletSlice.reducer;

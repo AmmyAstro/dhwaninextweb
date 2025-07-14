@@ -24,12 +24,12 @@ export const API_ENDPOINTS = {
   GET_USER:`${API_AUTH_URL}user/getDetail`,
   CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
   NEW_CHAT_REQUEST:`${CHAT_MICRO}chat/request`,
-  COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
+   COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
+  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
 
-
-  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}v1/lalkitab_horoscope`,
 
 };
+
 
 export const getAuthHeaders = () => {
   const token = localStorageHelper.getItem("access_token");

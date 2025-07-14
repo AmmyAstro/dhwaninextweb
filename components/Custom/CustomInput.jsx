@@ -12,7 +12,7 @@ export default function CustomInput({ label, type, error, ...props }) {
       <input
         type={type}
         {...props}
-        className={`w-full text-sm px-4 py-0  border bg-white placeholder:text-sm placeholder:text-gray-300 rounded-full focus:outline-none focus:ring-0 focus:border-purple-400 ${error ? 'border-red-500' : ''
+        className={`w-full text-sm sm:text-sm px-4 py-2  border placeholder:text-gray-300 bg-white rounded-full focus:outline-none focus:ring-0 ${error ? 'border-red-500' : ''}' : ''
           } ${props.className || ''}`}
       />
       {error && <p className="text-xs text-red-500 mt-1">{error}</p>}

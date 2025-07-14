@@ -34,7 +34,7 @@ const geistMono = Geist_Mono({
 });
 
 // export const metadata = {
-//   title: "Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro",
+//   title: "",
 //   description: "Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India",
 // };
 
@@ -43,7 +43,9 @@ export default function RootLayout({ children }) {
 
   
   return (
-    <html lang="en">     
+    <html lang="en">  
+    <title>Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro</title>   
+    <meta name="description" content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
           <Providers>

@@ -111,7 +111,7 @@ export default function Blogcomp() {
                                                 className="bl-img-nw md:h-42 h-26"
                                             />
                                         </Link>
-
+                                 
                                         <div className="bl-con-nw col-span-3 flex flex-col  justify-between">
                                             <h1>
                                                 <Link href="#" className="decoration-none">
@@ -127,7 +127,7 @@ export default function Blogcomp() {
                                                 </span>
                                             </div>
 
-                                            <div className="bldate-nw blog-date-card hidden md:flex flex-col md:flex-row items-start justify-between ">
+                                             <div className="bldate-nw blog-date-card hidden md:flex flex-col md:flex-row items-start justify-between ">
                                                 <span className="bldat1-nw  hidden md:flex items-center justify-center place-self-center flex-col gap-2">
                                                     <span className="bl-d-t-nw flex items-center text-[#000] gap-1">
                                                         <FaCalendarAlt className="text-[12px]" />

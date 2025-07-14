@@ -6,7 +6,8 @@ import {
   PaymentAddSuccess,
   PaymentDetailFail,
 } from "../../reducer/payment/rechargeSlice";
-// import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
+
 
 const sendPayment_Detail = async (payload) => {
   const token = localStorageHelper.getItem("access_token");
@@ -19,8 +20,7 @@ function* paymentDetails(action) {
   try {
     const response = yield call(sendPayment_Detail, action.payload);
 
-    console.log("res",response);
-
+ 
     if (response?.data?.success) {
       yield put(
         PaymentAddSuccess({

@@ -50,7 +50,7 @@ export default function AstroCCard({ mode = "chat" }) {
   }, [visibleCount, data.length]);
 
   const handleClick = (id) => {
- router.push(`/homepage/chatrequest/${id}`);
+ router.push(`/chatrequest/${id}`);
   };
 
   const astrologeroffline = () => {

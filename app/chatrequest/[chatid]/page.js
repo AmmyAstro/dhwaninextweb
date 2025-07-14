@@ -12,8 +12,17 @@ import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams } from "next/navigation";
+<<<<<<< HEAD
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 import { sendChatRequest } from "../../../app/redux/reducer/chat/sendRequestSlice";
+=======
+
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+
+import { resetCode, sendChatRequest } from "../../redux/reducer/chat/sendRequestSlice";
+import { getUserFetch } from "../../redux/reducer/auth/userSlice";
+
+>>>>>>> Akash
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
@@ -41,7 +50,15 @@ export default function RequestForm({ params }) {
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
+    dispatch(getUserFetch());
   }, []);
+
+  const { userData } = useSelector((state) => state.getuserDetail);
+
+  useEffect(() => {
+    if (userData) {
+}
+  }, [userData]);
 
   useEffect(() => {
     if (!socket) return;
@@ -92,7 +109,7 @@ export default function RequestForm({ params }) {
       const user_name = name || "";
       const request_type = "chat";
       const astro_charge = astrologer?.disc_chat_charge || 0;
-      const user_amount = user?.balance_amount || 0;
+      const user_amount = userData?.balance_amount || 0;
       dispatch(
         sendChatRequest({
           expert_id,
@@ -128,6 +145,7 @@ export default function RequestForm({ params }) {
 
       socket.emit("chat_request", messageData);
       setTimeout(() => {
+        dispatch(resetCode());
         setRequest(true);
       }, 500);
     }
@@ -266,7 +284,6 @@ export default function RequestForm({ params }) {
                   time={item?.btime}
                   index={index}
                   onClick={sendRequest}
-                
                 />
               );
             })}
@@ -282,7 +299,6 @@ export default function RequestForm({ params }) {
             astro_id={astrologer?.id || ""}
             chat_time={chatData?.chatTime}
             experts_price={astrologer?.disc_chat_charge}
-            
           />
         </div>
       )}
