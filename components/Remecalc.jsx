@@ -1,5 +1,6 @@
 "use client";
 
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -30,6 +31,7 @@ const calbox = [
   { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/singleform", slug: "moonbio" },
 ];
 export default function Remecalc() {
+useScrollZoom(".head-wrap");
 
   return (
     <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
@@ -41,7 +43,7 @@ export default function Remecalc() {
       </div>
       <div className="remedies-and-query flex flex-col sm:flex-column lg:flex-row items-start justify-between sm:gap-5 lg:gap-15">
         <div className="heading-astro-remed relative flex flex-col">
-          <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4 text-center font-semibold">
+          <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4 text-center font-semibold">
             • Astrology Remedies & <strong>Reports</strong> •
           </h1>
 
@@ -53,7 +55,7 @@ export default function Remecalc() {
                   query: { slug: rembx.slug },
                 }}
                   key={rembx.id}
-                  className="remedies-card-top bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                  className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
                 >
                   <h3 className="sm:text-sm text-xs text-[#000] ">
                     {rembx.ulname}
@@ -67,7 +69,7 @@ export default function Remecalc() {
 
           <div className="flex flex-col  items-center gap-0 justify-start">
             <div className="boxname h-[1.5rem] w-[40%] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-full flex items-center justify-center">
-              <h4 className="text-white  transform origin-center text-base font-bold capitalize">
+              <h4 className="text-white head-wrap transform origin-center text-base font-bold capitalize">
                 DOSHA
               </h4>
             </div>
@@ -78,7 +80,7 @@ export default function Remecalc() {
                   query: { slug: remd.slug },
                 }}
                   key={remd.id}
-                  className="remedies-card-top bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                  className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
                 >
                   <h3 className="sm:text-sm text-xs text-[#000] ">
                     {remd.ulname}
@@ -91,7 +93,7 @@ export default function Remecalc() {
         </div>
 
         <div className="astro-free-calculator  flex flex-col items-center justify-self-center">
-          <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4  text-center font-semibold">
+          <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4  text-center font-semibold">
             • Free <strong>Calculators & Compatibility</strong> •
           </h1>
           <div className="relative py-3 grid max-w-7xl items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 z-10">
@@ -102,7 +104,7 @@ export default function Remecalc() {
                 pathname: calcu.link,
                 query: { slug: calcu.slug },
               }}
-                key={index} className="calculator-card-top  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
+                key={index} className="calculator-card-top head-wrap  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="md:text-sm text-xs   text-[#000] ">
                   {calcu.ulname}
                 </h3>

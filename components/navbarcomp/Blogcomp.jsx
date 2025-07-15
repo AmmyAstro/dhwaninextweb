@@ -2,20 +2,43 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
-import { FaXTwitter } from "react-icons/fa6";
-import {
-    FaGrinHearts,
-    FaRegCommentDots,
-    FaEye,
-    FaCalendarAlt,
-    FaHeart,
-} from "react-icons/fa";
+import { useEffect } from "react";
+import { FaEye, } from "react-icons/fa";
 import Callchatsec from "../Smcompo/Callchatsec";
 import CustomButton from "../Custom/CustomButton";
 import Searchtop from "../Smcompo/Searchtop";
 
 export default function Blogcomp() {
+    useEffect(() => {
+        const blogWrappers = document.querySelectorAll(
+            ".most-wrapper, .rec-wrapper, .fol-wrapper, .blog-bx-wrapper, .callcaht-wrap"
+        );
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in-view");
+                    } else {
+                        entry.target.classList.remove("in-view");
+                    }
+                });
+            },
+            { threshold: 0.5 }
+        );
+
+        blogWrappers.forEach((wrapper) => {
+            observer.observe(wrapper);
+        });
+
+        return () => {
+            blogWrappers.forEach((wrapper) => {
+                observer.unobserve(wrapper);
+            });
+        };
+    }, []);
+
+
     const blogarray = [
         {
             id: 1,
@@ -86,59 +109,83 @@ export default function Blogcomp() {
         { name: "Predictions", smanme: "P" },
     ];
 
+    const mvblarr = [
+        { src: "/prblm/jobp4.jpg", state: "3 Zodiac Signs that will see a rise in wealth in 2025" },
+        { src: "/prblm/jobp4.jpg", state: "5 Remedies that will helop you in this year" },
+        { src: "/prblm/marriage.jpeg", state: "10 Universe Signs in wealth in 2025" },
+    ]
+    const recblarr = [
+        { src: "/prblm/educat.jpeg", state: "3 Zodiac Signs that will see a rise in wealth in 2025" },
+        { src: "/prblm/jobb.jpeg", state: "5 Remedies that will helop you in this year" },
+        { src: "/prblm/educat.jpeg", state: "10 Universe Signs in wealth in 2025 ghrthjr rth 44hw h6" },
+    ]
+
     const gotoblog = () => {
         router.push("/homepage/blogComp/inblog");
     };
 
     return (
-        <section className=" relative p-0 pt-4 sm:pt-0 sm:p-5 w-[90%] flex  flex-col items-center self-center ">
-        <Searchtop />
+
+        <section className=" relative p-0 sm:pt-4 pt-1 sm:p-5 w-[90%] sm:w-[95%] flex gap-1  flex-col items-center self-center ">
+
+            <div className=" sm:hidden w-full mb-1 overflow-hidden">
+                <div className="bl-cat-main-nw flex overflow-auto gap-1">
+                    {categories.map((categories, index) => (
+                        <Link href="#" key={index} className="text-decoration-none">
+                            <div className="category-nw p-1 sm:w-25 w-21 md:w-30 flex flex-col  items-center justify-center">
+                                <div className="bl-cat-nw">{categories.smanme}</div>
+                                <h6 className="text-[10px] md:font-semibold text-[#000] text-center">{categories.name}</h6>
+                            </div>
+                        </Link>
+                    ))} 
+                </div>
+            </div>
+            <Searchtop />
 
             <section className="blog-category-main flex flex-col lg:flex-row w-[100%] md:w-[90%] lg:w-full py-5 gap-5">
 
-                <div className="blog-sec-callchat flex flex-col gap-5  basis-3/4 items-center justify-start">
-                    <div className="blog-main-box grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-5 content-start">
+                <div className="blog-sec-callchat flex flex-col gap-3 md:gap-5  basis-3/4 items-center justify-start">
+                    <div className="blog-main-box grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 md:gap-5 content-start">
                         {blogarray.map((blg, index) => (
-                            <div key={index} className="blog-and-gem  ">
-                                <div className="blogdanger-nw">
-                                    <div className="blog-bx-nw gap-2  grid grid-cols-5   md:flex flex-col">
-                                        <Link href="#" className="col-span-2 ">
-                                            <Image
-                                                src={blg.src}
-                                                alt="image here"
-                                                width={100}
-                                                height={100}
-                                                className="bl-img-nw md:h-42 h-26"
-                                            />
-                                        </Link>
-                                 
-                                        <div className="bl-con-nw col-span-3 flex flex-col  justify-between">
-                                            <h1>
-                                                <Link href="#" className="decoration-none">
-                                                    <h6 className="text-xs md:text-sm text-center text-[#4c307a]">{blg.ulname}</h6>
-                                                </Link>
-                                            </h1>
+                            <div key={index} className="blog-and-gem blog-bx-wrapper ">
 
-                                            <div className="bldate-nw hidden md:block  items-center justify-between ">
+                                <div className="blog-bx-nw gap-2 md:gap-0  grid grid-cols-5 hover:scale-102   md:flex flex-col">
+                                    <Link href="#" className="col-span-2 ">
+                                        <Image
+                                            src={blg.src}
+                                            alt="image here"
+                                            width={100}
+                                            height={100}
+                                            className="bl-img-nw md:h-42 h-26 hover:scale-102"
+                                        />
+                                    </Link>
+
+                                    <div className="bl-con-nw col-span-3 flex flex-col p-2  justify-between">
+                                        <div className="flex  flex-col-reverse items-start">
+                                            <Link href="#" className="decoration-none">
+                                                <h6 className="text-sm font-semibold line-clamp-2 md:text-sm text-start text-[#4c307a]">{blg.ulname}</h6>
+                                            </Link>
+
+                                            {/* <div className="bldate-nw hidden md:block  items-center justify-between ">
                                                 <span className="bldat1-nw  flex items-center justify-between flex-col">
                                                     <span className="texxx-nw text-xs md:text-[.8rem] text-[#000]">
                                                         {blg.textpa.slice(0, 75)}{blg.textpa.length > 75 ? '...' : ''}
                                                     </span>
                                                 </span>
-                                            </div>
+                                            </div> */}
 
-                                             <div className="bldate-nw blog-date-card hidden md:flex flex-col md:flex-row items-start justify-between ">
-                                                <span className="bldat1-nw  hidden md:flex items-center justify-center place-self-center flex-col gap-2">
-                                                    <span className="bl-d-t-nw flex items-center text-[#000] gap-1">
-                                                        <FaCalendarAlt className="text-[12px]" />
-                                                        <span className="text-xs sm:text-xs">{blg.dat}</span>
+                                            <div className="bldate-nw blog-date-card flex flex-col md:flex-row items-start justify-between ">
+                                                <span className="bldat1-nw flex items-start justify-start place-self-center flex-col gap-2">
+                                                    <span className="bl-d-t-nw flex items-start b border-b-2 border-gray-300 text-[#000] gap-1">
+                                                        {/* <FaCalendarAlt className="text-[12px]" /> */}
+                                                        <span className="text-xs text-gray-400 font-semibold  sm:text-xs">{blg.dat}</span>
                                                     </span>
-                                                    <span className="bl-d-c-nw text-xs sm:text-xs text-[#000]">
+                                                    {/* <span className="bl-d-c-nw text-xs sm:text-xs text-[#000]">
                                                         By: Suman Ghosh
-                                                    </span>
+                                                    </span> */}
                                                 </span>
 
-                                                <span className="bldat1-nw bld-mob hidden md:flex   items-end justify-between gap-2 md:flex-col">
+                                                {/* <span className="bldat1-nw bld-mob hidden md:flex   items-end justify-between gap-2 md:flex-col">
                                                     <span className="bl-d-c-nw flex items-center text-[#000] gap-2">
                                                         <FaRegCommentDots className="text-xs sm:text-xs" />
                                                         <span className="text-xs sm:text-xs">Comments</span>
@@ -149,41 +196,41 @@ export default function Blogcomp() {
                                                         <FaHeart className="text-red-500 text-xs sm:text-xs" />
                                                     </span>
 
-                                                </span>
+                                                </span> */}
                                             </div>
+                                        </div>
 
-                                            <Link
-                                                href="/homepage/blogComp/inblog"
-                                                className=" items-center justify-center py-2 hidden sm:flex"
-                                            >
-                                           
-                                                <CustomButton variant={"btngrad"}>Read Blog</CustomButton>
-                                            </Link>
-                                            <div className="review_upper_image-nw">
-                                                <FaEye className="text-[#fff] text-xs" />
-                                                <span>
-                                                    <p
-                                                        className="pvc_stats total_only text-xs text-[#fff]"
-                                                        data-element-id="187496"
-                                                    >
-                                                        &nbsp;4185&nbsp;
-                                                    </p>
-                                                </span>
-                                            </div>
+                                        <Link
+                                            href="/homepage/blogComp/inblog"
+                                            className=" items-center justify-center py-2 hidden "
+                                        >
+
+                                            <CustomButton variant={"btngrad"}>Read Blog</CustomButton>
+                                        </Link>
+                                        <div className="review_upper_image-nw">
+                                            <FaEye className="text-[#0008] md:text-[#fff] text-xs" />
+                                            <span>
+                                                <p
+                                                    className="pvc_stats font-semibold total_only text-xs text-[#0008] md:text-[#fff]"
+                                                >
+                                                    &nbsp;4185&nbsp;
+                                                </p>
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                         ))}
                     </div>
 
-                    <Callchatsec />
+                    <Callchatsec className="callcaht-wrap" />
                 </div>
 
                 <div className="category-sec basis-1/4 flex items-start justify-center">
                     <div className="da-store-card-nw flex-col gap-5 flex items-">
 
-                        <div className="blog-cat-nw">
+                        {/* <div className="blog-cat-nw">
                             <h6 className=" text-xl font-semibold text-center  text-[#000]">
                                 Dhwani Shop
                             </h6>
@@ -208,21 +255,56 @@ export default function Blogcomp() {
                                     </div>
                                 </Link>
                             </div>
-                        </div>
+                        </div> */}
 
-                        <div className="blog-cat-nw">
+                        <div className="blog-cat-nw hidden md:block">
                             <h6 className="text-xl font-semibold text-center  text-[#000]">Category</h6>
-                            <div className="bl-cat-main-nw grid grid-cols-4 lg:grid-cols-2">
+                            <div className="bl-cat-main-nw grid grid-cols-3 lg:grid-cols-2 max-h-[400px] overflow-y-scroll">
                                 {categories.map((categories, index) => (
-                                    <Link href="#" key={index} className="text-decoration-none">
-                                        <div className="category-nw w-25 md:w-30 flex flex-col  items-center justify-center">
-                                            <div className="bl-cat-nw">{categories.smanme}</div>
-                                            <h6 className="text-xs md:font-semibold text-[#000] text-center">{categories.name}</h6>
-                                        </div>
+                                    <Link href="#" key={index} className="category-nw flex flex-col  items-center justify-center">
+                                        <div className="bl-cat-nw">{categories.smanme}</div>
+                                        <h6 className="text-xs md:font-semibold text-[#000] text-center">{categories.name}</h6>
                                     </Link>
                                 ))}
+                            </div>
+                        </div>
 
 
+
+                        <div className="flex flex-col gap-4">
+                            <div className="most-wrapper">
+                                <div className="blog-cat zoom-image bg-purple-200 rounded-xl p-2">
+                                    <h5 className="text-center  text-black text-lg font-semibold py-2">Most Viewed </h5>
+                                    <div className="flex flex-col gap-2">
+                                        {mvblarr.map((mv, index) => (
+                                            <Link key={index} href="https://store.dhwaniastro.com/" className="text-decoration-none">
+                                                <div className=" bg-[#ffffffba] pr-2 rounded-full  flex gap-2 items-center hover:scale-102">
+                                                    <div className="trend-bi w-14 h-14 rounded-full overflow-hidden object-cover"><Image src={mv.src} className="trend-img object-cover  w-full h-full" width={100} height={100} alt="" />
+                                                    </div>
+                                                    <p className="text-[14px] w-[15rem] text-gray-600 line-clamp-2">{mv.state}</p>
+                                                </div>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                            <div className="rec-wrapper">
+                                <div className="blog-cat zoom-image bg-purple-200 rounded-xl p-2">
+                                    <h5 className="text-center  text-black text-lg font-semibold py-2">Recent Blogs </h5>
+                                    <div className="flex flex-col gap-2">
+                                        {recblarr.map((rec, index) => (
+                                            <Link key={index} href="https://store.dhwaniastro.com/" className="text-decoration-none">
+                                                <div className="bg-[#ffffffba] pr-2 rounded-full  flex gap-2 items-center hover:scale-102">
+                                                    <div className="trend-bi w-14 h-14 rounded-full overflow-hidden object-cover"><Image src={rec.src} className="trend-img object-cover  w-full h-full" width={100} height={100} alt="" />
+                                                    </div>
+                                                    <p className="text-[14px] w-[15rem] text-gray-600 line-clamp-2">{rec.state}</p>
+
+                                                </div>
+                                            </Link>
+                                        ))}
+
+                                    </div>
+                                </div>
                             </div>
                         </div>
 

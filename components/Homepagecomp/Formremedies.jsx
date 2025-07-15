@@ -1,7 +1,6 @@
 "use client";
 import { useState } from 'react';
 import { useEffect } from "react";
-
 import Freereport from '../Smcompo/Freereport';
 import Recastro from '../Smcompo/Recastro';
 import FAQue from '../FAQue';

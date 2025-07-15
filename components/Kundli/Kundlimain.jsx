@@ -59,7 +59,7 @@ export default function Kundlimain() {
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
-                <div className="kundloi-top flex flex-col bg-yellow-50 shadow-lg rounded-lg p-5">
+                <div className="kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h4 className="py-2 md:py-5 text-xl md:text-2xl  text-[#000] text-center font-semibold">
                         KUNDLI FREE ONLINE
                     </h4>

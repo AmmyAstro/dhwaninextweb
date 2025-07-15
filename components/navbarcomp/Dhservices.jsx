@@ -5,8 +5,11 @@ import Link from "next/link";
 
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import CustomInput from "../Custom/CustomInput";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
+import Searchtop from "../Smcompo/Searchtop";
 
 export default function Dhservices() {
+  useScrollZoom(".head-wrap");
   const dhservice = [
     {
       name: "Healing",
@@ -47,32 +50,14 @@ export default function Dhservices() {
 
   return (
     <section aria-label="Healing Services List" className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
-      <div className="ui-group w-full">
-        <div className=" bl-rec text-center flex flex-row items-center gap-5">
-          <span className="uproline"></span>
-
-          <form action="#" method="get">
-            <span className="dash-span-inp w-[23rem] rounded-full bg-white flex items-center">
-
-              <CustomInput
-                type="search"
-                name="search"
-                className="dash-inp focus:none text-black focus:ring-0 outline-0 border-0 placeholder:text-[#666] placeholder:text-xs"
-                placeholder="Looking for something? Just type it..."
-              />
-              <IoSearch className="text-[#000]" />
-            </span>
-          </form>
-          <span className="uproline"></span>
-        </div>
-      </div>
+   <Searchtop/>
 
 
       <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
         {dhservice.map((dhser, index) => (
           <div
             key={index}
-            className="element-item cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
+            className="element-item head-wrap cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
             data-category="cat-Service"
           >
             <div className="block">

@@ -1,9 +1,11 @@
 "use client"; // Required for interactive UI in Next.js 13+
 
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Astroserv() {
+  useScrollZoom(".head-wrap");
   const astroservices = [
     { name: "Muhurata Consultation", img: "/prblm/muhuimage.png", link: "/muhurata", },
     { name: "Match Making", img: "/ds-img/match-mak.png", link: "/matching", },
@@ -19,12 +21,12 @@ export default function Astroserv() {
   return (
     <section className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-4 ">
       <div className="container">
-        <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
+        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
           • Personalized <strong>ASTROLOGY SERVICES</strong> •
         </h1>
         <div className="main-product-store-home ">
           {astroservices.map((astroser, index) => (
-            <Link href={astroser.link} key={index} className="free_store_pro-home sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40" >
+            <Link href={astroser.link} key={index} className="free_store_pro-home head-wrap sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40" >
               <Image className="store-img-home"
                 src={astroser.img} unoptimized
                 height={120} width={120} loading="lazy" alt="Personalized services" />

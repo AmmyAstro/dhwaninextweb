@@ -1,17 +1,19 @@
 "use client"; // Required for interactive UI in Next.js 13+
 
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function Aboutdirect() { 
+  useScrollZoom(".head-wrap");
   return (
  
     <div
     className=" about-director-section py-8 px-4 max-w-7xl flex flex-col items-center justify-center self-center">
-    <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+    <h1 className="relative head-wrap  text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
       • Know More About Dhwani Astro & Astrology <strong>Direct from the Director & Founder</strong> •
     </h1>
-    <div className="relative py-5 px-0 items-center justify-center flex flex-col sm:flex-row  gap-6 z-10 ">
+    <div className="relative head-wrap py-5 px-0 items-center justify-center flex flex-col sm:flex-row  gap-6 z-10 ">
       <div className="founder-video-frame"><iframe width="350" height="280" className="rounded-lg"
           src="https://www.youtube.com/embed/Z1xtQkosANM?si=NFC7Ayx8lCwE0eBy" title="YouTube video player"
           frameBorder="0"

@@ -66,7 +66,7 @@ import RequestForm from "../chatrequest/[chatid]/page";
 import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
-
+import TarotBase from "@/components/navbarcomp/Tarot/Tarotbase";
 
 export default function ServicePage() {
 
@@ -137,7 +137,7 @@ export default function ServicePage() {
         repack: <RePack />,
         signin: <SignInModal />,
         astrowaitpop: <AstrowaitPop />,
-
+        tarotbase: <TarotBase />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,

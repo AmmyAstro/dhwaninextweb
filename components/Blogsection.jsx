@@ -14,8 +14,10 @@ import {
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "./Custom/CustomButton";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Blogsection() {
+  useScrollZoom(".head-wrap");
   const blogcardarray = [
     {
       id: 1,
@@ -57,10 +59,10 @@ export default function Blogsection() {
   return (
     <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-4 p-3 ">
       <div className="py-3">
-        <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
           • Latest<strong> Blogs</strong> •
         </h1>
-        <span className="relative text-[#2f1254] text-xs sm:text-sm text-center  ">Read and enlighten yourself with precise knowledge
+        <span className="relative head-wrap text-[#2f1254] text-xs sm:text-sm text-center  ">Read and enlighten yourself with precise knowledge
           of Astrology and Vastu shaastra blogs written by our experts.</span>
 
       </div>
@@ -114,7 +116,7 @@ export default function Blogsection() {
         >
           {blogcardarray.map((blgsec) => (
             <SwiperSlide key={blgsec.id} style={{ width: "100%" }}>
-              <Link href="#">
+              <Link href="#" className="head-wrap">
                 <div className="blog-bx flex flex-col w-[90%] mx-auto">
                   <Image
                     src={blgsec.src}

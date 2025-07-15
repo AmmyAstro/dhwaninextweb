@@ -6,8 +6,11 @@ import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { HiMiniBars3BottomLeft } from "react-icons/hi2";
 import {  FaTimes, FaChevronDown } from "react-icons/fa";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Navbarmob() {
+useScrollZoom(".head-wrap")
+
   const [isOpen, setIsOpen] = useState(false);
   const [isDhwaniOpen, setIsDhwaniOpen] = useState(false);
   const [isFreeOpen, setIsFreeOpen] = useState(false);
@@ -129,14 +132,14 @@ export default function Navbarmob() {
         <ul className="flex items-center justify-evenly">
           {navbaritems.map((navit) => (
             <li key={navit.id} className="desk-nav-li">
-              <Link href={navit.href} className="flex flex-col items-center gap-1">
+              <Link href={navit.href} className="flex flex-col head-wrap items-center gap-1">
                 <Image className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9" src={navit.src} width={35} height={35} alt={navit.alt} />
                 <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</span>
               </Link>
             </li>
           ))}
           <li className="drop-free-new desk-nav-li">
-            <Link href="#" className="flex flex-col items-center gap-1 ">
+            <Link href="#" className="flex flex-col items-center gap-1 head-wrap ">
               <Image
                 className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/store.png"
@@ -219,7 +222,7 @@ export default function Navbarmob() {
             </ul>
           </li>
           <li className="drop-free-new desk-nav-li">
-            <Link href="#" className="flex flex-col items-center gap-1 ">
+            <Link href="#" className="flex flex-col items-center gap-1 head-wrap">
               <Image
                 className="img-head-nav  sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/prize.png"

@@ -1,10 +1,12 @@
 "use client";
 
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"
 
 export default function Credent() {
+  useScrollZoom(".head-wrap");
   const creden = [
     {
       id: 1,
@@ -60,14 +62,14 @@ export default function Credent() {
     <section>
       <div className="discuss-expert px-3">
         <div className="astro-paid-consultation flex flex-col items-center justify-center">
-          <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+          <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
             • Dhwani Astro <strong>Promises & Credentials At a glance</strong> •
           </h1>
           <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3  sm:gap-3 lg:gap-6 gap-4 z-10">
             {creden.map((cred) => (
               <div
                 key={cred.id} style={{ backgroundColor: cred.clr }}
-                className=" pro-card-top  rounded-lg shadow-lg p-3 text-center flex  items-center justify-center">
+                className=" pro-card-top head-wrap  rounded-lg shadow-lg p-3 text-center flex  items-center justify-center">
                 <Image
                   src={cred.src}
                   className="w-8 sm:w-10 lg:w-13"
@@ -88,7 +90,7 @@ export default function Credent() {
             {glances.map((glan) => (
               <div
                 key={glan.id}
-                className=" pro-card-top bg-[#fff]  rounded-lg shadow-lg p-1 text-center flex items-center "
+                className=" pro-card-top head-wrap bg-[#fff]  rounded-lg shadow-lg p-1 text-center flex items-center "
               >
                 <Image
                   src={glan.src}

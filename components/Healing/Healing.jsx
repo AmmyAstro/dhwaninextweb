@@ -5,8 +5,11 @@ import Link from "next/link";
 
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import CustomInput from "../Custom/CustomInput";
+import Searchtop from "../Smcompo/Searchtop";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Healing() {
+  useScrollZoom(".head-wrap");
   const healing = [
     { name: "Pranic Healing", img: "/ds-img/healnw.jpg", pri: "999", description: "Pranic Healing is a natural, no-touch energy healing technique that aims to balance and harmonize the body's energy.", link: "/inHealing/pranic" },
     { name: "Child Birth Healing", img: "/ds-img/healnw2.png", pri: "1000", description: "Pregnancy Healing helps you recover from a tough or long birth by improving your physical and emotional well-being.", link: "/inHealing/child" },
@@ -35,7 +38,7 @@ export default function Healing() {
 
   return (
     <section className="relative flex flex-col items-center self-center w-full p-2 sm:p-5">
-      <div className="w-full ui-group">
+      {/* <div className="w-full ui-group">
         <div className="flex flex-row items-center gap-5 text-center bl-rec">
           <span className="uproline"></span>
 
@@ -53,13 +56,14 @@ export default function Healing() {
           </form>
           <span className="uproline"></span>
         </div>
-      </div>
+      </div> */}
+      <Searchtop/>
 
       <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
         {healing.map((heal, index) => (
           <div
             key={index}
-            className="element-item cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
+            className="element-item head-wrap cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
             data-category="cat-Service"
           >
             <div className="block">

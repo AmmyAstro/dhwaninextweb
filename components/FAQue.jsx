@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 // import styles from "./NavBar.module.css"
 
 const faqs = [
@@ -32,7 +33,7 @@ const faqs = [
   ];
 
 export default function FAQue() {
- 
+ useScrollZoom(".head-wrap");
 
       const [openIndex, setOpenIndex] = useState(null);
 
@@ -43,7 +44,7 @@ export default function FAQue() {
   return (
 
         <div className="md:max-w-7xl w-full  mx-auto bg-white p-1 sm:p-6 px-4 py-3">
-          <h2 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-5 text-center font-semibold">
+          <h2 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-5 text-center font-semibold">
             • Frequently Asked Questions •
           </h2>
           <div className="space-y-4">
@@ -51,7 +52,7 @@ export default function FAQue() {
               {faqs.map((faq, index) => (
                 <div
                   key={index}
-                  className="border-b-purple-100 border-b pb-0 sm:pb-2 w-full"
+                  className="border-b-purple-100 head-wrap border-b pb-0 sm:pb-2 w-full"
                 >
                   <button
                     className={`rounded-lg p-3 flex justify-between w-full text-xs sm:text-sm lg:text-base font-medium focus:outline-none toggle-faq ${faq.bgColor}`}

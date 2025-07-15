@@ -5,7 +5,7 @@ import "swiper/css";
 import "swiper/css/navigation";
 import { Toaster } from 'react-hot-toast';
 import Providers from "./redux/provider";
-import {SocketProvider} from "./context/socketContext";
+import { SocketProvider } from "./context/socketContext";
 
 
 import Footerlinks from "@/components/Footerlinks";
@@ -27,7 +27,7 @@ const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
- 
+
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
@@ -41,30 +41,29 @@ const geistMono = Geist_Mono({
 export default function RootLayout({ children }) {
   const [showSignInModal, setShowSignInModal] = useState(false);
 
-  
+
   return (
-    <html lang="en">  
-    <title>Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro</title>   
-    <meta name="description" content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India" />
+    <html lang="en">
+      <title>Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro</title>
+      <meta name="description" content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India" />
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-          <Providers>
-            <SocketProvider>
-    <div className="fixed top-0 left-0 head_nav_top_all z-333">
-        <Header openSignInModal={() => setShowSignInModal(true)} />
-        <Navbarmob />
-      </div>
-      <div className="flex justify-center w-full pt-12 lg:pt-36 md:pt-34 sm:pt-34">
-        {children}
-        {/* <AstrowaitPop/> */}
-      </div>
+        <Providers>
+          <SocketProvider>
+            <div className="fixed top-0 left-0 head_nav_top_all z-333">
+              <Header openSignInModal={() => setShowSignInModal(true)} />
+              <Navbarmob />
+            </div>
+            <div className="flex justify-center w-full pt-12 lg:pt-36 md:pt-34 sm:pt-34">
+              {children}
+            </div>
             <Footerlinks />
-      {showSignInModal && (
-        <SignInModal onClose={() => setShowSignInModal(false)} />
-       
-             )}
-        <Toaster position="top-center" reverseOrder={false} />
-        </SocketProvider>
+            {showSignInModal && (
+              <SignInModal onClose={() => setShowSignInModal(false)} />
+
+            )}
+            <Toaster position="top-center" reverseOrder={false} />
+          </SocketProvider>
         </Providers>
       </body>
     </html>
@@ -72,5 +71,5 @@ export default function RootLayout({ children }) {
 }
 
 
- 
+
 

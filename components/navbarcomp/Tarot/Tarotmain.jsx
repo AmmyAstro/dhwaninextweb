@@ -3,13 +3,14 @@ import Image from "next/image";
 import Recastro from "../../Smcompo/Recastro";
 import Freereport from "../../Smcompo/Freereport";
 import Link from "next/link";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 
 export default function Tarot() {
-
+useScrollZoom(".head-wrap");
     return (
         <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center px-2">
-            <div className="kundloi-top flex flex-col  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+            <div className="kundloi-top head-wrap flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                 <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
                     <span className="text-red-500">"Tarot Reading " </span>
                 </h5>
@@ -41,19 +42,19 @@ export default function Tarot() {
             </div>
 
             <div className=" w-full flex flex-col gap-5">
-                <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
+                <h5 className="text-sm head-wrap text-center md:text-xl text-[#000] font-semibold">
                     <span className="text-red-500">"Get a Free </span> Tarot Reading "
                 </h5>
 
                 <div className="px-2 w-[100%] place-self-center  grid grid-cols-2 md:grid-cols-3 md:gap-5 gap-3 " >
-                    <div className="tarot ">
+                    <div className="tarot head-wrap ">
                         <Link className="shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full h-40 md:h-60"
                             href={"/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image "
                                 src="/prblm/imag-tarot_instant-answer.webp" />
                             <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
                                 <h3 className="prblm-txt md:w-[80%] w-[85%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-base ">Tarot Prediction</h3>
                             </div></Link></div>
-                    <div className="tarot">
+                    <div className="tarot head-wrap">
                         <Link className=" shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full h-40 md:h-60"
                             href={"/tarotmain/tarotyesno"}><Image alt="Image 1" unoptimized loading="lazy" width={35} height={35} decoding="async" data-nimg="1" className="prblm-image "
                                 src="/prblm/imag-tarot_daily-love.webp" />
@@ -62,7 +63,7 @@ export default function Tarot() {
                             </div>
                         </Link>
                     </div>
-                    <div className="tarot">
+                    <div className="tarot head-wrap">
                         <Link className=" shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  h-40 md:h-60"
                             href={"/tarotmain/tarotwish"}><Image alt="Image 1" unoptimized loading="lazy" width={35} height={35} decoding="async" data-nimg="1" className="prblm-image "
                                 src="/prblm/imag-tarot_make-a-wish.webp" />

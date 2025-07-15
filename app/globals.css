@@ -814,26 +814,19 @@ body {
 }
 
 /* Blog sectionn ************************* */
-.blogdanger-nw {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  align-content: flex-start;
-  gap: 1.2rem;
-  justify-content: space-around;
-}
+
 
 .blog-bx-nw {
   padding: .5rem;
   overflow: hidden;
   height: fit-content;
   background: linear-gradient(90.6deg, #62587d10 0.47%, #69544213 137.94%);
-  border-radius: 8px;
+  border-radius: 15px;
   position: relative;
 }
 
 .bl-img-nw {
-  border-radius: 7px;
+  border-radius: 18px;
   object-fit: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -842,8 +835,6 @@ body {
 }
 
 .bldate-nw {
-  border-top: .5px solid #999999a2;
-  border-bottom: .5px solid #99999999;
   padding: .3rem .15rem !important;
   gap: 0.5rem;
 }
@@ -857,15 +848,14 @@ body {
 }
 
 .review_upper_image-nw {
+  background: #a0a0a080;
+  border-radius: 25px;
+  align-items: center;
+  padding: 2px 4px;
+  display: flex;
   position: absolute;
   top: 12px;
   right: 12px;
-  background-color: rgb(255 255 255 / 90%);
-  background: #000;
-  padding: 3px 6px;
-  border-radius: 25px;
-  display: flex;
-  align-items: center;
 }
 
 .blog-cat-nw {
@@ -881,11 +871,11 @@ body {
 }
 
 .bl-cat-nw {
-  clip-path: circle(2rem);
+  clip-path: circle(1.9rem);
+  color: #fff;
+  background: linear-gradient(90.6deg, #6b4dbcc1 .47%, #f2984ad3 137.94%);
   padding: 1rem 1.5rem;
-  font-size: 2rem;
-  background: linear-gradient(90.6deg, #6b4dbcc1 0.47%, #f2984ad3 137.94%);
-  color: white;
+  font-size: 1.7rem;
 }
 
 .bl-cat-nw:hover {
@@ -1219,6 +1209,31 @@ body {
   border-radius: 20px;
 }
 
+/* animations.css or global.css */
+.most-wrapper,
+.rec-wrapper,
+.fol-wrapper,
+.blog-bx-wrapper,
+.callcaht-wrap,
+.setup-wrap,
+.head-wrap,
+.prob-wrap {
+  opacity: 0.2;
+  transform: scale(0.9);
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+
+.most-wrapper.in-view,
+.rec-wrapper.in-view,
+.fol-wrapper.in-view,
+.blog-bx-wrapper.in-view,
+.callcaht-wrap.in-view,
+.setup-wrap.in-view,
+.head-wrap.in-view,
+.prob-wrap.in-view {
+  opacity: 1;
+  transform: scale(1);
+}
 
 
 
@@ -1239,6 +1254,23 @@ body {
   .pro-card-top {
     height: 6rem;
     gap: 2px;
+  }
+
+  .dash-span-inp {
+    padding: 5.5px 1.5rem;
+  }
+
+  .bl-img-nw {
+    border-radius: 20px;
+  }
+
+  .pvc_stats {
+    font-size: 9px;
+  }
+
+  .blog-bx-nw {
+    border-radius: 20px;
+    padding: 0rem;
   }
 
   .swiper-button-prev-astro,
@@ -1279,11 +1311,11 @@ body {
 
   /* blog page  */
   .bl-cat-nw {
-    clip-path: circle(1.7rem);
-    padding: .8rem 1.3rem;
-    font-size: 1.5rem;
-    background: linear-gradient(90.6deg, #6b4dbcc1 .47%, #f2984ad3 137.94%);
+    clip-path: circle(1.3rem);
+    font-size: 23px;
     color: #fff;
+    background: linear-gradient(90.6deg, #6b4dbcc1 .47%, #f2984ad3 137.94%);
+    padding: .27rem 1.3rem;
   }
 
   /* healing page  */
@@ -1337,6 +1369,17 @@ body {
     font-size: .7rem;
     color: #000;
     margin-bottom: 0;
+  }
+
+  .review_upper_image-nw {
+    background: #a0a0a080;
+    border-radius: 25px;
+    align-items: center;
+    padding: 2px 4px;
+    display: flex;
+    position: absolute;
+    top: 5px;
+    right: 7px;
   }
 
   .bl-btn {

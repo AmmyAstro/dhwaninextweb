@@ -10,7 +10,7 @@ import Compatwest from "@/components/Kundli/Kundliinter/Western/Compatwest";
 import Solar from "@/components/Kundli/Kundliinter/Western/Solar";
 import Lunar from "@/components/Kundli/Kundliinter/Western/Lunar";
 import Transit from "@/components/Kundli/Kundliinter/Western/Transit";
-import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
+import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";   
 import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
 import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/Matchkuinter";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";

@@ -11,8 +11,10 @@ import { FaBriefcase, FaLanguage } from "react-icons/fa";
 import { useRouter } from "next/navigation";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "../Custom/CustomButton";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Recastro() {
+    useScrollZoom(".head-wrap");
       const router = useRouter();
 
     const recastro = [
@@ -61,7 +63,7 @@ export default function Recastro() {
     return (
         <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-2 ">
             <div className="py-3">
-                <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
+                <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
                     • Recommended <strong> Astrologers</strong> •
                 </h1>
 
@@ -117,7 +119,7 @@ export default function Recastro() {
                 >
                     {recastro.map((reca) => (
                         <SwiperSlide key={reca.id} style={{ width: "100%" }}>
-                            <div className="border-1 border-purple-200 shadow-lg  rounded-lg p-2 flex flex-col gap-3 ">
+                            <div className="border-1 head-wrap border-purple-200 shadow-lg  rounded-lg p-2 flex flex-col gap-3 ">
                                 <div className="flex flex-col md:flex-row  items-center justify-center gap-3">
                                     <Image className="md:w-16 md:h-16 w-12 h-12" width={50} height={50} src={reca.src} alt="astrologer image" />
 

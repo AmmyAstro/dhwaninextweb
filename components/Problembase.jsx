@@ -3,14 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"
-import { Swiper, SwiperSlide } from "swiper/react";
+// import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-
-import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
+// import { Navigation, Pagination, Autoplay } from "swiper/modules";
 
 export default function Problembase() {
+   useScrollZoom(".head-wrap, .prob-wrap");
+
   const chathorobox = [
     {
       id: 1,
@@ -94,14 +96,17 @@ export default function Problembase() {
 
         <div className="service-horocope flex flex-col items-center justify-center">
           <div className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-1 ">
-            <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl py-4 text-center font-semibold">
+          <div className="head-wrap">
+              <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl py-4 text-center font-semibold">
               • Get expert astrological guidance to overcome  <strong>your problems & challenges</strong> •
             </h1>
-            <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
+          </div>
+       
+             <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
               {chathorobox.map((chatbox) => (
                 <Link href={chatbox.href}
                   key={chatbox.id}
-                  className="prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40"
+                  className="prob-wrap prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40"
                 >
                   <Image
                     src={chatbox.src}
@@ -120,6 +125,7 @@ export default function Problembase() {
                 </Link>
               ))}
             </div>
+
           </div>
 
           {/* <div className="horoscope-swipe sm:max-w-7xl w-full">
