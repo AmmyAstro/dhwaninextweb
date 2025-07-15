@@ -6,10 +6,6 @@ import React, {
   useContext,
 } from "react";
 
-// import Zoom from "react-medium-image-zoom";
-// import "react-medium-image-zoom/dist/styles.css";
-
-// import imageCompression from "browser-image-compression";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
@@ -31,11 +27,7 @@ import {
   sendRequestChat,
   chatCode_Reset,
 } from "../redux/reducer/chat/chatCompletSlice";
-
-
-
-
-
+import { resetChatAlertData } from "../redux/reducer/chat/ChatAlertSlice";
 
 const UserChat = ({
   room_Id,
@@ -46,12 +38,6 @@ const UserChat = ({
   astroid,
   astro_price,
 }) => {
-
-
-  
-
-
-
   const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
@@ -60,12 +46,8 @@ const UserChat = ({
     (state) => state.chat_completed
   );
 
-
-
-
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
 
-  
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([]);
@@ -243,8 +225,7 @@ const UserChat = ({
         const sessionId = roomId;
         const expert_id = astro_id;
         const astro_amount = astro_price;
-          dispatch(sendRequestChat({ sessionId,astro_amount,expert_id  }) );
-      
+        dispatch(sendRequestChat({ sessionId, astro_amount, expert_id }));
       }
     });
 
@@ -270,24 +251,20 @@ const UserChat = ({
       socket.off("typing");
       socket.off("complted_chat");
     };
-  }, [roomId,astro_price]);
+  }, [roomId, astro_price]);
 
   useEffect(() => {
-    if (chatCode===200){
-      // Step 1: Show review UI
+    if (chatCode === 200) {
       setReview(true);
       setHide(true);
-  
-     
-      dispatch(chatCode_Reset()); 
-     
-  
+
+      dispatch(chatCode_Reset());
+      dispatch(resetChatAlertData());
 
       const timeout = setTimeout(() => {
         setCompletedChat(false);
         router.push("/chatAstro");
       }, 5000);
-  
 
       return () => clearTimeout(timeout);
     }
@@ -473,18 +450,14 @@ const UserChat = ({
   // payment user
 
   const customer_recharge = () => {
-    socket.emit("customer_recharge", { room_id: roomId }, (response) => {
-     
-    });
+    socket.emit("customer_recharge", { room_id: roomId }, (response) => {});
   };
 
   const customer_recharge_complted = () => {
     socket.emit(
       "customer_recharge_complted",
       { room_id: roomId, due_time: dueTime },
-      (response) => {
-     
-      }
+      (response) => {}
     );
   };
 

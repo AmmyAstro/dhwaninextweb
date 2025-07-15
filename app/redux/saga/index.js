@@ -9,6 +9,8 @@ import getUserSaga from './user/getUserSaga';
 import tempSaga from './chatSaga/tempSaga';
 import chatrequestSaga from './chatSaga/chatrequestSaga';
 import completedchatSaga from './chatSaga/completedchatSaga';
+import { chatAlertSaga } from './chatSaga/chatAlertSaga';
+
 
 
 
@@ -24,7 +26,8 @@ export default function* rootSaga() {
     getUserSaga(),
     tempSaga(),
     chatrequestSaga(),
-    completedchatSaga()
+    completedchatSaga(),
+    chatAlertSaga()
 
 
   ]);

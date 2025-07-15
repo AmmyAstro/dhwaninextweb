@@ -15,13 +15,21 @@ import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
-import { resetCode, sendChatRequest } from "../../redux/reducer/chat/sendRequestSlice";
-import { getUserFetch } from "../../redux/reducer/auth/userSlice";
 
+
+import {
+  resetCode,
+  sendChatRequest,
+} from "../../redux/reducer/chat/sendRequestSlice";
+import { getUserFetch } from "../../redux/reducer/auth/userSlice";
+import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
+import { useRouter } from "next/navigation";
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
   const astro_id = chatid;
+
+  const router=useRouter();
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
@@ -52,7 +60,7 @@ export default function RequestForm({ params }) {
 
   useEffect(() => {
     if (userData) {
-}
+    }
   }, [userData]);
 
   useEffect(() => {
@@ -120,6 +128,7 @@ export default function RequestForm({ params }) {
 
   useEffect(() => {
     if (chatStatusCode === 200) {
+      setAlert(true);
       setRoomId(chatData?.chatId);
       const messageData = {
         message: " sent a chat request!",
@@ -137,11 +146,25 @@ export default function RequestForm({ params }) {
         astro_name: astrologer?.full_name || "",
         maximum_time: chatData?.chatTime || 0,
       };
-
-      socket.emit("chat_request", messageData);
+   socket.emit("chat_request", messageData);
       setTimeout(() => {
         dispatch(resetCode());
-        setRequest(true);
+        dispatch(setChatAlertLoading({
+          data: {
+            astro_id: astro_id,
+            room_Id: chatData?.chatId || "",
+            user_id: user?.id || "",
+            astro_name: astrologer?.full_name || "",
+            astro_image: astrologer?.profile_image || "",
+            chat_time:chatData?.chatTime,
+            experts_price:astrologer?.disc_chat_charge,
+            
+          },
+        }));
+        
+        router.push("/chatAstro");
+        setAlert(false);
+        // setRequest(true);
       }, 500);
     }
   }, [
@@ -266,7 +289,9 @@ export default function RequestForm({ params }) {
             </form>
           </div>
 
-          <div className="flex flex-col text-black recent-container">
+          {
+            intake_data  && 
+<div className="flex flex-col text-black recent-container">
             <h2 className="recent-heading">Continue With Recent Profiles</h2>
 
             {intake_data?.map((item, index) => {
@@ -283,9 +308,15 @@ export default function RequestForm({ params }) {
               );
             })}
           </div>
+
+          }
+
+          
         </div>
       ) : (
         <div className="w-[70%] place-self-center">
+
+          
           <ChatRequestCard
             room_Id={roomId}
             astro_Name={astrologer?.full_name || ""}

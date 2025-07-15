@@ -13,6 +13,8 @@ import Header from "@/components/Header";
 import Navbarmob from "@/components/Navbarmob";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { useState } from "react";
+import { ChatToast } from "./common";
+
 
 
 
@@ -56,6 +58,7 @@ export default function RootLayout({ children }) {
       </div>
       <div className="flex justify-center w-full pt-12 lg:pt-36 md:pt-34 sm:pt-34">
         {children}
+        <ChatToast />
       </div>
             <Footerlinks />
       {showSignInModal && (
