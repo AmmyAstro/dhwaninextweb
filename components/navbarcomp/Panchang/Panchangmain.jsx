@@ -12,8 +12,10 @@ import Chaugadiya from "./Chaugadiya";
 import Hora from "./Hora";
 import Planetpanch from "./Planetpanch";
 import Abhijit from "./Abhijit";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Panchangmain() {
+    useScrollZoom(".head-wrap");
     const [panchTab, setpanchTab] = useState("chaugadiya");
     const pancharr = [
         {
@@ -153,7 +155,7 @@ export default function Panchangmain() {
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="kundloi-top flex flex-col  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+                <div className="kundloi-top head-wrap flex flex-col  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
                         <span className="text-red-500">"Today's Panchang : </span>
                         (AAJ KA PANCHANG)"
@@ -183,7 +185,7 @@ export default function Panchangmain() {
 
                         <div className="kundli-section  flex flex-col gap-5">
                             <div className="md:w-[80%] w-[90%]  p-6 bg-[#dfc7fd] shadow-lg self-center place-self-center rounded-lg">
-                                <div className="text-[#000] flex flex-col gap-2 md:flex-row justify-between items-center "><span className="text-sm md:text-base flex  md:flex-row gap-1 items-center font-semibold text-[#000]">
+                                <div className="text-[#000] head-wrap flex flex-col gap-2 md:flex-row justify-between items-center "><span className="text-sm md:text-base flex  md:flex-row gap-1 items-center font-semibold text-[#000]">
                                     <span className="flex items-center">   <FaLocationDot />
                                         <span > New Delhi , NCT, INDIA</span></span>  <span>, June 11 2024</span></span>
                                     <div className="panchdate flex flex-col md:flex-row items-center gap-4">
@@ -205,7 +207,7 @@ export default function Panchangmain() {
                                 <div key={index} className="md:grid md:grid-cols-5  flex flex-col text-[#000] gap-5">
                                     <div className="grid col-span-3">
                                         <div className="flex flex-col rounded-lg border border-purple-200 w-[95%] md:w-full place-self-start">
-                                            <div className="flex items-center justify-center gap-10 p-5">
+                                            <div className="flex items-center head-wrap justify-center gap-10 p-5">
                                                 <div className="flex  text-xs md:text-sm flex-col bg-purple-200 rounded-lg md:px-10 px-5 py-4 gap-2">
                                                     <span className="flex items-center gap-2"><FaSun className="text-yellow-400 text-2xl" /><span className="font-semibold text-sm">Sunrise</span></span>
                                                     <span>07:05 - 17:26</span>
@@ -220,20 +222,24 @@ export default function Panchangmain() {
 
 
                                                 <div className="flex flex-col gap-1  px-4 md:px-10 pb-3">
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
-                                                        <span className="font-semibold">Day</span> <span>{pary.day}</span>
+
+                                                    <div className="head-wrap flex flex-col gap-1 ">
+                                                        <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
+                                                            <span className="font-semibold">Day</span> <span>{pary.day}</span>
+                                                        </div>
+                                                        <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
+                                                            <span className="font-semibold">Sunrise</span> <span>{pary.sunrise}</span>
+                                                        </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
+                                                            <span className="font-semibold">Sunset</span> <span>{pary.sunset}</span>
+                                                        </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
+                                                            <span className="font-semibold">Moonrise</span> <span>{pary.moonrise}</span>
+                                                        </div>
+                                                        <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
+                                                            <span className="font-semibold">Moonset</span> <span>{pary.moonset}</span>
+                                                        </div>
                                                     </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
-                                                        <span className="font-semibold">Sunrise</span> <span>{pary.sunrise}</span>
-                                                    </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
-                                                        <span className="font-semibold">Sunset</span> <span>{pary.sunset}</span>
-                                                    </div>     <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
-                                                        <span className="font-semibold">Moonrise</span> <span>{pary.moonrise}</span>
-                                                    </div>
-                                                    <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
-                                                        <span className="font-semibold">Moonset</span> <span>{pary.moonset}</span>
-                                                    </div>
-                                                    <div className="tithi mt-1">
+
+                                                    <div className="tithi mt-1 head-wrap">
                                                         <h5 className="font-semibold text-center">Tithi Deatils :</h5>
 
                                                         <div className="flex flex-col gap-1  ">
@@ -252,7 +258,8 @@ export default function Panchangmain() {
                                                         </div>
 
                                                     </div>
-                                                    <div className="nakshatra mt-1">
+
+                                                    <div className="nakshatra mt-1 head-wrap">
                                                         <h5 className="font-semibold text-center">Nakshatra Deatils :</h5>
 
                                                         <div className="flex flex-col gap-1  ">
@@ -277,7 +284,8 @@ export default function Panchangmain() {
                                                         </div>
 
                                                     </div>
-                                                    <div className="yog mt-1">
+
+                                                    <div className="yog mt-1 head-wrap">
                                                         <h5 className="font-semibold text-center">Yog Deatils :</h5>
 
                                                         <div className="flex flex-col gap-1  ">
@@ -297,9 +305,7 @@ export default function Panchangmain() {
                                                         </div>
                                                     </div>
 
-
-
-                                                    <div className="yog mt-1">
+                                                    <div className="yog mt-1 head-wrap">
                                                         <h5 className="font-semibold text-center">Karan Deatils :</h5>
                                                         <div className="flex flex-col gap-1  ">
                                                             <div className="flex items-center justify-between rounded-lg bg-purple-100 px-4 md:px-10 py-1">
@@ -317,6 +323,7 @@ export default function Panchangmain() {
                                                             </div>
                                                         </div>
                                                     </div>
+
                                                 </div>
                                             </div>
                                         </div>
@@ -325,7 +332,8 @@ export default function Panchangmain() {
 
                                     <div className="grid col-span-2 ">
                                         <div className="rounded-lg border flex flex-col gap-2 border-purple-200 text-sm px-4 md:px-10 p-5 w-[95%] md:w-full place-self-center">
-                                            <div className="yog mt-1">
+                                          
+                                            <div className="yog mt-1 head-wrap">
                                                 <h5 className="font-semibold text-base text-center">Auspicious Time </h5>
                                                 <div className="flex flex-col gap-1  ">
                                                     <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-4 md:px-10 py-1">
@@ -343,7 +351,7 @@ export default function Panchangmain() {
                                             </div>
 
 
-                                            <div className="yog mt-1">
+                                            <div className="yog mt-1 head-wrap">
                                                 <h5 className="font-semibold text-base text-center">Inauspicious Time </h5>
                                                 <div className="flex flex-col gap-1  ">
                                                     <div className="flex items-center justify-center self-center  rounded-lg bg-purple-300 w-fit px-4 md:px-10 py-1">
@@ -379,7 +387,8 @@ export default function Panchangmain() {
                                                     </div>
                                                 </div>
                                             </div>
-                                            <div className="yog mt-1">
+
+                                            <div className="yog mt-1 head-wrap">
                                                 <h5 className="font-semibold text-center ">Hindu Maah </h5>
 
                                                 <div className="flex flex-col gap-1  ">
@@ -430,7 +439,7 @@ export default function Panchangmain() {
                                                 </div>
                                             </div>
 
-                                            <div>
+                                            <div className="head-wrap">
                                                 <h5 className="font-semibold text-center">Panchang Festival</h5>
                                                 {festarr.map((item, index) => (
                                                     <div key={index} className="">
@@ -454,7 +463,7 @@ export default function Panchangmain() {
                         </div>
 
                         <div className="side-sec">
-                            <h5 className=" text-center md:text-xl text-[#000] font-semibold py-2">
+                            <h5 className="head-wrap text-center md:text-xl text-[#000] font-semibold py-2">
                                 <span className="text-red-500">"Get to know about : </span>
                                 Best Muhurata"
                             </h5>
@@ -464,7 +473,7 @@ export default function Panchangmain() {
                                         <div
                                             key={panch.id}
                                             onClick={() => setpanchTab(panch.id)}
-                                            className={`panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-1 md:text-base lg:py-2 rounded-lg ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
+                                            className={`head-wrap panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-1 md:text-base lg:py-2 rounded-lg ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
                                                 }`}                                        >
                                             <Image
                                                 src={panch.src}
@@ -479,7 +488,7 @@ export default function Panchangmain() {
                                 </div>
                             </div>
 
-                            <div className="basic-down py-5">
+                            <div className="head-wrap basic-down py-5">
                                 {pancharray.find((panch) => panch.id === panchTab)?.component}
                             </div>
                         </div>

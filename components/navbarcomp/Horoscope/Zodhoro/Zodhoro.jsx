@@ -7,6 +7,7 @@ import Tomorrow from "@/components/navbarcomp/Horoscope/Zodyester/Tomorrow";
 import Weekly from "@/components/navbarcomp/Horoscope/Zodyester/Weekly";
 import Yearly from "@/components/navbarcomp/Horoscope/Zodyester/Yearly";
 import Yesterday from "@/components/navbarcomp/Horoscope/Zodyester/Yesterday";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 const tabs = [
   { id: "yesterday", label: "Yesterday", component: <Yesterday /> },
@@ -18,10 +19,11 @@ const tabs = [
 ];
 
 export default function Zodhoro() {
+  useScrollZoom(".head-wrap")
   const [activeTab, setActiveTab] = useState("today");
 
   return (
-    <section className="zodiac-main-box">
+    <section className="zodiac-main-box head-wrap">
       <h5 className="text-center md:text-2xl text-base text-[#000] font-semibold">Aries (Mesha)</h5>
       <section className="zod-days w-[90%] m-5 justify-self-center">
         <div className="zodiac-days">

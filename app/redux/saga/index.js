@@ -10,7 +10,7 @@ import tempSaga from './chatSaga/tempSaga';
 import chatrequestSaga from './chatSaga/chatrequestSaga';
 import completedchatSaga from './chatSaga/completedchatSaga';
 import lalSaga from './astrology-api-saga/lalSaga';
-
+import janamKundliSaga from './astrology-api-saga/janamKundliSaga';
 
 
 
@@ -27,5 +27,6 @@ export default function* rootSaga() {
     completedchatSaga(),
 
     lalSaga(),
+    janamKundliSaga(),
   ]);
 }

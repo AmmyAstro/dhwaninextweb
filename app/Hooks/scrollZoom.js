@@ -1,3 +1,4 @@
+'use client';
 import { useEffect } from "react";
 
 /**
@@ -5,7 +6,7 @@ import { useEffect } from "react";
  * @param {string} selector - CSS selector for elements to animate
  * @param {number} threshold - Intersection threshold (default: 0.5)
  */
-const useScrollZoom = (selector, threshold = 0.65) => {
+const useScrollZoom = (selector, threshold = 0.4) => {
   useEffect(() => {
     const elements = document.querySelectorAll(selector);
     if (!elements.length) return;

@@ -20,14 +20,13 @@ function* handleFormSubmit(action) {
   try {
     const { formData, slug } = action.payload;
 
-
-    console.log("Form Data:", formData);
+    console.log("Form Data:", formData); 
 
     const res = yield call(axios.post, API_ENDPOINTS.LAL_KITAB, payload, {
-    headers: {
-    "Authorization": localStorageHelper.getAuthHeader(),
-    "Content-Type": "application/json"
-  }
+      headers: {
+        "Authorization": localStorageHelper.getAuthHeader(),
+        "Content-Type": "application/json"
+      }
     });
 
     if (res.data) {

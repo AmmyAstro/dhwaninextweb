@@ -1,15 +1,16 @@
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
-const API_BASE_URL ="http://localhost:5002/api/";
+const API_BASE_URL = "http://localhost:5002/api/";
 const API_AUTH_URL = "http://localhost:5003/api/";
-const PAYMENT_MICRO="http://localhost:5005/api/";
-const CHAT_MICRO="http://localhost:8001/api/";
+const PAYMENT_MICRO = "http://localhost:5005/api/";
+const CHAT_MICRO = "http://localhost:8001/api/";
 
 
 // ---------------------------
 // API baseURL for the application by Amremder
 // ---------------------------
 const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
+const JANAM_KUNDLI_API_URL = "https://webdemo.dhwaniastro.co.in/api/"
 
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
@@ -19,14 +20,16 @@ export const API_ENDPOINTS = {
   ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
   CUSTOMER_INTAKE_DATA: `${API_AUTH_URL}user/intake_data`,
   RECHARGE_PACKAGE: `${PAYMENT_MICRO}recharge/pack`,
-  PAYMENT_DETAIL:`${PAYMENT_MICRO}payment/detail`,
-  OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
-  GET_USER:`${API_AUTH_URL}user/getDetail`,
-  CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
-  NEW_CHAT_REQUEST:`${CHAT_MICRO}chat/request`,
-   COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
-  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
+  PAYMENT_DETAIL: `${PAYMENT_MICRO}payment/detail`,
+  OTP_VERIFY: `${API_AUTH_URL}auth/verifyotp`,
+  GET_USER: `${API_AUTH_URL}user/getDetail`,
+  CHAT_TEMP_ORDER: `${CHAT_MICRO}chat/temp`,
+  NEW_CHAT_REQUEST: `${CHAT_MICRO}chat/request`,
+  COMPLETED_CHAT: `${CHAT_MICRO}chat/completed`,
 
+
+  LAL_KITAB: `${ASTROLOGY_API_BASE_URL}lalkitab`,
+JANAM_KUNDLI: `${JANAM_KUNDLI_API_URL}janam-kundali`,
 
 };
 
@@ -36,4 +39,4 @@ export const getAuthHeaders = () => {
   return token;
 };
 
-export default {API_ENDPOINTS,getAuthHeaders};
+export default { API_ENDPOINTS, getAuthHeaders };

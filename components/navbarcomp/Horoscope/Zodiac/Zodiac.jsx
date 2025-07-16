@@ -3,11 +3,12 @@
 import { MdOutlineAbc } from "react-icons/md"; import Link from "next/link";
 import { FaMoon } from "react-icons/fa";
 import CustomButton from "@/components/Custom/CustomButton";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 export default function Zodiac() {
-
+useScrollZoom(".head-wrap")
     return (
         <section className="find-zod-sign">
-            <div className="unc-zod-sign">
+            <div className="unc-zod-sign head-wrap">
                 <div className="get-zod flex items-center content-center flex-col gap-5">
                     <h5 className="md:text-2xl text-base">Uncover Your Zodiac Sign</h5>
 
@@ -34,11 +35,11 @@ export default function Zodiac() {
                     </div>
 
                     <div className="rashi-dt flex gap-10 items-end self-center">
-                        <CustomButton variant={"purple"} className="">
-                            {/* <MdOutlineAbc className="text-[#000] text-2xl"/>                       */}
+                        <CustomButton variant={"purple"} className="p-2">
+                            {/* <MdOutlineAbc className="text-[#fff] text-2xl"/>                       */}
                                   <h6 className=" text-xs md:text-sm font-semibold">Find Rashi With Name</h6>
                         </CustomButton>
-                        <CustomButton variant={"purple"} className="">
+                        <CustomButton variant={"purple"} className="p-2">
                             {/* <FaMoon className="text-[#000]"/> */}
                             <h6 className=" text-xs md:text-sm font-semibold">Find Rashi With Time</h6>
                         </CustomButton>

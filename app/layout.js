@@ -6,7 +6,7 @@ import "swiper/css/navigation";
 import { Toaster } from 'react-hot-toast';
 import Providers from "./redux/provider";
 import { SocketProvider } from "./context/socketContext";
-
+// import { ThemeModeScript } from "flowbite-react";
 
 import Footerlinks from "@/components/Footerlinks";
 import Header from "@/components/Header";
@@ -14,7 +14,6 @@ import Navbarmob from "@/components/Navbarmob";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { useState } from "react";
 
-import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 
 
 
@@ -52,7 +51,9 @@ export default function RootLayout({ children }) {
           <SocketProvider>
             <div className="fixed top-0 left-0 head_nav_top_all z-333">
               <Header openSignInModal={() => setShowSignInModal(true)} />
+             
               <Navbarmob />
+                  {/* <ThemeModeScript /> */}
             </div>
             <div className="flex justify-center w-full pt-12 lg:pt-36 md:pt-34 sm:pt-34">
               {children}
@@ -60,7 +61,6 @@ export default function RootLayout({ children }) {
             <Footerlinks />
             {showSignInModal && (
               <SignInModal onClose={() => setShowSignInModal(false)} />
-
             )}
             <Toaster position="top-center" reverseOrder={false} />
           </SocketProvider>

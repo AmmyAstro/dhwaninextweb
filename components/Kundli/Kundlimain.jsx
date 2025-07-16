@@ -12,6 +12,8 @@ import Freereport from "../Smcompo/Freereport";
 import CustomButton from "../Custom/CustomButton";
 import UserDetFD from "../Smcompo/UserDetFD";
 import { useRouter } from "next/navigation";
+import { useSelector, useDispatch } from "react-redux";
+import { submitFormRequest  } from "../../app/redux/reducer/astrology-api/kundliSlice";
 
 export default function Kundlimain() {
     const [formData, setFormData] = useState({
@@ -56,10 +58,12 @@ export default function Kundlimain() {
     const hours = Array.from({ length: 24 }, (_, i) => i + 1);
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i);
 
+   
+
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
-                <div className="kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+                <div className="head-wrap kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h4 className="py-2 md:py-5 text-xl md:text-2xl  text-[#000] text-center font-semibold">
                         KUNDLI FREE ONLINE
                     </h4>
@@ -104,7 +108,7 @@ export default function Kundlimain() {
 
                         <div className="kundli-section col-span-3 flex flex-col gap-5">
                             <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
-                                <div className="flex items-center justify-center gap-4">
+                                <div className="head-wrap flex items-center justify-center gap-4">
                                     <UserDetFD
                                         title="Get Your Janam Kundli"
                                         formData={formData}
@@ -122,14 +126,14 @@ export default function Kundlimain() {
 
                                 <CustomButton
                                     title="Check Compatibility"
-                                    onClick={goToKun}
+                                   onClick={handleSubmit}
                                     className="mt-4 w-[30%] place-self-center"
                                     variant={"purple"}>
                                     Get Kindli</CustomButton>
 
                             </div>
 
-                            <div className="kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
+                            <div className="head-wrap kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
                                 <h5 className="md:text-xl text-base font-semibold text-center">Know more about : </h5>
                                 <div className="kun-con ">
                                     <h5 className="md:text-base text-[14px] font-semibold">1. What is Janam Kundli?</h5>
