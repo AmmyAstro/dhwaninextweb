@@ -4,7 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRightLong } from "react-icons/fa6";
-import { FaBars, FaTimes, FaChevronDown } from "react-icons/fa";
+import { HiMiniBars3BottomLeft } from "react-icons/hi2";
+import {  FaTimes, FaChevronDown } from "react-icons/fa";
 
 export default function Navbarmob() {
   const [isOpen, setIsOpen] = useState(false);
@@ -41,8 +42,8 @@ export default function Navbarmob() {
 
   return (
     <>
-      <button className="sm:hidden fixed top-3 left-4 z-50 text-[#fff]" onClick={() => setIsOpen(true)}>
-        <FaBars size={25} />
+      <button className="sm:hidden fixed top-3 left-3 z-50 text-[#fff]" onClick={() => setIsOpen(true)}>
+        <HiMiniBars3BottomLeft  size={25} />
       </button>
 
       <div className={`sm:hidden fixed inset-0 z-51 bg-[#00000076] bg-opacity-50 transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>

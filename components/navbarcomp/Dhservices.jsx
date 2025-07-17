@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
+import CustomInput from "../Custom/CustomInput";
 
 export default function Dhservices() {
   const dhservice = [
@@ -51,13 +52,13 @@ export default function Dhservices() {
           <span className="uproline"></span>
 
           <form action="#" method="get">
-            <span className="dash-span-inp flex items-center">
-              <input
+            <span className="dash-span-inp w-[23rem] rounded-full bg-white flex items-center">
+
+              <CustomInput
                 type="search"
                 name="search"
-                aria-label="Search for all the services..."
-                className="dash-inp py-1 outline-0 text-black text-[14px] border-0 placeholder:text-[#777] placeholder:text-xs"
-                placeholder="Search services here...."
+                className="dash-inp focus:none text-black focus:ring-0 outline-0 border-0 placeholder:text-[#666] placeholder:text-xs"
+                placeholder="Looking for something? Just type it..."
               />
               <IoSearch className="text-[#000]" />
             </span>
@@ -65,7 +66,7 @@ export default function Dhservices() {
           <span className="uproline"></span>
         </div>
       </div>
-   
+
 
       <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
         {dhservice.map((dhser, index) => (
@@ -98,7 +99,7 @@ export default function Dhservices() {
 
                 <div className="mt-1 sm:mt-1 mb-1 flex flex-col lg:flex-row w-full items-center justify-around gap-2 sm:gap-3">
                   <Link
-                    href={dhser.href}   aria-label={`Explore ${dhser.name} service`}
+                    href={dhser.href} aria-label={`Explore ${dhser.name} service`}
                     className="bg-[#8a2be2] w-[60%] text-white px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-base hover:bg-[#7325c0] transition">
                     Explore Now
                   </Link>

@@ -16,7 +16,7 @@ import { useState } from "react";
 import { ChatToast } from "./common";
 
 
-
+import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 
 
 

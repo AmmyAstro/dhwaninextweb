@@ -9,8 +9,11 @@ import getUserSaga from './user/getUserSaga';
 import tempSaga from './chatSaga/tempSaga';
 import chatrequestSaga from './chatSaga/chatrequestSaga';
 import completedchatSaga from './chatSaga/completedchatSaga';
+
 import { chatAlertSaga } from './chatSaga/chatAlertSaga';
 
+
+import lalSaga from './astrology-api-saga/lalSaga';
 
 
 
@@ -27,8 +30,11 @@ export default function* rootSaga() {
     tempSaga(),
     chatrequestSaga(),
     completedchatSaga(),
-    chatAlertSaga()
+
+    chatAlertSaga(),
 
 
+
+    lalSaga(),
   ]);
 }

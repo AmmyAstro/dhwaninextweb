@@ -1,7 +1,7 @@
 import React from 'react';
 const variantClasses = {
-  half: 'w-[80%]  text-sm sm:text-base px-4 py-1 border border-gray-300 placeholder:text-gray-600 bg-white rounded-full focus:outline-none focus:ring focus:border-purple-400',
-  full: 'w-full text-sm sm:text-base px-4 py-1 border border border-gray-300 placeholder:text-gray-600 bg-white rounded-full focus:outline-none focus:ring focus:border-purple-400',
+  half: 'w-[80%]  text-sm sm:text-sm px-4 py-2  border placeholder:text-gray-300 bg-white rounded-full focus:outline-none focus:ring-0 ',
+  full: 'w-full text-sm sm:text-sm px-4 py-2  border placeholder:text-gray-300 bg-white rounded-full focus:outline-none focus:ring-0 ',
 };
 
 export default function CustomSelect({ ...props }) {
@@ -13,7 +13,7 @@ export default function CustomSelect({ ...props }) {
         value={value}
         onChange={onChange}
         required={required}
-        className={`${className} ${variantClasses[variant]} text-sm sm:text-sm px-4 py-2  border placeholder:text-gray-600 bg-white rounded-full focus:outline-none focus:ring focus:border-purple-400 ${error ? 'border-red-500' : ''}`}
+        className={`${className} ${variantClasses[variant]} ${error ? 'border-red-500' : ''}`}
       >
         {options.map((opt, idx) => (
           <option

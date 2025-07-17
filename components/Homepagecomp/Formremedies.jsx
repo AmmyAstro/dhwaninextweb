@@ -1,5 +1,7 @@
 "use client";
 import { useState } from 'react';
+import { useEffect } from "react";
+
 import Freereport from '../Smcompo/Freereport';
 import Recastro from '../Smcompo/Recastro';
 import FAQue from '../FAQue';
@@ -7,11 +9,13 @@ import { useRouter } from "next/navigation";
 import CustomButton from '../Custom/CustomButton';
 import CustomInput from '../Custom/CustomInput';
 import CustomSelect from '../Custom/CustomSelect';
-import { useDispatch } from 'react-redux';
-import { submitFormSaga } from '@/app/redux/reducer/formInput/formInputSlice';
+import { useSelector, useDispatch } from "react-redux";
+import { submitFormRequest  } from "../../app/redux/reducer/astrology-api/lalkitabSlice";
 
 export default function Formremedies({ slug }) {
     const dispatch = useDispatch();
+        const router = useRouter();
+
     const [formData, setFormData] = useState({
         name: '',
         day: '',
@@ -22,7 +26,7 @@ export default function Formremedies({ slug }) {
         birthplace: '',
         type: 'Cheiro / Chaldean',
     });
-        const handleChange = (e) => {
+    const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
     const currentYear = new Date().getFullYear();
@@ -35,22 +39,27 @@ export default function Formremedies({ slug }) {
     const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'));
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, '00'));
 
+    const { success, loading } = useSelector((state) => state.lalkitab);
+
+    useEffect(() => {
+        if (success) {
+            router.push(`/formpage/formresult/${slug}`);
+            dispatch(resetSuccess());
+        }
+    }, [success, dispatch, router, slug]);
     const handleSubmit = (e) => {
+   
         e.preventDefault();
-      dispatch(submitFormSaga({ ...formData, slug }));
+        dispatch(submitFormRequest({ formData, slug }));
     };
 
 
-    const router = useRouter();
 
-    const gotoGem = () => {
-        router.push(`/formpage/formresult/${slug}`);
-    };
 
     return (
         <section className="kundli-main-page py-5">
-            <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="text-[#000] md:p-5 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg p-5 rounded-lg">
+            <div className=" w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
+                <div className="text-[#000] md:p-5 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg p-4 mx-4 rounded-lg">
                     <h5 className="text-[#2f1254] text-md sm:text-2xl text-center font-semibold">• Get Prediction according to <strong>Your Horoscope</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
                         Astrology plays a powerful role in guiding our lives. It helps us understand our strengths, challenges, and the timing of important events. Just like how planets affect nature, they also influence our thoughts, health, emotions, and destiny. Through astrology, we can find solutions to life’s problems using tools like gemstones. These stones carry natural energies that connect with our body and mind. When chosen correctly based on your birth chart, gemstones can bring positive changes—such as better health, mental peace, career growth, and protection from negativity. In this way, astrology becomes a practical guide for a better, more balanced life.                    </p>
@@ -63,7 +72,7 @@ export default function Formremedies({ slug }) {
                                 Enter your details to get your Horoscope Prediction
                             </h2>
 
-                            <form onSubmit={handleSubmit} className="space-y-4">
+                            <form onSubmit={handleSubmit} className="space-y-4 text-gray-500">
                                 <div className="flex flex-col md:flex-row items-start justify-between">
                                     <div className="w-full">
 
@@ -93,7 +102,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["Day", ...days]}
                                                 required
-                                                className="w-1/3 text-black"
+                                                className="w-1/3 text-[#555]"
                                             />
                                             <CustomSelect variant={"full"}
                                                 name="month"
@@ -101,7 +110,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["Month", ...months]}
                                                 required
-                                                className="w-1/3 text-black"
+                                                className="w-1/3 text-[#555]"
                                             />
                                             <CustomSelect variant={"full"}
                                                 name="year"
@@ -109,7 +118,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["Year", ...years]}
                                                 required
-                                                className="w-1/3 text-black"
+                                                className="w-1/3 text-[#555]"
                                             />
                                         </div>
                                     </div>
@@ -126,7 +135,7 @@ export default function Formremedies({ slug }) {
                                                 options={["HH", ...hours]}
                                                 required
                                                 placeholder="HH"
-                                                className="shadow-lg  md:text-sm text-xs md:p-2 p-1.5 bg-white outline-0 border-0 text-[#555] rounded-full"
+                                                className="shadow-lg  text-[#555]"
                                             />
                                             <CustomSelect variant={"half"}
                                                 name="birthMinute"
@@ -134,7 +143,7 @@ export default function Formremedies({ slug }) {
                                                 onChange={handleChange}
                                                 options={["MM", ...minutesAndSeconds]}
                                                 required
-                                                className="shadow-lg   md:text-sm text-xs md:p-2 p-1.5 text-[#555] bg-white outline-0 border-0 rounded-full"
+                                                className="shadow-lg  text-[#555]"
                                             />
                                         </div>
                                     </div>
@@ -146,23 +155,27 @@ export default function Formremedies({ slug }) {
                                         type="text"
                                         name="birthplace"
                                         placeholder="Enter your place of birth... "
-                                        value={formData.name}
+                                        value={formData.birthplace}
                                         onChange={handleChange}
                                         bgredcolor="white"
                                         required
                                     // error={formData.name === '' ? 'Name is required' : ''}
                                     />
                                 </div>
+
+                                <div className="flex space-x-4 justify-center w-[100%]">
+                                    <CustomButton variant={"purple"}
+                                        type="button"
+                                        onClick={handleSubmit}
+                                        className="shadow w-[30%]">
+                                        SUBMIT
+                                    </CustomButton>
+                                </div>
+
                             </form>
 
                         </div>
-                        <div className="flex space-x-4 justify-center w-[70%]">
-                            <CustomButton variant={"purple"}
-                                type="submit" onClick={gotoGem}
-                                className="shadow w-[30%]">
-                                SUBMIT
-                            </CustomButton>
-                        </div>
+
                     </div>
                     <Freereport />
                     <Recastro />

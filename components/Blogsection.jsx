@@ -141,7 +141,7 @@ export default function Blogsection() {
                         </span>
                       </span>
                     </div>
-                    <CustomButton variant={"purple"} className="text-xs w-fit rounded-full place-self-center">Read Blog</CustomButton>
+                    <CustomButton variant={"purple"} className="text-xs w-fit px-5 rounded-full place-self-center">Read Blog</CustomButton>
                     <div className="review_upper_image">
                       <FaEye />
                       <span>

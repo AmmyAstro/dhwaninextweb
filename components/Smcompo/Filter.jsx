@@ -12,17 +12,18 @@ import CustomButton from "../Custom/CustomButton";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
+import CustomInput from "../Custom/CustomInput";
 
 export default function FilterBar({
   title,
   balance = 0,
-
   onFilter,
-  onSort,
+  onSort,  
   searchValue,
   onSearchChange,
   searchPlaceholder = "Search by Name",
   mode,
+  openAstrowaitPop
 }) {
   const dispatch = useDispatch();
   const router = useRouter();
@@ -126,9 +127,9 @@ export default function FilterBar({
 
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
-      <h1 className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold">
+      <button onClick={openAstrowaitPop} className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold cursor-pointer">
         {title}
-      </h1>
+      </button>
 
       <div className="flex items-center justify-between w-full gap-10 pb-2 ava-search sm:gap-2 sm:w-auto sm:py-0">
         <div className="flex items-center justify-between gap-5 p-0 border-purple-500 rounded-lg avail-bal-rech">
@@ -153,10 +154,10 @@ export default function FilterBar({
         </div>
 
         <div className="flex items-center justify-between gap-5 filter-sort-search">
-          <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3 w-full md:bg-transparent flex items-center justify-between sm:gap-1">
+          <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3  md:bg-transparent flex items-center justify-center sm:gap-3">
             <div className="relative filter-btn">
               <button
-                className="text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
+                className="text-xs cursor-pointer sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setShowPopup(true)}
               >
                 <IoFilterOutline className="text-[#000]" />
@@ -237,7 +238,7 @@ export default function FilterBar({
 
             <div className="relative sort-btn">
               <button
-                className="sort-button text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
+                className="sort-button cursor-pointer text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setIsSortOpen((prev) => !prev)}
               >
                 <HiOutlineSortDescending className="text-[#000]" />
@@ -266,15 +267,18 @@ export default function FilterBar({
                 </div>
               )}
             </div>
+
           </div>
 
 
 
           <div className="search-astro h-[2rem] w-[8rem] sm:w-[8rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
-            <input
+            <input\\\\\
+          <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
+            <CustomInput
               type="text"
               placeholder={searchPlaceholder}
-              className="w-full text-[#000] p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[10px]"
+              className="w-full text-[#000] p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[12px]"
               value={searchValue}
               onChange={onSearchChange}
             />

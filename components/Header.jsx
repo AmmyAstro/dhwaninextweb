@@ -49,7 +49,7 @@ export default function Header({ openSignInModal }) {
   };
   return (
     <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-18">
-      <div className="w-1/3 ml-10 dslogo sm:w-1/2 sm:ml-0">
+      <div className="w-1/3 ml-8 dslogo sm:w-1/2 sm:ml-0">
         <Link href="/">
           <Image
             src="/ds-img/logo.webp"
@@ -75,13 +75,13 @@ export default function Header({ openSignInModal }) {
 
       <div className="items-center justify-end hidden w-1/3 gap-4 sm:flex sm:gap-2 sm:w-1/2">
         <Link
-          href="/homepage/userchat"
+          href="/userchat"
           className="max-md:hidden p-1.5 text-[13.5px] sm:text-xs sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Live Session
         </Link>
         <Link
-          href={"/homepage/blogComp"}
+          href={"/blogComp"}
           className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 sm:text-xs font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Blogs
@@ -149,7 +149,7 @@ export default function Header({ openSignInModal }) {
                 </li>
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
-                    href={"/homepage/numerohome"}
+                    href={"/numerohome"}
                     className="free-drp-a flex items-center "
                   >
                     <FaWallet className="user-drp-img text-xl text-purple-900 font-semibold" />
@@ -158,7 +158,7 @@ export default function Header({ openSignInModal }) {
                 </li>
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">  
                   <Link
-                    href={"/homepage/inKundli/getKundlipage/matchHoro"}
+                    href={"/inKundli/getKundlipage/matchHoro"}
                     className="free-drp-a flex items-center"
                   >
                    <BiSupport  className="user-drp-img text-xl text-purple-900 font-semibold" />
@@ -167,7 +167,7 @@ export default function Header({ openSignInModal }) {
                 </li>
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
-                    href={"/homepage/inKundli/getKundlipage/matchHoro"}
+                    href={"/inKundli/getKundlipage/matchHoro"}
                     className="free-drp-a flex items-center"
                   >
                     <FaSignOutAlt className="user-drp-img text-xl text-purple-900 font-semibold" />
@@ -182,7 +182,7 @@ export default function Header({ openSignInModal }) {
 
       <div className="flex items-center justify-end gap-2 sm:hidden sm:pr-5 ">
         <Link
-          href={"/homepage/blogComp"}
+          href={"/blogComp"}
           className="p-1 text-[10px] rounded-sm text-[#000] bg-[#f5f5a8]"
         >
           Blogs

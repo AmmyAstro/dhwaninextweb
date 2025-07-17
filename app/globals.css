@@ -89,14 +89,16 @@ body {
 
 
 /* user profile dropdown css  */
-.user-drp-img{
-      filter: brightness(0) invert(1);
+.user-drp-img {
+  filter: brightness(0) invert(1);
 }
-.user-drp-hvr:hover .user-drp-img{
-        filter: none;
+
+.user-drp-hvr:hover .user-drp-img {
+  filter: none;
 }
-.user-drp-hvr:hover .user-drp-txt{
-    color: #662895;
+
+.user-drp-hvr:hover .user-drp-txt {
+  color: #662895;
 }
 
 /* Filter css  */
@@ -189,7 +191,7 @@ body {
 
 .user-sign-up {
   border: 1px solid #00000030;
-  border-radius: 10px;
+  /* border-radius: 10px; */
 }
 
 /* Astro services  */
@@ -661,6 +663,12 @@ body {
 
 .dwonload-img {
   width: 8rem;
+  height: auto;
+}
+
+.dwonloadd-img {
+  width: 9rem;
+  height: auto;
 }
 
 .foot-down-app {
@@ -752,18 +760,16 @@ body {
 /* Dhwani Services page  */
 .uproline {
   background: linear-gradient(90.6deg, #6a4dbc 0.47%, #f2994a 137.94%);
-  display: block;
   flex-grow: 1;
   height: 6px;
   border-radius: 8px;
 }
 
 .dash-span-inp {
-  border-radius: 10px;
-  padding: .2rem 1.5rem .4rem 1.5rem;
-  background: linear-gradient(90.6deg, #62587d10 0.47%, #69544213 137.94%);
   gap: .4rem;
-  border: 1px solid #00000068;
+  border-bottom: 1px solid #00000068;
+  box-shadow: 4px 3px 7px 0px rgba(47, 21, 106, 0.596);
+  padding: .6rem 1.5rem;
 }
 
 .ser-main-name {
@@ -819,7 +825,6 @@ body {
 
 .blog-bx-nw {
   padding: .5rem;
-  flex-direction: column;
   overflow: hidden;
   height: fit-content;
   background: linear-gradient(90.6deg, #62587d10 0.47%, #69544213 137.94%);
@@ -1406,5 +1411,25 @@ body {
     justify-self: center;
   }
 
+  .ds-imp-links {
+    padding: 1rem 0;
+  }
 
+  .foot-li {
+    padding: .3rem .5rem;
+  }
+
+  .foot-h-sp {
+    font-size: 10px;
+  }
+
+  .dwonload-img {
+    width: 7rem;
+    height: auto;
+  }
+
+  .dwonloadd-img {
+    width: 8rem;
+    height: auto;
+  }
 }

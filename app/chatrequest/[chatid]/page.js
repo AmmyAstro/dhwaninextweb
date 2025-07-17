@@ -14,14 +14,20 @@ import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice"
 import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+import { sendChatRequest } from "../../../app/redux/reducer/chat/sendRequestSlice";
+
+import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
 import {
   resetCode,
   sendChatRequest,
 } from "../../redux/reducer/chat/sendRequestSlice";
 import { getUserFetch } from "../../redux/reducer/auth/userSlice";
+
 import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
+
+
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
