@@ -1,45 +1,52 @@
 "use client";
 
+import { useSelector } from "react-redux";
 import Image from "next/image";
 
-import Basicdetail from "./Basicdetail";
-// import Kundliinterout from "@/components/Layouts/Kundliinterout";
-
-
-
-
-
-
 export default function Basichart() {
-
+  const { responseData, loading, error } = useSelector((state) => state.kundli);
 
   return (
+    <section className="basichart-section p-4 max-w-4xl mx-auto">
+      {loading && (
+        <p className="text-center text-purple-500 font-medium">Loading...</p>
+      )}
 
-        <div className="basic-kundli-charts  flex flex-col gap-2 items-center">
+      {error && (
+        <p className="text-center text-red-500 font-medium">Error: {error}</p>
+      )}
 
-          <span className="text-sm md:text-xl text-[#fff] text-center font- bg-[#2f1254] rounded-lg px-10 py-2 w-full shadow-lg">Dhwani Astro Kundli Birth Chart & Planetry Positions </span>
+      {responseData && (
+        <div className="kundli-result bg-white shadow-lg p-6 rounded-lg text-gray-800">
+          <h2 className="text-xl font-bold text-center mb-4">Kundli Report</h2>
 
-          <div className="lag-nav-chart w-full grid md:grid-cols-2 grid-cols-1 gap-5">
-            <div className="lagna-chart flex flex-col items-center justify-center gap-2">
-              <h5 className="text-xs md:text-sm text-[#fff] font- bg-[#2f12549e] rounded-full px-10 py-2">Lagna Chart</h5>
-              <div className="chart-img w-full">
-                <Image src={"/ds-img/chrtlag.webp"} height={100} width={100} alt="chart image" className="w-[100%] md:h-100 h-75" />
-              </div>
+          {/* Example: Displaying some fields from response */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <strong>Moon Sign:</strong>{" "}
+              {responseData?.moon_sign || "Not available"}
             </div>
-            <div className="nav-chart flex flex-col items-center justify-center gap-2">
-              <h5 className="text-xs md:text-sm text-[#fff] font- bg-[#2f12549f] rounded-full px-10 py-2">Navamsa Chart</h5>
-              <div className="chart-img w-full">
-                <Image src={"/ds-img/chrtlag.webp"} height={100} width={100} alt="chart image" className="w-[100%] md:h-100 h-75" />
-              </div>
-
+            <div>
+              <strong>Ascendant:</strong>{" "}
+              {responseData?.ascendant || "Not available"}
             </div>
+            <div>
+              <strong>Name:</strong> {responseData?.name || "Not available"}
+            </div>
+            <div>
+              <strong>Date of Birth:</strong> {responseData?.dob || "N/A"}
+            </div>
+            {/* Add more fields as needed */}
           </div>
 
-          <Basicdetail/>
-
-
-
+          <div className="mt-6">
+            <h3 className="text-lg font-semibold mb-2">Raw Response:</h3>
+            <pre className="bg-gray-100 p-4 rounded text-xs overflow-x-auto">
+              {JSON.stringify(responseData, null, 2)}
+            </pre>
+          </div>
         </div>
+      )}
+    </section>
   );
 }
-

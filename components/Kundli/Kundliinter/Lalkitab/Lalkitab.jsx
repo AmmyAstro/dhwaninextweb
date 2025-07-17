@@ -56,6 +56,8 @@ export default function Lalkitab() {
                     </div>
                 </div>
 
+
+
                 <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
                     <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Lal Kitab Debt</h5>
                     <div className=" md:w-full text-[#000] text-sm md:text-sm flex flex-col gap-2">
@@ -100,9 +102,9 @@ export default function Lalkitab() {
                                 </div>
                             </div>
                         ))}
-
                     </div>
                 </div>
+
 
                 <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100 flex flex-col justify-center items-center">
                     <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Lal Kitab Houses</h5>
@@ -146,6 +148,8 @@ export default function Lalkitab() {
                         ))}
                     </div>
                 </div>
+
+                
             </section>
         </div>
 

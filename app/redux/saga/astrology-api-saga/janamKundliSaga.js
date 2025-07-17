@@ -18,16 +18,9 @@ const sendapi = (payload) => {
 
 function* handleFormSubmit(action) {
   try {
-    const { formData, slug } = action.payload;
+    const { formData } = action.payload;
 
-    console.log("Form Data:", formData); 
-
-    const res = yield call(axios.post, API_ENDPOINTS.JANAM_KUNDLI, payload, {
-      headers: {
-        "Authorization": localStorageHelper.getAuthHeader(),
-        "Content-Type": "application/json"
-      }
-    });
+    const res = yield call(axios.post, API_ENDPOINTS.JANAM_KUNDLI, formData);
 
     if (res.data) {
       yield put(submitFormSuccess({ formData, responseData: res.data }));
@@ -38,6 +31,7 @@ function* handleFormSubmit(action) {
     yield put(submitFormFailure(err.message));
   }
 }
+
 
 export default function* lalSaga() {
   yield all([

@@ -13,7 +13,7 @@ import CustomButton from "../Custom/CustomButton";
 import UserDetFD from "../Smcompo/UserDetFD";
 import { useRouter } from "next/navigation";
 import { useSelector, useDispatch } from "react-redux";
-import { submitFormRequest  } from "../../app/redux/reducer/astrology-api/kundliSlice";
+import { submitFormRequest } from "../../app/redux/reducer/astrology-api/kundliSlice";
 
 export default function Kundlimain() {
     const [formData, setFormData] = useState({
@@ -31,9 +31,13 @@ export default function Kundlimain() {
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
-    const handleSubmit = (formData) => {
-        console.log("Submitted data:", formData);
+
+    const dispatch = useDispatch();
+
+    const handleSubmit = () => {
+        dispatch(submitFormRequest({ formData }));
     };
+
     const goToKun = () => {
         router.push("/inKundli/getKundlipage");
     };
@@ -58,7 +62,7 @@ export default function Kundlimain() {
     const hours = Array.from({ length: 24 }, (_, i) => i + 1);
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i);
 
-   
+
 
     return (
         <section className="kundli-main-page py-5">
@@ -126,10 +130,10 @@ export default function Kundlimain() {
 
                                 <CustomButton
                                     title="Check Compatibility"
-                                   onClick={handleSubmit}
+                                    onClick={handleSubmit}
                                     className="mt-4 w-[30%] place-self-center"
                                     variant={"purple"}>
-                                    Get Kindli</CustomButton>
+                                    Get Kundli</CustomButton>
 
                             </div>
 
