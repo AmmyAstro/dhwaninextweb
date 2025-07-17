@@ -267,6 +267,9 @@ export default function FilterBar({
               )}
             </div>
           </div>
+
+
+
           <div className="search-astro h-[2rem] w-[8rem] sm:w-[8rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
             <input
               type="text"
@@ -277,6 +280,11 @@ export default function FilterBar({
             />
             <IoSearch className="text-[#000]" />
           </div>
+
+          
+
+
+
         </div>
       </div>
     </div>

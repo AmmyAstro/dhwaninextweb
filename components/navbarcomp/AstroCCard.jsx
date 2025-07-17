@@ -11,7 +11,11 @@ import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import SignInModal from "../Homepagecomp/Signin/Signin";
 import toast from "react-hot-toast";
 
+
+
 export default function AstroCCard({ mode = "chat" }) {
+
+  const {code}= useSelector((state) => state.chatAlert);
   const [search, setSearch] = useState("");
   const router = useRouter();
   const dispatch = useDispatch();
@@ -50,7 +54,17 @@ export default function AstroCCard({ mode = "chat" }) {
   }, [visibleCount, data.length]);
 
   const handleClick = (id) => {
-    router.push(`/chatrequest/${id}`);
+
+    if(code === 200){
+      toast.error(
+        "Astrologer selected by Your Chat Runing Already!"
+      );
+
+    }else{
+      router.push(`/chatrequest/${id}`);
+    }
+
+   
   };
 
   const astrologeroffline = () => {
@@ -93,7 +107,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       alt="Astro Image"
                       onClick={() =>
                         router.push(
-                          `/homepage/${mode}Astro/astroprofile/${astro?.id}`
+                          `/${mode}Astro/astroprofile/${astro?.id}`
                         )
                       }
                     />
@@ -122,13 +136,16 @@ export default function AstroCCard({ mode = "chat" }) {
                         </CustomButton>
                       )}
                     </div>
+
+
+                    
                   </div>
                   <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1.5 astro-name-exp">
                       <h2
                         onClick={() =>
                           router.push(
-                            `/homepage/${mode}Astro/astroprofile/${astro?.id}`
+                            `/${mode}Astro/astroprofile/${astro?.id}`
                           )
                         }
                         className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"

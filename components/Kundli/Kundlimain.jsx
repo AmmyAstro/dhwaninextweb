@@ -57,16 +57,16 @@ export default function Kundlimain() {
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i);
 
     return (
-        <section className="kundli-main-page py-5">
-            <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
-                <div className="kundloi-top flex flex-col bg-yellow-50 shadow-lg rounded-lg p-5">
+        <section className="py-5 kundli-main-page">
+            <div className="flex flex-col items-center justify-center gap-5 p-2 kundli-page md:max-w-7xl justify-self-center">
+                <div className="flex flex-col p-5 rounded-lg shadow-lg kundloi-top bg-yellow-50">
                     <h4 className="py-2 md:py-5 text-xl md:text-2xl  text-[#000] text-center font-semibold">
                         KUNDLI FREE ONLINE
                     </h4>
-                    <div className="kundli-img-txt flex items-start justify-between gap-10">
+                    <div className="flex items-start justify-between gap-10 kundli-img-txt">
                         <Image
                             alt="ganesh ji image"
-                            className="kundli-imgs hidden md:block w-80 h-50 rounded-lg"
+                            className="hidden rounded-lg kundli-imgs md:block w-80 h-50"
                             loading="lazy"
                             width={100}
                             height={100}
@@ -99,11 +99,11 @@ export default function Kundlimain() {
                     </div>
                 </div>
 
-                <div className="kundli-sec-side-item w-full ">
-                    <div className="kundli-side flex flex-col md:grid grid-cols-4 gap-5">
+                <div className="w-full kundli-sec-side-item ">
+                    <div className="flex flex-col grid-cols-4 gap-5 kundli-side md:grid">
 
-                        <div className="kundli-section col-span-3 flex flex-col gap-5">
-                            <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
+                        <div className="flex flex-col col-span-3 gap-5 kundli-section">
+                            <div className="flex flex-col w-full gap-5 p-5 rounded-lg shadow-lg">
                                 <div className="flex items-center justify-center gap-4">
                                     <UserDetFD
                                         title="Get Your Janam Kundli"
@@ -130,7 +130,7 @@ export default function Kundlimain() {
                             </div>
 
                             <div className="kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
-                                <h5 className="md:text-xl text-base font-semibold text-center">Know more about : </h5>
+                                <h5 className="text-base font-semibold text-center md:text-xl">Know more about : </h5>
                                 <div className="kun-con ">
                                     <h5 className="md:text-base text-[14px] font-semibold">1. What is Janam Kundli?</h5>
                                     <p className="md:text-sm text-[12px]">
@@ -182,7 +182,7 @@ export default function Kundlimain() {
                         </div>
 
                         <div className="side-sec">
-                            <div className="k-side-top w-full border-0 rounded-lg flex flex-col gap-5">
+                            <div className="flex flex-col w-full gap-5 border-0 rounded-lg k-side-top">
                                 <Bestsell />
                                 <Kunservice />
                                 <Sidebanner />

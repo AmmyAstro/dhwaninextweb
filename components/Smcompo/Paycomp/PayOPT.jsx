@@ -11,17 +11,15 @@ import {
   resetStatusCode,
 } from "../../../app/redux/reducer/payment/rechargeSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+
+
+
 export default function PayOPT({ amount }) {
   const payAmount = amount || 0;
-
   const dispatch = useDispatch();
-
   const { statusCode } = useSelector((state) => state.recharge_payment);
   const [user, setUserData] = useState("");
-
-  // ✅ Get user data from localStorage
   const userData = localStorageHelper.getItem("user_detail");
-
   useEffect(() => {
     if (userData) {
       setUserData(userData);
@@ -34,6 +32,7 @@ export default function PayOPT({ amount }) {
       toast.success("Payment Add successfully!");
       route.push("/chatAstro");
       dispatch(resetStatusCode());
+      
     }
   }, [statusCode]);
 
@@ -83,7 +82,7 @@ export default function PayOPT({ amount }) {
             const paymentId = order.payment_id;
             const totalamount = order.paymentamount;
             const method = order.paymentmethod;
-            
+
             const res = dispatch(
               sendPaymentDetail({ userId, paymentId, totalamount, method })
             );

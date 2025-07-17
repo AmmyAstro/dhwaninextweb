@@ -7,7 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import SocketContext from "../context/socketContext";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { resetChatAlertData } from "../redux/reducer/chat/ChatAlertSlice";
+import { resetChatAlertData,setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import UserChat from "../ChatComponent/UserChat";
 
 export default function ChatToast({
@@ -17,7 +17,8 @@ export default function ChatToast({
   onReject,
 }) {
   const dispatch = useDispatch();
-  const { code, astrologerData } = useSelector((state) => state.chatAlert);
+  const { code, astrologerData,openCode } = useSelector((state) => state.chatAlert);
+
   const socket = useContext(SocketContext);
   const router = useRouter();
 
@@ -30,6 +31,7 @@ export default function ChatToast({
   const timerRef = useRef(null);
 
   useEffect(() => {
+    
     if (astrologerData?.data) {
       const {
         room_Id,
@@ -126,8 +128,9 @@ export default function ChatToast({
       if (data.roomid === room_Id) {
         stopTimer();
         setTimeout(() => {
-          setShowChat(true);
+         
           dispatch(resetChatAlertData());
+
         }, 500);
       }
     });
@@ -146,8 +149,8 @@ export default function ChatToast({
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
       console.log("Chat accepted response:", response);
     });
-
-    dispatch(resetChatAlertData());
+dispatch(setOpenCode());
+dispatch(resetChatAlertData());
   };
 
   const handleReject = () => {
@@ -159,6 +162,9 @@ export default function ChatToast({
 
     dispatch(resetChatAlertData());
   };
+
+
+
 
   return (
     <>
@@ -178,7 +184,7 @@ export default function ChatToast({
                 {astrologerData?.data?.astro_name || name}
               </span>
               <div className="text-xs text-gray-400">
-                <span>{formatTime(timeLeft)}</span> <span>/Wait Time</span>
+                <span>Wait Time:</span> <span>{formatTime(timeLeft)}</span>
               </div>
               <span className="text-sm text-gray-500">
                 Waiting for your response
@@ -209,21 +215,26 @@ export default function ChatToast({
         </div>
       )}
 
-      {showChat && (
-        <div className="fixed inset-0 flex items-center ">
-          <div className="bg-white absolute bottom-0 rounded-full shadow-lg px-8 py-1 flex gap-8 items-center min-w-[600px]">
-            <UserChat
-              room_Id={room_Id}
-              astro_Name={astrologerData?.data?.astro_name}
-              astro_Image={astrologerData?.data?.astro_image}
-              chattime={astrologerData?.data?.chat_time}
-              user_Id={astrologerData?.data?.user_id}
-              astroid={astrologerData?.data?.astro_id}
-              astro_price={astrologerData?.data?.experts_price}
-            />
-          </div>
+     
+
+
+      {
+        openCode === 201 &&
+
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#00000053] backdrop-blur-md">
+        <div className="bg-white absolute bottom-0 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[600px]">
+          <UserChat
+            room_Id={room_Id}
+            astro_Name={astrologerData?.data?.astro_name}
+            astro_Image={astrologerData?.data?.astro_image}
+            chattime={astrologerData?.data?.chat_time}
+            user_Id={astrologerData?.data?.user_id}
+            astroid={astrologerData?.data?.astro_id}
+            astro_price={astrologerData?.data?.experts_price}
+          />
         </div>
-      )}
+      </div>
+      }
     </>
   );
 }

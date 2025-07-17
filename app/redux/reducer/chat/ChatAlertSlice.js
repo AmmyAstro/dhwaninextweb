@@ -4,6 +4,7 @@ const initialState = {
   loading: false,
   astrologerData: [],
   code: null,
+  openCode: null,
 };
 
 const ChatAlertSlice = createSlice({
@@ -17,14 +18,22 @@ const ChatAlertSlice = createSlice({
       state.loading = false;
       state.astrologerData = action.payload;
       state.code = 200;
+
+    },
+    setOpenCode: (state, action) => {
+      state.openCode = 201;
     },
     resetChatAlertData: (state) => {
       state.loading = false;
       state.code = null;
+  
     },
+    resetOpenCode: (state) => {
+      state.openCode = null;
+    }
   },
 });
 
-export const { setChatAlertLoading, setChatAlertData, resetChatAlertData } =
+export const { setChatAlertLoading, setChatAlertData, resetChatAlertData,setOpenCode,resetOpenCode } =
   ChatAlertSlice.actions;
 export default ChatAlertSlice.reducer;
