@@ -193,7 +193,7 @@ export default function Kundlimain() {
 
                     <Freereport />
 
-                    <Recastro />
+                    {/* <Recastro /> */}
                 </div>
             </div>
 

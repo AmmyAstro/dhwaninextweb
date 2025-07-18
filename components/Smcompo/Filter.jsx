@@ -272,8 +272,7 @@ export default function FilterBar({
 
 
 
-          <div className="search-astro h-[2rem] w-[8rem] sm:w-[8rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
-            <input\\\\\
+           
           <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
             <CustomInput
               type="text"
