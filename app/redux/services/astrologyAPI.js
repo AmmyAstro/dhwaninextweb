@@ -1,0 +1,49 @@
+import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+
+const encodedAuth = 'NjE4NzQyOjdjMjA1OTllYjIzYmUyNzZlOGM4YWNlOGJlZjg4MGMy';
+
+export const astrologyApi = createApi({
+  reducerPath: 'astrologyApi',
+  baseQuery: fetchBaseQuery({
+    baseUrl: 'https://json.astrologyapi.com/v1/',
+    prepareHeaders: (headers) => {
+      headers.set('Authorization', `Basic ${encodedAuth}`);
+      headers.set('Content-Type', 'application/json');
+      return headers;
+    },
+  }),
+  endpoints: (builder) => ({
+    getLalKitab: builder.mutation({
+      query: (body) => ({
+        url: 'lalkitab_horoscope',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getBirthDetails: builder.mutation({
+      query: (body) => ({
+        url: 'birth_details',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getChartKundli: builder.mutation({
+      query:(body) =>({
+        url: 'horo_chart_image/:chalit',
+        method:'POST',
+        body,
+      })
+    }),
+
+
+  }),
+});
+
+export const {
+  useGetLalKitabMutation,
+  useGetBirthDetailsMutation,
+  useGetChartKundliMutation,
+  
+} = astrologyApi;

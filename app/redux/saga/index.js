@@ -11,22 +11,25 @@ import chatrequestSaga from './chatSaga/chatrequestSaga';
 import completedchatSaga from './chatSaga/completedchatSaga';
 import lalSaga from './astrology-api-saga/lalSaga';
 import janamKundliSaga from './astrology-api-saga/janamKundliSaga';
+import formSaga from './formSaga';
 
 
 
 
 export default function* rootSaga() {
-  yield all([authSaga(), 
-    astrologerSaga(), 
-    intakeSaga(), 
+  yield all([
+    authSaga(),
+    astrologerSaga(),
+    intakeSaga(),
     packSaga(),
     paymentdetailSaga(),
     getUserSaga(),
     tempSaga(),
     chatrequestSaga(),
     completedchatSaga(),
-
     lalSaga(),
     janamKundliSaga(),
+    formSaga(),
   ]);
 }
+// ...existing code...

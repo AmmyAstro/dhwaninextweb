@@ -10,7 +10,7 @@ const CHAT_MICRO = "http://localhost:8001/api/";
 // API baseURL for the application by Amremder
 // ---------------------------
 const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
-const JANAM_KUNDLI_API_URL = "https://webdemo.dhwaniastro.co.in/api/"
+// const JANAM_KUNDLI_API_URL = "https://json.astrologyapi.com/";
 
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
@@ -28,8 +28,8 @@ export const API_ENDPOINTS = {
   COMPLETED_CHAT: `${CHAT_MICRO}chat/completed`,
 
 
-  LAL_KITAB: `${ASTROLOGY_API_BASE_URL}lalkitab`,
-JANAM_KUNDLI: `${JANAM_KUNDLI_API_URL}janam-kundali`,
+//   LAL_KITAB: `${ASTROLOGY_API_BASE_URL}v1/lalkitab_horoscope`,
+// JANAM_KUNDLI: `${ASTROLOGY_API_BASE_URL}v1/birth_details`,
 
 };
 

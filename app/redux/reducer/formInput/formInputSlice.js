@@ -4,7 +4,7 @@ const formInputSlice = createSlice({
   name: 'formInput',
   initialState: {
     formData: {
-      name: '',
+      namee: '',
       day: '',
       month: '',
       year: '',
