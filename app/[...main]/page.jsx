@@ -67,6 +67,7 @@ import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 import TarotBase from "@/components/navbarcomp/Tarot/Tarotbase";
+import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 
 export default function ServicePage() {
 
@@ -124,6 +125,7 @@ export default function ServicePage() {
         tomrolink: <Tomrolink />,
         todaylink: <Todaylink />,
         monthlylink: <Monthlylink />,
+        lalkitab:<Lalkitab/>,
     };
 
     const getKundlibtn = {

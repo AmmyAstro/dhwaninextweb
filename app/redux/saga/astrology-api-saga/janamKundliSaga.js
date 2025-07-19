@@ -90,8 +90,20 @@ console.log("Data:", formattedData);
     yield put(submitFormSuccess({ formData: payload, responseData: response.data }));
   } catch (error) {
     yield put(submitFormFailure(error?.response?.data?.message || error.message));
+    const { formData } = action.payload;
+
+    const res = yield call(axios.post, API_ENDPOINTS.JANAM_KUNDLI, formData);
+
+    if (res.data) {
+      yield put(submitFormSuccess({ formData, responseData: res.data }));
+    } else {
+      throw new Error('No data received');
+    }
+  } catch (err) {
+    yield put(submitFormFailure(err.message));
   }
 }
+
 
 // Watcher saga
 export default function* kundliSaga() {

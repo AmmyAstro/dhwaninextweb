@@ -36,4 +36,3 @@ const lalkitabSlice = createSlice({
 
 export const { submitFormRequest, submitFormSuccess, submitFormFailure } = lalkitabSlice.actions;
 export default lalkitabSlice.reducer;
-
