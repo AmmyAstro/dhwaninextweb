@@ -7,10 +7,6 @@ import { useGetLalKitabMutation } from '@/app/redux/services/astrologyAPI';
 export default function Lalkitab() {
   const formInput = useSelector((state) => state.form);
 
-  useEffect(() => {
-    console.log('✅ Lalkitab - formInput:', formInput);
-  }, [formInput]);
-
   const [getLalKitab, { data, isLoading, isError }] = useGetLalKitabMutation();
 
   useEffect(() => {
@@ -19,7 +15,6 @@ export default function Lalkitab() {
     const { day, month, year, hour, min, lat, lon, tzone } = formInput;
 
     if (day && month && year && hour && min && lat && lon && tzone) {
-      console.log('📡 Calling getLalKitab API with:', formInput);
       getLalKitab({ day, month, year, hour, min, lat, lon, tzone });
     }
   }, [formInput, getLalKitab]);
@@ -28,19 +23,13 @@ export default function Lalkitab() {
   if (isLoading) return <p className="text-center text-gray-500">Loading Lal Kitab...</p>;
   if (isError || !data) return <p className="text-center text-red-500">Failed to fetch Lal Kitab data.</p>;
 
-  console.log('✅ Lal Kitab API Response:', data);
+  // console.log('✅ Lal Kitab API Response:', data);
 
   return (
     <div className="basic-kundli-charts flex flex-col gap-4 items-center px-4 pb-10">
       <h2 className="text-lg md:text-xl font-bold text-purple-700">Lal Kitab Predictions</h2>
 
-      {/* <p className="text-gray-700">Hello, {formInput.name}</p>
-      <p>Your birth date: {formInput.day}-{formInput.month}-{formInput.year}</p>
-      <p>Birthplace: {formInput.birthplace}</p>
-     {console.log(formInput.birthplace)} */}
-
       <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
-
         <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
           <div className="basic-box flex flex-col gap-1 w-[40rem] md:w-full">
             <div className="pl-ul grid grid-cols-5 bg-purple-400 rounded-lg px-4 py-2">

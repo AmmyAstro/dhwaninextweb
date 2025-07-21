@@ -28,15 +28,24 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
-
-    getChartKundli: builder.mutation({
-      query:(body) =>({
-        url: 'horo_chart_image/:chalit',
-        method:'POST',
+     getAstroDetails: builder.mutation({
+      query: (body) => ({
+        url: 'astro_details',
+        method: 'POST',
         body,
-      })
+      }),
     }),
 
+    getChartKundli: builder.mutation({
+      query: ({ chartType, body }) => {
+        const finalType = chartType === 'chalit' ? ':chalit' : chartType;
+        return {
+          url: `horo_chart_image/${encodeURIComponent(finalType)}`,
+          method: 'POST',
+          body,
+        };
+      },
+    }),
 
   }),
 });
@@ -45,5 +54,6 @@ export const {
   useGetLalKitabMutation,
   useGetBirthDetailsMutation,
   useGetChartKundliMutation,
+  useGetAstroDetailsMutation,
   
 } = astrologyApi;

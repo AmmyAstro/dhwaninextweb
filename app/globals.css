@@ -24,37 +24,6 @@
 
 
 
-
-.shine-text {
-  position: relative;
-  overflow: hidden;
-}
-
-.shine-text::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 50%;
-  height: 100%;
-  background: rgba(185, 35, 35, 0.2);
-  transform: skewX(-20deg);
-  animation: shine-slide 2s linear infinite;
-}
-
-@keyframes shine-slide {
-  0% {
-    left: -100%;
-  }
-  50% {
-    left: 100%;
-  }
-  100% {
-    left: -100%;
-  }
-}
-
-
 body {
   color: var(--foreground);
   background: var(--background);

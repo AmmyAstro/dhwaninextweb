@@ -18,7 +18,6 @@ function* handleKundliFormSubmit(action) {
   try {
     const payload = action.payload;
 
-    // Format the kundli data as per API requirements
     const formattedData = {
       day: formData.day,
       month: formData.month,
@@ -43,7 +42,6 @@ console.log("Data:", formattedData);
 
     const response = yield call(axios.post, API_ENDPOINTS.JANAM_KUNDLI, formattedData, { headers });
 
-    // Dispatch success with both request and response data
     yield put(submitFormSuccess({ formData, responseData: response.data }));
   } catch (error) {
     console.error("Error in saga:", error);

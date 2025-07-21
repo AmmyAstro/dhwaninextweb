@@ -76,15 +76,10 @@ const Kundlimain = () => {
         birthplace,
       };
 
-      // ✅ Align dispatch with formSlice (only sends defined fields)
       dispatch(setFormInput(payload));
-      console.log("✅ Dispatched formInput to Redux:", payload);
 
-      // Test API call
       const response = await getBirthDetails(payload).unwrap();
-      console.log("✅ Birth Details API Success:", response);
 
-      // Navigate
       router.push("/inKundli/getKundlipage");
     } catch (err) {
       console.error("❌ Birth Details API Error:", err);
