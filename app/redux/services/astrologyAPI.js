@@ -13,6 +13,7 @@ export const astrologyApi = createApi({
     },
   }),
   endpoints: (builder) => ({
+
     getLalKitab: builder.mutation({
       query: (body) => ({
         url: 'lalkitab_horoscope',
@@ -28,9 +29,49 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
-     getAstroDetails: builder.mutation({
+    getAstroDetails: builder.mutation({
       query: (body) => ({
         url: 'astro_details',
+        method: 'POST',
+        body,
+      }),
+    }),
+    getBasicPanchang: builder.mutation({
+      query: (body) => ({
+        url: 'basic_panchang',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+
+    getPlanets: builder.mutation({
+      query: (body) => ({
+        url: 'planets',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getVimAll: builder.mutation({
+      query: (body) => ({
+        url: 'major_vdasha',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    // getPlNature: builder.mutation({
+    //   query: (body) => ({
+    //     url: ' planet_nature',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
+
+    getGenPred: builder.mutation({
+      query: (body) => ({
+        url: 'general_nakshatra_report',
         method: 'POST',
         body,
       }),
@@ -55,5 +96,11 @@ export const {
   useGetBirthDetailsMutation,
   useGetChartKundliMutation,
   useGetAstroDetailsMutation,
-  
+  useGetBasicPanchangMutation,
+  useGetPlanetsMutation,
+  useGetVimAllMutation,
+  // useGetPlNatureMutation,
+  useGetGenPredMutation,
+
+
 } = astrologyApi;

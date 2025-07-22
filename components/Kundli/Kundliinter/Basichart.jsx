@@ -1,5 +1,4 @@
 
-
 'use client';
 import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
@@ -13,50 +12,12 @@ export default function Basichart() {
 
   const chartTypes = [
     'chalit',
-    // 'SUN',
-    // 'MOON',
-    // 'D1',
-    // 'D2',
-    // 'D3',
-    // 'D4',
-    // 'D5',
-    // 'D7',
-    // 'D8',
     'D9',
-    // 'D10',
-    // 'D12',
-    // 'D16',
-    // 'D20',
-    // 'D24',
-    // 'D27',
-    // 'D30',
-    // 'D40',
-    // 'D45',
-    // 'D60',
   ];
 
   const chartLabels = {
-    chalit: 'Lagna Chart',
-    // SUN: 'Sun Chart',
-    // MOON: 'Moon Chart',
-    // D1: 'Rasi Chart',
-    // D2: 'Hora Chart',
-    // D3: 'Drekkana Chart',
-    // D4: 'Chaturthamsha Chart',
-    // D5: 'Panchamsha Chart',
-    // D7: 'Saptamsha Chart',
-    // D8: 'Ashtamsha Chart',
-    D9: 'Navamsa Chart',
-    // D10: 'Dasamsa Chart',
-    // D12: 'Dwadashamsha Chart',
-    // D16: 'Shodashamsha Chart',
-    // D20: 'Vimsamsa Chart',
-    // D24: 'Chaturvimshamsha Chart',
-    // D27: 'Saptavimshamsha Chart',
-    // D30: " Trishamansha Chart",
-    // D40: " Khavedamsha Chart",
-    // D45: " Akshvedansha Chart",
-    // D60: " Shashtymsha Chart",
+    chalit: 'Lagna / Ascendant / Basic Birth Chart',
+    D9: 'Navamsa (Prospects of marriage)',
   };
 
   useEffect(() => {
@@ -74,6 +35,7 @@ export default function Basichart() {
       ) {
         const results = await Promise.all(
           chartTypes.map(async (chartType) => {
+       
             try {
               const res = await getChartKundli({
                 chartType, 
