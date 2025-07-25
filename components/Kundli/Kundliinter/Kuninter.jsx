@@ -105,7 +105,7 @@ export default function Kuninter() {
   const formInput = useSelector((state) => state.form, shallowEqual) || {};
 
   const handleCardClick = (href) => {
-    const requiredFields = ['day', 'month', 'year', 'hour', 'min', 'lat', 'lon', 'tzone',"birthplace"];
+    const requiredFields = ['day', 'month', 'year', 'hour', 'min', 'lat', 'lon', 'tzone', "birthplace"];
 
     const missingFields = requiredFields.filter(
       (field) => formInput?.[field] === undefined || formInput?.[field] === null
@@ -116,18 +116,27 @@ export default function Kuninter() {
       alert('Please fill all required form inputs in Kundalimain form first!');
       return;
     }
-
+ window.scrollTo({ top: 0, behavior: "smooth" });
     router.push(href);
   };
 
   return (
     <section className="w-full flex flex-col items-center justify-center md:p-5 p-2 gap-8">
       <div className="w-full grid md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4">
+        <button
+          onClick={() => {
+            localStorage.removeItem('persist:root');
+            window.location.reload(); // force rehydration
+          }}
+          className="p-2 kundli-cards text-white rounded"
+        >
+          Clear Redux Persist Cache
+        </button>
         {kundlicards.map((kunca, index) => (
-     
-          <button key={index}  onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-[#000] shadow-lg rounded-lg gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
+
+          <button key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-[#000] shadow-lg rounded-lg gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
             <h5 className="text-xs md:text-xs text-center font-normal">{kunca.name}</h5>
-            <Image src={kunca.img}  alt={kunca.name} width={50} height={50} className="w-10 h-10 md:w-15 md:h-15 rounded-full" />
+            <Image src={kunca.img} alt={kunca.name} width={50} height={50} className="w-10 h-10 md:w-15 md:h-15 rounded-full" />
             <span className="text-center md:text-xs  text-[10px]">{kunca.named}</span>
           </button>
         ))}

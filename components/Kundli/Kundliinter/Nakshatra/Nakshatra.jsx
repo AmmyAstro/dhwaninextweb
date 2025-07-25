@@ -6,19 +6,19 @@ import Naktoday from "./Naktoday";
 import Naktomm from "./Naktomm";
 
 const nakarr = [
-    { id: "nakprev", label: "Yesterday Nakshatra ", component: < Nakprev/> },
-    { id: "naktoday", label: "Today Nakshatra ", component: <Naktoday /> },
-    { id: "naktomm", label: "Tomorrow Nakshatra", component: <Naktomm /> }
+    { id: "nakprev", label: "Yesterday Nakshatra Prediction", component: < Nakprev /> },
+    { id: "naktoday", label: "Today Nakshatra Prediction", component: <Naktoday /> },
+    { id: "naktomm", label: "Tomorrow Nakshatra Prediction", component: <Naktomm /> }
 ]
 
-const consolarr = [
-    {
-        "birth_moon_sign": "Leo",
-        "birth_moon_nakshatra": "Magha",
-        "prediction": "Avoid rich foods or else there is a likelihood of a stomach problem. Anxiety can be the cause of some health related problems today. You tend to worry too much. Remain alert while driving and while taking up a journey. You may have difference of opinion with your spouse. You may find your domestic front troublesome for your normal peace of mind. Be on your guard against deceit. A foe in the garb of friend may betray your trust. Today is not a day to depend upon your luck. You shall have to carve out your own fate by your efforts.",
-        "prediction_date": "17 June 2017"
-    }
-]
+// const consolarr = [
+//     {
+//         "birth_moon_sign": "Leo",
+//         "birth_moon_nakshatra": "Magha",
+//         "prediction": "Avoid rich foods or else there is a likelihood of a stomach problem. Anxiety can be the cause of some health related problems today. You tend to worry too much. Remain alert while driving and while taking up a journey. You may have difference of opinion with your spouse. You may find your domestic front troublesome for your normal peace of mind. Be on your guard against deceit. A foe in the garb of friend may betray your trust. Today is not a day to depend upon your luck. You shall have to carve out your own fate by your efforts.",
+//         "prediction_date": "17 June 2017"
+//     }
+// ]
 export default function Nakshatra() {
     const [nakkTab, setNakTab] = useState("naktoday");
 
@@ -26,10 +26,10 @@ export default function Nakshatra() {
         <section className="basic-ul-main w-full">
 
             <div className="flex flex-col gap-1">
-            <h5 className="text-xl md:text-xl text-[#000] font-semibold text-center">
-                        <span className="text-red-500">"Nakshatra : </span>
-                        Report"
-                    </h5>                <div className="basic-list bg-[#2f1254] px-10 py-2 rounded-lg">
+                <h5 className="text-xl md:text-xl text-[#000] font-semibold text-center">
+                    <span className="text-red-500">"Nakshatra : </span>
+                    Report"
+                </h5>                <div className="basic-list bg-[#2f1254] px-10 py-2 rounded-lg">
                     <ul className="basic-li flex items-center gap-5 justify-self-center self-center">
                         {nakarr.map((ntab) => (
                             <li
@@ -48,7 +48,7 @@ export default function Nakshatra() {
                 </div>
             </div>
 
-            <div className="flex flex-col gap-2">
+            {/* <div className="flex flex-col gap-2">
                 <div>
                     {consolarr.map((carr, index) => (
                         <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-3">
@@ -68,7 +68,7 @@ export default function Nakshatra() {
                         </div>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
         </section>
     );

@@ -1,55 +1,74 @@
-"use client"; // Required for interactive UI in Next.js 13+
+'use client';
 
-import { useState } from "react";
+import { useEffect, useState } from 'react';
+import useScrollZoom from '@/app/Hooks/scrollZoom';
+import { useGetDailyPredMutation } from '@/app/redux/services/astrologyAPI';
+import { useSelector } from 'react-redux';
 
-
-const myday = [
-    {
-        "birth_moon_sign": "Virgo",
-        "birth_moon_nakshatra": "Uttra Phalguni",
-        "prediction": {
-            "health": "A friend shall inspire you to adopt a higher level of physical fitness today. Make sure the food is nutritious and natural. Don’t indulge in overeating. Keep away from unhealthy habits.",
-            "emotions": "You shall be in a friendly and cheerful mood today. You shall be in a mood to celebrate with your friends and family. You sense of happiness will be heightened.",
-            "profession": "You will be full of enthusiasm and able to handle work efficiently. You can get new responsibilities which will prove to be beneficial for you. Monetary gains are indicated through your efforts.  Use your professional power to improve your career prospects.",
-            "luck": "You will be successful in whatever you do. Today you shall get some good news about someone close to you.",
-            "personal_life": "Family atmosphere will be cordial. Love relationships are strengthened. This is a good time to relax at home. Avoid all confrontations. There is a possibility of purchase of some household items.  ",
-            "travel": "Travel will help you in overcoming your boredom for a short period. You’ll remain enthusiastic during traveling."
-        },
-        "prediction_date": "7 July 2017"
-    }
-]
 export default function Naktoday() {
-    // const [actFav, setActfav] = useState(0);
-    return (
-       
-            <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
-         
-                <section className="basic-details-main w-full flex flex-col gap-5">          
+  useScrollZoom('.head-wrap');
 
-                    <div>
-                        {myday.map((mday, index) => (
-                            <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-3">
-                                <div className="flex flex-col gap-2">
-                                    <span className="text-center text-xl">Today Nakshatra Prediction </span>
-                                    <div className="grid grid-cols-1 md:grid-cols-2 px-5 md:px-20 gap-5 md:gap-10 text-sm">
-                                        <div className="flex items-center bg-purple-100 justify-between shadow-lg rounded-full  px-5 py-2 "><span className="font-semibold">Birth Moon Sign : </span> <span>{mday.birth_moon_sign}</span></div>
-                                        <div className="flex items-center bg-purple-100 justify-between shadow-lg rounded-full px-5 py-2"><span className="font-semibold">Birth Moon Nakshatra : </span> <span>{mday.birth_moon_nakshatra}</span></div>
-                                    </div>
-                                    <div className="pred-day flex flex-col gap-2 text-[#000] text-sm">
-                                        <div className="flex flex-col gap-0"><span className="font-semibold">Health : </span><span>{mday.prediction.health}</span></div>
-                                        <div className="flex flex-col gap-0"><span className="font-semibold">Emotions : </span><span>{mday.prediction.emotions}</span></div>
-                                        <div className="flex flex-col gap-0"><span className="font-semibold">Profession : </span><span>{mday.prediction.profession}</span></div>
-                                        <div className="flex flex-col gap-0"><span className="font-semibold">Luck : </span><span>{mday.prediction.luck}</span></div>
-                                        <div className="flex flex-col gap-0"><span className="font-semibold">Personal Life : </span><span>{mday.prediction.personal_life}</span></div>
-                                        <div className="flex flex-col gap-0"><span className="font-semibold">Travel : </span><span>{mday.prediction.travel}</span></div>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </section>
+  const [getDailyPred] = useGetDailyPredMutation();
+  const [daily, setDaily] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  const formInput = useSelector((state) => state.form);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!formInput) return;
+      const { day, month, year, hour, min, lat, lon, tzone } = formInput;
+      if (!day || !month || !year || !hour || !min || !lat || !lon || !tzone) return;
+
+      setLoading(true);
+      try {
+        const response = await getDailyPred({ day, month, year, hour, min, lat, lon, tzone }).unwrap();
+        setDaily(response);
+      } catch (err) {
+        console.error('API Error:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [formInput]);
+
+  if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
+  if (loading) return <p className="text-center text-gray-500">Loading Nakshatra Prediction...</p>;
+  if (!daily || !daily.prediction) return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
+
+  return (
+    <div className="basic-kundli-charts flex flex-col gap-4 md:col-span-4">
+      <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
+        <span className="text-red-500">"Nakshatra Prediction: </span> of Today"
+      </h5>
+
+      <section className="basic-details-main w-full flex flex-col gap-6">
+        <div className="head-wrap flex flex-col gap-5">
+          <div className="p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
+            <div className="flex flex-col md:flex-row gap-5 text-sm items-center justify-center font-semibold">
+              <span className="bg-purple-300 px-5 flex w-full md:w-[45%] justify-between items-center text-base py-2 rounded-full text-black">
+                <span>Moon Sign:</span>
+                <span className="font-bold">{daily.birth_moon_sign}</span>
+              </span>
+              <span className="bg-purple-300 px-5 flex w-full md:w-[45%] justify-between items-center text-base py-2 rounded-full text-black">
+                <span>Nakshatra:</span>
+                <span className="font-bold">{daily.birth_moon_nakshatra}</span>
+              </span>
             </div>
+          </div>
 
-      
-    );
+          {Object.entries(daily.prediction).map(([key, value], index) => (
+            <div key={index} className="shadow p-5 rounded-lg bg-white text-[#000]">
+              <h3 className="text-lg font-bold text-[#7042ac] capitalize mb-1">
+                {key.replace(/_/g, ' ')}:
+              </h3>
+              <p className="text-sm leading-relaxed">{value}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
 }

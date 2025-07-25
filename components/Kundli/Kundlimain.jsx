@@ -6,6 +6,7 @@ import { setFormInput } from "@/app/redux/services/formSlice";
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import { Datepicker } from "flowbite-react"; // Import only Datepicker
 import Kundlioth from "../Smcompo/Kundlioth";
 import Bestsell from "../Smcompo/Bestsell";
 import Kunservice from "../Smcompo/Kunservice";
@@ -51,6 +52,15 @@ const Kundlimain = () => {
     }));
   };
 
+  const handleDateChange = (date) => {
+    // Format date to YYYY-MM-DD to match existing logic
+    const formattedDate = date.toISOString().split("T")[0];
+    setFormData((prev) => ({
+      ...prev,
+      dob: formattedDate,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -70,7 +80,7 @@ const Kundlimain = () => {
         year,
         hour,
         min,
-        lat: 28.6139,  // Static for now
+        lat: 28.6139, // Static for now
         lon: 77.2090,
         tzone: 5.5,
         birthplace,
@@ -87,14 +97,13 @@ const Kundlimain = () => {
       setLoading(false);
     }
     window.scrollTo({ top: 0, behavior: "smooth" });
-
   };
 
   return (
     <section className="kundli-main-page py-5">
-      <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
+      <div className="kundli-page md:max-w-7xl justify-self-center flex flex-col gap-5 items-center justify-center p-2">
         <div className="head-wrap kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-          <h4 className="py-1 md:pb-4 text-xl md:text-2xl  text-[#000] text-center font-semibold">
+          <h4 className="py-1 md:pb-4 text-xl md:text-2xl text-[#000] text-center font-semibold">
             KUNDLI FREE ONLINE
           </h4>
           <div className="kundli-img-txt flex items-start justify-between gap-10">
@@ -107,51 +116,39 @@ const Kundlimain = () => {
               src="/ds-img/ganeshji-img.jpg"
             />
             <div className="kundli-para flex flex-col text-[#000] text-sm md:text-sm">
-              <p className="">
-                Kundli is an astrological chart that shows the exact positions
-                of heavenly bodies and planets at a specific time, which is
+              <p>
+                Kundli is an astrological chart that shows the exact positions of
+                heavenly bodies and planets at a specific time, which is
                 constructed by Vedic astrologers based on an individual's exact
                 birthday, birthplace, and birth time. Kundli has the ability to
                 disclose what you are genuinely meant to do. It's all about the
-                positions of planets or celestial bodies at the very beginning
-                of time in simple terms.
+                positions of planets or celestial bodies at the very beginning of
+                time in simple terms.
               </p>
               <p className="hidden md:block">
-
-                One's 'Kundli,' according to Vedic Astrology, is a blueprint
-                that contains information on major life milestones as well as
-                the time range in which they will occur. Kundli also believes
-                that everything happens for a reason and that everything in the
-                cosmos operates according to cosmic rules. One's 'Kundli,'
-                according to Vedic Astrology, is a blueprint that contains
-                information on major life milestones as well as the time range
-                in which they will occur. Kundli also believes that everything
-                happens for a reason and that everything in the cosmos operates
-                according to cosmic rules.
+                One's 'Kundli,' according to Vedic Astrology, is a blueprint that
+                contains information on major life milestones as well as the time
+                range in which they will occur. Kundli also believes that
+                everything happens for a reason and that everything in the cosmos
+                operates according to cosmic rules. One's 'Kundli,' according to
+                Vedic Astrology, is a blueprint that contains information on major
+                life milestones as well as the time range in which they will
+                occur. Kundli also believes that everything happens for a reason
+                and that everything in the cosmos operates according to cosmic
+                rules.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="kundli-sec-side-item w-full ">
+        <div className="kundli-sec-side-item w-full">
           <div className="kundli-side flex flex-col md:grid grid-cols-4 gap-5">
-
             <div className="kundli-section col-span-3 flex flex-col gap-5">
               <div className="w-full md:w-1/2 p-4 bg-purple-200 shadow-lg rounded-lg place-self-center">
-                <h2 className="text-xl font-semibold mb-6 text-center text-purple-700">Enter Your Birth Details</h2>
+                <h2 className="text-xl font-semibold mb-6 text-center text-purple-700">
+                  Enter Your Birth Details
+                </h2>
                 <form onSubmit={handleSubmit} className="flex flex-col gap-2">
-                  {/* <div>
-                    <label className="block font-medium">Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      className="w-full border p-2 rounded"
-                      value={formData.name}
-                      onChange={handleChange}
-                    />
-                    {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
-                  </div> */}
-
                   <CustomInput
                     label="Name"
                     type="text"
@@ -160,62 +157,62 @@ const Kundlimain = () => {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    placeholder="Enter you name..."
+                    placeholder="Enter your name..."
                   />
+                  {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
 
-                  {/* <div>
-                    <label className="block font-medium">Date of Birth</label>
-                    <input
-                      type="date"
+              <div className="flex items-center justify-between">
+                    <div className="relative  mb-3 p">
+                    <label className="block font-medium text-sm text-[#666] mb-1">
+                      Date of Birth
+                    </label>
+             
+                    <Datepicker
                       name="dob"
-                      className="w-full border p-2 rounded"
-                      value={formData.dob}
-                      onChange={handleChange}
+                      className="w-full   shadow-lg rounded-full  text-sm text-[#666] bg-red outline-none border-none focus:ring-none focus:none"
+                     onChange={(date) => handleDateChange(date)}
+                      required
+                      placeholder="Select date"
                     />
+
+
+               
                     {errors.dob && <p className="text-red-500 text-sm">{errors.dob}</p>}
-                  </div> */}
+                  </div>
 
-                  <CustomInput
-                    label="Date of Birth"
-                    type="date"
-                    name="dob"
-                    className="w-full p-2 mb-3 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
-                    value={formData.dob}
-                    onChange={handleChange} required
-                  />
-
-                  {/* <div>
-                    <label className="block font-medium">Birth Time</label>
+                  <div className="relative mb-3">
+                    <label className="block font-medium text-sm text-[#666] mb-1">
+                      Birth Time
+                    </label>
+                    <div className="absolute  inset-y-0 right-0 top-6 flex items-center pr-3.5 pointer-events-none">
+                      <svg
+                        className="w-4 h-4 text-gray-500 dark:text-gray-400"
+                        aria-hidden="true"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          fillRule="evenodd"
+                          d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm11-4a1 1 0 1 0-2 0v4a1 1 0 0 0 .293.707l3 3a1 1 0 0 0 1.414-1.414L13 11.586V8Z"
+                          clipRule="evenodd"
+                        />
+                      </svg>
+                    </div> 
                     <input
                       type="time"
+                      id="birthTime"
                       name="birthTime"
-                      className="w-full border p-2 rounded"
+                      className="bg-white  leading-none  text-gray-900 text-sm rounded-full focus:ring-none focus:border-none block w-full p-2.5 dark:bg-white   dark:text-black dark:focus:ring-none dark:focus:border-none shadow-lg"
+                      min="00:00"
+                      max="23:59"
                       value={formData.birthTime}
                       onChange={handleChange}
+                      required
                     />
                     {errors.birthTime && <p className="text-red-500 text-sm">{errors.birthTime}</p>}
-                  </div> */}
-
-                  <CustomInput
-                    label="Birth Time"
-                    type="time"
-                    name="birthTime"
-                    className="w-full p-2 mb-3 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
-                    value={formData.birthTime}
-                    onChange={handleChange}
-                  />
-
-                  {/* <div>
-                    <label className="block font-medium">Birth Place</label>
-                    <input
-                      type="text"
-                      name="birthplace"
-                      className="w-full border p-2 rounded"
-                      value={formData.birthplace}
-                      onChange={handleChange}
-                    />
-                    {errors.birthplace && <p className="text-red-500 text-sm">{errors.birthplace}</p>}
-                  </div> */}
+                  </div>
+              </div>
 
                   <CustomInput
                     label="Birth Place"
@@ -224,9 +221,9 @@ const Kundlimain = () => {
                     className="w-full p-2 mb-3 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
                     value={formData.birthplace}
                     onChange={handleChange}
-                    placeholder="Enter you birth place..."
-
+                    placeholder="Enter your birth place..."
                   />
+                  {errors.birthplace && <p className="text-red-500 text-sm">{errors.birthplace}</p>}
 
                   <CustomButton
                     type="submit"
@@ -237,52 +234,63 @@ const Kundlimain = () => {
                   </CustomButton>
                 </form>
 
-
-                <div className="mt-6 p-4 bg-gray-100 rounded text-xs text-gray-700 ">
+                <div className="mt-6 p-4 bg-gray-100 rounded text-xs text-gray-700">
                   <strong>Redux Form State:</strong>
                   <pre>{JSON.stringify(formRedux, null, 2)}</pre>
                 </div>
               </div>
 
               <div className="head-wrap kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
-                <h5 className="md:text-xl text-base font-semibold text-center">Know more about : </h5>
-                <div className="kun-con ">
-                  <h5 className="md:text-base text-[14px] font-semibold">1. What is Janam Kundli?</h5>
+                <h5 className="md:text-xl text-base font-semibold text-center">
+                  Know more about :
+                </h5>
+                <div className="kun-con">
+                  <h5 className="md:text-base text-[14px] font-semibold">
+                    1. What is Janam Kundli?
+                  </h5>
                   <p className="md:text-sm text-[12px]">
-                    Janam Kundli is called birth chart in English. It is a map
-                    of the sky as seen at the time of birth. It is the basis of
+                    Janam Kundli is called birth chart in English. It is a map of
+                    the sky as seen at the time of birth. It is the basis of
                     predicting future in astrology.
                   </p>
                 </div>
                 <div className="kun-con">
-                  <h5 className="md:text-base text-[14px] font-semibold">2. Can astrology predict future accurately?</h5>
+                  <h5 className="md:text-base text-[14px] font-semibold">
+                    2. Can astrology predict future accurately?
+                  </h5>
                   <p className="md:text-sm text-[12px]">
                     Astrology is Vedanga and considered eye of the Vedas. Like
-                    Ayurveda & Yoga, astrology and its branches like Hora,
-                    Muhurat & Samhita, it is backbone of Vedas.
+                    Ayurveda & Yoga, astrology and its branches like Hora, Muhurat
+                    & Samhita, it is backbone of Vedas.
                   </p>
                 </div>
                 <div className="kun-con">
-                  <h5 className="md:text-base text-[14px] font-semibold">3. Which is the most accurate Kundli software?</h5>
+                  <h5 className="md:text-base text-[14px] font-semibold">
+                    3. Which is the most accurate Kundli software?
+                  </h5>
                   <p className="md:text-sm text-[12px]">
-                    Most of the software use NASA algorithm for planetary
-                    position calculations. For remaining calculations like
-                    Namvamsa, Shodashvarga and Ashtakvarga, you can use free
-                    Dhwani Astro software which is the most used Vedic astrology
-                    software on Internet.
+                    Most of the software use NASA algorithm for planetary position
+                    calculations. For remaining calculations like Namvamsa,
+                    Shodashvarga and Ashtakvarga, you can use free Dhwani Astro
+                    software which is the most used Vedic astrology software on
+                    Internet.
                   </p>
                 </div>
                 <div className="kun-con">
-                  <h5 className="md:text-base text-[14px] font-semibold">4. What is Navamsa chart?</h5>
+                  <h5 className="md:text-base text-[14px] font-semibold">
+                    4. What is Navamsa chart?
+                  </h5>
                   <p className="md:text-sm text-[12px]">
-                    This is a division or varga. When a Rasi, i.e. zodiac sign,
-                    is subdivided in nine parts in a particular order, it is
-                    called Navamsa. It is sometimes considered as important as
-                    Rasi itself.
+                    This is a division or varga. When a Rasi, i.e. zodiac sign, is
+                    subdivided in nine parts in a particular order, it is called
+                    Navamsa. It is sometimes considered as important as Rasi
+                    itself.
                   </p>
                 </div>
                 <div className="kun-con">
-                  <h5 className="md:text-base text-[14px] font-semibold">5. What is Lagna chart?</h5>
+                  <h5 className="md:text-base text-[14px] font-semibold">
+                    5. What is Lagna chart?
+                  </h5>
                   <p className="md:text-sm text-[12px]">
                     Lagna chart, also called Rasi chart, is the most important
                     chart in Vedic astrology. It shows Ascendant and planet's
@@ -303,24 +311,16 @@ const Kundlimain = () => {
                 <Sidebanner />
               </div>
             </div>
-
           </div>
 
           <Freereport />
-
           <Recastro />
         </div>
       </div>
 
       <FAQue />
       <Callchatsec />
-
     </section>
-
-
-
-
-
   );
 };
 

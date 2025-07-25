@@ -4,6 +4,7 @@ import { configureStore, combineReducers } from '@reduxjs/toolkit';
 import createSagaMiddleware from 'redux-saga';
 import storage from 'redux-persist/lib/storage';
 import { persistReducer, persistStore } from 'redux-persist';
+import { createWhitelistFilter } from 'redux-persist-transform-filter'; // 👈 add this
 
 // ✅ Slices
 import authSlice from './reducer/auth/authSlice';
@@ -17,20 +18,25 @@ import sendRequestSlice from './reducer/chat/sendRequestSlice.js';
 import chatCompletSlice from "./reducer/chat/chatCompletSlice.js";
 import lalkitabSlice from './reducer/astrology-api/lalkitabSlice.js';
 import kundliSlice from './reducer/astrology-api/kundliSlice';
-// Import the form slice for form state management
 import formSlice from './services/formSlice';
 import { astrologyApi } from './services/astrologyAPI';
 import rootSaga from './saga';
 
-
 // ✅ Create Saga Middleware
 const sagaMiddleware = createSagaMiddleware();
+
+// ✅ Filter: persist only getBirthDetails
+const astrologyFilter = createWhitelistFilter(
+  astrologyApi.reducerPath,
+  ['mutations.getBirthDetails']
+);
 
 // ✅ Persist config
 const persistConfig = {
   key: 'root',
   storage,
- whitelist: ['form', astrologyApi.reducerPath], 
+  whitelist: ['form', astrologyApi.reducerPath],
+  transforms: [astrologyFilter], // 👈 Add the filter here
 };
 
 // ✅ Combine reducers
@@ -50,10 +56,10 @@ const rootReducer = combineReducers({
   [astrologyApi.reducerPath]: astrologyApi.reducer,
 });
 
-// ✅ Create persisted reducer
+// ✅ Persisted reducer
 const persistedReducer = persistReducer(persistConfig, rootReducer);
 
-// ✅ Final store setup
+// ✅ Store setup
 export const store = configureStore({
   reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>

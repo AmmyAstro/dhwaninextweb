@@ -68,21 +68,21 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
-      getManglikDosha: builder.mutation({
+    getManglikDosha: builder.mutation({
       query: (body) => ({
         url: 'manglik',
         method: 'POST',
         body,
       }),
     }),
-      getPitraDosha: builder.mutation({
+    getPitraDosha: builder.mutation({
       query: (body) => ({
         url: 'pitra_dosha_report',
         method: 'POST',
         body,
       }),
     }),
-      getSadeSatiDosha: builder.mutation({
+    getSadeSatiDosha: builder.mutation({
       query: (body) => ({
         url: 'sadhesati_current_status',
         method: 'POST',
@@ -95,6 +95,95 @@ export const astrologyApi = createApi({
     getGenPred: builder.mutation({
       query: (body) => ({
         url: 'general_nakshatra_report',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroDet: builder.mutation({
+      query: (body) => ({
+        url: 'numero_table',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroRepo: builder.mutation({
+      query: (body) => ({
+        url: 'numero_report',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroFav: builder.mutation({
+      query: (body) => ({
+        url: 'numero_fav_time',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroPlace: builder.mutation({
+      query: (body) => ({
+        url: 'numero_place_vastu',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+
+    getNumeroFast: builder.mutation({
+      query: (body) => ({
+        url: 'numero_fasts_report',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroLord: builder.mutation({
+      query: (body) => ({
+        url: 'numero_fav_lord',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroMantra: builder.mutation({
+      query: (body) => ({
+        url: 'numero_fav_mantra',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getNumeroPred: builder.mutation({
+      query: (body) => ({
+        url: 'numero_prediction/daily',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getDailyPred: builder.mutation({
+      query: (body) => ({
+        url: 'daily_nakshatra_prediction',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+    getNakPrev: builder.mutation({
+      query: (body) => ({
+        url: 'daily_nakshatra_prediction/previous',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+        getNakNext: builder.mutation({
+      query: (body) => ({
+        url: 'daily_nakshatra_prediction/next',
         method: 'POST',
         body,
       }),
@@ -127,5 +216,18 @@ export const {
   useGetManglikDoshaMutation,
   useGetPitraDoshaMutation,
   useGetSadeSatiDoshaMutation,
+  useGetNumeroDetMutation,
+  useGetNumeroRepoMutation,
+  useGetNumeroFavMutation,
+  useGetNumeroPlaceMutation,
+  useGetNumeroFastMutation,
+  useGetNumeroLordMutation,
+  useGetNumeroMantraMutation,
+  useGetNumeroPredMutation,
+  useGetDailyPredMutation,
+  useGetNakPrevMutation,
+  useGetNakNextMutation,
+  
+
 
 } = astrologyApi;
