@@ -336,7 +336,7 @@
 
 //   return (
 //     <div className="flex items-center justify-center h-screen bg-gray-100">
-//       <div className="md:w-3/5 w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col md:h-[90vh] h-[100vh]">
+//       <div className="md:w-3/5 w-full bg-white shadow-lg ro-">
 //         <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
 //           <div className="flex items-center gap-2 md:gap-4">
 //             <img

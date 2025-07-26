@@ -22,6 +22,30 @@ export const astrologyApi = createApi({
       }),
     }),
 
+    getLalDebt: builder.mutation({
+      query: (body) => ({
+        url: 'lalkitab_debts',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getLalHouses: builder.mutation({
+      query: (body) => ({
+        url: 'lalkitab_houses',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getLalPlanet: builder.mutation({
+      query: (body) => ({
+        url: 'lalkitab_planets',
+        method: 'POST',
+        body,
+      }),
+    }),
+
     getBirthDetails: builder.mutation({
       query: (body) => ({
         url: 'birth_details',
@@ -29,6 +53,7 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
+
     getAstroDetails: builder.mutation({
       query: (body) => ({
         url: 'astro_details',
@@ -36,6 +61,7 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
+
     getBasicPanchang: builder.mutation({
       query: (body) => ({
         url: 'basic_panchang',
@@ -43,7 +69,6 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
-
 
     getPlanets: builder.mutation({
       query: (body) => ({
@@ -68,6 +93,7 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
+
     getManglikDosha: builder.mutation({
       query: (body) => ({
         url: 'manglik',
@@ -75,6 +101,7 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
+
     getPitraDosha: builder.mutation({
       query: (body) => ({
         url: 'pitra_dosha_report',
@@ -82,6 +109,7 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
+
     getSadeSatiDosha: builder.mutation({
       query: (body) => ({
         url: 'sadhesati_current_status',
@@ -89,8 +117,6 @@ export const astrologyApi = createApi({
         body,
       }),
     }),
-
-
 
     getGenPred: builder.mutation({
       query: (body) => ({
@@ -132,7 +158,6 @@ export const astrologyApi = createApi({
       }),
     }),
 
-
     getNumeroFast: builder.mutation({
       query: (body) => ({
         url: 'numero_fasts_report',
@@ -171,7 +196,7 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
     getNakPrev: builder.mutation({
       query: (body) => ({
@@ -179,11 +204,35 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-        getNakNext: builder.mutation({
+    getNakNext: builder.mutation({
       query: (body) => ({
         url: 'daily_nakshatra_prediction/next',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getSadheSati: builder.mutation({
+      query: (body) => ({
+        url: 'sadhesati_current_status',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+     getSadheReme: builder.mutation({
+      query: (body) => ({
+        url: 'sadhesati_remedies',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+         getSadheDetails: builder.mutation({
+      query: (body) => ({
+        url: 'sadhesati_life_details',
         method: 'POST',
         body,
       }),
@@ -199,6 +248,7 @@ export const astrologyApi = createApi({
         };
       },
     }),
+
 
   }),
 });
@@ -227,7 +277,11 @@ export const {
   useGetDailyPredMutation,
   useGetNakPrevMutation,
   useGetNakNextMutation,
-  
-
+  useGetLalDebtMutation,
+  useGetLalHousesMutation,
+  useGetLalPlanetMutation,
+  useGetSadheSatiMutation,
+useGetSadheRemeMutation,
+useGetSadheDetailsMutation,
 
 } = astrologyApi;
