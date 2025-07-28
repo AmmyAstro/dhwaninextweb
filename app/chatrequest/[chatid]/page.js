@@ -15,8 +15,6 @@ import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
-
-
 import {
   resetCode,
   sendChatRequest,
@@ -25,8 +23,6 @@ import { getUserFetch } from "../../redux/reducer/auth/userSlice";
 
 import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
-
-
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
