@@ -15,6 +15,8 @@ import toast from "react-hot-toast";
 
 export default function AstroCCard({ mode = "chat" }) {
 
+
+
   const {code}= useSelector((state) => state.chatAlert);
   const [search, setSearch] = useState("");
   const router = useRouter();
@@ -61,7 +63,11 @@ export default function AstroCCard({ mode = "chat" }) {
       );
 
     }else{
+      if(mode === "call"){
+        router.push(`/callrequest/${id}`);
+      }else{
       router.push(`/chatrequest/${id}`);
+      }
     }
 
    

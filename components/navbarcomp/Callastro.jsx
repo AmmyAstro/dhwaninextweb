@@ -12,7 +12,7 @@ export default function Callastro() {
 
  
   return (
-  <section className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
+  <section className="relative flex flex-col items-center self-center w-full p-2  sm:p-5">
   
       <FilterBar 
         title="Talk To Astrologer"
