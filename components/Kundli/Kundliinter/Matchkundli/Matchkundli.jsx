@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Personal from "@/components/Smcompo/Personal";
-import CustomButton from "@/components/Custom/CustomButton";
-import UserDetFD from "@/components/Smcompo/UserDetFD";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
+import CustomButton from "@/components/Custom/CustomButton";
+import CustomInput from "@/components/Custom/CustomInput";
+import { Datepicker } from "flowbite-react"; // Import only Datepicker
+import Personal from "@/components/Smcompo/Personal";
 
 
 
@@ -61,40 +62,92 @@ export default function Matchkundli() {
             <section className="basic-details-main w-full">
 
 
-                <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
-                    <div className="flex head-wrap items-center justify-center gap-4">
-                        <UserDetFD
-                            title="Your Details"
-                            formData={formData}
-                            handleChange={handleChange}
-                            handleSubmit={handleSubmit}
-                            days={days}
-                            months={months}
-                            years={years}
-                            hours={hours}
-                            minutesAndSeconds={minutesAndSeconds}
+                <div className="w-full md:w-1/2 p-4 bg-purple-200 shadow-lg rounded-lg place-self-center">
+                    <h2 className="text-xl font-semibold mb-6 text-center text-purple-700">
+                        Enter Your Birth Details
+                    </h2>
+                    <form onSubmit={handleSubmit} className="flex flex-col gap-2">
+                        <CustomInput
+                            label="Name"
+                            type="text"
+                            name="name"
+                            className="w-full p-2 mb-3 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                            placeholder="Enter your name..."
                         />
-                        <UserDetFD
-                            title="Your Partner's Details"
-                            formData={formData}
-                            handleChange={handleChange}
-                            handleSubmit={handleSubmit}
-                            days={days}
-                            months={months}
-                            years={years}
-                            hours={hours}
-                            minutesAndSeconds={minutesAndSeconds}
+                        {/* {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>} */}
+
+                        <div className="flex items-center justify-between">
+                            <div className="relative  mb-3 p">
+                                <label className="block font-medium text-sm text-[#666] mb-1">
+                                    Date of Birth
+                                </label>
+
+                                <Datepicker
+                                    name="dob"
+                                    className="w-full   shadow-lg rounded-full  text-sm text-[#666] bg-red outline-none border-none focus:ring-none focus:none"
+                                    onChange={(date) => handleDateChange(date)}
+                                    required
+                                    placeholder="Select date"
+                                />
+
+
+
+                                {/* {errors.dob && <p className="text-red-500 text-sm">{errors.dob}</p>} */}
+                            </div>
+
+                            <div className="relative mb-3">
+                                <label className="block font-medium text-sm text-[#666] mb-1">
+                                    Birth Time
+                                </label>
+                                <div className="absolute  inset-y-0 right-0 top-6 flex items-center pr-3.5 pointer-events-none">
+                                    <svg
+                                        className="w-4 h-4 text-gray-500 dark:text-gray-400"
+                                        aria-hidden="true"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        fill="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            fillRule="evenodd"
+                                            d="M2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10S2 17.523 2 12Zm11-4a1 1 0 1 0-2 0v4a1 1 0 0 0 .293.707l3 3a1 1 0 0 0 1.414-1.414L13 11.586V8Z"
+                                            clipRule="evenodd"
+                                        />
+                                    </svg>
+                                </div>
+                                <input
+                                    type="time"
+                                    id="birthTime"
+                                    name="birthTime"
+                                    className="bg-white  leading-none  text-gray-900 text-sm rounded-full focus:ring-none focus:border-none block w-full p-2.5 dark:bg-white   dark:text-black dark:focus:ring-none dark:focus:border-none shadow-lg"
+                                    min="00:00"
+                                    max="23:59"
+                                    value={formData.birthTime}
+                                    onChange={handleChange}
+                                    required
+                                />
+                                {/* {errors.birthTime && <p className="text-red-500 text-sm">{errors.birthTime}</p>} */}
+                            </div>
+                        </div>
+
+                        <CustomInput 
+                            label="Birth Place"
+                            type="text"
+                            name="birthplace"
+                            className="w-full p-2 mb-3 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
+                            value={formData.birthplace}
+                            onChange={handleChange}
+                            placeholder="Enter your birth place..."
                         />
-                    </div>
+                        {/* {errors.birthplace && <p className="text-red-500 text-sm">{errors.birthplace}</p>} */}
 
-                    <CustomButton
-                        title="Check Compatibility"
-                        onClick={goToMatch}
-                        className="mt-4 w-[30%] place-self-center head-wrap"
-                        variant={"purple"}>
-                        Check Compatibility</CustomButton>
+                  
+                    </form>
 
-                </div>
+               
+                </div>  
 
                 <div className="result-compat border border-gray-400 rounded-lg p-5  text-[#000] flex flex-col gap-5 mt-5">
 

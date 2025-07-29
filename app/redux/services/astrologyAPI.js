@@ -220,19 +220,92 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-     getSadheReme: builder.mutation({
+    getSadheReme: builder.mutation({
       query: (body) => ({
         url: 'sadhesati_remedies',
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-         getSadheDetails: builder.mutation({
+    getSadheDetails: builder.mutation({
       query: (body) => ({
         url: 'sadhesati_life_details',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getPujaSugg: builder.mutation({
+      query: (body) => ({
+        url: 'puja_suggestion',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+
+    getGemSugg: builder.mutation({
+      query: (body) => ({
+        url: 'basic_gem_suggestion',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getRudraSugg: builder.mutation({
+      query: (body) => ({
+        url: 'rudraksha_suggestion',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getGenAscRep: builder.mutation({
+      query: (body) => ({
+        url: 'general_ascendant_report',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getGenNakRep: builder.mutation({
+      query: (body) => ({
+        url: 'general_nakshatra_report',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getCharDasha: builder.mutation({
+      query: (body) => ({
+        url: 'major_chardasha',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getCurrentD: builder.mutation({
+      query: (body) => ({
+        url: 'current_chardasha',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+    getYogDasha: builder.mutation({
+      query: (body) => ({
+        url: 'major_yogini_dasha',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+     getCrtYogD: builder.mutation({
+      query: (body) => ({
+        url: 'current_yogini_dasha',
         method: 'POST',
         body,
       }),
@@ -281,7 +354,16 @@ export const {
   useGetLalHousesMutation,
   useGetLalPlanetMutation,
   useGetSadheSatiMutation,
-useGetSadheRemeMutation,
-useGetSadheDetailsMutation,
-
+  useGetSadheRemeMutation,
+  useGetSadheDetailsMutation,
+  useGetPujaSuggMutation,
+  useGetGemSuggMutation,
+  useGetRudraSuggMutation,
+  useGetGenAscRepMutation,
+  useGetGenNakRepMutation,
+  useGetCharDashaMutation,
+  useGetCurrentDMutation,
+  useGetYogDashaMutation,
+  useGetCrtYogDMutation,
+// useGetPlNatureMutation,
 } = astrologyApi;

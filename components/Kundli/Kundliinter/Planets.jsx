@@ -2,8 +2,8 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useGetPlanetsMutation, useGetVimAllMutation, useGetPlNatureMutation} from '@/app/redux/services/astrologyAPI';
-
-export default function Planets() {
+ 
+export default function  Planets() {
 	const formInput = useSelector((state) => state.form);
 	const [getPlanets, { data: pldata, isLoading: plload, isError: errpl }] =
 		useGetPlanetsMutation();
@@ -23,7 +23,7 @@ export default function Planets() {
 			getVimAll(payload);
 			// getPlNature(payload);
 		}
-	}, [formInput, getPlanets, getVimAll, getPlNature]);
+	}, [formInput, getPlanets, getVimAll]);
 	const roundUp = (num, decimalPlaces) => {
 		if (typeof num !== 'number') return '—';
 		const factor = Math.pow(10, decimalPlaces);
@@ -108,12 +108,12 @@ export default function Planets() {
 						<h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Planet Nature</h5>
 						<div className="pla-det-bx gap-5 bg-purple-200 p-5 rounded-lg flex flex-col justify-center justify-self-center">
 
-							<div key={index} className="flex gap-5 text-[#000] text-sm">
+							{/* <div key={index} className="flex gap-5 text-[#000] text-sm">
 								{['GOOD', 'BAD', 'KILLER', 'YOGAKARAKA'].map((head, i) => (
 									<h5 key={i} className="md:text-sm text-xs font-semibold">
 										{head}
 									</h5>
-								))}
+								))} */}
 								{/* {pndata.map((item, index) => (
 									<div
 										key={index}
@@ -125,7 +125,7 @@ export default function Planets() {
 										<span>{item.nxt || '—'}</span>
 									</div>
 								))} */}
-							</div>
+							{/* </div> */}
 
 						</div>
 					</div>

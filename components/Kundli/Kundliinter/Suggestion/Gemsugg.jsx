@@ -1,65 +1,85 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client";
 
-import { useState } from "react";
+import { useEffect } from "react";
+import { useSelector } from "react-redux";
+import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI"; 
+import CustomButton from "@/components/Custom/CustomButton";
+// import { Loader2 } from "lucide-react"; 
 
-
-const gemarr = [
-    {
-        LIFE: {
-            name: 'Ruby',
-            gem_key: 'ruby',
-            semi_gem: 'Red Garnet',
-            wear_finger: 'Ring',
-            weight_caret: '3 - 4.25',
-            wear_metal: 'Gold',
-            wear_day: 'Sunday',
-            gem_deity: 'Sun',
-        },
-        BENEFIC: {
-            name: 'Yellow Sapphire',
-            gem_key: 'yellow_sapphire',
-            semi_gem: 'Topaz',
-            wear_finger: 'Index',
-            weight_caret: '4 - 5.25',
-            wear_metal: 'Gold',
-            wear_day: 'Thursday',
-            gem_deity: 'Jupiter',
-        },
-        LUCKY: {
-            name: 'Red Coral',
-            gem_key: 'red_coral',
-            semi_gem: 'Red Agate',
-            wear_finger: 'Index',
-            weight_caret: '6 - 10.25',
-            wear_metal: 'Gold',
-            wear_day: 'Tuesday',
-            gem_deity: 'Mars',
-        },
-    },
-];
 export default function Gemsugg() {
-    const gems = gemarr[0];
-        return (
+  const formInput = useSelector((state) => state.form);
+  const [getGemSugg, { data, isLoading, isError }] = useGetGemSuggMutation();
 
-                <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
-                <span className="text-center text-[#000] font-semibold text-xl">Gemstone Suggestions</span>
+  useEffect(() => {
+    if (!formInput) return;
+    const { day, month, year, hour, min, lat, lon, tzone } = formInput;
 
-                    <section className="basic-details-main w-full flex flex-col gap-5">
-                        {Object.entries(gems).map(([type, details], index) => (
-                            <div key={index} className="border border-purple-200 rounded-xl shadow-md p-4 bg-white text-gray-800">
-                                <h3 className="text-xl font-semibold text-purple-600 mb-2">{type} Gem: {details.name}</h3>
-                                <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-1 gap-5 text-sm">
-                                    <li className="flex items-center gap-5"><strong>Semi-precious:</strong> {details.semi_gem}</li>
-                                    <li className="flex items-center gap-5"><strong>Finger:</strong> {details.wear_finger}</li>
-                                    <li className="flex items-center gap-5"><strong>Weight (carats):</strong> {details.weight_caret}</li>
-                                    <li className="flex items-center gap-5"><strong>Metal:</strong> {details.wear_metal}</li>
-                                    <li className="flex items-center gap-5"><strong>Day to Wear:</strong> {details.wear_day}</li>
-                                    <li className="flex items-center gap-5"><strong>Deity:</strong> {details.gem_deity}</li>
-                                </ul>
-                            </div>
-                        ))}
-                    </section>
-                </div>
+    if (day && month && year && hour && min && lat && lon && tzone) {
+      getGemSugg({ day, month, year, hour, min, lat, lon, tzone }).catch(console.error);
+    }
+  }, [formInput]);
 
+  if (!formInput) {
+    return <p className="text-center text-gray-500">Waiting for input data...</p>;
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex justify-center items-center h-32">
+        <span className="ml-3 text-purple-600 font-medium">Loading Gemstone Suggestions...</span>
+      </div>
     );
+  }
+
+  if (isError || !data) {
+    return <p className="text-center text-red-500">Failed to load Gemstone Suggestions.</p>;
+  }
+
+  return (
+    <div className="text-[#000] w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-3 shadow-md">
+      <span className="text-center font-semibold text-xl text-purple-700">
+        Gemstone Suggestions
+      </span>
+
+      <section className="basic-details-main w-full flex flex-col gap-5">
+        {Object.entries(data).map(([type, details], index) => (
+          <div
+            key={index}
+            className="border border-purple-200 rounded-xl shadow-md p-4 bg-white text-gray-800"
+          >
+            <h3 className="text-xl font-semibold text-purple-600 mb-2">
+              {type} Gem: {details.name}
+            </h3>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-1 gap-5 text-sm">
+              <li className="flex items-center gap-5">
+                <strong>Semi-precious:</strong> {details.semi_gem}
+              </li>
+              <li className="flex items-center gap-5">
+                <strong>Finger:</strong> {details.wear_finger}
+              </li>
+              <li className="flex items-center gap-5">
+                <strong>Weight (carats):</strong> {details.weight_caret}
+              </li>
+              <li className="flex items-center gap-5">
+                <strong>Metal:</strong> {details.wear_metal}
+              </li>
+              <li className="flex items-center gap-5">
+                <strong>Day to Wear:</strong> {details.wear_day}
+              </li>
+              <li className="flex items-center gap-5">
+                <strong>Deity:</strong> {details.gem_deity}
+              </li>
+            </ul>
+
+            {/* Buy Now Button */}
+            <div className="mt-4 ">
+              <CustomButton variant={"purple"}    className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2  transition">
+                Buy Now
+              </CustomButton>
+            </div>
+          </div>
+        ))}
+      </section>
+    </div>
+  );
 }
