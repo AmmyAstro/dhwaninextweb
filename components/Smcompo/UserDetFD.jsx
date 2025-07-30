@@ -1,123 +1,83 @@
+'use client';
 
+import React from "react";
+import CustomInput from "../Custom/CustomInput";
 
-// 'use client';
+const UserDetFD = ({
+  title = "Your Details",
+  namePlaceholder = "Enter your name...",
+  birthPlacePlaceholder = "Enter Birth Place...",
+  formData,
+  handleChange,
+}) => {
+  return (
+    <div className="w-full  p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
+      <h2 className="text-base md:text-lg text-center text-black font-semibold mb-2">
+        {title}
+      </h2>
 
-// import React from "react";
-// import CustomInput from "../Custom/CustomInput";
+      <div className="flex flex-col gap-3">
+        {/* Name */}
+        <div>
+          <CustomInput
+            label="Name"
+            type="text"
+            name="name"
+            value={formData.name}
+            onChange={handleChange}
+            required
+            placeholder={namePlaceholder}
+            className="w-full p-2 shadow-md rounded-full text-sm text-[#333] bg-white outline-none border-none"
+          />
+        </div>
 
-// const UserDetFD = ({
-//   title = "Your Details",
-//   namePlaceholder = "Enter your name...",
-//   birthPlacePlaceholder = "Enter Birth place...",
-//   namePlaceholder = "Enter your name...",
-//   birthPlacePlaceholder = "Enter Birth place...",
-//   formData,
-//   handleChange,
-//   handleSubmit,
-// }) => {
-//   return (
-//     <div className="w-full md:w-1/2 p-4 bg-purple-200 shadow-lg rounded-lg">
-//       <h2 className="text-lg md:text-xl text-center text-black font-semibold mb-4">
-//         {title}
-//       </h2>
+        {/* DOB & Time */}
+        <div className="flex flex-col md:flex-row gap-4">
+          <div className="w-full md:w-1/2">
+            <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
+              Date of Birth
+            </label>
+            <CustomInput
+              type="date"
+              name="dob"
+              value={formData.dob}
+              onChange={handleChange}
+              className="w-full p-2 shadow-md rounded-full text-sm bg-white outline-none border-none"
+              required
+            />
+          </div>
 
-//       <form onSubmit={handleSubmit} className="space-y-4">
-//         <CustomInput
-//           label="Name"
-//           type="text"
-//           name="name"
-//           value={formData.name}
-//           onChange={handleChange}
-//           required
-//           placeholder={namePlaceholder}
-//           className="w-full p-2 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
-//         />
+          <div className="w-full md:w-1/2">
+            <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
+              Birth Time
+            </label>
+            <CustomInput
+              type="time"
+              name="birthTime"
+              value={formData.birthTime}
+              onChange={handleChange}
+              className="w-full p-2 shadow-md rounded-full text-sm bg-white outline-none border-none"
+              required
+            />
+          </div>
+        </div>
 
-//         <div className="flex gap-2">
-//           <div className="w-1/2">
-//             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-//               Date of Birth
-//             </label>
-//             <CustomInput
-//               type="date"
-//               name="dob"
-//               value={formData.dob}
-// }) => {
-//   return (
-//     <div className="w-full md:w-1/2 p-4 bg-purple-200 shadow-lg rounded-lg">
-//       <h2 className="text-lg md:text-xl text-center text-black font-semibold mb-4">
-//         {title}
-//       </h2>
+        {/* Birth Place */}
+        <div>
+          <CustomInput
+            label="Birth Place"
+            type="text"
+            name="birthPlace"
+            value={formData.birthPlace}
+            onChange={handleChange}
+            required
+            placeholder={birthPlacePlaceholder}
+            className="w-full p-2 shadow-md rounded-full text-sm text-[#333] bg-white outline-none border-none"
+          />
+        </div>
+      </div>
+    </div>
+  );
+};
 
-//       <form onSubmit={handleSubmit} className="space-y-4">
-//         <CustomInput
-//           label="Name"
-//           type="text"
-//           name="name"
-//           value={formData.name}
-//           onChange={handleChange}
-//           required
-//           placeholder={namePlaceholder}
-//           className="w-full p-2 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
-//         />
-
-//         <div className="flex gap-2">
-//           <div className="w-1/2">
-//             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-//               Date of Birth
-//             </label>
-//             <CustomInput
-//               type="date"
-//               name="dob"
-//               value={formData.dob}
-//               onChange={handleChange}
-//               className="w-full p-2 shadow-lg rounded-full text-sm bg-white outline-none border-none"
-//               required
-//             />
-//           </div>
-//               {/* className="w-full p-2 shadow-lg rounded-full text-sm bg-white outline-none border-none"
-//               required
-//             /> */}
-//           </div>
-
-//           <div className="w-1/2">
-//             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-//               Birth Time
-//             </label>
-//           <div className="w-1/2">
-//             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-//               Birth Time
-//             </label>
-//             <CustomInput
-//               type="time"
-//               type="time"
-//               name="birthTime"
-//               value={formData.birthTime}
-//               onChange={handleChange}
-//               className="w-full p-2 shadow-lg rounded-full text-sm bg-white outline-none border-none"
-//               className="w-full p-2 shadow-lg rounded-full text-sm bg-white outline-none border-none"
-//               required
-//             />
-//           </div>
-//         </div>
-
-
-//         <CustomInput
-//           label="Birth Place"
-//           label="Birth Place"
-//           type="text"
-//           name="birthPlace"
-//           value={formData.birthPlace}
-//           onChange={handleChange}
-//           required
-//           placeholder={birthPlacePlaceholder}
-//           className="w-full p-2 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
-//         />
-
-     
-//       </form>
-//     </div>
-//   );
-// };
-
-// export default UserDetFD;
+export default UserDetFD;

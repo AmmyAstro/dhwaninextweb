@@ -35,7 +35,7 @@ const kundlicards = [
     name: "Match Horoscope",
     img: "/ds-img/mh.webp",
     named: "Kundli Milan (Guna Milan)",
-    href: "/inKundli/getKundlipage/matchHoro",
+    href: "/inKundli/getKundlipage/matchkundli",
   },
   {
     name: "Numerology",

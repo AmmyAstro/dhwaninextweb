@@ -11,7 +11,7 @@ import Solar from "@/components/Kundli/Kundliinter/Western/Solar";
 import Lunar from "@/components/Kundli/Kundliinter/Western/Lunar";
 import Transit from "@/components/Kundli/Kundliinter/Western/Transit";
 import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
-import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
+// import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
 import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/Matchkuinter";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Myday from "@/components/Kundli/Kundliinter/Myday/Myday";
@@ -41,7 +41,7 @@ export default function Kundlipage() {
     generalpred: <General />,
     westernpage: <Western />,
     doshakundli: <Doshas />,
-    matchhoro: <Matchkundli />,
+   matchkundli: <Matchkuinter handleSubmit={handleSubmit} />,
     numerokundli: <Numerokundli />,
     mydaytoday: <Myday />,
     varshaphal: <Varshaphal />,

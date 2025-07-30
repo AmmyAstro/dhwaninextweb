@@ -293,7 +293,7 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
     getYogDasha: builder.mutation({
       query: (body) => ({
@@ -301,15 +301,24 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-     getCrtYogD: builder.mutation({
+    getCrtYogD: builder.mutation({
       query: (body) => ({
         url: 'current_yogini_dasha',
         method: 'POST',
         body,
       }),
     }),
+
+    getMatchAsktP: builder.mutation({
+      query: (body) => ({
+        url: 'match_ashtakoot_points ',
+        method: 'POST',
+        body,
+      }),
+    }),
+
 
     getChartKundli: builder.mutation({
       query: ({ chartType, body }) => {
@@ -365,5 +374,6 @@ export const {
   useGetCurrentDMutation,
   useGetYogDashaMutation,
   useGetCrtYogDMutation,
-// useGetPlNatureMutation,
+  // useGetPlNatureMutation,
+  useGetMatchAsktPMutation,
 } = astrologyApi;
