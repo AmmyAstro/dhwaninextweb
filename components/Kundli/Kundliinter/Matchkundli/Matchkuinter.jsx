@@ -4,7 +4,12 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import UserDetFD from '@/components/Smcompo/UserDetFD';
 import Personal from '@/components/Smcompo/Personal';
-import { useGetMatchAsktPMutation } from '@/app/redux/services/astrologyAPI';
+import {
+    useGetMatchAsktPMutation,
+    useGetMatchObstMutation,
+    useGetMatchAstroMutation, useGetMatchManglikMutation,
+    useGetMatchMrepoMutation
+} from '@/app/redux/services/astrologyAPI';
 
 const KundliMilanPage = () => {
     const [boyData, setBoyData] = useState({
@@ -16,9 +21,17 @@ const KundliMilanPage = () => {
 
     const [girlData, setGirlData] = useState({ ...boyData });
     const [showForm, setShowForm] = useState(true);
-    const [localMatchData, setLocalMatchData] = useState(null); // Local state for API result
+    const [localMatchData, setLocalMatchData] = useState(null);
+    const [matchObsData, setMatchObsData] = useState(null);
+    const [astroData, setAstroData] = useState(null);
+    const [manglikData, setManglikData] = useState(null);
+    const [matchReport, setMatchReport] = useState(null);
 
     const [triggerMatch, { isLoading, isError, error }] = useGetMatchAsktPMutation();
+    const [triggerMatchObs] = useGetMatchObstMutation();
+    const [triggerMatchAstro] = useGetMatchAstroMutation();
+    const [triggerManglik] = useGetMatchManglikMutation();
+    const [triggerMatchReport] = useGetMatchMrepoMutation();
 
     const handleBoyChange = e => setBoyData({ ...boyData, [e.target.name]: e.target.value });
     const handleGirlChange = e => setGirlData({ ...girlData, [e.target.name]: e.target.value });
@@ -51,15 +64,58 @@ const KundliMilanPage = () => {
         try {
             const result = await triggerMatch(payload).unwrap();
             setLocalMatchData(result);
+
+            const obsResult = await triggerMatchObs(payload).unwrap();
+            setMatchObsData(obsResult);
+
+            const astroResult = await triggerMatchAstro(payload).unwrap();
+            setAstroData(astroResult);
+            const manglikResult = await triggerManglik(payload).unwrap();
+            setManglikData(manglikResult);
+            const reportResult = await triggerMatchReport(payload).unwrap();
+            setMatchReport(reportResult);
+
             setShowForm(false);
         } catch (err) {
             console.error('API error:', err);
         }
     };
 
+    const renderAstroBlock = (title, data, bgColor, txtColor) => (
+        <div className={`bg-${bgColor}-100 p-4 rounded-lg shadow-md`}>
+            <h5 className="font-semibold text-base text-center mb-2">{title}</h5>
+            <div className="grid grid-cols-1 text-sm gap-x-3 gap-y-1 text-black">
+                {Object.entries(data).map(([key, val]) => (
+                    <div key={key} className="flex justify-between">
+                        <span className={`capitalize ${txtColor} font-semibold`}>{key.replace(/_/g, ' ')}:</span>
+                        <span className="font-medium">{val}</span>
+                    </div>
+                ))}
+            </div>
+        </div>
+    );
+
+    const renderManglikRules = (rules, title) => (
+        <div className="mb-2 mt-5">
+            <h5 className="font-semibold text-sm text-purple-600">{title}</h5>
+            <ul className="list-disc list-inside text-sm text-black">
+                {rules.map((rule, idx) => <li key={idx}>{rule}</li>)}
+            </ul>
+        </div>
+    );
+
+    const imageMap = {
+        ashtakoota: '/ds-img/wedding-couple.png',
+        manglik: "/ds-img/ology.webp",
+        rajju_dosha: "/ds-img/galaxy.png",
+        vedha_dosha: "/ds-img/k11.png",
+    };
+
     return (
-        <div className="min-h-screen bg-gray-100 py-6 px-4">
-            <h1 className="text-2xl font-bold text-purple-700 text-center mb-6">Kundli Milan Report</h1>
+        <div className="min-h-screen flex flex-col items-center py-4 px-4">
+            <h1 className="text-xl md:text-xl text-[#000] font-semibold">
+                <span className="text-red-500">Free Match Making - Kundli Milan</span> Report
+            </h1>
 
             {showForm ? (
                 <div className="flex flex-col gap-10">
@@ -75,87 +131,171 @@ const KundliMilanPage = () => {
                             Show Match Details
                         </button>
                     </form>
+
+                    <div className="result-compat border border-gray-400 rounded-lg p-5 text-[#000] flex flex-col gap-5 mt-5">
+                        <div className="head-wrap">
+                            <h5 className="text-center text-base text-[#000]">
+                                <span className="text-red-400 font-semibold">Kundli Milan & Gun Milan</span> to Check Possibilities of Marriage
+                            </h5>
+                            <span className="text-xs md:text-sm">
+                                <p>Kundli milan or kundali matching is an important consideration...</p>
+                                <p>The online gun milan software on Astrotalk has been prepared by the top astrologers...</p>
+                            </span>
+                        </div>
+                        <Personal />
+                    </div>
                 </div>
             ) : (
-                <div className="w-full max-w-4xl mx-auto mt-6 flex flex-col gap-10">
+                <div className="w-full max-w-4xl mx-auto mt-1 flex flex-col gap-10">
                     <div className="det-div w-full bg-white p-6 rounded-lg shadow-xl">
-                        <div className="flex justify-center gap-6 mb-6">
-                            <Image src="/ds-img/newmatchboy.png" alt="boy" width={50} height={50} />
-                            <Image src="/ds-img/Couple.png" alt="couple" width={40} height={40} />
-                            <Image src="/ds-img/newmatchgrl.png" alt="girl" width={50} height={50} />
+                        <div className="flex justify-center gap-10 mb-4">
+                            <Image src="/ds-img/newmatchboy.png" alt="boy" width={50} height={50} className="w-18 h-auto" />
+                            <Image src="/ds-img/Couple.png" alt="couple" width={50} height={10} className="w-16 h-15" />
+                            <Image src="/ds-img/newmatchgrl.png" alt="girl" width={50} height={50} className="w-18 h-auto" />
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                            <div className="bg-purple-200 p-4 rounded-lg">
-                                <p><strong>Name:</strong> {boyData.name}</p>
-                                <p><strong>DOB:</strong> {boyData.dob}</p>
-                                <p><strong>Time:</strong> {boyData.birthTime}</p>
-                                <p><strong>Place:</strong> {boyData.birthPlace}</p>
+                        <div className="grid grid-cols-1 text-black md:grid-cols-2 gap-6 text-sm">
+                            <div className="bg-purple-200 p-4 rounded-lg flex flex-col gap-1">
+                                <p className='flex gap-10'><strong>Name:</strong> {boyData.name}</p>
+                                <p className='flex gap-10'><strong>Birth Date:</strong> {boyData.dob}</p>
+                                <p className='flex gap-10'><strong>Birth Time:</strong> {boyData.birthTime}</p>
+                                <p className='flex gap-10'><strong>Birth Place:</strong> {boyData.birthPlace}</p>
                             </div>
-                            <div className="bg-pink-200 p-4 rounded-lg">
-                                <p><strong>Name:</strong> {girlData.name}</p>
-                                <p><strong>DOB:</strong> {girlData.dob}</p>
-                                <p><strong>Time:</strong> {girlData.birthTime}</p>
-                                <p><strong>Place:</strong> {girlData.birthPlace}</p>
+                            <div className="bg-pink-200 p-4 rounded-lg flex flex-col gap-1">
+                                <p className='flex gap-10'><strong>Name:</strong> {girlData.name}</p>
+                                <p className='flex gap-10'><strong>Birth Date:</strong> {girlData.dob}</p>
+                                <p className='flex gap-10'><strong>Birth Time:</strong> {girlData.birthTime}</p>
+                                <p className='flex gap-10'><strong>Birth Place:</strong> {girlData.birthPlace}</p>
                             </div>
                         </div>
 
-                        {isLoading && (
-                            <p className="py-4 text-center text-purple-600 animate-pulse">Loading match details...</p>
-                        )}
+                        <div className="dosh-tf grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                            {matchReport && (
+                                <>
+                                    {Object.entries(matchReport)
+                                        .filter(([key, value]) => key !== 'conclusion' && value?.status !== undefined)
+                                        .map(([key, value], index) => (
+                                            <div
+                                                key={index}
+                                                className="px-2 py-2 rounded-lg shadow-lg point-bx flex gap-2 flex-col items-center justify-center bg-gradient-to-r from-[#c54e5a6b] to-[#7042ac98]"
+                                            >
+                                                <img
+                                                    src={imageMap[key] || '/assets/icons/default.png'}
+                                                    alt={key}
+                                                    className="w-12 h-12 object-contain mb-2"
+                                                />
+                                                <h4 className="text-base font-semibold capitalize">{key.replace('_', ' ')}</h4>
+                                                <p className='text-black bg-white rounded-full text-xs font-semibold px-5 py-1'>Status: {value.status ? 'true' : 'false'}</p>
+                                            </div>
+                                        ))}
+                                </>
+                            )}
 
-                        {isError && (
-                            <p className="py-4 text-center text-red-600">Error: {error?.data || error.error}</p>
-                        )}
+                            {matchReport?.conclusion?.match_report && (
+                                <div className="mt-4 bg-purple-100 border border-purple-300 rounded-lg p-4 text-sm text-black shadow col-span-full">
+                                    <h4 className="font-semibold text-purple-500 mb-2">Conclusion :</h4>
+                                    <p>{matchReport.conclusion.match_report}</p>
+                                </div>
+                            )}
+                        </div>
+
+                        <div className="match-mang mt-8 p-4 bg-purple-50 border border-purple-200 rounded-lg text-sm text-black shadow">
+                            <h4 className="text-xl text-center font-semibold mb-3 text-purple-600">Manglik Dosha Analysis</h4>
+                            <div className="grid grid-cols-2 gap-5  ">
+                                {manglikData ? (
+                                    <>
+                                        {['male', 'female'].map(gender => (
+                                            <div key={gender} className="mb-6 flex flex-col gap-1">
+                                                <h5 className="font-semibold text-base text-center mb-1 text-purple-500 capitalize">{gender}'s Analysis</h5>
+                                                <p className='flex gap-5'><strong>Is Manglik:</strong> {manglikData[gender].is_present ? 'Yes' : 'No'}</p>
+                                                <p className='flex gap-5'><strong>Manglik Status:</strong> {manglikData[gender].manglik_status}</p>
+                                                <p className='flex gap-5'><strong>Manglik percentage:</strong> {manglikData[gender].percentage_manglik_present}%</p>
+                                                <p className='flex gap-5'><strong>Manglik percentage After Cancellation :</strong> {manglikData[gender].percentage_manglik_after_cancellation}%</p>
+                                                <p className='flex gap-5'><strong>Report:</strong> {manglikData[gender].manglik_report}</p>
+                                                {renderManglikRules(manglikData[gender].manglik_present_rule.based_on_aspect, 'Based on Aspects')}
+                                                {renderManglikRules(manglikData[gender].manglik_present_rule.based_on_house, 'Based on House')}
+                                                {renderManglikRules(manglikData[gender].manglik_cancel_rule, 'Cancellation Rules')}
+                                            </div>
+                                        ))}
+                                        <div className="mt-4 p-3 bg-purple-100 rounded-lg w-full col-span-2">
+                                            <p><strong>Conclusion:</strong> {manglikData.conclusion.report}</p>
+                                        </div>
+                                    </>
+                                ) : (
+                                    <p className="text-gray-500">Manglik data not available.</p>
+                                )}
+                            </div>
+                        </div>
+
+                        {isLoading && <p className="py-4 text-center text-purple-600 animate-pulse">Loading match details...</p>}
+                        {isError && <p className="py-4 text-center text-red-600">Error: {error?.data || error.error}</p>}
 
                         {localMatchData && (
                             <div className="mt-6 askdoot">
-                                <h3 className="text-xl font-semibold text-center text-purple-700 mb-4">
-                                    Ashtakoot Match Summary
-                                </h3>
-
+                                <h3 className="text-xl font-semibold text-center text-purple-700 mb-4">Ashtakoot Match Summary</h3>
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     {Object.entries(localMatchData).map(([key, val]) => {
                                         if (key === 'total' || key === 'conclusion') return null;
                                         return (
-                                            <div
-                                                key={key}
-                                                className="p-4 bg-purple-100 rounded-lg shadow text-black text-sm flex flex-col gap-2"
-                                            >
-                                                <span className="font-semibold capitalize">{key}</span>
-                                                <p>{val.description}</p>
-                                                <div className="grid grid-cols-2">
-                                                    <span>Male:</span><span>{val.male_koot_attribute}</span>
-                                                    <span>Female:</span><span>{val.female_koot_attribute}</span>
+                                            <div key={key} className="border-b bg-purple-100 border-purple-200 px-3 py-4 text-xs rounded-lg shadow-lg text-[#000] flex flex-col gap-1.5">
+                                                <span className="font-semibold">{key.toUpperCase()}</span>
+                                                <div className="grid grid-cols-2 justify-between">
+                                                    <div className="flex gap-1"><span className="font-semibold text-purple-400">Male:</span><span>{val.male_koot_attribute}</span></div>
+                                                    <div className="flex gap-1"><span className="font-semibold text-pink-400">Female:</span><span>{val.female_koot_attribute}</span></div>
                                                 </div>
-                                                <span>Points: {val.received_points} / {val.total_points}</span>
+                                                <div className="grid grid-cols-2 justify-between">
+                                                    <div className="flex gap-1"><span className="font-semibold text-purple-400">Received Points:</span><span>{val.received_points}</span></div>
+                                                    <div className="flex gap-1"><span className="font-semibold text-pink-400">Total Points:</span><span>{val.total_points}</span></div>
+                                                </div>
+                                                <p><b className="font-semibold text-purple-400">Description:</b> {val.description}</p>
                                             </div>
                                         );
                                     })}
                                 </div>
 
                                 {localMatchData.total && localMatchData.conclusion && (
-                                    <div className="mt-6 p-4 bg-violet-200 rounded-lg">
-                                        <h4 className="font-semibold">
+                                    <div className="mt-6 p-4 bg-purple-100 border-purple-200 text-black rounded-lg">
+                                        <h4 className="font-semibold text-base text-center">
                                             Total Score: {localMatchData.total.received_points} / {localMatchData.total.total_points}
                                         </h4>
-                                        <p className="mt-2">{localMatchData.conclusion.report}</p>
+                                        <p className="mt-1 text-sm">{localMatchData.conclusion.report}</p>
                                     </div>
                                 )}
                             </div>
                         )}
+
+                        <div className="match-obs mt-8 p-4 bg-purple-50 border border-purple-200 rounded-lg text-sm text-black shadow">
+                            <h4 className="text-xl font-semibold mb-2 text-center text-purple-600">Obstructions in Match Making</h4>
+                            {matchObsData ? (
+                                <>
+                                    <p><strong>Is Vedha Present?</strong> {matchObsData.is_present ? 'Yes' : 'No'}</p>
+                                    <p><strong>Vedha Report:</strong> {matchObsData.vedha_report}</p>
+                                    {matchObsData.vedha_name && (
+                                        <p><strong>Vedha Name:</strong> {matchObsData.vedha_name}</p>
+                                    )}
+                                </>
+                            ) : (
+                                <p className="text-gray-500">Vedha data not available.</p>
+                            )}
+                        </div>
+
+                        <div className="match-astro mt-8 p-4 bg-white border border-purple-200 rounded-lg text-sm text-black shadow">
+                            <h4 className="text-xl text-center font-semibold mb-3 text-purple-600">Matching Astrological Birth Details</h4>
+                            {astroData ? (
+                                <div className="grid md:grid-cols-2 gap-6 px-5">
+                                    {renderAstroBlock("Male's Astrological Details", astroData.male_astro_details, 'purple', "text-purple-400")}
+                                    {renderAstroBlock("Female's Astrological Details", astroData.female_astro_details, 'pink', "text-pink-400")}
+                                </div>
+                            ) : (
+                                <p className="text-gray-500">Astro data not available.</p>
+                            )}
+                        </div>
+
+
+
                     </div>
 
                     <div className="result-compat border border-gray-400 rounded-lg p-5 text-black flex flex-col gap-5">
-                        <div className="flex flex-col gap-2 head-wrap">
-                            <h5 className="text-center">
-                                <span className="text-red-400 font-semibold">Kundli Milan & Gun Milan</span> to Check Possibilities of Marriage
-                            </h5>
-                            <span className="text-xs md:text-sm">
-                                <p>Kundli matching, also called Gun matching or Horoscope matching...</p>
-                                <p>The online gun milan software can save you time...</p>
-                            </span>
-                        </div>
                         <Personal />
                     </div>
                 </div>

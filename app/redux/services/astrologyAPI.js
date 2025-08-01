@@ -319,6 +319,36 @@ export const astrologyApi = createApi({
       }),
     }),
 
+    getMatchObst: builder.mutation({
+      query: (body) => ({
+        url: 'match_obstructions',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getMatchAstro: builder.mutation({
+      query: (body) => ({
+        url: 'match_astro_details',
+        method: 'POST',
+        body,
+      }),
+    }),  
+     getMatchManglik: builder.mutation({
+      query: (body) => ({
+        url: 'match_manglik_report',
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+      getMatchMrepo: builder.mutation({
+      query: (body) => ({
+        url: 'match_making_report',
+        method: 'POST',
+        body,
+      }),
+    }), 
 
     getChartKundli: builder.mutation({
       query: ({ chartType, body }) => {
@@ -330,7 +360,6 @@ export const astrologyApi = createApi({
         };
       },
     }),
-
 
   }),
 });
@@ -376,4 +405,9 @@ export const {
   useGetCrtYogDMutation,
   // useGetPlNatureMutation,
   useGetMatchAsktPMutation,
+  useGetMatchObstMutation,
+  useGetMatchAstroMutation,
+useGetMatchManglikMutation,
+useGetMatchMrepoMutation,
+
 } = astrologyApi;

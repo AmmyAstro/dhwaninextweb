@@ -6,7 +6,7 @@ import { setFormInput } from "@/app/redux/services/formSlice";
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { Datepicker } from "flowbite-react"; // Import only Datepicker
+import { Datepicker } from "flowbite-react"; 
 import Kundlioth from "../Smcompo/Kundlioth";
 import Bestsell from "../Smcompo/Bestsell";
 import Kunservice from "../Smcompo/Kunservice";
@@ -161,7 +161,7 @@ const Kundlimain = () => {
                   />
                   {errors.name && <p className="text-red-500 text-sm">{errors.name}</p>}
 
-              <div className="flex items-center justify-between">
+              <div className="flex  items-center justify-between">
                     <div className="relative  mb-3 p">
                     <label className="block font-medium text-sm text-[#666] mb-1">
                       Date of Birth

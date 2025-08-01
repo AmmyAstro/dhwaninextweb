@@ -75,7 +75,7 @@ export default function  Planets() {
 					</div>
 				</div>
 
-				<div className="grid grid-cols-2">
+				<div className="grid grid-cols-2 gap-5">
 
 					<div className="vimh-det mt-6">
 						<h5 className="p-5 text-center text-2xl text-[#000]">
@@ -93,7 +93,7 @@ export default function  Planets() {
 							{vimdata.map((item, index) => (
 								<div
 									key={index}
-									className="basic-card grid grid-cols-4 gap-4 bg-purple-200 rounded-lg px-5 py-2"
+									className="basic-card grid grid-cols-4 gap-4 bg-purple-200 rounded-lg px-5 text-sm py-2"
 								>
 									<span>{item.planet || '—'}</span>
 									<span>{item.start || '—'}</span>
@@ -104,7 +104,7 @@ export default function  Planets() {
 						</div>
 					</div>
 
-					<div className="planets-det">
+					<div className="planets-det mt-6">
 						<h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Planet Nature</h5>
 						<div className="pla-det-bx gap-5 bg-purple-200 p-5 rounded-lg flex flex-col justify-center justify-self-center">
 
