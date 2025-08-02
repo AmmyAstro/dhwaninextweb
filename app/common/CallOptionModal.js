@@ -15,19 +15,11 @@ export default function CallOptionModal({ closeModal, onSelect }) {
   const [showcalling, setShowCalling] = useState(true);
   const [alert, setAlert] = useState(false);
 
-
-
-
-const webcallredirect = () =>{
-  const joinid=76534364364;
-  const url = `/JoinCall/${joinid}`;
-  router.push(url);
-
-}
-
-
-
-
+  const webcallredirect = () => {
+    const joinid = 76534364364;
+    const url = `/JoinCall/${joinid}`;
+    router.push(url);
+  };
 
   const timerRef = useRef(null);
   useEffect(() => {
@@ -87,7 +79,10 @@ const webcallredirect = () =>{
           <div className="bg-[#ffffff] rounded-2xl shadow-lg w-14/15 max-w-3xl p-6 h-[70%] relative">
             {selectedMethod ? (
               <div>
-                <h3 className="mb-1 text-xl font-bold text-center text-purple-700" onClick={webcallredirect}>
+                <h3
+                  className="mb-1 text-xl font-bold text-center text-purple-700"
+                  onClick={webcallredirect}
+                >
                   Web Call Connected ...
                 </h3>
                 <p className="text-xs text-center text-black">
@@ -104,7 +99,11 @@ const webcallredirect = () =>{
               </h2>
             )}
 
-            <div className="grid justify-around grid-cols-2 gap-10 px-5 mt-5">
+            <div
+              className={`grid justify-around ${
+                selectedMethod ? "grid-cols-1.5" : "grid-cols-2 "
+              } gap-10 px-5 mt-5`}
+            >
               <button
                 onClick={() => handleSelect("Web Call")}
                 className="flex flex-col items-center p-5 transition shadow-xl cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"

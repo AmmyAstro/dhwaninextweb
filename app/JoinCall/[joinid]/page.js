@@ -6,7 +6,7 @@ import SocketContext from "../../context/socketContext";
 export default function VideoCall() {
   const containerRef = useRef(null);
   const [timeLeft, setTimeLeft] = useState(600);
-  
+
 
   useEffect(() => {
     const loadZego = async () => {
@@ -46,8 +46,8 @@ export default function VideoCall() {
           mode: ZegoUIKitPrebuilt.OneONoneCall,
         },
         onLeaveRoom: () => {
-       location.href = '/callAstro';
-          }
+          location.href = '/callAstro';
+        }
       });
 
       const leaveTimeout = setTimeout(() => {
