@@ -91,8 +91,8 @@ function DetailCard({ title, entries }) {
                         key={key}
                         className="bg-purple-200 px-2 py-2 rounded-lg shadow flex items-center justify-between"
                     >
-                        <span className="text-xs font-semibold capitalize">{key}:</span>
-                        <span className="text-xs ml-1">{value}</span>
+                        <span className="text-sm font-semibold capitalize">{key}:</span>
+                        <span className="text-sm ml-1">{value}</span>
                     </div>
                 ))}
             </div>

@@ -39,7 +39,7 @@ export default function Naktomm() {
     if (!next || !next.prediction) return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
 
     return (
-        <div className="basic-kundli-charts flex flex-col gap-4 md:col-span-4">
+        <div className="basic-kundli-charts flex flex-col md:col-span-4">
             <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
                 <span className="text-red-500">"Nakshatra Prediction: </span> of Tomorrow"
             </h5>

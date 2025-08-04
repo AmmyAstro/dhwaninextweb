@@ -32,9 +32,10 @@ export default function Lalkitab() {
   if (kitabLoading) return <p className="text-center text-gray-500">Loading Lal Kitab...</p>;
 
   return (
-    <div className="px-4 pb-10 flex flex-col items-center gap-6">
-      {/* Section 1: Lal Kitab Predictions */}
-      <Section title="Lal Kitab Predictions">
+    <div className="px-4 pb-10 flex flex-col items-center gap-1">
+     <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
+                <span className="text-red-500">"Lal Kitab </span> Predictiosn and Remedies"
+            </h5>      <Section title="Lal Kitab Predictions">
         <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
           <div className="basic-box flex flex-col gap-1 w-[40rem] md:w-full">
             <div className="grid grid-cols-5 bg-purple-400 text-white font-semibold px-4 py-2 rounded-t-lg">
@@ -83,7 +84,7 @@ export default function Lalkitab() {
       <Section title="Lal Kitab Houses">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {houseData?.map((house, idx) => (
-            <div key={idx} className="border p-4 rounded-xl shadow bg-white text-sm space-y-1 text-black">
+            <div key={idx} className="border-gray-400 bg-purple-100 p-4 rounded-xl shadow  text-sm space-y-1 text-black">
               <h5 className="text-purple-700 font-bold text-base mb-1">
                 House {house.khana_number}
               </h5>
@@ -101,7 +102,7 @@ export default function Lalkitab() {
       <Section title="Lal Kitab Planets">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {planetData?.map((planet, idx) => (
-            <div key={idx} className="border p-2 rounded-md shadow-sm flex flex-col gap-1 text-black">
+            <div key={idx} className="border-gray-400 bg-purple-100 p-2 rounded-md shadow-sm flex flex-col gap-1 text-black">
               <h2 className="font-bold text-purple-700">{planet.planet}</h2>
               <p className="text-xs"><strong>Rashi:{" "}</strong> {planet.rashi}</p>
               <p className="text-xs"><strong>Soya:{" "}</strong> {planet.soya ? "Yes" : "No"}</p>

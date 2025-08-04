@@ -403,7 +403,6 @@ export const {
   useGetCurrentDMutation,
   useGetYogDashaMutation,
   useGetCrtYogDMutation,
-  // useGetPlNatureMutation,
   useGetMatchAsktPMutation,
   useGetMatchObstMutation,
   useGetMatchAstroMutation,

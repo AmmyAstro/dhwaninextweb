@@ -99,12 +99,12 @@ export default function Numerokundli() {
     const descriptionBlocks = [report, fav, place, fast, lord, mantra];
 
     return (
-        <div className="basic-kundli-charts flex flex-col gap-4 md:col-span-4">
+        <div className="basic-kundli-charts flex flex-col  md:col-span-4">
             <h5 className="text-sm text-center head-wrap md:text-xl text-[#000] font-semibold">
                 <span className="text-red-500">"Numerology & Favorability: </span>Everything You Should Know"
             </h5>
 
-            <section className="basic-details-main w-full flex flex-col gap-6">
+            <section className="basic-details-main w-full flex items-center justify-start flex-col gap-6">
                 <div className="head-wrap flex flex-col gap-10">
 
                     {prediction && (

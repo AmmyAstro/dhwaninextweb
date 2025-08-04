@@ -1,16 +1,15 @@
 'use client';
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
-import { useGetPlanetsMutation, useGetVimAllMutation, useGetPlNatureMutation} from '@/app/redux/services/astrologyAPI';
- 
-export default function  Planets() {
+import { useGetPlanetsMutation, useGetVimAllMutation } from '@/app/redux/services/astrologyAPI';
+
+export default function Planets() {
 	const formInput = useSelector((state) => state.form);
 	const [getPlanets, { data: pldata, isLoading: plload, isError: errpl }] =
 		useGetPlanetsMutation();
 	const [getVimAll, { data: vimdata, isLoading: vimload, isError: errvim }] =
 		useGetVimAllMutation();
-		// const [getPlNature, { data: pndata, isLoading: pnload, isError: errpn }] =
-		// useGetPlNatureMutation();
+
 
 
 	useEffect(() => {
@@ -21,7 +20,6 @@ export default function  Planets() {
 			const payload = { day, month, year, hour, min, lat, lon, tzone };
 			getPlanets(payload);
 			getVimAll(payload);
-			// getPlNature(payload);
 		}
 	}, [formInput, getPlanets, getVimAll]);
 	const roundUp = (num, decimalPlaces) => {
@@ -31,7 +29,7 @@ export default function  Planets() {
 	};
 	if (!formInput)
 		return <p className="text-center text-gray-400">Waiting for user data...</p>;
-	if (plload || vimload )
+	if (plload || vimload)
 		return <p className="text-center text-gray-500">Loading Planet Details...</p>;
 	if (errpl || !Array.isArray(pldata)) {
 		return (<p className="text-center text-red-500">Failed to fetch planet data.</p>);
@@ -39,7 +37,7 @@ export default function  Planets() {
 	if (errvim || !Array.isArray(vimdata)) {
 		return (<p className="text-center text-red-500">Failed to fetch Vimshottari Dasha data</p>);
 	}
-	
+
 	return (
 		<div className="basic-kundli-charts flex flex-col gap-4 items-center px-4 pb-10">
 			<h2 className="text-lg md:text-xl font-bold text-purple-700">
@@ -104,17 +102,17 @@ export default function  Planets() {
 						</div>
 					</div>
 
-					<div className="planets-det mt-6">
+					{/* <div className="planets-det mt-6">
 						<h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Planet Nature</h5>
 						<div className="pla-det-bx gap-5 bg-purple-200 p-5 rounded-lg flex flex-col justify-center justify-self-center">
 
-							{/* <div key={index} className="flex gap-5 text-[#000] text-sm">
+						 <div key={index} className="flex gap-5 text-[#000] text-sm">
 								{['GOOD', 'BAD', 'KILLER', 'YOGAKARAKA'].map((head, i) => (
 									<h5 key={i} className="md:text-sm text-xs font-semibold">
 										{head}
 									</h5>
-								))} */}
-								{/* {pndata.map((item, index) => (
+								))} 
+								 {pndata.map((item, index) => (
 									<div
 										key={index}
 										className="basic-card grid grid-cols-4 gap-4 bg-purple-200 rounded-lg px-5 py-2"
@@ -124,11 +122,12 @@ export default function  Planets() {
 										<span>{item.end || '—'}</span>
 										<span>{item.nxt || '—'}</span>
 									</div>
-								))} */}
-							{/* </div> */}
+								))} 
+							</div> 
 
 						</div>
-					</div>
+					</div> */}
+					
 				</div>
 			</div>
 		</div>
