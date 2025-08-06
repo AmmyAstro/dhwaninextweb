@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import { useGetChartKundliMutation } from '@/app/redux/services/astrologyAPI';
 import Basicdetail from './Basicdetail';
 
-// 🔶 Function to color and beautify SVGs
+
 function colorizeKundliSvg(svg) {
   const colorMap = {
     Su: "#ff6f00", Mo: "#800080", Ma: "#ff00fe", Me: "#0000ff",
@@ -83,7 +83,7 @@ export default function Basichart() {
                 body: formInput,
               }).unwrap();
 
-              // 👇 Apply beautification
+     
               const styledSvg = beautifyKundliSvg(res.svg);
 
               return { type: chartType, svg: styledSvg };
@@ -106,9 +106,13 @@ export default function Basichart() {
   }
 
   if (!chartSvgs.length) {
-    return <p className="text-center text-gray-500">Loading Kundli Charts...</p>;
-  }
-
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
   return (
     <div className="basic-kundli-charts flex flex-col gap-6 items-center">
       <div className="text-sm md:text-xl text-white text-center font-bold bg-[#2f1254] rounded-lg px-10 py-2 w-full shadow-lg">

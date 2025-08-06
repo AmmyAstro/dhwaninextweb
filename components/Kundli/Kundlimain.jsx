@@ -15,7 +15,7 @@ import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
 import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
-
+    
 const Kundlimain = () => {
   const dispatch = useDispatch();
   const router = useRouter();
@@ -67,7 +67,7 @@ const Kundlimain = () => {
         year,
         hour,
         min,
-        lat: 28.6139, // Static for now
+        lat: 28.6139, 
         lon: 77.2090,
         tzone: 5.5,
         birthplace: formData.birthplace,
@@ -183,7 +183,6 @@ const Kundlimain = () => {
                 <h5 className="md:text-xl text-base font-semibold text-center">
                   Know more about :
                 </h5>
-                {/* ... Other content (static text) ... */}
               </div>
 
               <Kundlioth />

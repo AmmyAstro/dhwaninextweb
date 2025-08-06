@@ -73,7 +73,14 @@ export default function Numerokundli() {
     const { numero, report, fav, place, fast, lord, mantra, prediction } = data;
 
     if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
-    if (loading) return <p className="text-center text-gray-500">Loading Numerology...</p>;
+    if (loading){
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
     if (!numero || !report) return <p className="text-center text-red-500">Failed to fetch numerology data.</p>;
 
     const gridItems = [
@@ -141,8 +148,7 @@ export default function Numerokundli() {
                         {favItems.map(({ label, value }, i) => (
                             <div
                                 key={i}
-                                className="flex flex-col md:flex-row items-center justify-between shadow-lg rounded-lg px-4 py-3"
-                            >
+                                className="flex flex-col md:flex-row items-center justify-between shadow-lg rounded-lg px-4 py-3">
                                 <span className="text-[#000] font-semibold">{label}</span>
                                 <span className="text-orange-500 font-semibold">{value}</span>
                             </div>
@@ -153,7 +159,7 @@ export default function Numerokundli() {
                     {descriptionBlocks.map(
                         (item, i) =>
                             item && (
-                                <div key={i} className="shadow-xl p-5 rounded-lg bg-white text-[#000]">
+                                <div key={i} className="shadow-xl p-5 rounded-lg bg-purple-100 text-[#000]">
                                     <h3 className="text-lg font-bold text-[#7042ac] mb-1">{item.title} :</h3>
                                     <p className="text-sm leading-relaxed">{item.description}</p>
                                 </div>

@@ -36,10 +36,7 @@ export default function Zodiaccal() {
                         </div>
                      </div>
                     </div>
-                </div>
-
-
- 
+                </div> 
 
     );
 }

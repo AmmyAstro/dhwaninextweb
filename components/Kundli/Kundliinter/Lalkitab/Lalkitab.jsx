@@ -29,7 +29,14 @@ export default function Lalkitab() {
   }, [formInput]);
 
   if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
-  if (kitabLoading) return <p className="text-center text-gray-500">Loading Lal Kitab...</p>;
+  if (kitabLoading) {
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
 
   return (
     <div className="px-4 pb-10 flex flex-col items-center gap-1">

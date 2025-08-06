@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect } from "react";
 import { useSelector } from "react-redux";
-import { useGetRudraSuggMutation } from "@/app/redux/services/astrologyAPI"; 
+import { useGetRudraSuggMutation } from "@/app/redux/services/astrologyAPI";
 import CustomButton from "@/components/Custom/CustomButton";
 
 export default function Rudrasugg() {
@@ -25,8 +25,9 @@ export default function Rudrasugg() {
 
   if (isLoading) {
     return (
-      <div className="flex justify-center items-center h-32">
-        <span className="ml-3 text-purple-600 font-medium">Loading Rudraksha Suggestions...</span>
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="loader-all"></span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
       </div>
     );
   }
@@ -37,19 +38,21 @@ export default function Rudrasugg() {
 
   return (
     <section className="basic-details-main w-full flex flex-col gap-5">
-      <div className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3 bg-white">
+      <div className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3 bg-purple-100">
         <div className="flex flex-col gap-2">
           <span className="text-center text-xl font-semibold text-purple-700">Rudraksha Suggestion</span>
           <div className="flex flex-col gap-3 text-sm">
             <div className="flex justify-center">
               <Image
-                src={data.img_url}
+                src={`https://json.astrologyapi.com/v1${data.img_url}`}
                 width={120}
                 height={120}
                 alt="rudraksha image"
                 className="rounded"
               />
+
             </div>
+            {console.log("data.img_url", data.img_url)}
 
             <div className="flex gap-5 bg-purple-100 rounded-lg px-4 py-2">
               <h5 className="font-semibold">Rudraksha Name:</h5>
@@ -71,7 +74,7 @@ export default function Rudrasugg() {
               <span>{data.detail}</span>
             </div>
 
-            {/* Buy Now Button */}
+
             <div className="mt-4">
               <CustomButton variant={"purple"} className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition w-fit">
                 Buy Now

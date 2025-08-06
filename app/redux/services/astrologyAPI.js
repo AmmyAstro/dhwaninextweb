@@ -333,7 +333,8 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }),  
+    }), 
+     
      getMatchManglik: builder.mutation({
       query: (body) => ({
         url: 'match_manglik_report',

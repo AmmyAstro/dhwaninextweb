@@ -126,7 +126,7 @@ export default function Kuninter() {
         <button
           onClick={() => {
             localStorage.removeItem('persist:root');
-            window.location.reload(); // force rehydration
+            window.location.reload(); 
           }}
           className="p-2 kundli-cards text-white rounded"
         >

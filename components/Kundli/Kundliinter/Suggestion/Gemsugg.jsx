@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI"; 
 import CustomButton from "@/components/Custom/CustomButton";
-// import { Loader2 } from "lucide-react"; 
+
 
 export default function Gemsugg() {
   const formInput = useSelector((state) => state.form);
@@ -24,12 +24,13 @@ export default function Gemsugg() {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-32">
-        <span className="ml-3 text-purple-600 font-medium">Loading Gemstone Suggestions...</span>
-      </div>
-    );
-  }
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
 
   if (isError || !data) {
     return <p className="text-center text-red-500">Failed to load Gemstone Suggestions.</p>;
@@ -45,7 +46,7 @@ export default function Gemsugg() {
         {Object.entries(data).map(([type, details], index) => (
           <div
             key={index}
-            className="border border-purple-200 rounded-xl shadow-md p-4 bg-white text-gray-800"
+            className="border border-purple-200 bg-purple-100 rounded-xl shadow-md p-4  text-gray-800"
           >
             <h3 className="text-xl font-semibold text-purple-600 mb-2">
               {type} Gem: {details.name}
@@ -71,7 +72,7 @@ export default function Gemsugg() {
               </li>
             </ul>
 
-            {/* Buy Now Button */}
+          
             <div className="mt-4 ">
               <CustomButton variant={"purple"}    className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2  transition">
                 Buy Now

@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useGetChartKundliMutation } from '@/app/redux/services/astrologyAPI';
 
-// Color and styling enhancer
+
 function colorizeKundliSvg(svg) {
     const colorMap = {
         Su: "#ff6f00", Mo: "#800080", Ma: "#ff00fe", Me: "#0000ff",
@@ -32,22 +32,22 @@ function colorizeKundliSvg(svg) {
 function beautifyKundliSvg(svg) {
     svg = colorizeKundliSvg(svg);
 
-    // Add background, border, padding
+  
     svg = svg.replace(
         /<svg([^>]*)>/,
         `<svg$1 style="background-color:#f1ebffb3; border-radius: 12px; padding: 9px;">`
     );
 
-    // Change stroke color
+    
     svg = svg.replace(/stroke="black"/gi, `stroke="#FFD700"`);
 
-    // Text style improvements
+   
     svg = svg.replace(
         /<text([^>]*)>/g,
         `<text$1 font-size="16" font-weight="600" fill="#333" dx="-4">`
     );
 
-    // Make viewBox responsive
+   
     svg = svg.replace(
         /<svg([^>]*)width="([^"]+)"([^>]*)height="([^"]+)"([^>]*)>/,
         `<svg$1 viewBox="0 0 350 350"$3$5>`
@@ -95,8 +95,7 @@ export default function Charts() {
                                 chartType,
                                 body: formInput,
                             }).unwrap();
-
-                            // Apply styling before saving
+                        
                             const enhancedSvg = beautifyKundliSvg(res.svg);
 
                             return { type: chartType, svg: enhancedSvg };
@@ -118,8 +117,13 @@ export default function Charts() {
         return <p className="text-center text-gray-400">Waiting for user data...</p>;
     }
 
-    if (!chartSvgs.length) {
-        return <p className="text-center text-gray-500">Loading Kundli Charts...</p>;
+    if (!chartSvgs.length){
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
     }
 
     return (

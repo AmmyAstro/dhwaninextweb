@@ -29,7 +29,14 @@ export default function Basic() {
     }, [formInput, getBirthDetails, getAstroDetails, getBasicPanchang]);
 
     if (!formInput) return <Message text="Waiting for user data..." color="gray" />;
-    if (isLoadingBirth || isLoadingAstro || isLoadingbp) return <Message text="Loading Details..." color="gray" />;
+    if (isLoadingBirth || isLoadingAstro || isLoadingbp){
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
     if (isErrorBirth || !birthData) return <Message text="Failed to fetch birth details." color="red" />;
     if (isErrorAstro || !astroData) return <Message text="Failed to fetch avakhada details." color="red" />;
     if (isErrorbp || !bpData) return <Message text="Failed to fetch panchang details." color="red" />;

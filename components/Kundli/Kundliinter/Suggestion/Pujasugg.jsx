@@ -24,8 +24,13 @@ export default function Pujasugg() {
   }
 
   if (isLoading) {
-    return <p className="text-center text-purple-500">Loading Puja Suggestions...</p>;
-  }
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
 
   if (isError || !data) {
     return <p className="text-center text-red-500">Failed to load Puja Suggestions.</p>;
@@ -35,7 +40,7 @@ export default function Pujasugg() {
 
   return (
     <div className="basic-kundli-charts flex flex-col gap-2 md:col-span-4 items-center px-4">
-      <section className="text-[#000] w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-3 shadow-md">
+      <section className="text-[#000] w-full flex flex-col gap-4 border border-purple-100 rounded-lg px-4 py-3 shadow-md">
         <span className="text-center font-semibold text-xl text-purple-700">Puja Suggestions</span>
 
         <div className="text-sm text-gray-800 leading-relaxed">
@@ -46,7 +51,7 @@ export default function Pujasugg() {
           {data.suggestions?.map((sug, index) => (
             <div
               key={index}
-              className="flex flex-col gap-2 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-4 bg-white"
+              className="flex  flex-col gap-2 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-4 bg-purple-100"
             >
               <div className="flex items-center gap-2">
                 <h5 className="text-lg font-semibold text-purple-800">{sug.title}</h5>

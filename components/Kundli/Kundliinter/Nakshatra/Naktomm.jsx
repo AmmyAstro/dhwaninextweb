@@ -35,7 +35,14 @@ export default function Naktomm() {
     }, [formInput]);
 
     if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
-    if (loading) return <p className="text-center text-gray-500">Loading Nakshatra Prediction...</p>;
+    if (loading) {
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
     if (!next || !next.prediction) return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
 
     return (
@@ -60,7 +67,7 @@ export default function Naktomm() {
                     </div>
 
                     {Object.entries(next.prediction).map(([key, value], index) => (
-                        <div key={index} className="shadow p-5 rounded-lg bg-white text-[#000]">
+                        <div key={index} className="shadow p-5 rounded-lg bg-purple-100 text-[#000]">
                             <h3 className="text-lg font-bold text-[#7042ac] capitalize mb-1">
                                 {key.replace(/_/g, ' ')}:
                             </h3>

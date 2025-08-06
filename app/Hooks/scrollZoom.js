@@ -3,8 +3,8 @@ import { useEffect } from "react";
 
 /**
  * Adds `.in-view` class to elements when they intersect the viewport.
- * @param {string} selector - CSS selector for elements to animate
- * @param {number} threshold - Intersection threshold (default: 0.5)
+ * @param {string} selector 
+ * @param {number} threshold 
  */
 const useScrollZoom = (selector, threshold = 0.4) => {
   useEffect(() => {

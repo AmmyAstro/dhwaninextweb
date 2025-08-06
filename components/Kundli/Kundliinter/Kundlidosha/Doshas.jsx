@@ -73,7 +73,14 @@ export default function Doshas() {
 
     const renderDetails = () => {
         const dosha = data[active];
-        if (!dosha) return <p className="text-sm text-gray-400">Loading...</p>;
+        if (!dosha){
+        return (
+            <div className="flex justify-center flex-col gap-4 items-center h-32">
+                <span className="loader-all"></span>
+                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+            </div>
+        );
+    }
 
         switch (active) {
             case "manglik":
