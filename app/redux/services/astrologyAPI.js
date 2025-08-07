@@ -333,23 +333,31 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
-     
-     getMatchManglik: builder.mutation({
+    }),
+
+    getMatchManglik: builder.mutation({
       query: (body) => ({
         url: 'match_manglik_report',
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-      getMatchMrepo: builder.mutation({
+    getMatchMrepo: builder.mutation({
       query: (body) => ({
         url: 'match_making_report',
         method: 'POST',
         body,
       }),
-    }), 
+    }),
+
+    getAdvPanchang: builder.mutation({
+      query: (body) => ({
+        url: 'advanced_panchang',
+        method: 'POST',
+        body,
+      }),
+    }),
 
     getChartKundli: builder.mutation({
       query: ({ chartType, body }) => {
@@ -407,7 +415,8 @@ export const {
   useGetMatchAsktPMutation,
   useGetMatchObstMutation,
   useGetMatchAstroMutation,
-useGetMatchManglikMutation,
-useGetMatchMrepoMutation,
+  useGetMatchManglikMutation,
+  useGetMatchMrepoMutation,
+  useGetAdvPanchangMutation,
 
 } = astrologyApi;

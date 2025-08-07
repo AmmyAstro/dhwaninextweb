@@ -17,7 +17,6 @@ const UserDetFD = ({
       </h2>
 
       <div className="flex flex-col gap-3">
-        {/* Name */}
         <div>
           <CustomInput
             label="Name"
@@ -30,8 +29,8 @@ const UserDetFD = ({
             className="w-full p-2 shadow-md rounded-full text-sm text-[#333] bg-white outline-none border-none"
           />
         </div>
+        
 
-        {/* DOB & Time */}
         <div className="flex flex-col md:flex-row gap-4">
           <div className="w-full md:w-1/2">
             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
@@ -62,7 +61,6 @@ const UserDetFD = ({
           </div>
         </div>
 
-        {/* Birth Place */}
         <div>
           <CustomInput
             label="Birth Place"
