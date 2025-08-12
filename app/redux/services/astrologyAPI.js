@@ -246,7 +246,6 @@ export const astrologyApi = createApi({
       }),
     }),
 
-
     getGemSugg: builder.mutation({
       query: (body) => ({
         url: 'basic_gem_suggestion',
@@ -357,6 +356,14 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
+    }), 
+
+     getChaugadiya: builder.mutation({
+      query: (body) => ({
+        url: 'chaughadiya_muhurta',
+        method: 'POST',
+        body,
+      }),
     }),
 
     getChartKundli: builder.mutation({
@@ -418,5 +425,6 @@ export const {
   useGetMatchManglikMutation,
   useGetMatchMrepoMutation,
   useGetAdvPanchangMutation,
+  useGetChaugadiyaMutation,
 
 } = astrologyApi;
