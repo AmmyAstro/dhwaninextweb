@@ -294,6 +294,18 @@ useScrollZoom(".head-wrap")
                   <p className="free-ser-spn text-[#000] text-xs">Panchang</p>
                 </Link>
               </li>
+                   <li>
+                <Link href={"/chaughadiyamuhurat"} className="free-drp-a flex items-center">
+                  <Image
+                    className="free-drp-img"
+                    src="/ds-img/panchang.webp"
+                    width={35}
+                    height={35}
+                    alt="free image"
+                  />
+                  <p className="free-ser-spn text-[#000] text-xs">Chaughadiya Muhurat</p>
+                </Link>
+              </li>
             </ul>
           </li>
         </ul>

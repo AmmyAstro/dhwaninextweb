@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useGetAdvPanchangMutation } from "@/app/redux/services/astrologyAPI";
 import { SlCalender } from "react-icons/sl";
-// import { FaLocationDot, FaSearch } from "react-icons/fa";
+import { FaLocationDot } from "react-icons/fa6";
+import { FaSearch } from "react-icons/fa";
 import Image from "next/image";
 import Chaugadiya from "./Chaugadiya";
 import Abhijit from "./Abhijit";
@@ -15,7 +16,7 @@ const PanchangPage = ({ data }) => {
     const [date, setDate] = useState("");
     const [locationName, setLocationName] = useState("New Delhi");
     const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
-    const [searchText, setSearchText] = useState("New Delhi");
+    const [searchText, setSearchText] = useState("New Delhi"); 
     const [suggestions, setSuggestions] = useState([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
     const [userTyped, setUserTyped] = useState(false);
@@ -27,7 +28,7 @@ const PanchangPage = ({ data }) => {
         lat: coords.lat,
         lon: coords.lon,
         tzone: 5.5,
-        hour: new Date().getHours(),
+        hour: new Date().getHours(), 
         min: new Date().getMinutes(),
     });
 
@@ -193,7 +194,7 @@ const PanchangPage = ({ data }) => {
             </div>
         </div>
     );
-
+                                 
     return (
         <div className="kundli-page w-full md:max-w-7xl flex flex-col gap-5 items-center my-5">
             <div className="flex flex-col gap-5 items-center w-full my-5">
@@ -229,12 +230,12 @@ const PanchangPage = ({ data }) => {
                     </div>
                 </div>
 
-                <div className="md:w-[90%] w-[90%] p-6 bg-[#dfc7fd] shadow-lg self-center rounded-lg">
+                <div className="md:w-[90%] w-[90%] p-6 bg-[#dfc7fd] shadow-lg self-center rounded-full">
                     <div className="text-[#000] head-wrap flex flex-col gap-4 md:flex-row justify-between items-center w-full">
                         <div className="text-sm md:text-base flex flex-col gap-1 items-start font-semibold w-[60%]">
                             <span className="location flex items-center gap-2">
                                 {" "}
-                                {/* <FaLocationDot /> */}
+                                <FaLocationDot />
                                  {locationName}
                             </span>
                             <span className="tod-date flex items-center gap-2">
@@ -301,7 +302,7 @@ const PanchangPage = ({ data }) => {
                                         className="bg-purple-400 cursor-pointer text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
                                         aria-label="Get Panchang"
                                     >
-                                        {/* <FaSearch /> */}
+                                        <FaSearch />
                                     </button>
                                 </form>
                             </div>
@@ -314,7 +315,7 @@ const PanchangPage = ({ data }) => {
                     <>
                         <div className="md:w-[90%] w-[90%] grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 text-black">
                             {["sunrise", "sunset", "moonrise", "moonset"].map((key) => (
-                                <div key={key} className="p-4 bg-[#dfc7fd] rounded-lg shadow text-center">
+                                <div key={key} className="p-4 bg-[#dfc7fd] rounded-full shadow text-center">
                                     <div className="text-lg font-semibold capitalize mb-1">
                                         {key}
                                     </div>

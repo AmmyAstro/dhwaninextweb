@@ -69,6 +69,7 @@ import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 import TarotBase from "@/components/navbarcomp/Tarot/Tarotbase";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
+import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 
 export default function ServicePage() {
 
@@ -87,6 +88,7 @@ export default function ServicePage() {
         blogComp: <Blogcomp />,
         problemLove: <Loveproblem />,
         panchangmain: <Panchangmain />,
+        chaughadiyamuhurat: <Chaugadiya />,
         tarotmain: <Tarot />,
         numerohome: <Numerohome />,
         formdcalc: <Formdcalc />,
