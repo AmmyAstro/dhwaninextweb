@@ -364,6 +364,14 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
+    }), 
+
+     getHoraChart: builder.mutation({
+      query: (body) => ({
+        url: 'hora_muhurta',
+        method: 'POST',
+        body,
+      }),
     }),
 
     getChartKundli: builder.mutation({
@@ -426,5 +434,6 @@ export const {
   useGetMatchMrepoMutation,
   useGetAdvPanchangMutation,
   useGetChaugadiyaMutation,
+  useGetHoraChartMutation,
 
 } = astrologyApi;

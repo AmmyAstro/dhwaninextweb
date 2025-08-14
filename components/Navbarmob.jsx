@@ -3,13 +3,13 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRightLong } from "react-icons/fa6";
+import { FaArrowRightLong, FaClock } from "react-icons/fa6";
 import { HiMiniBars3BottomLeft } from "react-icons/hi2";
-import {  FaTimes, FaChevronDown } from "react-icons/fa";
+import { FaTimes, FaChevronDown } from "react-icons/fa";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Navbarmob() {
-useScrollZoom(".head-wrap")
+  useScrollZoom(".head-wrap")
 
   const [isOpen, setIsOpen] = useState(false);
   const [isDhwaniOpen, setIsDhwaniOpen] = useState(false);
@@ -46,7 +46,7 @@ useScrollZoom(".head-wrap")
   return (
     <>
       <button className="sm:hidden fixed top-3 left-3 z-50 text-[#fff]" onClick={() => setIsOpen(true)}>
-        <HiMiniBars3BottomLeft  size={25} />
+        <HiMiniBars3BottomLeft size={25} />
       </button>
 
       <div className={`sm:hidden fixed inset-0 z-51 bg-[#00000076] bg-opacity-50 transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
@@ -233,7 +233,7 @@ useScrollZoom(".head-wrap")
               />
               <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Free Services</span>
             </Link>
-            <ul className="free-service-drop-n">
+            <ul className="free-service-drop-n w-[215px]">
               <li>
                 <Link href={"/inHoroscope"} className="free-drp-a flex items-center ">
                   <Image
@@ -294,16 +294,11 @@ useScrollZoom(".head-wrap")
                   <p className="free-ser-spn text-[#000] text-xs">Panchang</p>
                 </Link>
               </li>
-                   <li>
+              <li>
                 <Link href={"/chaughadiyamuhurat"} className="free-drp-a flex items-center">
-                  <Image
-                    className="free-drp-img"
-                    src="/ds-img/panchang.webp"
-                    width={35}
-                    height={35}
-                    alt="free image"
-                  />
-                  <p className="free-ser-spn text-[#000] text-xs">Chaughadiya Muhurat</p>
+                  <FaClock className="text-[#8334e4] text-2xl" />
+
+                  <p className="free-ser-spn text-[#000] text-xs">Choghadiya Muhurat</p>
                 </Link>
               </li>
             </ul>

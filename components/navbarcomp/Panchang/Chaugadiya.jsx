@@ -6,7 +6,8 @@ import { FaLocationDot } from "react-icons/fa6";
 import { useState, useEffect, useMemo } from "react";
 import { useGetChaugadiyaMutation } from "@/app/redux/services/astrologyAPI";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-
+import Image from "next/image";
+import AbhijitMuhurta from "./Abhijit";
 function debounce(fn, delay) {
     let timer;
     return function (...args) {
@@ -205,6 +206,7 @@ export default function Chaugadiya() {
                     </span>
                 </div>
             </div>
+            
             <div className="md:w-[90%] astrology-remedies-section h-[10rem]  rounded-lg flex  items-center justify-between relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
@@ -221,7 +223,7 @@ export default function Chaugadiya() {
                     </span>
 
                 </div>
-                <div className="flex flex-col gap-2 relative z-500 items-center justify-center">
+                <div className="flex flex-col gap-2 relative z-50 items-center justify-center">
                     <h1 className="text-base font-semibold text-white">
                         Get Panchang Details for :
                     </h1>
@@ -319,44 +321,104 @@ export default function Chaugadiya() {
             {isLoading ? (
                 <p>Loading Chaugadiya...</p>
             ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full md:w-[90%] mt-4">
-                    <div>
-                        <h4 className="font-semibold flex items-center justify-center gap-2  my-3">
-                            <FaSun className="text-yellow-400" /> Day Chaughadiya
-                        </h4>
-                        {chaugadiyaData?.chaughadiya?.day?.map(({ time, muhurta }, i) => {
-                            let bg = "bg-green-200";
-                            if (["Kaal", "Udveg", "Rog"].includes(muhurta)) bg = "bg-red-300";
-                            if (muhurta === "Char") bg = "bg-violet-300";
-                            if (muhurta === "Amrit") bg = "bg-green-500";
-                            return (
-                                <div key={i} className={`grid grid-cols-2 ${bg} rounded-lg my-1`}>
-                                    <p className="px-3 py-1 text-center">{muhurta}</p>
-                                    <p className="px-3 py-1 text-center">{time}</p>
-                                </div>
-                            );
-                        })}
-                    </div>
+                <div className="flex flex-col items-center justify-center gap-5 md:w-[90%] border border-gray-200 shadow-lg p-4 rounded-lg">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full md:w-[90%] mt-0">
+                        <div>
+                            <h4 className="font-semibold flex items-center justify-center gap-2  my-3">
+                                <FaSun className="text-yellow-400" /> Day Chaughadiya
+                            </h4>
+                            {chaugadiyaData?.chaughadiya?.day?.map(({ time, muhurta }, i) => {
+                                let bg = "bg-green-300";
+                                if (["Kaal", "Udveg", "Rog"].includes(muhurta)) bg = "bg-red-400";
+                                if (muhurta === "Char") bg = "bg-violet-400";
+                                if (muhurta === "Amrit") bg = "bg-green-500";
+                                return (
+                                    <div key={i} className={`grid grid-cols-2 ${bg} rounded-xl my-2`}>
+                                        <p className="px-3 py-2 text-center">{muhurta}</p>
+                                        <p className="px-3 py-2 text-center">{time}</p>
+                                    </div>
+                                );
+                            })}
+                        </div>
 
-                    <div>
-                        <h4 className="font-semibold flex items-center justify-center gap-2 my-3">
-                            <FaMoon className="text-blue-400" /> Night Chaughadiya
-                        </h4>
-                        {chaugadiyaData?.chaughadiya?.night?.map(({ time, muhurta }, i) => {
-                            let bg = "bg-green-200";
-                            if (["Kaal", "Udveg", "Rog"].includes(muhurta)) bg = "bg-red-300";
-                            if (muhurta === "Char") bg = "bg-violet-300";
-                            if (muhurta === "Amrit") bg = "bg-green-500";
-                            return (
-                                <div key={i} className={`grid grid-cols-2 ${bg} rounded-lg my-1`}>
-                                    <p className="px-3 py-1 text-center">{muhurta}</p>
-                                    <p className="px-3 py-1 text-center">{time}</p>
-                                </div>
-                            );
-                        })}
+                        <div>
+                            <h4 className="font-semibold flex items-center justify-center gap-2 my-3">
+                                <FaMoon className="text-blue-400" /> Night Chaughadiya
+                            </h4>
+                            {chaugadiyaData?.chaughadiya?.night?.map(({ time, muhurta }, i) => {
+                                let bg = "bg-green-300";
+                                if (["Kaal", "Udveg", "Rog"].includes(muhurta)) bg = "bg-red-400";
+                                if (muhurta === "Char") bg = "bg-violet-400";
+                                if (muhurta === "Amrit") bg = "bg-green-500";
+                                return (
+                                    <div key={i} className={`grid grid-cols-2 ${bg} rounded-xl my-2`}>
+                                        <p className="px-3 py-2 text-center">{muhurta}</p>
+                                        <p className="px-3 py-2 text-center">{time}</p>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                    <div className="flex items-center justify-center gap-5 flex-col md:w-[90%]">
+                        <div className="flex-items-center text-red-400 text-sm">
+                            <span className="font-semibold">Note :</span>
+                            <span>
+                                All timings are represented in 12 hours notation of local
+                                time of New Delhi, India with DST adjustment(if
+                                applicable). Hours which are past midnight are suffixed
+                                with next day date. In Panchang day starts and ends with
+                                Sunrise.
+                            </span>
+                        </div>
+                        <div className="text-xs md:text-sm flex items-center justify-center md:gap-5 gap-2">
+                            <div className="flex gap-2 items-center">
+                                <span className="h-5 w-5 rounded-full bg-green-500"></span>
+                                <span className="h-5 w-5 rounded-full bg-green-400"></span>
+                                <span>Auspicious </span>
+                            </div>
+                            <div className="flex gap-2 items-center">
+                                <span className="h-5 w-5 rounded-full bg-red-400"></span>
+                                <span >Inauspicious </span>
+                            </div>
+                            <div className="flex gap-2 items-center">
+                                <span className="h-5 w-5 rounded-full bg-violet-400"></span>
+                                <span>Neutral </span>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             )}
+
+            <AbhijitMuhurta />
+
+
+            <div className="flex flex-col gap-4 w-full border border-gray-200 p-5 rounded-lg text-center my-5 shadow-lg">
+                <h2 className="text-lg font-semibold">Other links related to Panchang :</h2>
+                <div className="grid grid-cols-4 justify-center gap-10">
+                    <div className="hello border border-gray-100 shadow-lg items-center rounded-lg flex flex-col gap-2 p-4 bg-yellow-100">
+                        <h3 className="text-lg font-bold text-orange-700 border-b border-gray-200">Chaugadiya Chart</h3>
+                        <Image src={"/ds-img/d2.png"} width={100} height={100} alt="abhijit image" />
+                        <span className="text-sm">The day Choghadiya and night Choghadiya are given here. Shubha Choghadiya is used for checking auspicious time to start new work. Each Choghadiya Muhurta is of approximately 4 Ghati, hence it is called Choghadiya.</span>
+                    </div>
+                    <div className="hello border border-gray-100 shadow-lg items-center  rounded-lg flex flex-col gap-2 p-4 bg-yellow-100">
+                        <h3 className="text-lg font-bold text-orange-700 border-b border-gray-200">Abhijit Muhurata</h3>
+                        <Image src={"/ds-img/candles.png"} width={100} height={100} alt="abhijit image" className="" />
+                        <span className="text-sm" >The day Choghadiya and night Choghadiya are given here. Shubha Choghadiya is used for checking auspicious time to start new work. Each Choghadiya Muhurta is of approximately 4 Ghati, hence it is called Choghadiya.</span>
+                    </div>
+                    <div className="hello border border-gray-100 shadow-lg items-center  rounded-lg flex flex-col gap-2 p-4 bg-yellow-100">
+                        <h3 className="text-lg font-bold text-orange-700 border-b border-gray-200">Panchang</h3>
+                        <Image src={"/ds-img/candles.png"} width={100} height={100} alt="abhijit image" className="" />
+                        <span className="text-sm" >The day Choghadiya and night Choghadiya are given here. Shubha Choghadiya is used for checking auspicious time to start new work. Each Choghadiya Muhurta is of approximately 4 Ghati, hence it is called Choghadiya.</span>
+                    </div>
+                    <div className="hello border border-gray-100 shadow-lg items-center rounded-lg flex flex-col gap-2 p-4 bg-yellow-100">
+                        <h3 className="text-lg font-bold text-orange-700 border-b border-gray-200">Chaugadiya Chart</h3>
+                        <Image src={"/ds-img/d2.png"} width={100} height={100} alt="abhijit image" />
+                        <span className="text-sm">The day Choghadiya and night Choghadiya are given here. Shubha Choghadiya is used for checking auspicious time to start new work. Each Choghadiya Muhurta is of approximately 4 Ghati, hence it is called Choghadiya.</span>
+                    </div>
+                </div>
+            </div>
+
         </div>
     );
 }

@@ -230,7 +230,7 @@ const PanchangPage = ({ data }) => {
                     </div>
                 </div>
 
-                <div className="md:w-[90%] w-[90%] p-6 bg-[#dfc7fd] shadow-lg self-center rounded-full">
+                <div className="md:w-[90%] w-[90%] p-6 px-10 bg-[#dfc7fd] shadow-lg self-center rounded-full">
                     <div className="text-[#000] head-wrap flex flex-col gap-4 md:flex-row justify-between items-center w-full">
                         <div className="text-sm md:text-base flex flex-col gap-1 items-start font-semibold w-[60%]">
                             <span className="location flex items-center gap-2">
@@ -362,7 +362,7 @@ const PanchangPage = ({ data }) => {
                 )}
             </div>
 
-            <div className="side-sec">
+            <div className="side-sec border border-gray-200 p-5 shadow-lg rounded-lg">
                 <h5 className="head-wrap text-center md:text-xl text-[#000] font-semibold py-2">
                     <span className="text-red-500">"Get to know about : </span>
                     Best Muhurata"
@@ -389,7 +389,7 @@ const PanchangPage = ({ data }) => {
                     </div>
                 </div>
 
-                <div className="head-wrap basic-down py-5">
+                <div className="head-wrap basic-down py-1">
                     {pancharray.find((panch) => panch.id === panchTab)?.component}
                 </div>
             </div>

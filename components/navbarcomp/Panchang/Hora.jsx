@@ -1,178 +1,147 @@
-"use client"; // Required for interactive UI in Next.js 13+
+import React, { useState, useEffect, useMemo } from "react";
+import dayjs from "dayjs";
+import { useGetHoraChartMutation } from "@/app/redux/services/astrologyAPI"; 
 
-import { FaSun, FaMoon } from "react-icons/fa";
+export default function HoraPage() {
+  const [date, setDate] = useState(new Date());
+  const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
+  const [getHora, { data: horaData, isLoading }] = useGetHoraChartMutation();
 
+  // Time formatting function
+  const formatTime = (time) => {
+    if (!time) return "";
+    return dayjs(time, "HH:mm").format("hh:mm A");
+  };
 
-const horarr = [
-    {
-        hora: {
-            day: [
-                {
-                    "time": "17:41 - 18:41",
-                    "hora": "Mercury"
-                },
-                {
-                    "time": "18:41 - 19:41",
-                    "hora": "Moon"
-                },
-                {
-                    "time": "19:41 - 20:41",
-                    "hora": "Saturn"
-                },
-                {
-                    "time": "20:41 - 21:41",
-                    "hora": "Jupiter"
-                },
-                {
-                    "time": "21:41 - 22:41",
-                    "hora": "Mars"
-                },
-                {
-                    "time": "22:41 - 23:41",
-                    "hora": "Sun"
-                },
-                {
-                    "time": "23:41 - 0:41",
-                    "hora": "Venus"
-                },
-                {
-                    "time": "0:41 - 1:41",
-                    "hora": "Mercury"
-                },
-                {
-                    "time": "1:41 - 2:41",
-                    "hora": "Moon"
-                },
-                {
-                    "time": "2:41 - 3:41",
-                    "hora": "Saturn"
-                },
-                {
-                    "time": "3:41 - 4:41",
-                    "hora": "Jupiter"
-                },
-                {
-                    "time": "4:41 - 5:41",
-                    "hora": "Mars"
-                }
-            ],
-            night: [
-                {
-                    "time": "5:41 - 6:41",
-                    "hora": "Sun"
-                },
-                {
-                    "time": "6:41 - 7:41",
-                    "hora": "Venus"
-                },
-                {
-                    "time": "7:41 - 8:41",
-                    "hora": "Mercury"
-                },
-                {
-                    "time": "8:41 - 9:41",
-                    "hora": "Moon"
-                },
-                {
-                    "time": "9:41 - 10:41",
-                    "hora": "Saturn"
-                },
-                {
-                    "time": "10:41 - 11:41",
-                    "hora": "Jupiter"
-                },
-                {
-                    "time": "11:41 - 12:41",
-                    "hora": "Mars"
-                },
-                {
-                    "time": "12:41 - 13:41",
-                    "hora": "Sun"
-                },
-                {
-                    "time": "13:41 - 14:41",
-                    "hora": "Venus"
-                },
-                {
-                    "time": "14:41 - 15:41",
-                    "hora": "Mercury"
-                },
-                {
-                    "time": "15:41 - 16:41",
-                    "hora": "Moon"
-                },
-                {
-                    "time": "16:41 - 17:41",
-                    "hora": "Saturn"
-                },
-            ],
-        },
-    },
-];
-export default function Hora() {
-    const { day, night } = horarr[0].hora;
-    return (
+  // Split into day & night hora
+  const splitHora = useMemo(() => {
+    if (!horaData?.hora) return { day: [], night: [] };
+    return {
+      day: horaData.hora.filter((h) => h.type === "day"),
+      night: horaData.hora.filter((h) => h.type === "night"),
+    };
+  }, [horaData]);
 
-                <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
-                    {horarr.map((parr, index) => (
-                        <section key={index} className="basic-details text-[#000] main w-full flex flex-col gap-5 border border-purple-100 rounded-lg md:px-4 px-2 py-2">
-                            <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
-                                <span className="text-red-500">"Hora  : </span>
-                                Muhurta"
-                            </h5>
-                            <div className="flex flex-col md:w-[80%] w-[100%] self-center  gap-4">
-                                <div className="flex items-ceenter justify-around py-2">
-                                    <div className="flex items-center justify-center gap-5  ">
-                                        <span>
-                                            <FaSun className="text-yellow-400 text-2xl" />
-                                        </span>
-                                        <span className="font-semibold text-sm">Day Hora Muhurat</span>
-                                    </div>
-                                    <div className="flex items-center justify-center gap-5">
-                                        <span>
-                                            <FaMoon className="text-black text-2xl" />
-                                        </span>
-                                        <span className="font-semibold text-sm">Night Hora Muhurat</span>
-                                    </div>
-                                </div>
-                                <div className="grid grid-cols-2 gap-2 text-xs md:text-sm ">
-                                    <div className="flex flex-col w-full gap-1 bg-purple-100 rounded-lg justify-center items-center py-2">
-                                        {day.map(({ time, hora }, i) => {
-                                            return (
-                                                <div
-                                                    key={`day-${i}`}
-                                                    className={` grid grid-cols-2 rounded-lg w-[90%]  `}
-                                                >
-                                                    <p className=" rounded-l-lg md:px-5 px-1 py-1">
-                                                 
-                                                        {hora}
-                                                    </p>
-                                                    <p className=" rounded-r-lg md:px-5 px-1 py-1"> {time}</p>
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
-                                    <div className="flex flex-col w-full gap-1  bg-purple-100 rounded-lg justify-center items-center py-2">
-                                        {night.map(({ time, hora }, i) => {
-                                            return (
-                                                <div
-                                                    key={`night-${i}`}
-                                                    className={` grid rounded-lg grid-cols-2 w-[90%] `}
-                                                >
-                                                    <p className=" rounded-l-lg md:px-5 px-1 py-1">
+  // Get current running hora index
+  const getCurrentHoraIndex = (list) => {
+    const now = dayjs();
+    return list.findIndex((h) => {
+      const start = dayjs(h.start, "HH:mm");
+      const end = dayjs(h.end, "HH:mm");
+      return now.isAfter(start) && now.isBefore(end);
+    });
+  };
 
-                                                        {hora}
-                                                    </p>
-                                                    <p className=" rounded-r-lg md:px-5 px-1 py-1 "> {time}</p>
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
-                                </div>
-                            </div>
-                        </section>
-                    ))}
-                </div>
-  
-    );
+  // Fetch Hora from API
+  const fetchHora = (selectedDate) => {
+    const params = {
+      day: selectedDate.getDate(),
+      month: selectedDate.getMonth() + 1,
+      year: selectedDate.getFullYear(),
+      lat: coords.lat,
+      lon: coords.lon,
+      tzone: 5.5,
+    };
+    getHora(params);
+  };
+
+  // Change date function
+  const changeDate = (offset) => {
+    const newDate = new Date(date);
+    newDate.setDate(newDate.getDate() + offset);
+    setDate(newDate);
+  };
+
+  // On mount — get location
+  useEffect(() => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition((pos) => {
+        setCoords({ lat: pos.coords.latitude, lon: pos.coords.longitude });
+      });
+    }
+  }, []);
+
+  // Fetch data whenever coords or date change
+  useEffect(() => {
+    fetchHora(date);
+  }, [coords, date]);
+
+  return (
+    <div className="p-4 max-w-4xl mx-auto">
+      {/* Navigation */}
+      <div className="flex justify-center gap-2 mb-4">
+        <button
+          className="bg-yellow-400 px-3 py-1 rounded"
+          onClick={() => changeDate(-1)}
+        >
+          ‹ Previous
+        </button>
+        <button
+          className="bg-yellow-400 px-3 py-1 rounded"
+          onClick={() => setDate(new Date())}
+        >
+          Current
+        </button>
+        <button
+          className="bg-yellow-400 px-3 py-1 rounded"
+          onClick={() => changeDate(1)}
+        >
+          Next ›
+        </button>
+      </div>
+
+      {/* Date Heading */}
+      <h2 className="text-center font-bold mb-4">
+        {dayjs(date).format("dddd, D MMMM YYYY")}
+      </h2>
+
+      {/* Loader */}
+      {isLoading && <p className="text-center">Loading...</p>}
+
+      {/* Hora Display */}
+      {!isLoading && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-black">
+          {/* Day Hora */}
+          <div className="bg-yellow-50 p-4 rounded-lg">
+            <h3 className="font-bold text-lg mb-2">🌞 Day Hora</h3>
+            {splitHora.day.map((h, i) => (
+              <div
+                key={i}
+                className={`flex justify-between py-1 px-2 rounded ${
+                  i === getCurrentHoraIndex(splitHora.day)
+                    ? "bg-yellow-200 font-bold"
+                    : ""
+                }`}
+              >
+                <span>{h.planet}</span>
+                <span>
+                  {formatTime(h.start)} – {formatTime(h.end)}
+                </span>
+              </div>
+            ))}
+          </div>
+
+          {/* Night Hora */}
+          <div className="bg-gray-100 p-4 rounded-lg">
+            <h3 className="font-bold text-lg mb-2">🌙 Night Hora</h3>
+            {splitHora.night.map((h, i) => (
+              <div
+                key={i}
+                className={`flex justify-between py-1 px-2 rounded ${
+                  i === getCurrentHoraIndex(splitHora.night)
+                    ? "bg-blue-200 font-bold"
+                    : ""
+                }`}
+              >
+                <span>{h.planet}</span>
+                <span>
+                  {formatTime(h.start)} – {formatTime(h.end)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }
