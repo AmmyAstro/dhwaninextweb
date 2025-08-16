@@ -5,7 +5,7 @@ import Link from "next/link";
 import Zodiac from "./Zodiac/Zodiac";
 import Zodhoro from "./Zodhoro/Zodhoro";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
-
+import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 const horoscopezod = [
     { name: "Mesha", img: "/ds-img/ARIESn.webp", indate: "Mar 21 - Apr 19" },
     { name: "Varishabha", img: "/ds-img/Taurusn.webp", indate: "Apr 20 - May 20" },
@@ -20,24 +20,25 @@ const horoscopezod = [
     { name: "Kumbha", img: "/ds-img/Aquariusn.webp", indate: "Jan 20 - Feb 18" },
     { name: "Meena", img: "/ds-img/PISCESn.webp", indate: "Feb 19 - Mar 20" },
 ];
-const starzod = [
-    { name: "Aries", img: "/ds-img/sn1.png", },
-    { name: "Taurus", img: "/ds-img/st1.png", },
-    { name: "Gemini", img: "/ds-img/sn3.png", },
-    { name: "Cancer", img: "/ds-img/sn4.png", },
-    { name: "Leo", img: "/ds-img/sn5.png", },
-    { name: "Virgo", img: "/ds-img/sn6.png", },
-    { name: "Libra", img: "/ds-img/sn7.png", },
-    { name: "Scorpio", img: "/ds-img/sn8.png", },
-    { name: "Sagittarius", img: "/ds-img/sn9.png", },
-    { name: "Capricorn", img: "/ds-img/sn10.png", },
-    { name: "Aquarius", img: "/ds-img/sn11.png", },
-    { name: "Pisces", img: "/ds-img/sn12.png", },
-];
+// const starzod = [
+//     { name: "Aries", img: "/ds-img/sn1.png", },
+//     { name: "Taurus", img: "/ds-img/st1.png", },
+//     { name: "Gemini", img: "/ds-img/sn3.png", },
+//     { name: "Cancer", img: "/ds-img/sn4.png", },
+//     { name: "Leo", img: "/ds-img/sn5.png", },
+//     { name: "Virgo", img: "/ds-img/sn6.png", },
+//     { name: "Libra", img: "/ds-img/sn7.png", },
+//     { name: "Scorpio", img: "/ds-img/sn8.png", },
+//     { name: "Sagittarius", img: "/ds-img/sn9.png", },
+//     { name: "Capricorn", img: "/ds-img/sn10.png", },
+//     { name: "Aquarius", img: "/ds-img/sn11.png", },
+//     { name: "Pisces", img: "/ds-img/sn12.png", },
+// ];
 export default function Horoscope() {
+      const { setZodiac } = useZodiac(); 
     useScrollZoom(".head-wrap")
     return (
-        <section className="horo-sec-main py-5">
+        <section className="horo-sec-main py-5 flex items-center justify-center">
             <div className="horoscope-main md:w-[90%] w-[95%] justify-self-center flex flex-col gap-5">
                 <div className="text-[#000] md:p-5 head-wrap bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-[#2f1254] text-xl sm:text-2xl text-center font-semibold">• About <strong>Horoscope</strong> •</h5>
@@ -69,7 +70,7 @@ export default function Horoscope() {
                             </h1>
                             <div className="zodiac-cards-box grid grid-cols-3 md:grid-cols-4 xl:grid-cols-6 lg:gap-10 gap-2 sm:gap-5">
                                 {horoscopezod.map((horoim, index) => (
-                                    <Link href={"#"} key={index} className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-lg shadow-lg p-2 px-2 lg:p-5 lg:px-6">
+                                    <Link key={index} onClick={() => setZodiac(horoim.name)} href={`/inHoroscope/today?zodiac=${horoim.name}`}  className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-lg shadow-lg p-2 px-2 lg:p-5 lg:px-6">
                                         <div className="zodiac-card-img flex items-center justify-center">
                                             <Image className="img-ch-h md:w-25 w-20 md:h-25 h-20" src={horoim.img} alt="Aries" height={100} width={100} />
                                         </div>
@@ -89,7 +90,7 @@ export default function Horoscope() {
 
                 <Zodhoro />
 
-                <div className="cho-more-zod justify-self-center  bg-[#2b1a52e1] p-3 rounded-xl">
+                {/* <div className="cho-more-zod justify-self-center  bg-[#2b1a52e1] p-3 rounded-xl">
                     <div className="cho-head head-wrap">
                         <h4 className="text-center font-semibold text-[#fff] text-xl">Choose Your Zodiac Sign</h4>
                         <h5 className="text-center text-[#fff] text-sm md:text-base">
@@ -106,7 +107,7 @@ export default function Horoscope() {
                             </div>
                         ))}
                     </div>
-                </div>
+                </div> */}
             </div>
         </section>
     );

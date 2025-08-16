@@ -13,9 +13,7 @@ const tabs = [
   { id: "yesterday", label: "Yesterday", component: <Yesterday /> },
   { id: "today", label: "Today", component: <Today /> },
   { id: "tomorrow", label: "Tomorrow", component: <Tomorrow /> },
-  { id: "weekly", label: "Weekly", component: <Weekly /> },
-  { id: "monthly", label: "Monthly", component: <Monthly /> },
-  { id: "yearly", label: "Yearly", component: <Yearly /> },
+
 ];
 
 export default function Zodhoro() {

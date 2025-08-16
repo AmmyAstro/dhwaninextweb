@@ -51,12 +51,12 @@ const PanchangPage = ({ data }) => {
             src: "/ds-img/compass.png",
             component: <Hora />,
         },
-        {
-            id: "planet",
-            label: "Planet Panchang",
-            src: "/ds-img/horoscope.webp",
-            component: <Planetpanch />,
-        },
+        // {
+        //     id: "planet",
+        //     label: "Planet Panchang",
+        //     src: "/ds-img/horoscope.webp",
+        //     component: <Planetpanch />,
+        // },
     ];
 
    const [getPanchang, { data: fetchedPanchangData, isLoading }] = useGetAdvPanchangMutation();
@@ -362,13 +362,13 @@ const PanchangPage = ({ data }) => {
                 )}
             </div>
 
-            <div className="side-sec border border-gray-200 p-5 shadow-lg rounded-lg">
+            <div className="side-sec border border-gray-200 p-5 shadow-lg rounded-lg w-[90%]">
                 <h5 className="head-wrap text-center md:text-xl text-[#000] font-semibold py-2">
                     <span className="text-red-500">"Get to know about : </span>
                     Best Muhurata"
                 </h5>
                 <div className="basic-list">
-                    <div className="basic-li md:grid md:grid-cols-4 grid grid-cols-2 bg-purple-200 shadow-lg rounded-lg border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
+                    <div className="basic-li md:grid md:grid-cols-3 grid grid-cols-2 bg-purple-200 shadow-lg rounded-lg border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
                         {pancharray.map((panch) => (
                             <div
                                 key={panch.id}

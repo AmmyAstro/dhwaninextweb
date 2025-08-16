@@ -356,19 +356,27 @@ export const astrologyApi = createApi({
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-     getChaugadiya: builder.mutation({
+    getChaugadiya: builder.mutation({
       query: (body) => ({
         url: 'chaughadiya_muhurta',
         method: 'POST',
         body,
       }),
-    }), 
+    }),
 
-     getHoraChart: builder.mutation({
+    getHoraChart: builder.mutation({
       query: (body) => ({
         url: 'hora_muhurta',
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getSunSignPredToday: builder.mutation({
+      query: ({ zodiacName, body }) => ({
+        url: `sun_sign_prediction/daily/${encodeURIComponent(zodiacName)}`,
         method: 'POST',
         body,
       }),
@@ -435,5 +443,6 @@ export const {
   useGetAdvPanchangMutation,
   useGetChaugadiyaMutation,
   useGetHoraChartMutation,
+  useGetSunSignPredTodayMutation,
 
 } = astrologyApi;

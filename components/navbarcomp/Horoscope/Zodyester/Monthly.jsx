@@ -83,11 +83,10 @@ export default function Monthly() {
           <div key={category.id} className="zod-det-mob-card">
             <p
               onClick={() => setActiveCategory(category.id)}
-              className={`bg-gradient-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-lg gap-2 cursor-pointer transition-all ${
-                activeCategory === category.id
+              className={`bg-gradient-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-lg gap-2 cursor-pointer transition-all ${activeCategory === category.id
                   ? "border border-white shadow-lg"
                   : ""
-              }`}
+                }`}
             >
               <Image
                 alt={category.name}

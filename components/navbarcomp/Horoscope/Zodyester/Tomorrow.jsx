@@ -15,7 +15,7 @@ export default function Tomorrow() {
 
   return (
     <div className="zod-life-det">
-       <div className="zod-luck py-5">
+       {/* <div className="zod-luck py-5">
          <h5 className="lg:text-xl text-base text-[#000] text-center">
            Good luck charms for you
          </h5>
@@ -42,7 +42,7 @@ export default function Tomorrow() {
              </div>
            </div>
          </div>
-       </div>
+       </div> */}
        <div className="mob-dsp-none py-3 flex flex-wrap gap-3 items-center justify-between">
          {categories.map((category) => (
            <div key={category.id} className="zod-det-mob-card">
