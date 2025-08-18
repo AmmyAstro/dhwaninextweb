@@ -13,6 +13,8 @@ import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import CustomInput from "../Custom/CustomInput";
+import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+
 
 export default function FilterBar({
   title,

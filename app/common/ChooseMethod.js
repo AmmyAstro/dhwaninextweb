@@ -3,6 +3,8 @@ import React, { useEffect, useState } from "react";
 import { StartCalling } from "../redux/reducer/Calling/CallingSlice";
 import { useDispatch, useSelector } from "react-redux";
 import AlertLoading from "./AlertLoading";
+import { getCallingRequest } from "../redux/reducer/Calling/CallingResponse";
+
 
 export default function ChooseMethod({ onSelect, choose }) {
   const dispatch = useDispatch();
@@ -12,7 +14,8 @@ export default function ChooseMethod({ onSelect, choose }) {
   );
   const [data, setData] = useState("");
   useEffect(() => {
-    callingRedirect();
+    // callingRedirect();
+dispatch(getCallingRequest({unique_call_id:"bc4e0d60-e0f4-45ab-8bd0-c35017e4e466"}));
   }, []);
   useEffect(() => {
     if (callingCode === 200) {

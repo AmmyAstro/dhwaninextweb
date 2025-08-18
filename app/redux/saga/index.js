@@ -15,6 +15,8 @@ import { chatAlertSaga } from './chatSaga/chatAlertSaga';
 
 import lalSaga from './astrology-api-saga/lalSaga';
 import CallingStart from './callingSaga/CallingStart';
+import CallingResponseSaga from './callingSaga/CallingResponseSaga';
+
 
 
 
@@ -35,5 +37,6 @@ export default function* rootSaga() {
     chatAlertSaga(),
     CallingStart(),
       lalSaga(),
+      CallingResponseSaga(),
   ]);
 }

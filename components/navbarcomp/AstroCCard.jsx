@@ -13,7 +13,7 @@ import toast from "react-hot-toast";
 
 
 
-export default function AstroCCard({ mode = "chat" }) {
+export default function AstroCCard({ mode = "chat",data=[],loading }) {
 
 
 
@@ -22,9 +22,7 @@ export default function AstroCCard({ mode = "chat" }) {
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const { data = [], loading } = useSelector(
-    (state) => state.astrologerReducer
-  );
+
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
 

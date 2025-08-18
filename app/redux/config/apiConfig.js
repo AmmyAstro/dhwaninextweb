@@ -27,6 +27,7 @@ export const API_ENDPOINTS = {
    COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
   LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
   Calling_Astrologer:`${API_BASE_URL}astrologer/calling`,
+  Calling_Response:`${API_BASE_URL}astrologer/calling_detail`,
 
 
 };

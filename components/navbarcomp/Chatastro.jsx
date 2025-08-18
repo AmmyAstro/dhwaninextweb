@@ -1,14 +1,35 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import FilterBar from "../Smcompo/Filter";
 import AstroCCard from "./AstroCCard";
+import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function Chatastro() {
-  const [search, setSearch] = useState("");
+
 
   const router = useRouter();
+
+
+  const dispatch = useDispatch();
+  const [search, setSearch] = useState("");
+
+  const [showAstrowaitPop, setShowAstrowaitPop] = useState(false);
+  const { data = [], loading } = useSelector(
+    (state) => state.astrologerReducer
+  );
+  const filteredData = data.filter((item) =>
+    item.full_name.toLowerCase().includes(search.toLowerCase())
+  );
+
+
+
+  useEffect(() => {
+
+    dispatch(fetchAstrologers());
+  }, [dispatch]);
 
 
 
@@ -24,7 +45,9 @@ export default function Chatastro() {
         searchValue={search}
         onSearchChange={e => setSearch(e.target.value)}
         mode="chat" />
-      <AstroCCard mode="chat" />
+
+
+      <AstroCCard mode="chat" data={filteredData} loading={loading} />
     </section>
   );
 }
