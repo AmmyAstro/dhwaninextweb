@@ -36,7 +36,7 @@ useScrollZoom(".head-wrap")
 
                     <div className="rashi-dt flex gap-10 items-end self-center">
                         <CustomButton variant={"purple"} className="p-2">
-                            {/* <MdOutlineAbc className="text-[#fff] text-2xl"/>                       */}
+                            {/* <MdOutlineAbc className="text-[#fff] text-2xl"/>*/}
                                   <h6 className=" text-xs md:text-sm font-semibold">Find Rashi With Name</h6>
                         </CustomButton>
                         <CustomButton variant={"purple"} className="p-2">

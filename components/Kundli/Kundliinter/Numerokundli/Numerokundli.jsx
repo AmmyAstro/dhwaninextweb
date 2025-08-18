@@ -12,6 +12,7 @@ import {
     useGetNumeroMantraMutation,
     useGetNumeroPredMutation,
 } from '@/app/redux/services/astrologyAPI';
+import { useSearchParams } from 'next/navigation';
 import { useSelector } from 'react-redux';
 
 export default function Numerokundli() {
@@ -38,42 +39,52 @@ export default function Numerokundli() {
     });
 
     const [loading, setLoading] = useState(true);
-    const formInput = useSelector((state) => state.form);
+    const searchParams = useSearchParams();
+    const reduxForm = useSelector((state) => state.form);
+    // Prefer query params if present, else fallback to Redux
+    const formInput = {
+        name: searchParams.get('name') || reduxForm?.name,
+        day: searchParams.get('day') || reduxForm?.day,
+        month: searchParams.get('month') || reduxForm?.month,
+        year: searchParams.get('year') || reduxForm?.year,
+    };
 
-    useEffect(() => {
-        const fetchData = async () => {
-            if (!formInput) return;
-            const { day, month, year, hour, min, lat, lon, tzone } = formInput;
-            if (!day || !month || !year || !hour || !min || !lat || !lon || !tzone) return;
+ useEffect(() => {
+    const fetchData = async () => {
+        const { day, month, year, name } = formInput;
+        if (!day || !month || !year || !name) return;
 
-            setLoading(true);
-            try {
-                const [numero, report, fav, place, fast, lord, mantra, prediction] = await Promise.all([
-                    getNumeroDet({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroRepo({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroFav({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroPlace({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroFast({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroLord({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroMantra({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                    getNumeroPred({ day, month, year, hour, min, lat, lon, tzone }).unwrap(),
-                ]);
+        setLoading(true);
+        try {
+            const [numero, report, fav, place, fast, lord, mantra, prediction] = await Promise.all([
+                getNumeroDet({ day, month, year, name }).unwrap(),
+                getNumeroRepo({ day, month, year, name }).unwrap(),
+                getNumeroFav({ day, month, year, name }).unwrap(),
+                getNumeroPlace({ day, month, year, name }).unwrap(),
+                getNumeroFast({ day, month, year, name }).unwrap(),
+                getNumeroLord({ day, month, year, name }).unwrap(),
+                getNumeroMantra({ day, month, year, name }).unwrap(),
+                getNumeroPred({ day, month, year, name }).unwrap(),
+            ]);
 
-                setData({ numero, report, fav, place, fast, lord, mantra, prediction });
-            } catch (err) {
-                console.error('Numerology API Error:', err);
-            } finally {
-                setLoading(false);
-            }
-        };
+            setData({ numero, report, fav, place, fast, lord, mantra, prediction });
+        } catch (err) {
+            console.error("Numerology API Error:", err);
+        } finally {
+            setLoading(false);
+        }
+    };
 
+    if (formInput.day && formInput.month && formInput.year && formInput.name) {
         fetchData();
-    }, [formInput]);
+    }
+}, [formInput.day, formInput.month, formInput.year, formInput.name]);
+
 
     const { numero, report, fav, place, fast, lord, mantra, prediction } = data;
 
     if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
-    if (loading){
+    if (loading) {
         return (
             <div className="flex justify-center flex-col gap-4 items-center h-32">
                 <span className="loader-all"></span>

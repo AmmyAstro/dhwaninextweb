@@ -1,11 +1,11 @@
 "use client";
+import React from "react";
 import Image from "next/image";
-import Link from "next/link";
-
 import Zodiac from "./Zodiac/Zodiac";
 import Zodhoro from "./Zodhoro/Zodhoro";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
+
 const horoscopezod = [
     { name: "Mesha", img: "/ds-img/ARIESn.webp", indate: "Mar 21 - Apr 19" },
     { name: "Varishabha", img: "/ds-img/Taurusn.webp", indate: "Apr 20 - May 20" },
@@ -20,6 +20,7 @@ const horoscopezod = [
     { name: "Kumbha", img: "/ds-img/Aquariusn.webp", indate: "Jan 20 - Feb 18" },
     { name: "Meena", img: "/ds-img/PISCESn.webp", indate: "Feb 19 - Mar 20" },
 ];
+
 // const starzod = [
 //     { name: "Aries", img: "/ds-img/sn1.png", },
 //     { name: "Taurus", img: "/ds-img/st1.png", },
@@ -34,9 +35,20 @@ const horoscopezod = [
 //     { name: "Aquarius", img: "/ds-img/sn11.png", },
 //     { name: "Pisces", img: "/ds-img/sn12.png", },
 // ];
+
 export default function Horoscope() {
-      const { setZodiac } = useZodiac(); 
+    const { setVedicZodiac } = useZodiac();
+    const zodhoroRef = React.useRef(null);
     useScrollZoom(".head-wrap")
+    const handleZodiacClick = (vedicName) => {
+        setVedicZodiac(vedicName);
+        setTimeout(() => {
+            if (zodhoroRef.current) {
+                zodhoroRef.current.scrollIntoView({ behavior: "smooth" });
+            }
+        }, 100);
+    };
+
     return (
         <section className="horo-sec-main py-5 flex items-center justify-center">
             <div className="horoscope-main md:w-[90%] w-[95%] justify-self-center flex flex-col gap-5">
@@ -57,8 +69,7 @@ export default function Horoscope() {
 
                 <section className="horo-icons-zod relative w-full mx-auto py-5 sm:py-5 px-4 rounded-lg overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center">
-                        <div
-                            className="w-3/3 h-full bg-cover bg- bg-before bg-center"
+                        <div className="w-3/3 h-full bg-cover bg- bg-before bg-center"
                             style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
                         ></div>
                     </div>
@@ -70,15 +81,15 @@ export default function Horoscope() {
                             </h1>
                             <div className="zodiac-cards-box grid grid-cols-3 md:grid-cols-4 xl:grid-cols-6 lg:gap-10 gap-2 sm:gap-5">
                                 {horoscopezod.map((horoim, index) => (
-                                    <Link key={index} onClick={() => setZodiac(horoim.name)} href={`/inHoroscope/today?zodiac=${horoim.name}`}  className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-lg shadow-lg p-2 px-2 lg:p-5 lg:px-6">
+                                    <div key={index} onClick={() => handleZodiacClick(horoim.name)} className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-lg shadow-lg p-2 px-2 lg:p-5 lg:px-6">
                                         <div className="zodiac-card-img flex items-center justify-center">
                                             <Image className="img-ch-h md:w-25 w-20 md:h-25 h-20" src={horoim.img} alt="Aries" height={100} width={100} />
-                                        </div>
+                                         </div>
                                         <div className="zod-det mt-1 flex flex-col justify-center items-center">
                                             <p className="zod-h-nm text-xs md:text-sm">{horoim.name}</p>
                                             <p className="zod-h-dt md:text-xs text-[10px]">{horoim.indate}</p>
                                         </div>
-                                    </Link>
+                                    </div>
                                 ))}
                             </div>
                         </div>
@@ -87,8 +98,9 @@ export default function Horoscope() {
 
                 <Zodiac />
 
-
-                <Zodhoro />
+                <div ref={zodhoroRef}>
+                    <Zodhoro />
+                </div>
 
                 {/* <div className="cho-more-zod justify-self-center  bg-[#2b1a52e1] p-3 rounded-xl">
                     <div className="cho-head head-wrap">
@@ -108,6 +120,7 @@ export default function Horoscope() {
                         ))}
                     </div>
                 </div> */}
+
             </div>
         </section>
     );

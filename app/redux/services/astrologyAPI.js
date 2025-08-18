@@ -382,6 +382,30 @@ export const astrologyApi = createApi({
       }),
     }),
 
+    getSunSignPredNxt: builder.mutation({
+      query: ({ zodiacName, body }) => ({
+        url: `sun_sign_prediction/daily/next/${encodeURIComponent(zodiacName)}`,
+        method: 'POST',
+        body,
+      }),
+    }),
+
+    getSunSignPredPrev: builder.mutation({
+      query: ({ zodiacName, body }) => ({
+        url: `sun_sign_prediction/daily/previous/${encodeURIComponent(zodiacName)}`,
+        method: 'POST',
+        body,
+      }),
+    }), 
+
+    getSunSignPredMonth: builder.mutation({
+      query: ({ zodiacName, body }) => ({
+        url: `horoscope_prediction/monthly/${encodeURIComponent(zodiacName)}`,
+        method: 'POST',
+        body,
+      }),
+    }),
+
     getChartKundli: builder.mutation({
       query: ({ chartType, body }) => {
         const finalType = chartType === 'chalit' ? ':chalit' : chartType;
@@ -444,5 +468,8 @@ export const {
   useGetChaugadiyaMutation,
   useGetHoraChartMutation,
   useGetSunSignPredTodayMutation,
+  useGetSunSignPredNxtMutation,
+  useGetSunSignPredPrevMutation,
+  useGetSunSignPredMonthMutation,
 
 } = astrologyApi;

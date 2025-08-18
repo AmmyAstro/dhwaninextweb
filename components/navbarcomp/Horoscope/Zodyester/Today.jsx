@@ -1,8 +1,8 @@
 'use client';
 import { useState, useEffect } from "react";
-import { useSearchParams } from 'next/navigation';
 import Image from "next/image";
-import { useGetSunSignPredTodayMutation } from "@/app/redux/services/astrologyAPI"; 
+import { useGetSunSignPredTodayMutation } from "@/app/redux/services/astrologyAPI";
+import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 
 const defaultCategories = [
   { id: 0, name: "Personal Life", icon: "/ds-img/user2.png", key: "personal_life" },
@@ -14,32 +14,51 @@ const defaultCategories = [
 ];
 
 export default function Today() {
-  const searchParams = useSearchParams();
-  const zodiac = searchParams.get("zodiac");
-
+  const { zodiac } = useZodiac();
   const [activeCategory, setActiveCategory] = useState(0);
   const [categories, setCategories] = useState(defaultCategories);
-
-  const [getPrediction, { data, isLoading, isError }] = useGetSunSignPredTodayMutation();
+  const [getPrediction] = useGetSunSignPredTodayMutation();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
+  const [apiResponse, setApiResponse] = useState(null);
 
   useEffect(() => {
     if (zodiac) {
+      setIsLoading(true);
+      setIsError(false);
+
       getPrediction({
         zodiacName: zodiac,
-        body: { timezone: "Asia/Kolkata" }
-      });
+        body: {
+          timezone: 5.5
+        }
+      })
+        .unwrap()
+        .then((res) => {
+          setApiResponse(res);
+          if (!res.status || !res.prediction) {
+            setIsError(true);
+            setCategories(defaultCategories.map(cat => ({ ...cat, content: "No content -- API error or no prediction." })));
+            setIsLoading(false);
+            return;
+          }
+          const updatedCategories = defaultCategories.map((cat) => ({
+            ...cat,
+            content: res.prediction[cat.key] || "No content -- not available."
+          }));
+          setCategories(updatedCategories);
+          setIsLoading(false);
+        })
+        .catch((err) => {
+          setApiResponse(err);
+          setIsError(true);
+          setCategories(defaultCategories.map(cat => ({ ...cat, content: "No content -- API error." })));
+          setIsLoading(false);
+        });
     }
   }, [zodiac]);
 
-  useEffect(() => {
-    if (data) {
-      const updatedCategories = defaultCategories.map((cat) => ({
-        ...cat,
-        content: data[cat.key]
-      }));
-      setCategories(updatedCategories);
-    }
-  }, [data]);
+
 
   return (
     <div className="zod-life-det">
@@ -48,11 +67,10 @@ export default function Today() {
           <div key={category.id} className="zod-det-mob-card">
             <p
               onClick={() => setActiveCategory(category.id)}
-              className={`bg-gradient-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-lg gap-2 cursor-pointer transition-all ${
-                activeCategory === category.id
-                  ? "border border-white shadow-lg"
-                  : ""
-              }`}
+              className={`bg-gradient-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-lg gap-2 cursor-pointer transition-all ${activeCategory === category.id
+              ? "border border-white shadow-lg bg-gradient-to-r from-[#8d5c9cec] to-[#5b35b3f9] "
+                : ""
+                }`}
             >
               <Image
                 alt={category.name}
@@ -88,7 +106,11 @@ export default function Today() {
             </div>
           </div>
           <div className="text-[#000] md:text-base text-xs mt-2">
-            {isLoading ? "Loading..." : categories[activeCategory]?.content || "No content available."}
+            {isLoading
+              ? "Loading..."
+              : isError
+                ? "No content -- API error or no prediction."
+                : categories[activeCategory]?.content || "No content -- not available."}
           </div>
         </div>
       </div>

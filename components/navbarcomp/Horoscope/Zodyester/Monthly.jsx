@@ -50,34 +50,7 @@ export default function Monthly() {
 
   return (
     <div className="zod-life-det">
-      <div className="zod-luck py-5">
-        <h5 className="lg:text-xl text-base text-[#000] text-center">
-          Good luck charms for you
-        </h5>
-        <div className="luck-box flex items-center justify-between gap-5">
-          <div className="rounded-lg px-5 py-3 bg-violet-300  w-1/3 md:w-1/4 flex items-center justify-center flex-col gap-2">
-            <h5 className="text-[#000] text-xs md:text-base">Lucky Colours</h5>
-            <div className="col-luck flex items-center justify-center gap-5">
-              <div className="luck-col md:w-8 md:h-8 w-5 h-5 rounded-full bg-amber-400">
-              </div>
-              <div className="luck-col md:w-8 md:h-8 w-5 h-5 rounded-full bg-fuchsia-700">
-              </div>
-            </div>
-          </div>
-          <div className="rounded-lg px-5 py-3 bg-fuchsia-300 w-1/3 md:w-1/4 flex items-center justify-center flex-col gap-2">
-            <h5 className="text-[#000] text-xs md:text-base">Lucky Numbers</h5>
-            <div className="col-luck">
-              <span className="text-[#000] text-xs md:text-sm"> 3,2,1</span>
-            </div>
-          </div>
-          <div className="rounded-lg px-5 py-3 bg-purple-300 w-1/3 md:w-1/4 flex items-center justify-center flex-col gap-2">
-            <h5 className="text-[#000] text-xs md:text-base">Lucky Alphabets</h5>
-            <div className="col-luck">
-              <span className="text-[#000] text-xs md:text-sm"> Q,R,D</span>
-            </div>
-          </div>
-        </div>
-      </div>
+    
       <div className="mob-dsp-none py-3 flex flex-wrap gap-3 items-center justify-between">
         {categories.map((category) => (
           <div key={category.id} className="zod-det-mob-card">
