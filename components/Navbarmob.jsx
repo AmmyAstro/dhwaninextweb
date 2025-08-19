@@ -37,7 +37,7 @@ export default function Navbarmob() {
     { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
     { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/numerohome" },
     { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli" },
-    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchHoro" },
+    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli" },
     { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
   ];
 
@@ -271,7 +271,7 @@ export default function Navbarmob() {
                 </Link>
               </li>
               <li>
-                <Link href={"/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
+                <Link href={"/inKundli/getKundlipage/matchkundli"} className="free-drp-a flex items-center">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/menu-match.webp"

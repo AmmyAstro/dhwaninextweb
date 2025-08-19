@@ -13,7 +13,7 @@ import useScrollZoom from "@/app/Hooks/scrollZoom";
 const tabs = [
   { id: "yesterday", label: "Yesterday", component: <Yesterday /> },
   { id: "today", label: "Today", component: <Today /> },
-  { id: "tomorrow", label: "Tomorrow", component: <Tomorrow /> },
+  { id: "tomorrow", label: "Tomorrow", component: <Tomorrow /> },  
   { id: "monthly", label: "Monthly", component: <Monthly /> },
 ];
 
@@ -48,4 +48,4 @@ export default function Zodhoro() {
       </section>
     </section>
   );
-}
+} 

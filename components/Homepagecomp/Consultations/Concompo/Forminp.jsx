@@ -24,8 +24,8 @@ const handleChange = (e) => {
     });
     return (
 
-        <div className="flex flex-col w-full border border-gray-200 rounded-lg shadow-lg px-10 py-5">
-            <h5 className="text-xl font-semibold text-center py-2">Basic Details :</h5>
+        <div className="flex flex-col  w-[100%] border border-gray-200 rounded-lg  px-4 py-5">
+            <h5 className="text-xl font-semibold text-black text-center py-2">Basic Details :</h5>
             <form className="space-y-2 grid md:grid-cols-2 place-content-center  gap-5">
                 <div className="flex flex-col items-start justify-between">
                     <CustomInput
@@ -98,11 +98,11 @@ const handleChange = (e) => {
                     />
                 </div>
                 <div className="flex flex-col">
-                    <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
+                    <label className="block text-gray-700  text-sm md:text-sm mb-1">
                         Phone Number <span className="text-red-500">*</span>
                     </label>
                     <div className="flex gap-2">
-                        <select className="border border-gray-600  rounded-l-md p-1 text-base bg-white w-15 mb-1">
+                        <select className="border border-gray-600 h-auto  rounded-l-md p-1 text-base bg-white w-15 mb-1">
                             <option value="+91">IN</option>
                         </select>
                         <CustomInput
@@ -123,7 +123,7 @@ const handleChange = (e) => {
                     <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
                         Native Gender <span className="text-red-500">*</span>
                     </label>
-                    <div className="flex flex-col gap-2">
+                    <div className="flex text-black flex-col gap-2">
                         {["Male", "Female", "Others"].map((gender) => (
                             <label key={gender} className="flex items-center gap-2">
                                 <input
@@ -183,7 +183,7 @@ const handleChange = (e) => {
                             setFormData({ ...formData, txt: e.target.value })
                         }
                         rows="4"
-                        className=" placeholder:text-sm border border-gray-300  rounded-md p-1"
+                        className=" placeholder:text-sm border border-gray-300 text-black  rounded-md p-1"
                         placeholder="Enter your text here....."
                     ></textarea>
                 </div>
