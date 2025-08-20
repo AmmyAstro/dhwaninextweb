@@ -15,7 +15,7 @@ import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
 import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/Matchkuinter";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Myday from "@/components/Kundli/Kundliinter/Myday/Myday";
-import Varshaphal from "@/components/Kundli/Kundliinter/Varshaphal/Varshaphal";
+import Varshaphal from "@/components/Kundli/Kundliinter/Varshaphal/Varshaphal"; 
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import Sadhesati from "@/components/Kundli/Kundliinter/Sadhesati/Sadhesati";

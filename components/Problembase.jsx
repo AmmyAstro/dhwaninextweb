@@ -95,7 +95,7 @@ export default function Problembase() {
         </div>
 
         <div className="service-horocope flex flex-col items-center justify-center">
-          <div className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-1 ">
+          <div className="healing_service_new mt-0 self-center sm:max-w-7xl w-full  p-1 ">
           <div className="head-wrap">
               <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl py-4 text-center font-semibold">
               • Get expert astrological guidance to overcome  <strong>your problems & challenges</strong> •

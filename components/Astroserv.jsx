@@ -19,7 +19,7 @@ export default function Astroserv() {
 
   ];
   return (
-    <section className="healing_service_new mt-2 self-center sm:max-w-7xl w-full  p-4 ">
+    <section className="healing_service_new mt-0 self-center sm:max-w-7xl w-full  p-4 ">
       <div className="container">
         <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
           • Personalized <strong>ASTROLOGY SERVICES</strong> •

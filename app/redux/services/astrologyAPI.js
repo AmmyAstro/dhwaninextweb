@@ -1,17 +1,18 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const encodedAuth = 'NjE4NzQyOjdjMjA1OTllYjIzYmUyNzZlOGM4YWNlOGJlZjg4MGMy';
-
+// const encodedAuth = 'NjE4NzQyOjdjMjA1OTllYjIzYmUyNzZlOGM4YWNlOGJlZjg4MGMy';
+const USER_ID = "618742";
+const API_KEY = "7c20599eb23be276e8c8ace8bef880c2";
 export const astrologyApi = createApi({
   reducerPath: 'astrologyApi',
-  baseQuery: fetchBaseQuery({
-    baseUrl: 'https://json.astrologyapi.com/v1/',
-    prepareHeaders: (headers) => {
-      headers.set('Authorization', `Basic ${encodedAuth}`);
-      headers.set('Content-Type', 'application/json');
-      return headers;
-    },
-  }),
+baseQuery: fetchBaseQuery({
+  baseUrl: "https://json.astrologyapi.com/v1/",
+  prepareHeaders: (headers) => {
+    headers.set("Authorization", "Basic " + btoa(`${USER_ID}:${API_KEY}`));
+    headers.set("Content-Type", "application/json"); 
+    return headers;
+  },
+}),
   endpoints: (builder) => ({
 
     getLalKitab: builder.mutation({

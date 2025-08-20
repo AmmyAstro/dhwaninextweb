@@ -1,80 +1,57 @@
-"use client";
+'use client';
 
-import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI"; 
 import CustomButton from "@/components/Custom/CustomButton";
-
+import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 export default function Gemsugg() {
   const formInput = useSelector((state) => state.form);
-  const [getGemSugg, { data, isLoading, isError }] = useGetGemSuggMutation();
 
-  useEffect(() => {
-    if (!formInput) return;
-    const { day, month, year, hour, min, lat, lon, tzone } = formInput;
-
-    if (day && month && year && hour && min && lat && lon && tzone) {
-      getGemSugg({ day, month, year, hour, min, lat, lon, tzone }).catch(console.error);
-    }
-  }, [formInput]);
+  // ✅ Single source of truth – hook will handle payload, validation, errors
+  const { data: gemData, loading, error } = useAPIFetchMHook(useGetGemSuggMutation);
 
   if (!formInput) {
     return <p className="text-center text-gray-500">Waiting for input data...</p>;
   }
 
-  if (isLoading) {
-        return (
-            <div className="flex justify-center flex-col gap-4 items-center h-32">
-                <span className="loader-all"></span>
-                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
-            </div>
-        );
-    }
-
-  if (isError || !data) {
-    return <p className="text-center text-red-500">Failed to load Gemstone Suggestions.</p>;
+  if (loading) {
+    return <p className="text-center text-purple-600">Loading Gemstone Suggestions...</p>;
   }
+
+  if (error) {
+    return <p className="text-center text-red-500">{error}</p>;
+  }
+
+  if (!gemData) return null;
 
   return (
     <div className="text-[#000] w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-3 shadow-md">
-      <span className="text-center font-semibold text-xl text-purple-700">
-        Gemstone Suggestions
-      </span>
+      <span className="text-center font-semibold text-xl text-purple-700">Gemstone Suggestions</span>
 
       <section className="basic-details-main w-full flex flex-col gap-5">
-        {Object.entries(data).map(([type, details], index) => (
+        {Object.entries(gemData).map(([type, details], index) => (
           <div
             key={index}
-            className="border border-purple-200 bg-purple-100 rounded-xl shadow-md p-4  text-gray-800"
+            className="border border-purple-200 bg-purple-100 rounded-xl shadow-md p-4 text-gray-800"
           >
             <h3 className="text-xl font-semibold text-purple-600 mb-2">
               {type} Gem: {details.name}
             </h3>
             <ul className="grid grid-cols-1 md:grid-cols-2 gap-y-1 gap-5 text-sm">
-              <li className="flex items-center gap-5">
-                <strong>Semi-precious:</strong> {details.semi_gem}
-              </li>
-              <li className="flex items-center gap-5">
-                <strong>Finger:</strong> {details.wear_finger}
-              </li>
-              <li className="flex items-center gap-5">
-                <strong>Weight (carats):</strong> {details.weight_caret}
-              </li>
-              <li className="flex items-center gap-5">
-                <strong>Metal:</strong> {details.wear_metal}
-              </li>
-              <li className="flex items-center gap-5">
-                <strong>Day to Wear:</strong> {details.wear_day}
-              </li>
-              <li className="flex items-center gap-5">
-                <strong>Deity:</strong> {details.gem_deity}
-              </li>
+              <li><strong>Semi-precious:</strong> {details.semi_gem}</li>
+              <li><strong>Finger:</strong> {details.wear_finger}</li>
+              <li><strong>Weight (carats):</strong> {details.weight_caret}</li>
+              <li><strong>Metal:</strong> {details.wear_metal}</li>
+              <li><strong>Day to Wear:</strong> {details.wear_day}</li>
+              <li><strong>Deity:</strong> {details.gem_deity}</li>
             </ul>
 
-          
-            <div className="mt-4 ">
-              <CustomButton variant={"purple"}    className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2  transition">
+            <div className="mt-4">
+              <CustomButton
+                variant="purple"
+                className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2 transition"
+              >
                 Buy Now
               </CustomButton>
             </div>
