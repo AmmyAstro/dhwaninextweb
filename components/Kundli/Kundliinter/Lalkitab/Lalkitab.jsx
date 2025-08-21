@@ -1,48 +1,42 @@
 "use client";
 
-import { useEffect } from "react";
 import { useSelector } from "react-redux";
 import {
   useGetLalKitabMutation,
   useGetLalDebtMutation,
-  useGetLalHousesMutation, useGetLalPlanetMutation
+  useGetLalHousesMutation,
+  useGetLalPlanetMutation
 } from "@/app/redux/services/astrologyAPI";
+import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 export default function Lalkitab() {
   const formInput = useSelector((state) => state.form);
 
-  const [getLalKitab, { data: kitabData, isLoading: kitabLoading }] = useGetLalKitabMutation();
-  const [getLalDebt, { data: debtData }] = useGetLalDebtMutation();
-  const [getLalHouses, { data: houseData }] = useGetLalHousesMutation();
-  const [getLalPlanet, { data: planetData }] = useGetLalPlanetMutation();
+  const { mainData: kitabData, extraData, loading } = useAPIFetchMHook(
+    useGetLalKitabMutation, null, true, "",
+    [useGetLalDebtMutation, useGetLalHousesMutation, useGetLalPlanetMutation]
+  );
 
-  useEffect(() => {
-    if (!formInput) return;
-    const { day, month, year, hour, min, lat, lon, tzone } = formInput;
-
-    if (day && month && year && hour && min && lat && lon && tzone) {
-      getLalKitab({ day, month, year, hour, min, lat, lon, tzone }).catch(console.error);
-      getLalDebt({ day, month, year, hour, min, lat, lon, tzone }).catch(console.error);
-      getLalHouses({ day, month, year, hour, min, lat, lon, tzone }).catch(console.error);
-      getLalPlanet({ day, month, year, hour, min, lat, lon, tzone }).catch(console.error);
-    }
-  }, [formInput]);
+  const [debtData, houseData, planetData] = extraData;
 
   if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
-  if (kitabLoading) {
-        return (
-            <div className="flex justify-center flex-col gap-4 items-center h-32">
-                <span className="loader-all"></span>
-                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
-            </div>
-        );
-    }
+
+  if (loading || !kitabData || !debtData || !houseData || !planetData) {
+    return (
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="loader-all"></span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+      </div>
+    );
+  }
 
   return (
     <div className="px-4 pb-10 flex flex-col items-center gap-1">
-     <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
-                <span className="text-red-500">"Lal Kitab </span> Predictiosn and Remedies"
-            </h5>      <Section title="Lal Kitab Predictions">
+      <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
+        <span className="text-red-500">"Lal Kitab </span> Prediction and Remedies"
+      </h5>
+
+      <Section title="Lal Kitab Predictions">
         <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
           <div className="basic-box flex flex-col gap-1 w-[40rem] md:w-full">
             <div className="grid grid-cols-5 bg-purple-400 text-white font-semibold px-4 py-2 rounded-t-lg">
@@ -59,9 +53,7 @@ export default function Lalkitab() {
               >
                 <span>{item.sign}</span>
                 <span>{item.sign_name}</span>
-                <span>
-                  {item.planet.length > 0 ? item.planet.join(", ") : <i>No planets</i>}
-                </span>
+                <span>{item.planet.length > 0 ? item.planet.join(", ") : <i>No planets</i>} </span>
                 <span>{item.planet_small?.length ? item.planet_small.join(", ") : "—"}</span>
                 <span>{item.planet_degree?.length ? item.planet_degree.join(", ") : "—"}</span>
               </div>
@@ -70,7 +62,7 @@ export default function Lalkitab() {
         </div>
       </Section>
 
-      {/* Section 2: Debts */}
+
       <Section title="Lal Kitab Debts">
         <div className="grid md:grid-cols-1 gap-4">
           {debtData?.map((debt, idx) => (
@@ -87,7 +79,7 @@ export default function Lalkitab() {
         </div>
       </Section>
 
-      {/* Section 3: Houses */}
+
       <Section title="Lal Kitab Houses">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {houseData?.map((house, idx) => (

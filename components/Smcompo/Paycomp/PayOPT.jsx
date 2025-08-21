@@ -11,7 +11,15 @@ import {
   resetStatusCode,
 } from "../../../app/redux/reducer/payment/rechargeSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+
+import { useLocation } from 'react-router-dom'; 
+
 export default function PayOPT({ amount }) {
+
+    const location = useLocation();
+  const formData = location.state;
+
+  console.log(formData); 
   const payAmount = amount || 0;
 
   const dispatch = useDispatch();
@@ -19,7 +27,6 @@ export default function PayOPT({ amount }) {
   const { statusCode } = useSelector((state) => state.recharge_payment);
   const [user, setUserData] = useState("");
 
-  // ✅ Get user data from localStorage
   const userData = localStorageHelper.getItem("user_detail");
 
   useEffect(() => {

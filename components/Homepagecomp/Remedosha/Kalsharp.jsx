@@ -11,8 +11,8 @@ export default function Kalsharph() {
     useAPIFetchMHook(
       useGetKalDoshaMutation,
       useGetPujaSuggMutation,
-      true,           // only fetch Puja if KalDosha present
-      "KAL_SARPA"     // filter Puja suggestions
+      true,          
+      "KAL_SARPA"     
     );
 
   if (isLoading) return <p className="text-center text-purple-600">Loading Kalsharp Dosha...</p>;

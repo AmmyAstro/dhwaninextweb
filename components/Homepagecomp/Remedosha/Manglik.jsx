@@ -1,10 +1,10 @@
 "use client";
 
 import { useGetManglikDoshaMutation } from "@/app/redux/services/astrologyAPI";
-import { useAPIFetchhook} from "@/Hooks/useAPIFetchhook";
+import { useAPIFetchMHook} from "@/Hooks/useAPIFetchMHook";
 
 export default function Manglik() {
-  const { data: manglik, loading } = useAPIFetchhook(useGetManglikDoshaMutation);
+  const { mainData: manglik, loading } = useAPIFetchMHook(useGetManglikDoshaMutation);
 
   if (loading || !manglik) {
     return (

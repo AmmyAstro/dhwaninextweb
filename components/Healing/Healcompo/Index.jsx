@@ -15,6 +15,20 @@ const Heal = ({ pageName }) => {
   const [formInput, setFormInput] = useState(false);
   const [healData, setHealData] = useState(true);
 
+
+    const [formData, setFormData] = useState({
+    namee: '',
+    dob: '',
+    tob: '',
+    pob: '',
+    mail: '',
+    num: '',
+    gender: '',
+    npb: '',
+    cc: '',
+    txt: '',
+  });
+
   if (!pageContent) {
     return <div >Page not found</div>;
   }
@@ -32,9 +46,10 @@ const Heal = ({ pageName }) => {
     toast.success('Session selected. Proceeding to booking...');
   };
 
-  const goToPay = () => {
-    toast.success('Proceeding to payment...');
-    router.push(`/inHealing/${pageName}/paynow/`);
+   const goToPay = () => {
+    router.push({
+      pathname: `/inHealing/${pageName}/paynow/`,
+    }, undefined, { state: formData });
   };
 
   return (
@@ -42,15 +57,15 @@ const Heal = ({ pageName }) => {
       <div className="bg-white shadow-2xl rounded-3xl overflow-hidden max-w-7xl w-[85%]  flex flex-col sm:flex-row items-start">
         <div className="md:w-1/2  flex items-center flex-col justify-center p-4">
           <Imagecom data={pageContent.firstSection} />
-      {formInput &&
-          <div className="name-price bg-purple-200 border w-full flex flex-col items-center justify-center border-purple-300 shadow-lg rounded-lg px-5 py-3 mt-8">
-            <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-3xl">{pageContent.secondSection.hnm}</h1>
-            <div className="flex items-center mt-0 space-x-2">
-              <span className="text-base font-semibold text-purple-600 sm:text-xl">Starting From: ₹ {pageContent.secondSection.startprice}</span>
-              <span className="text-sm text-gray-500">(Per Session)</span>
+          {formInput &&
+            <div className="name-price bg-purple-200 border w-full flex flex-col items-center justify-center border-purple-300 shadow-lg rounded-lg px-5 py-3 mt-8">
+              <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-3xl">{pageContent.secondSection.hnm}</h1>
+              <div className="flex items-center mt-0 space-x-2">
+                <span className="text-base font-semibold text-purple-600 sm:text-xl">Starting From: ₹ {pageContent.secondSection.startprice}</span>
+                <span className="text-sm text-gray-500">(Per Session)</span>
+              </div>
             </div>
-          </div>
-}
+          }
 
         </div>
 
@@ -59,7 +74,7 @@ const Heal = ({ pageName }) => {
             <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />}
           {formInput &&
             <>
-              <Forminp />
+              <Forminp formData={formData} setFormData={setFormData} />
 
               <CustomButton variant={"purple"}
                 className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"
