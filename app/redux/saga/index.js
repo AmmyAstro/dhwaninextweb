@@ -9,13 +9,13 @@ import getUserSaga from './user/getUserSaga';
 import tempSaga from './chatSaga/tempSaga';
 import chatrequestSaga from './chatSaga/chatrequestSaga';
 import completedchatSaga from './chatSaga/completedchatSaga';
-
 import { chatAlertSaga } from './chatSaga/chatAlertSaga';
-
-
 import lalSaga from './astrology-api-saga/lalSaga';
 import CallingStart from './callingSaga/CallingStart';
 import CallingResponseSaga from './callingSaga/CallingResponseSaga';
+import bookingSaga from './bookingSaga/bookingSaga';
+import BookingPaymentSaga from './bookingSaga/BookingPaymentSaga';
+
 
 
 
@@ -25,18 +25,20 @@ import CallingResponseSaga from './callingSaga/CallingResponseSaga';
 
 
 export default function* rootSaga() {
-  yield all([authSaga(), 
-    astrologerSaga(), 
-    intakeSaga(), 
-    packSaga(),
-    paymentdetailSaga(),
-    getUserSaga(),
-    tempSaga(),
-    chatrequestSaga(),
-    completedchatSaga(),
-    chatAlertSaga(),
-    CallingStart(),
-      lalSaga(),
-      CallingResponseSaga(),
+  yield all([authSaga(),
+  astrologerSaga(),
+  intakeSaga(),
+  packSaga(),
+  paymentdetailSaga(),
+  getUserSaga(),
+  tempSaga(),
+  chatrequestSaga(),
+  completedchatSaga(),
+  chatAlertSaga(),
+  CallingStart(),
+  lalSaga(),
+  CallingResponseSaga(),
+  bookingSaga(),
+  BookingPaymentSaga(),
   ]);
 }

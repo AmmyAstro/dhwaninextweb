@@ -97,7 +97,8 @@ export default function Healing() {
 
 
                   </div>
-                  <Link href={heal.link} className="bg-[#8a2be2] w-[80%] text-white px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-base font-medium hover:bg-[#7325c0] transition">
+                  <Link href={heal.link} 
+                  className="bg-[#8a2be2] w-[80%] text-white px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-base font-medium hover:bg-[#7325c0] transition">
                     Book Now
                   </Link>
                 </div>

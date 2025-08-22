@@ -18,7 +18,7 @@ export default function Navbarmob() {
     { id: 3, src: "/ds-img/tarotx.png", alt: "Tarot", ulname: "Tarot Reading", href: "/tarotmain" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "https://shop.dhwaniastro.com/collections/kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/inHealing" },
-    { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
+    // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
     { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/dhServices" },
   ];
 

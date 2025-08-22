@@ -11,10 +11,11 @@ import {
   resetStatusCode,
 } from "../../../app/redux/reducer/payment/rechargeSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
-
-
+import { useSearchParams } from 'next/navigation';
 
 export default function PayOPT({ amount }) {
+ const searchParams = useSearchParams();
+
   const payAmount = amount || 0;
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
@@ -25,6 +26,8 @@ export default function PayOPT({ amount }) {
       setUserData(userData);
     }
   }, []);
+
+    
 
   useEffect(() => {
     if (statusCode === 200) {

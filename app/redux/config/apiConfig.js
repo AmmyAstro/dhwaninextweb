@@ -6,9 +6,6 @@ const PAYMENT_MICRO="http://localhost:5005/api/";
 const CHAT_MICRO="http://localhost:8001/api/";
 
 
-// ---------------------------
-// API baseURL for the application by Amremder
-// ---------------------------
 const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
 
 export const API_ENDPOINTS = {
@@ -28,6 +25,8 @@ export const API_ENDPOINTS = {
   LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
   Calling_Astrologer:`${API_BASE_URL}astrologer/calling`,
   Calling_Response:`${API_BASE_URL}astrologer/calling_detail`,
+  SERVICE_BOOKING:`${PAYMENT_MICRO}service/booking`,
+    SERVICE_BOOKING_PAYMENT:`${PAYMENT_MICRO}service/payment`,
 
 
 };

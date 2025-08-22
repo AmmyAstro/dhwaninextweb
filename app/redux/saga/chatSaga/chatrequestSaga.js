@@ -12,6 +12,8 @@ const send_request = async (payload) => {
   const headers = {
     Authorization: `${token}`,
   };
+
+  console.log("saas",token);
   return await axios.post(API_ENDPOINTS.NEW_CHAT_REQUEST, payload, { headers });
 };
 

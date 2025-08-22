@@ -16,6 +16,10 @@ import lalkitabSlice from './reducer/astrology-api/lalkitabSlice.js';
 import formInputReducer from './reducer/formInput/formInputSlice.js';
 import CallingSlice from './reducer/Calling/CallingSlice.js'
 import CallingResponse from "./reducer/Calling/CallingResponse.js";
+import BookingReducer from "./reducer/Booking/BookingReducer.js";
+
+import PaymentSlice from "./reducer/Booking/PaymentSlice.js";
+
 
 const sagaMiddleware = createSagaMiddleware();
 
@@ -31,12 +35,12 @@ export const store = configureStore({
     send_request_chat: sendRequestSlice,
     chat_completed: chatCompletSlice,
     chatAlert: ChatAlertSlice,
-
-
     formInput: formInputReducer,
     lalkitab: lalkitabSlice,
     callingreducer: CallingSlice,
-    callingresponse:CallingResponse
+    callingresponse:CallingResponse,
+    bookingserver:BookingReducer,
+    payment:PaymentSlice
 
   },
   middleware: (getDefaultMiddleware) =>
