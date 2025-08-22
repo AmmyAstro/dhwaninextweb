@@ -31,7 +31,7 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
                 <span className="text-sm font-semibold">The healing session is of 20 minutes.</span>
             </div>
 
-            <div className="flex flex-col gap-2 mt-4 text-black">
+            {/* <div className="flex flex-col gap-2 mt-4 text-black">
                 <h5 className="md:text-sm text-[15px] font-semibold">Please select session:</h5>
                 <div className="grid grid-cols-3 gap-4">
                     {PACKAGES.map((p) => (
@@ -48,7 +48,7 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
                         </div>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
 
         </div>

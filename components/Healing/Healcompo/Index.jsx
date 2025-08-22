@@ -1,20 +1,45 @@
-
 import { useRouter } from 'next/navigation';
 import { healdata } from './healdata';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Imagecom from '@/components/Homepagecomp/Consultations/Concompo/Imagecom';
 import Healdetail from './Healdetail';
 import toast from 'react-hot-toast';
 import CustomButton from '@/components/Custom/CustomButton';
 import Forminp from '@/components/Homepagecomp/Consultations/Concompo/Forminp';
+import { useDispatch, useSelector } from 'react-redux';
+import { setBookingInput } from '@/app/redux/reducer/Booking/BookingReducer';
+import { AlertLoading } from '@/app/common';
+import { validateEmail, validatePhone } from '@/app/helper/validation';
+import { encryptData } from '@/app/helper/cryptoHelper';
+
+
+
+
+
+
+
 
 const Heal = ({ pageName }) => {
   const router = useRouter();
+  const dispatch = useDispatch();
   const pageContent = healdata[pageName] || null;
   const [pkgId, setPkgId] = useState(null);
   const [formInput, setFormInput] = useState(false);
   const [healData, setHealData] = useState(true);
 
+  const { loading, statusCode, response } = useSelector((state) => state.bookingserver);
+  const [formDat, setformDat] = useState({
+    namee: '',
+    dob: '',
+    tob: '',
+    pob: '',
+    mail: '',
+    num: '',
+    gender: '',
+
+
+    txt: '',
+  });
   if (!pageContent) {
     return <div >Page not found</div>;
   }
@@ -22,10 +47,7 @@ const Heal = ({ pageName }) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const handleBooking = () => {
-    if (!pkgId) {
-      toast.error('Please select a session package before booking.');
-      return;
-    }
+
     setFormInput(true);
     setHealData(false);
 
@@ -33,9 +55,45 @@ const Heal = ({ pageName }) => {
   };
 
   const goToPay = () => {
-    toast.success('Proceeding to payment...');
-    router.push(`/inHealing/${pageName}/paynow/`);
+    if (
+      formDat['namee'] === '' ||
+      formDat['dob'] === '' ||
+      formDat['tob'] === ''
+    ) {
+      toast.error('Please fill out Name, Date of Birth, and Time of Birth.');
+    } else if (!validatePhone(formDat['num'])) {
+      toast.error('Please enter a valid phone number.');
+    } else if (!validateEmail(formDat['mail'])) {
+
+      toast.error('Please enter a valid email address.');
+    } else {
+      dispatch(setBookingInput({
+        name: formDat['namee'],
+        dob: formDat['dob'],
+        tob: formDat['tob'],
+        mail: formDat['mail'],
+        number: formDat['num'],
+        gender: formDat['gender'],
+        txt: formDat['txt'],
+        bookingid: 3,
+      }));
+
+    }
+
+
   };
+useEffect(() => {
+  if (response?.status === true) {
+    const amount = encryptData(pageContent?.secondSection?.startprice);
+    const orderId = encryptData(response?.Resp?.id);
+
+    toast.success('Proceeding to payment...');
+
+    router.push(
+      `/inHealing/${pageName}/paynow?amount=${amount}&orderId=${orderId}`
+    );
+  }
+}, [response]);
 
   return (
     <div className="flex w-full  items-start justify-center px-2 sm:px-4  py-5 md:py-10">
@@ -43,7 +101,7 @@ const Heal = ({ pageName }) => {
         <div className="md:w-1/2  flex items-center flex-col justify-center p-4">
           <Imagecom data={pageContent.firstSection} />
           {formInput &&
-            <div className="name-price bg-purple-200 border w-full flex flex-col items-center justify-center border-purple-300 shadow-lg rounded-lg px-5 py-3 mt-8">
+            <div className="name-price w-full flex flex-col bg-purple-200 border items-center justify-center border-purple-300 shadow-lg rounded-lg px-5 py-3 mt-8">
               <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-3xl">{pageContent.secondSection.hnm}</h1>
               <div className="flex items-center mt-0 space-x-2">
                 <span className="text-base font-semibold text-purple-600 sm:text-xl">Starting From: ₹ {pageContent.secondSection.startprice}</span>
@@ -59,7 +117,7 @@ const Heal = ({ pageName }) => {
             <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />}
           {formInput &&
             <>
-              <Forminp />
+              <Forminp formDat={formDat} setformDat={setformDat} />
 
               <CustomButton variant={"purple"}
                 className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"
@@ -76,6 +134,7 @@ const Heal = ({ pageName }) => {
           }
         </div>
       </div>
+      <AlertLoading show={loading} title="please Wait.." />
     </div>
   );
 };

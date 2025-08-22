@@ -10,15 +10,13 @@ const callingApi = async (payload) => {
 };
 function* fetchKnowlityData(action) {
   try {
-
-
-    const response = yield call(callingApi, action.payload);
+ const response = yield call(callingApi, action.payload);
 const parsedMessage = JSON.parse(response.data.message);
 const callstatus=parsedMessage.events.New_Hangup_Cause;
-console.log("sadas0", callstatus);
+
      yield put(getCallingResponse(response?.data));
   } catch (error) {
-    console.log("sasda",error.message);
+
     yield put(getCallingResFail(error.message));
   }
 }

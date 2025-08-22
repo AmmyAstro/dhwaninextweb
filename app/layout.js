@@ -14,6 +14,7 @@ import Navbarmob from "@/components/Navbarmob";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { useState } from "react";
 import { ChatToast } from "./common";
+import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 
 
 
@@ -70,7 +71,7 @@ export default function RootLayout({ children }) {
               )}
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
-            </ZodiacProvider>
+          </ZodiacProvider>
         </Providers>
       </body>
     </html>

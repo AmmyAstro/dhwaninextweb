@@ -1,6 +1,10 @@
 "use client";
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import createSagaMiddleware from "redux-saga";
+import { persistStore, persistReducer } from "redux-persist";
+import storage from "redux-persist/lib/storage";
+import { createWhitelistFilter } from "redux-persist-transform-filter";
+
 import authSlice from "./reducer/auth/authSlice";
 import rootSaga from "./saga";
 import astrologerSlice from "./reducer/astrologer/astrlogerSlice";
@@ -16,6 +20,11 @@ import lalkitabSlice from './reducer/astrology-api/lalkitabSlice.js';
 import formInputReducer from './reducer/formInput/formInputSlice.js';
 import CallingSlice from './reducer/Calling/CallingSlice.js'
 import CallingResponse from "./reducer/Calling/CallingResponse.js";
+import BookingReducer from "./reducer/Booking/BookingReducer.js";
+import PaymentSlice from "./reducer/Booking/PaymentSlice.js";
+
+// agar tum API slice use kar rahe ho
+import { astrologyApi } from "./services/astrologyAPI";
 
 // ✅ Create Saga Middleware
 const sagaMiddleware = createSagaMiddleware();
@@ -28,10 +37,10 @@ const astrologyFilter = createWhitelistFilter(
 
 // ✅ Persist config
 const persistConfig = {
-  key: 'root',
+  key: "root",
   storage,
-  whitelist: ['form', astrologyApi.reducerPath],
-  transforms: [astrologyFilter], // 👈 Add the filter here
+  whitelist: ["formInput", astrologyApi.reducerPath],
+  transforms: [astrologyFilter],
 };
 
 // ✅ Combine reducers
@@ -45,9 +54,13 @@ const rootReducer = combineReducers({
   temp_chat: TempChat,
   send_request_chat: sendRequestSlice,
   chat_completed: chatCompletSlice,
+  chatAlert: ChatAlertSlice,
+  formInput: formInputReducer,
   lalkitab: lalkitabSlice,
-  kundliSlice: kundliSlice,
-  form: formSlice,
+  callingreducer: CallingSlice,
+  callingresponse: CallingResponse,
+  bookingserver: BookingReducer,
+  payment: PaymentSlice,
   [astrologyApi.reducerPath]: astrologyApi.reducer,
 });
 
@@ -56,30 +69,15 @@ const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 // ✅ Store setup
 export const store = configureStore({
-  reducer: {
-    auth: authSlice,
-    astrologerReducer: astrologerSlice,
-    intake: intakeSlice,
-    packrecharge: packSlice,
-    recharge_payment: rechargeSlice,
-    getuserDetail: userSlice,
-    temp_chat: TempChat,
-    send_request_chat: sendRequestSlice,
-    chat_completed: chatCompletSlice,
-    chatAlert: ChatAlertSlice,
-
-
-    formInput: formInputReducer,
-    lalkitab: lalkitabSlice,
-    callingreducer: CallingSlice,
-    callingresponse:CallingResponse
-
-  },
+  reducer: persistedReducer,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware({ serializableCheck: false }).concat(
-      sagaMiddleware,
-      astrologyApi.middleware
-    ),
+    getDefaultMiddleware({
+      serializableCheck: false,
+    }).concat(sagaMiddleware, astrologyApi.middleware),
 });
 
+// ✅ Persistor export
+export const persistor = persistStore(store);
+
+// ✅ Run saga
 sagaMiddleware.run(rootSaga);

@@ -1,27 +1,16 @@
-
 "use client";
 import CustomInput from '@/components/Custom/CustomInput';
 import { useState } from 'react';
 
-export default function Forminp({  }) {
-const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: value }));
-};
+export default function Forminp({ formDat, setformDat }) {
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+
+        setformDat(prev => ({ ...prev, [name]: value }));
+    };
 
 
-    const [formData, setFormData] = useState({
-        namee: '',
-        dob: '',
-        tob: '',
-        pob: '',
-        mail: '',
-        num: '',
-        gender: '',
-        npb: '',
-        cc: '',
-        txt: '',
-    });
+   
     return (
 
         <div className="flex flex-col  w-[100%] border border-gray-200 rounded-lg  px-4 py-5">
@@ -29,11 +18,11 @@ const handleChange = (e) => {
             <form className="space-y-2 grid md:grid-cols-2 place-content-center  gap-5">
                 <div className="flex flex-col items-start justify-between">
                     <CustomInput
-                    name="namee"
+                        name="namee"
                         label="Your Name"
                         type="text"
                         placeholder="Write your good name"
-                        value={formData.namee}
+                        value={formDat.namee}
                         onChange={handleChange}
                         bgredcolor="white"
                         required
@@ -44,10 +33,10 @@ const handleChange = (e) => {
                 <div className="flex flex-col items-start justify-between">
 
                     <CustomInput
-                    name="dob"
+                        name="dob"
                         label="  Date of Birth"
                         type="date"
-                        value={formData.dob}
+                        value={formDat.dob}
                         onChange={handleChange}
                         bgredcolor="white"
                         required
@@ -61,7 +50,7 @@ const handleChange = (e) => {
                         name="tob"
                         label="Time of Birth"
                         type="time"
-                        value={formData.tob}
+                        value={formDat.tob}
                         onChange={handleChange}
                         bgredcolor="white"
                         required
@@ -75,7 +64,7 @@ const handleChange = (e) => {
                         name="pob"
                         label=" Place of Birth"
                         type="text"
-                        value={formData.pob}
+                        value={formDat.pob}
                         onChange={handleChange}
                         bgredcolor="white"
                         required
@@ -89,7 +78,7 @@ const handleChange = (e) => {
                         name="mail"
                         label=" Email Address"
                         type="email"
-                        value={formData.mail}
+                        value={formDat.mail}
                         onChange={handleChange}
                         bgredcolor="white"
                         required
@@ -108,7 +97,7 @@ const handleChange = (e) => {
                         <CustomInput
                             name="num"
                             type="tel"
-                            value={formData.num}
+                            value={formDat.num}
                             pattern="[0-9]{10}"
                             onChange={handleChange}
                             bgredcolor="white"
@@ -121,16 +110,16 @@ const handleChange = (e) => {
 
                 <div className="space-y-2 text-sm md:text-sm">
                     <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
-                        Native Gender <span className="text-red-500">*</span>
+                        Gender <span className="text-red-500">*</span>
                     </label>
                     <div className="flex text-black flex-col gap-2">
                         {["Male", "Female", "Others"].map((gender) => (
                             <label key={gender} className="flex items-center gap-2">
                                 <input
                                     name="gender"
-                                    value={formData.gender}
+                                    value={formDat.gender}
                                     onChange={(e) =>
-                                        setFormData({ ...formData, gender: e.target.value })
+                                        setformDat({ ...formDat, gender: e.target.value })
                                     }
                                     type="radio"
                                     className="border  border-gray-300 form-checkbox  rounded"
@@ -142,35 +131,7 @@ const handleChange = (e) => {
                         ))}
                     </div>
                 </div>
-
-                <div className="flex flex-col">
-
-                    <CustomInput
-                        name="npb"
-                        label="  Native Place Of Birth"
-                        value={formData.npb}
-                        type="text"
-                        onChange={handleChange}
-                        bgredcolor="white"
-                        required
-                        className="w-[100%] md:w-[80%]  "
-                        placeholder="Please fill your place of Birth"
-                    />
-                </div>
-                <div className="flex flex-col">
-
-                    <CustomInput
-                        name="cc"
-                        label="  Native Current City"
-                        value={formData.cc}
-                        type="text"
-                        onChange={handleChange}
-                        bgredcolor="white"
-                        required
-                        className="w-[100%] md:w-[80%]  "
-                        placeholder="Please fill current city"
-                    />
-                </div>
+            
 
                 <div className="flex flex-col text-sm md:text-sm">
                     <label className="block text-gray-700 font-semibold text-sm md:text-sm mb-1">
@@ -178,9 +139,9 @@ const handleChange = (e) => {
                         <span className="text-red-500">*</span>
                     </label>
                     <textarea
-                        value={formData.txt}
+                        value={formDat.txt}
                         onChange={(e) =>
-                            setFormData({ ...formData, txt: e.target.value })
+                            setformDat({ ...formDat, txt: e.target.value })
                         }
                         rows="4"
                         className=" placeholder:text-sm border border-gray-300 text-black  rounded-md p-1"

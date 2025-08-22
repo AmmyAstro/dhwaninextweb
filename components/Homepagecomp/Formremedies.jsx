@@ -56,29 +56,28 @@ export default function Formremedies({ slug }) {
     return { lat: 0, lon: 0 };
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
-    let { lat, lon } = await fetchCoordinates(formData.birthplace);
+  let { lat, lon } = await fetchCoordinates(formData.birthplace);
+  const tzone = lon / 15;
 
-    // Estimate tzone based on longitude
-    const tzone = lon / 15;
-
-    const finalForm = {
-      ...formData,
-      day: Number(formData.day),
-      month: Number(formData.month),
-      year: Number(formData.year),
-      hour: Number(formData.hour),
-      min: Number(formData.min),
-      lat,
-      lon,
-      tzone,
-    };
-
-    dispatch(setFormInput(finalForm));
-    router.push(`/formpage/formresult/${slug}`);
+  const finalForm = {
+    day: Number(formData.day),
+    month: Number(formData.month),
+    year: Number(formData.year),
+    hour: Number(formData.hour),
+    min: Number(formData.min),
+    lat,
+    lon,
+    tzone,
   };
+
+  console.log("Final Payload Sent to Redux:", finalForm); 
+
+  dispatch(setFormInput(finalForm));
+  router.push(`/formpage/formresult/${slug}`);
+};
 
   return (
     <section className="kundli-main-page py-5">
