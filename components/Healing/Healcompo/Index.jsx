@@ -15,20 +15,6 @@ const Heal = ({ pageName }) => {
   const [formInput, setFormInput] = useState(false);
   const [healData, setHealData] = useState(true);
 
-
-    const [formData, setFormData] = useState({
-    namee: '',
-    dob: '',
-    tob: '',
-    pob: '',
-    mail: '',
-    num: '',
-    gender: '',
-    npb: '',
-    cc: '',
-    txt: '',
-  });
-
   if (!pageContent) {
     return <div >Page not found</div>;
   }
@@ -46,10 +32,9 @@ const Heal = ({ pageName }) => {
     toast.success('Session selected. Proceeding to booking...');
   };
 
-   const goToPay = () => {
-    router.push({
-      pathname: `/inHealing/${pageName}/paynow/`,
-    }, undefined, { state: formData });
+  const goToPay = () => {
+    toast.success('Proceeding to payment...');
+    router.push(`/inHealing/${pageName}/paynow/`);
   };
 
   return (
@@ -74,7 +59,7 @@ const Heal = ({ pageName }) => {
             <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />}
           {formInput &&
             <>
-              <Forminp formData={formData} setFormData={setFormData} />
+              <Forminp />
 
               <CustomButton variant={"purple"}
                 className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"

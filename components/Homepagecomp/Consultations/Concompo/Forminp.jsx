@@ -3,7 +3,7 @@
 import CustomInput from '@/components/Custom/CustomInput';
 import { useState } from 'react';
 
-export default function Forminp({ formData, setFormData }) {
+export default function Forminp({  }) {
 const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));

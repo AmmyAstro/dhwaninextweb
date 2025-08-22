@@ -16,7 +16,7 @@ export default function Manglik() {
       </div>
     );
   }
-
+ 
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-4 items-center">
       <div className="container w-full max-w-3xl">
