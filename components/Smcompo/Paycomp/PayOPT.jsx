@@ -12,7 +12,6 @@ import {
 } from "../../../app/redux/reducer/payment/rechargeSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 
-import { useLocation } from 'react-router-dom'; 
 
 export default function PayOPT({ amount }) {
 
@@ -21,14 +20,10 @@ export default function PayOPT({ amount }) {
 
   console.log(formData); 
   const payAmount = amount || 0;
-
   const dispatch = useDispatch();
-
   const { statusCode } = useSelector((state) => state.recharge_payment);
   const [user, setUserData] = useState("");
-
   const userData = localStorageHelper.getItem("user_detail");
-
   useEffect(() => {
     if (userData) {
       setUserData(userData);
@@ -41,6 +36,7 @@ export default function PayOPT({ amount }) {
       toast.success("Payment Add successfully!");
       route.push("/chatAstro");
       dispatch(resetStatusCode());
+      
     }
   }, [statusCode]);
 
@@ -90,7 +86,7 @@ export default function PayOPT({ amount }) {
             const paymentId = order.payment_id;
             const totalamount = order.paymentamount;
             const method = order.paymentmethod;
-            
+
             const res = dispatch(
               sendPaymentDetail({ userId, paymentId, totalamount, method })
             );

@@ -13,7 +13,8 @@ import Header from "@/components/Header";
 import Navbarmob from "@/components/Navbarmob";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { useState } from "react";
-import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
+import { ChatToast } from "./common";
+
 
 
 
@@ -45,7 +46,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <title>Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro</title>
+      <link rel="icon" href="/favicon.png" />
+      <link rel="icon" type="image/png" href="/favicon.png" />
       <meta name="description" content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India" />
+
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
@@ -53,20 +57,20 @@ export default function RootLayout({ children }) {
             <SocketProvider>
               <div className="fixed top-0 left-0 head_nav_top_all z-333">
                 <Header openSignInModal={() => setShowSignInModal(true)} />
-
                 <Navbarmob />
-                {/* <ThemeModeScript /> */}
               </div>
               <div className="flex justify-center w-full pt-12 lg:pt-36 md:pt-34 sm:pt-34">
                 {children}
+                <ChatToast />
               </div>
               <Footerlinks />
               {showSignInModal && (
                 <SignInModal onClose={() => setShowSignInModal(false)} />
+
               )}
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
-          </ZodiacProvider>
+            </ZodiacProvider>
         </Providers>
       </body>
     </html>

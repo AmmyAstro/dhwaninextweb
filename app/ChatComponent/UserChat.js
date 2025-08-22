@@ -6,10 +6,6 @@ import React, {
   useContext,
 } from "react";
 
-// import Zoom from "react-medium-image-zoom";
-// import "react-medium-image-zoom/dist/styles.css";
-
-// import imageCompression from "browser-image-compression";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
@@ -31,11 +27,7 @@ import {
   sendRequestChat,
   chatCode_Reset,
 } from "../redux/reducer/chat/chatCompletSlice";
-
-
-
-
-
+import { resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 
 const UserChat = ({
   room_Id,
@@ -46,12 +38,6 @@ const UserChat = ({
   astroid,
   astro_price,
 }) => {
-
-
-  
-
-
-
   const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
@@ -60,15 +46,17 @@ const UserChat = ({
     (state) => state.chat_completed
   );
 
-
-
-
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
 
-  
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState([]);
+  const [messages, setMessages] = useState([
+    {
+      sender: "Astrologer",
+      message: "नमस्ते!🙏🙏! How can I help you?",
+      image: null,
+    },
+  ]);
 
   const [showPopup, setShowPopup] = useState(false);
   const [leaveMessage, setLeaveMessage] = useState("");
@@ -192,41 +180,6 @@ const UserChat = ({
       });
     }
 
-    socket.on("user_disconnected", async (reason) => {
-      try {
-        const response = await fetch("/api/chat/completed", {
-          method: "POST",
-          credentials: "include",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            roomId: roomId,
-            astroId: astro_id,
-            user_Id: userId,
-          }),
-        });
-
-        const result = await response.json();
-
-        if (response.ok) {
-          setLeaveMessage(
-            "The Chat Session Successfully Completed, Thank You!"
-          );
-          setCompletedChat(true);
-
-          setTimeout(() => {
-            setCompletedChat(false);
-            router.push("/homepage/callAstro");
-          }, 3000);
-        } else {
-          console.error("API Error:", result);
-        }
-      } catch (error) {
-        console.error("Error calling API:", error);
-      }
-    });
-
     socket.on("leave_chat", (data) => {
       if (data.roomId === roomId) {
         setLeaveMessage("This chat has been Left");
@@ -243,14 +196,14 @@ const UserChat = ({
         const sessionId = roomId;
         const expert_id = astro_id;
         const astro_amount = astro_price;
-          dispatch(sendRequestChat({ sessionId,astro_amount,expert_id  }) );
-      
+        dispatch(sendRequestChat({ sessionId, astro_amount, expert_id }));
       }
     });
 
     socket.on("receive_message", (data) => {
       setMessages((prevMessages) => [
         ...prevMessages,
+
         {
           sender: data.sender,
           message: data.message,
@@ -270,24 +223,20 @@ const UserChat = ({
       socket.off("typing");
       socket.off("complted_chat");
     };
-  }, [roomId,astro_price]);
+  }, [roomId, astro_price]);
 
   useEffect(() => {
-    if (chatCode===200){
-      // Step 1: Show review UI
+    if (chatCode === 200) {
       setReview(true);
       setHide(true);
-  
-     
-      dispatch(chatCode_Reset()); 
-     
-  
+
+      dispatch(chatCode_Reset());
+      dispatch(resetOpenCode());
 
       const timeout = setTimeout(() => {
         setCompletedChat(false);
         router.push("/chatAstro");
       }, 5000);
-  
 
       return () => clearTimeout(timeout);
     }
@@ -324,7 +273,6 @@ const UserChat = ({
 
   useEffect(() => {
     if (statusCode === 200) {
-      const astro_price = astro_price;
       const chat_id = room_Id;
       const astro_id = astroid;
       const chat_time = timeLeft || 0;
@@ -344,7 +292,7 @@ const UserChat = ({
 
       setLoading(false);
     }
-  }, [statusCode]);
+  }, [statusCode, astro_price, room_Id, astroid]);
 
   useEffect(() => {
     if (status_Code === 201) {
@@ -473,18 +421,14 @@ const UserChat = ({
   // payment user
 
   const customer_recharge = () => {
-    socket.emit("customer_recharge", { room_id: roomId }, (response) => {
-     
-    });
+    socket.emit("customer_recharge", { room_id: roomId }, (response) => {});
   };
 
   const customer_recharge_complted = () => {
     socket.emit(
       "customer_recharge_complted",
       { room_id: roomId, due_time: dueTime },
-      (response) => {
-     
-      }
+      (response) => {}
     );
   };
 
@@ -666,6 +610,20 @@ const UserChat = ({
 
           <div className="relative p-2 space-y-2 overflow-y-scroll h-[50vh]">
             <div className="flex flex-col gap-2 msgs-boxs">
+              <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-1">
+                <div className="flex flex-col gap-1 msgs-det">
+                  <span className="flex items-center gap-2">
+                    <span>Name :</span>
+                    <span>{astroName || ""}</span>
+                  </span>
+
+                  <span className="flex items-center gap-2">
+                    <span>Price :</span>
+                    <span>{astro_price || 0}</span>
+                  </span>
+                </div>
+              </div>
+
               {messages.map((msg, index) => (
                 <div
                   key={index}

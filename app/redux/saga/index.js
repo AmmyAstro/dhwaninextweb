@@ -9,9 +9,17 @@ import getUserSaga from './user/getUserSaga';
 import tempSaga from './chatSaga/tempSaga';
 import chatrequestSaga from './chatSaga/chatrequestSaga';
 import completedchatSaga from './chatSaga/completedchatSaga';
+
+import { chatAlertSaga } from './chatSaga/chatAlertSaga';
+
+
 import lalSaga from './astrology-api-saga/lalSaga';
-import janamKundliSaga from './astrology-api-saga/janamKundliSaga';
-import formSaga from './formSaga';
+import CallingStart from './callingSaga/CallingStart';
+import CallingResponseSaga from './callingSaga/CallingResponseSaga';
+
+
+
+
 
 
 
@@ -27,9 +35,10 @@ export default function* rootSaga() {
     tempSaga(),
     chatrequestSaga(),
     completedchatSaga(),
-    lalSaga(),
-    janamKundliSaga(),
-    formSaga(),
+    chatAlertSaga(),
+    CallingStart(),
+      lalSaga(),
+      CallingResponseSaga(),
   ]);
 }
 // ...existing code...

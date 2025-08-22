@@ -13,6 +13,8 @@ import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import { useDispatch, useSelector } from "react-redux";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import CustomInput from "../Custom/CustomInput";
+import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+
 
 export default function FilterBar({
   title,
@@ -269,6 +271,10 @@ export default function FilterBar({
             </div>
 
           </div>
+
+
+
+           
           <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
             <CustomInput
               type="text"
@@ -279,6 +285,11 @@ export default function FilterBar({
             />
             <IoSearch className="text-[#000]" />
           </div>
+
+          
+
+
+
         </div>
       </div>
     </div>
