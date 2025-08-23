@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setFormInput } from "@/app/redux/services/formSlice";
+import { setFormInput } from "@/app/redux/services/daUserFormSlice";
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";

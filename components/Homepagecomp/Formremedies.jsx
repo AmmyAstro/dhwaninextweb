@@ -3,12 +3,13 @@
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
+import axios from "axios";
 
 import CustomButton from "../Custom/CustomButton";
 import CustomInput from "../Custom/CustomInput";
 import CustomSelect from "../Custom/CustomSelect";
-import { setFormInput } from "@/app/redux/services/formSlice"; 
-import axios from "axios";
+// import { setFormInput } from "@/app/redux/services/daUserFormSlice";
+import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
 
 export default function Formremedies({ slug }) {
   const dispatch = useDispatch();
@@ -22,13 +23,10 @@ export default function Formremedies({ slug }) {
     hour: "",
     min: "",
     birthplace: "",
-    lat: "",
-    lon: "",
-    tzone: "",
   });
 
   const currentYear = new Date().getFullYear();
-  const months = Array.from({ length: 12 }, (_, i) => i + 1); // numeric month
+  const months = Array.from({ length: 12 }, (_, i) => i + 1);
   const days = Array.from({ length: 31 }, (_, i) => i + 1);
   const years = Array.from({ length: currentYear - 1960 + 1 }, (_, i) => currentYear - i);
   const hours = Array.from({ length: 24 }, (_, i) => i);
@@ -38,12 +36,10 @@ export default function Formremedies({ slug }) {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // Convert birthplace to lat/lon using geocoding API
+  // Convert birthplace to lat/lon
   const fetchCoordinates = async (place) => {
     try {
-      const resp = await axios.get("https://geocode.maps.co/search", {
-        params: { q: place },
-      });
+      const resp = await axios.get("https://geocode.maps.co/search", { params: { q: place } });
       if (resp.data && resp.data[0]) {
         return {
           lat: parseFloat(resp.data[0].lat),
@@ -56,28 +52,30 @@ export default function Formremedies({ slug }) {
     return { lat: 0, lon: 0 };
   };
 
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  let { lat, lon } = await fetchCoordinates(formData.birthplace);
-  const tzone = lon / 15;
+    let { lat, lon } = await fetchCoordinates(formData.birthplace);
+    const tzone = lon / 15;
 
-  const finalForm = {
-    day: Number(formData.day),
-    month: Number(formData.month),
-    year: Number(formData.year),
-    hour: Number(formData.hour),
-    min: Number(formData.min),
-    lat,
-    lon,
-    tzone,
+    const finalForm = {
+      name: formData.name,
+      day: Number(formData.day),
+      month: Number(formData.month),
+      year: Number(formData.year),
+      hour: Number(formData.hour),
+      min: Number(formData.min),
+      lat,
+      lon,
+      tzone,
+    }
+
+
+    console.log("✅ Final Payload Sent to Redux:", finalForm);
+    dispatch(setdaUserForm(finalForm));
+
+    router.push(`/formpage/formresult/${slug}`);
   };
-
-  console.log("Final Payload Sent to Redux:", finalForm); 
-
-  dispatch(setFormInput(finalForm));
-  router.push(`/formpage/formresult/${slug}`);
-};
 
   return (
     <section className="kundli-main-page py-5">

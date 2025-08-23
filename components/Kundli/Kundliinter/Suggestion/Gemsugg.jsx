@@ -6,13 +6,19 @@ import CustomButton from "@/components/Custom/CustomButton";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 export default function Gemsugg() {
-  const formInput = useSelector((state) => state.form);
+  const daUserForm = useSelector((state) => state.daUserForm);
 
-  // ✅ Single source of truth – hook will handle payload, validation, errors
-  const { data: gemData, loading, error } = useAPIFetchMHook(useGetGemSuggMutation);
+  console.log("🟣 Redux daUserForm in Gemsuggggggggggggggggggggggg:", daUserForm);
 
-  if (!formInput) {
-    return <p className="text-center text-gray-500">Waiting for input data...</p>;
+  const { mainData: gemData, loading, error } = useAPIFetchMHook(
+    useGetGemSuggMutation,
+    daUserForm
+  );
+
+  const isFormEmpty = !daUserForm || !daUserForm.day || !daUserForm.month || !daUserForm.year;
+
+  if (isFormEmpty) {
+    return <p className="text-center text-gray-500">Waiting for input form data...</p>;
   }
 
   if (loading) {
@@ -27,7 +33,9 @@ export default function Gemsugg() {
 
   return (
     <div className="text-[#000] w-full flex flex-col gap-5 border border-purple-100 rounded-lg px-4 py-3 shadow-md">
-      <span className="text-center font-semibold text-xl text-purple-700">Gemstone Suggestions</span>
+      <span className="text-center font-semibold text-xl text-purple-700">
+        Gemstone Suggestions
+      </span>
 
       <section className="basic-details-main w-full flex flex-col gap-5">
         {Object.entries(gemData).map(([type, details], index) => (
@@ -46,7 +54,6 @@ export default function Gemsugg() {
               <li><strong>Day to Wear:</strong> {details.wear_day}</li>
               <li><strong>Deity:</strong> {details.gem_deity}</li>
             </ul>
-
             <div className="mt-4">
               <CustomButton
                 variant="purple"

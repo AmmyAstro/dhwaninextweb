@@ -17,7 +17,7 @@ import sendRequestSlice from "./reducer/chat/sendRequestSlice.js";
 import chatCompletSlice from "./reducer/chat/chatCompletSlice.js";
 import ChatAlertSlice from "./reducer/chat/ChatAlertSlice.js";
 import lalkitabSlice from './reducer/astrology-api/lalkitabSlice.js';
-import formInputReducer from './reducer/formInput/formInputSlice.js';
+import daUserFormReducer from '@/app/redux/services/daUserFormSlice.js';
 import CallingSlice from './reducer/Calling/CallingSlice.js'
 import CallingResponse from "./reducer/Calling/CallingResponse.js";
 import BookingReducer from "./reducer/Booking/BookingReducer.js";
@@ -39,7 +39,7 @@ const astrologyFilter = createWhitelistFilter(
 const persistConfig = {
   key: "root",
   storage,
-  whitelist: ["formInput", astrologyApi.reducerPath],
+  whitelist: ["daUserForm", astrologyApi.reducerPath], 
   transforms: [astrologyFilter],
 };
 
@@ -55,7 +55,10 @@ const rootReducer = combineReducers({
   send_request_chat: sendRequestSlice,
   chat_completed: chatCompletSlice,
   chatAlert: ChatAlertSlice,
-  formInput: formInputReducer,
+
+  // rtk vala amrender 
+  daUserForm: daUserFormReducer,
+
   lalkitab: lalkitabSlice,
   callingreducer: CallingSlice,
   callingresponse: CallingResponse,

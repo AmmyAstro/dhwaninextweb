@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 
 export const useAPIFetchMHook = (
   mainApiMutation,
-  form,
+  daUserForm,
   dependentApiMutation,
   dependentCondition = true,
   dependentFilterId = "",
@@ -16,19 +16,11 @@ export const useAPIFetchMHook = (
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  const getMain =
-    typeof mainApiMutation === "function" ? mainApiMutation()[0] : null;
-  const getDependent =
-    typeof dependentApiMutation === "function" ? dependentApiMutation()[0] : null;
+  const getMain = typeof mainApiMutation === "function" ? mainApiMutation()[0] : null;
+  const getDependent = typeof dependentApiMutation === "function" ? dependentApiMutation()[0] : null;
 
   const extraTriggers = extraMutations
-    .map((mutation) => {
-      if (typeof mutation === "function") {
-        const trigger = mutation()[0];
-        return trigger;
-      }
-      return null;
-    })
+    .map((mutation) => (typeof mutation === "function" ? mutation()[0] : null))
     .filter(Boolean);
 
   // Validate payload
@@ -42,29 +34,26 @@ export const useAPIFetchMHook = (
         !isNaN(Number(payload[k]))
     );
   };
-  const payload = form?.formData
+
+  const payload = daUserForm
     ? {
-      day: Number(form.formData.day),
-      month: Number(form.formData.month),
-      year: Number(form.formData.year),
-      hour: Number(form.formData.birthHour),
-      min: Number(form.formData.birthMinute),
-      lat: Number(form.formData.lat || 0),
-      lon: Number(form.formData.lon || 0),
-      tzone: Number(form.formData.tzone || 5.5),
-    }
+        day: Number(daUserForm.day),
+        month: Number(daUserForm.month),
+        year: Number(daUserForm.year),
+        hour: Number(daUserForm.hour),
+        min: Number(daUserForm.min),
+        lat: Number(daUserForm.lat || 0),
+        lon: Number(daUserForm.lon || 0),
+        tzone: Number(daUserForm.tzone || 5.5),
+      }
     : null;
 
-
   useEffect(() => {
-    console.log("🔍 useAPIFetchMHook triggered with form:", form);
-
     if (!isValidPayload(payload)) {
       console.warn("⚠️ Invalid payload → API call skipped:", payload);
       return;
     }
 
-    console.log("✅ Payload valid, proceeding with API call:", payload);
     setLoading(true);
     setError(null);
 
@@ -74,53 +63,38 @@ export const useAPIFetchMHook = (
 
         // Main API call
         if (getMain) {
-          console.log("📡 Calling MAIN API with payload:", payload);
           res = await getMain(payload).unwrap();
-          console.log("✅ MAIN API response:", res);
           setMainData(res);
         }
 
         // Dependent API call
         if (getDependent && dependentCondition && res?.present) {
-          console.log("📡 Calling DEPENDENT API with payload:", payload);
           const depRes = await getDependent(payload).unwrap();
-          console.log("✅ DEPENDENT API response:", depRes);
-
-          const filtered =
-            depRes?.suggestions?.filter(
-              (s) => s.puja_id === dependentFilterId
-            ) || [];
-
-          console.log("✅ Filtered dependent data:", filtered);
+          const filtered = depRes?.suggestions?.filter(
+            (s) => s.puja_id === dependentFilterId
+          ) || [];
           setDependentData(filtered);
         }
 
         // Extra API calls
         if (extraTriggers.length > 0) {
-          console.log("📡 Calling EXTRA APIs with payload:", payload);
           const responses = await Promise.all(
-            extraTriggers.map((fn, i) =>
-              fn(payload)
-                .unwrap()
-                .then((r) => {
-                  console.log(`✅ EXTRA API[${i}] response:`, r);
-                  return r;
-                })
+            extraTriggers.map((fn) =>
+              fn(payload).unwrap().catch(() => null)
             )
           );
-          setExtraData(responses);
+          setExtraData(responses.filter(Boolean));
         }
       } catch (err) {
         console.error("❌ API Fetch Error:", err);
         setError("Failed to fetch data");
       } finally {
-        console.log("⏳ API calls finished. Loader off.");
         setLoading(false);
       }
     };
 
     fetchData();
-  }, [JSON.stringify(form)]);
-
+  }, [JSON.stringify(daUserForm)]);
+console.log("📤 API Payloaddddddddddddddddddddddddddddddddddd:", payload);
   return { mainData, dependentData, extraData, loading, error };
 };
