@@ -15,6 +15,8 @@ import CallingStart from './callingSaga/CallingStart';
 import CallingResponseSaga from './callingSaga/CallingResponseSaga';
 import bookingSaga from './bookingSaga/bookingSaga';
 import BookingPaymentSaga from './bookingSaga/BookingPaymentSaga';
+import intakeStoreSaga from './user/intakeStoreSaga';
+
 
 
 
@@ -40,5 +42,6 @@ export default function* rootSaga() {
   CallingResponseSaga(),
   bookingSaga(),
   BookingPaymentSaga(),
+  intakeStoreSaga()
   ]);
 }

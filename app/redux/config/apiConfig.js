@@ -27,6 +27,7 @@ export const API_ENDPOINTS = {
   Calling_Response:`${API_BASE_URL}astrologer/calling_detail`,
   SERVICE_BOOKING:`${PAYMENT_MICRO}service/booking`,
     SERVICE_BOOKING_PAYMENT:`${PAYMENT_MICRO}service/payment`,
+    INTAKE_FROM_SAVE:`${API_AUTH_URL}user/intakefrom`,
 
 
 };

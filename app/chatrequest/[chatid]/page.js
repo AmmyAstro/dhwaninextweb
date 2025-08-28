@@ -6,11 +6,11 @@ import CustomSelect from "@/components/Custom/CustomSelect";
 import { useDispatch, useSelector } from "react-redux";
 
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
-import { CustomerRequest, AlertLoading } from "@/app/common";
+import { CustomerRequest, AlertLoading, LocationSelector } from "@/app/common";
 import toast from "react-hot-toast";
 import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
-import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+
 import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
@@ -23,6 +23,9 @@ import { getUserFetch } from "../../redux/reducer/auth/userSlice";
 
 import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
+import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
+
+
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
@@ -44,7 +47,7 @@ export default function RequestForm({ params }) {
   const [place, setPlace] = useState("");
 
   const [user, setUser] = useState("");
-  const [usergender, setGender] = useState("");
+  const [usergender, setGender] = useState("Male");
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -52,7 +55,7 @@ export default function RequestForm({ params }) {
     if (storedData) {
       setUser(storedData);
     }
-    dispatch(fetchAstrologers());
+
     dispatch(fetchIntakeRequest());
     dispatch(getUserFetch());
   }, []);
@@ -99,6 +102,10 @@ export default function RequestForm({ params }) {
   }, [data]);
 
   const sendRequest = () => {
+
+    console.log("gender",usergender);
+
+
     if (
       name == "" ||
       phone == "" ||
@@ -114,7 +121,7 @@ export default function RequestForm({ params }) {
       const request_type = "chat";
       const astro_charge = astrologer?.disc_chat_charge || 0;
       const user_amount = userData?.balance_amount || 0;
-      dispatch(
+        dispatch(
         sendChatRequest({
           expert_id,
           user_name,
@@ -126,9 +133,25 @@ export default function RequestForm({ params }) {
       setDisabled(true);
     }
   };
-
   useEffect(() => {
     if (chatStatusCode === 200) {
+      const roomid = chatData?.chatId;
+      const requesttype = "chat";
+      const intakedata = {
+        name: name,
+        gender: usergender,
+        dob: dob,
+        btime: time,
+        occupation: occupation,
+        birth_place: place,
+        mobile: phone,
+        chatid: roomid,
+        request_type: requesttype
+      }
+      dispatch(IntakeFromRequest({
+        intakedata
+      }))
+
       setAlert(true);
       setRoomId(chatData?.chatId);
       const messageData = {
@@ -191,6 +214,12 @@ export default function RequestForm({ params }) {
     "None of the Above",
   ];
 
+   const handleLocationSelect = (location) => {
+   setPlace(location || "");
+ 
+   
+  };
+
   return (
     <div className="w-full">
       {!request ? (
@@ -239,6 +268,7 @@ export default function RequestForm({ params }) {
                 <CustomSelect
                   variant={"full"}
                   name="Gender"
+                  value={usergender}
                   // value={formData.day}
                   // onChange={handleChange}
                   options={[, ...gender]}
@@ -285,13 +315,10 @@ export default function RequestForm({ params }) {
               </div>
 
               <div className="flex flex-col md:col-span-3">
-                <CustomInput
-                  label="Birth Place"
-                  placeholder="Your birth place/location"
-                  className="w-full text-black border border-gray-500 focus:border-none"
-                  required
-                  onChange={(e) => setPlace(e.target.value)}
-                />
+
+
+                <LocationSelector placeholder="Your birth place/location" 
+                onSelect={handleLocationSelect}/>
               </div>
 
               <div className="mt-4 text-center md:col-span-3">

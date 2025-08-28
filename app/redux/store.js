@@ -19,6 +19,7 @@ import CallingResponse from "./reducer/Calling/CallingResponse.js";
 import BookingReducer from "./reducer/Booking/BookingReducer.js";
 
 import PaymentSlice from "./reducer/Booking/PaymentSlice.js";
+import intakeStoreSlice from "./reducer/auth/intakeStoreSlice.js";
 
 
 const sagaMiddleware = createSagaMiddleware();
@@ -40,7 +41,8 @@ export const store = configureStore({
     callingreducer: CallingSlice,
     callingresponse:CallingResponse,
     bookingserver:BookingReducer,
-    payment:PaymentSlice
+    payment:PaymentSlice,
+   intakefrom:intakeStoreSlice
 
   },
   middleware: (getDefaultMiddleware) =>

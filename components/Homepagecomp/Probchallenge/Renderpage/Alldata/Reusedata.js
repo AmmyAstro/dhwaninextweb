@@ -8,7 +8,7 @@ export const allmaindata = [
         name2: "Related Upayas by Dhwani Astro",
         src: "/prblm/love1.jpeg",
         name: "Love & Relationship Related Consultation",
-        price: "₹2,511.00 – ₹4,111.00",
+        price: "",
         que: "When & Why you need to seek Love Consultation :",
         li1: "<u><i>During Dasha or Transit of Relationship-Significant Planets : </i></u>Major life changes in love often occur during the Mahadasha (planetary period) or transit of Venus, Moon, or the 7th lord. Consulting an astrologer during these periods helps you align decisions with favorable planetary energies.",
         li2: "<u><i>When Facing Repeated Breakups or Emotional Stress :</i> </u>If you're experiencing patterns like repeated heartbreaks or emotional instability in relationships, an astrologer can analyze your birth chart for karmic patterns or doshas (like Mangal Dosha) affecting your love life.:",

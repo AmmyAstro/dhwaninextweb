@@ -1,6 +1,8 @@
 // components/LoadingPopup.js
 export default function AlertLoading({ show = false,title }) {
     if (!show) return null;
+
+    console.log("asdasdasd");
   
     return (
       <div className="fixed inset-0 z-50 flex items-center justify-center bg-opacity-70">
