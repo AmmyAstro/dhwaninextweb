@@ -50,8 +50,13 @@ export default function RequestForm({ params }) {
   const [astrologer, setAstrologer] = useState(null);
   const [user, setUser] = useState("");
   const [callPopUp, setCallPopUp] = useState(false);
-  
 
+ const { userData } = useSelector((state) => state.getuserDetail);
+
+  useEffect(() => {
+    if (userData) {
+    }
+  }, [userData]);
   useEffect(() => {
     const storedData = localStorageHelper.getItem("user_detail");
     if (storedData) {
@@ -59,12 +64,12 @@ export default function RequestForm({ params }) {
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
-    dispatch(getUserFetch());
-  
+    // dispatch(getUserFetch());
+
   }, [dispatch]);
 
-  const { userData } = useSelector((state) => state.getuserDetail);
-const { data = [], loading } = useSelector((state) => state.intake);
+ 
+  const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
 
   const { data: astrologerRawData = [] } = useSelector(
@@ -78,11 +83,11 @@ const { data = [], loading } = useSelector((state) => state.intake);
     }
   }, [astrologerData]);
 
-    const {
-      loading: dataloading,
-      chatData = [],
-      chatStatusCode,
-    } = useSelector((state) => state.send_request_chat);
+  const {
+    loading: dataloading,
+    chatData = [],
+    chatStatusCode,
+  } = useSelector((state) => state.send_request_chat);
 
   useEffect(() => {
     const intakesingledata = data?.intakedata?.[0] || null;
@@ -92,54 +97,63 @@ const { data = [], loading } = useSelector((state) => state.intake);
     setTime(intakesingledata?.btime || "");
     setOccupation(intakesingledata?.occupation || "");
   }, [data]);
-    const sendRequest = (e) => {
+  const sendRequest = (e) => {
     e.preventDefault();
     if (!name || !phone || !dob || !time || !occupation) {
       toast.error("Please enter valid input");
     } else {
-            setAlert(true);
-            const expert_id = parseInt(astro_id);
-            const user_name = name || "";
-            const request_type = "call";
-            const astro_charge = astrologer?.disc_chat_charge || 0;
-            const user_amount = userData?.balance_amount || 0;
-              dispatch(
-              sendChatRequest({
-                expert_id,
-                user_name,
-                request_type,
-                astro_charge,
-                user_amount,
-              })
-            );
-
+      setAlert(true);
+      const expert_id = parseInt(astro_id);
+      const user_name = name || "";
+      const request_type = "call";
+      const astro_charge = astrologer?.disc_call_charge || 0;
+      const user_amount = userData?.balance_amount || 0;
+       const is_promotional=userData?.user_status;
+      dispatch(
+        sendChatRequest({
+          expert_id,
+          user_name,
+          request_type,
+          astro_charge,
+          user_amount,
+          is_promotional
+        })
+      );
 
     }
-  };
+    }
 
-  useEffect(()=>{
+  
+
+  useEffect(() => {
+
     if (chatStatusCode === 200) {
-       const roomid = chatData?.chatId;
-            const requesttype = "call";
-            const intakedata = {
-              name: name,
-              gender: usergender,
-              dob: dob,
-              btime: time,
-              occupation: occupation,
-              birth_place: place,
-              mobile: phone,
-              chatid: roomid,
-              request_type: requesttype
-            }
-            dispatch(IntakeFromRequest({
-              intakedata
-            }))
-           setCallPopUp(true);
+      const roomid = chatData?.chatId;
+      setRoomId(chatData?.chatId);
+      const requesttype = "call";
+      const intakedata = {
+        name: name,
+        gender: usergender,
+        dob: dob,
+        btime: time,
+        occupation: occupation,
+        birth_place: place,
+        mobile: phone,
+        chatid: roomid,
+        request_type: requesttype
+      }
+      dispatch(IntakeFromRequest({
+        intakedata
+      }))
+
+
+      setCallPopUp(true);
 
     }
 
-  },[])
+  }, [chatStatusCode])
+
+
 
   const gender = ["Male", "Female", "Other"];
   const occupation_list = [
@@ -150,11 +164,31 @@ const { data = [], loading } = useSelector((state) => state.intake);
     "None of the Above",
   ];
 
-     const handleLocationSelect = (location) => {
-   setPlace(location || "");
- 
-   
-  };
+  const handleLocationSelect = (location) => {
+    setPlace(location || "");
+     };
+  const SelectMethod = (method) => {
+    if (method == "webcall") {
+      const messageData = {
+        message: " sent a webcall request!",
+        userName: name || "Unknown",
+        gender: usergender || "",
+        dateOfBirth: dob || "",
+        timeOfBirth: time || "",
+        occupation: occupation || "Unknown",
+        location: place || "",
+        phoneNumber: phone || "",
+        room_id: roomId || "",
+        astro_id: astro_id || "",
+        user_id: user?.id || "",
+        is_promotional: true,
+        astro_name: astrologer?.full_name || "",
+        maximum_time: chatData?.chatTime || 0,
+      };
+      socket.emit("call_request", messageData);
+    }
+
+  }
 
 
   return (
@@ -249,17 +283,10 @@ const { data = [], loading } = useSelector((state) => state.intake);
               </div>
 
               <div className="flex flex-col md:col-span-3">
-                {/* <CustomInput
-                  label="Birth Place"
-                  placeholder="Your birth place/location"
-                  className="w-full text-black border border-gray-500 focus:border-none"
-                  required
-                  onChange={(e) => setPlace(e.target.value)}
-                /> */}
+               
 
-         
-                         <LocationSelector placeholder="Your birth place/location" 
-                         onSelect={handleLocationSelect}/>
+                <LocationSelector placeholder="Your birth place/location"
+                  onSelect={handleLocationSelect} />
               </div>
 
               <div className="mt-4 text-center md:col-span-3">
@@ -311,7 +338,17 @@ const { data = [], loading } = useSelector((state) => state.intake);
       {callPopUp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000d1] bg-opacity-50">
           <div className="relative z-60 w-[40%]">
-            <CallOptionModal closeModal={() => setCallPopUp(false)} />
+            <CallOptionModal 
+            closeModal={() => setCallPopUp(false)} 
+            onSelectMethod={SelectMethod} 
+            room_Id={roomId || 0} time={chatData?.chatTime / 60} astro_Name={astrologer?.full_name} 
+             astro_id={astro_id}
+          astro_price={astrologer?.disc_call_charge}
+          is_promotional={userData?.user_status}
+            
+            />
+
+              
           </div>
         </div>
       )}

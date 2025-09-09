@@ -20,6 +20,9 @@ import BookingReducer from "./reducer/Booking/BookingReducer.js";
 
 import PaymentSlice from "./reducer/Booking/PaymentSlice.js";
 import intakeStoreSlice from "./reducer/auth/intakeStoreSlice.js";
+import UserFollowSlice from "./reducer/astrologer/UserFollowSlice.js"
+import getFollowHistory from "./reducer/astrologer/getFollowHistory.js";
+import callCompletSlice from "./reducer/Calling/callCompletSlice.js";
 
 
 const sagaMiddleware = createSagaMiddleware();
@@ -42,7 +45,10 @@ export const store = configureStore({
     callingresponse:CallingResponse,
     bookingserver:BookingReducer,
     payment:PaymentSlice,
-   intakefrom:intakeStoreSlice
+   intakefrom:intakeStoreSlice,
+   followastrologer:UserFollowSlice,
+   getfollowhistory:getFollowHistory,
+   call_completed:callCompletSlice,
 
   },
   middleware: (getDefaultMiddleware) =>

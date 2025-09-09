@@ -57,7 +57,7 @@ export default function RequestForm({ params }) {
     }
 
     dispatch(fetchIntakeRequest());
-    dispatch(getUserFetch());
+    // dispatch(getUserFetch());
   }, []);
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -121,6 +121,7 @@ export default function RequestForm({ params }) {
       const request_type = "chat";
       const astro_charge = astrologer?.disc_chat_charge || 0;
       const user_amount = userData?.balance_amount || 0;
+      const is_promotional=userData?.user_status;
         dispatch(
         sendChatRequest({
           expert_id,
@@ -128,6 +129,7 @@ export default function RequestForm({ params }) {
           request_type,
           astro_charge,
           user_amount,
+          is_promotional
         })
       );
       setDisabled(true);
@@ -154,6 +156,8 @@ export default function RequestForm({ params }) {
 
       setAlert(true);
       setRoomId(chatData?.chatId);
+
+ const chattimeInMin = chatData?.chatTime / 60;
       const messageData = {
         message: " sent a chat request!",
         userName: name || "Unknown",
@@ -168,7 +172,7 @@ export default function RequestForm({ params }) {
         user_id: user?.id || "",
         is_promotional: true,
         astro_name: astrologer?.full_name || "",
-        maximum_time: chatData?.chatTime || 0,
+        maximum_time: chattimeInMin || 0,
       };
       socket.emit("chat_request", messageData);
       setTimeout(() => {

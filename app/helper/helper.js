@@ -15,6 +15,13 @@ const totalAmount = (gstAmount, packageAmount) => {
    function addTwoValues(a, b) {
   return a + b;
 }
+
+const GstAmount= (amount) => {
+
+    const amountWithGST = Math.floor(amount  + amount * 18 / 100);
+    return amountWithGST;
+
+}
 export{
-    gst,totalAmount,addTwoValues
+    gst,totalAmount,addTwoValues,GstAmount
 }

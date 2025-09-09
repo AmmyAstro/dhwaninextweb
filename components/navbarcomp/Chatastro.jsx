@@ -23,12 +23,8 @@ export default function Chatastro() {
   const filteredData = data.filter((item) =>
     item.full_name.toLowerCase().includes(search.toLowerCase())
   );
-
-
-
-  useEffect(() => {
-
-    dispatch(fetchAstrologers());
+useEffect(() => {
+ dispatch(fetchAstrologers());
   }, [dispatch]);
 
 

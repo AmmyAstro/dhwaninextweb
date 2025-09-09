@@ -18,10 +18,6 @@ const ChatRequestCard = ({
   experts_price
 }) => {
 
-
-
- 
-
   const route = useRouter();
   const socket = useContext(SocketContext);
   const [status, setStatus] = useState("pending");

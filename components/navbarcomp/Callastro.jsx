@@ -50,7 +50,7 @@ export default function Callastro() {
       )}
 
 
-      <AstroCCard mode="call" data={filteredData} loading={loading} />
+      <AstroCCard mode="call" data={filteredData} loading={loading}  />
 
     </section>
   );

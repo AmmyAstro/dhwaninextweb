@@ -14,8 +14,7 @@ export default function ChatToast({
   name = "Astro Name",
   imgSrc = "/ds-img/a.jpg",
   onAccept,
-  onReject,
-}) {
+  onReject}) {
   const dispatch = useDispatch();
   const { code, astrologerData,openCode } = useSelector((state) => state.chatAlert);
 
@@ -231,6 +230,7 @@ dispatch(resetChatAlertData());
             user_Id={astrologerData?.data?.user_id}
             astroid={astrologerData?.data?.astro_id}
             astro_price={astrologerData?.data?.experts_price}
+            
           />
         </div>
       </div>

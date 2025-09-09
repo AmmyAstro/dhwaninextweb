@@ -122,7 +122,12 @@ export default function Header({ openSignInModal }) {
           <FaShoppingCart className="text-[#ffd70a] text-[25px] hidden" />
         </Link>
         <div className="relative inline-block user-container">
-          <div className="user-drop relative cursor-pointer" onClick={() => setIsUserOpen(prev => !prev)}>
+
+          {
+            
+  value && 
+  
+   <div className="user-drop relative cursor-pointer" onClick={() => setIsUserOpen(prev => !prev)}>
             <Image
               src="/ds-img/user2.webp"
               width={35}
@@ -132,13 +137,15 @@ export default function Header({ openSignInModal }) {
               loading="lazy"
             />
           </div>
+          }
+         
           {isUserOpen && (
             // bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900
             <div className="absolute left-[-9rem] z-30 w-50 p-3 mt-2 space-y-3 bg-[#000000ae] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-lg shadow-lg   top-full">
               <ul className="user-profile-dropdown gap-4 space-y-3 bg-[#ffffff29] shadow-xl rounded-lg p-2">
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
-                    href={"https://customer-dashboard-kohl.vercel.app/dashboard"}
+                    href={"http://localhost:3001/dashboard"}
                     className="free-drp-a flex items-center"
                   >
                     <RxDashboard className="user-drp-img text-xl text-purple-900 font-semibold" />
@@ -196,7 +203,9 @@ export default function Header({ openSignInModal }) {
         <Link href="#" className="hidden">
           <FaShoppingCart className="text-[#ffd70a] text-[25px] " />
         </Link>
-        <div className="relative inline-block user-container">
+
+
+  <div className="relative inline-block user-container">
           <Link href="#">
             <Image
               src="/ds-img/user2.webp"
@@ -208,6 +217,9 @@ export default function Header({ openSignInModal }) {
             />
           </Link>
         </div>
+
+
+      
       </div>
     </header>
   );

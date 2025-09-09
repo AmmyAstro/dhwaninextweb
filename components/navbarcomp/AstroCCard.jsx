@@ -10,14 +10,19 @@ import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice"
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import SignInModal from "../Homepagecomp/Signin/Signin";
 import toast from "react-hot-toast";
+import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
+import { IntentRechage } from "@/app/common";
 
 
 
-export default function AstroCCard({ mode = "chat",data=[],loading }) {
+
+export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
-  const {code}= useSelector((state) => state.chatAlert);
+
+
+  const { code } = useSelector((state) => state.chatAlert);
   const [search, setSearch] = useState("");
   const router = useRouter();
   const dispatch = useDispatch();
@@ -26,7 +31,10 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
 
+
+  const [quick, setQuick] = useState(false);
   const [auth, setAuth] = useState(true);
+  const [astroId, setAstroId] = useState(0);
 
   useEffect(() => {
     const storedData = localStorageHelper.getItem("user");
@@ -34,7 +42,17 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
       setAuth(false);
     }
     dispatch(fetchAstrologers());
-  }, []);
+
+  }, [dispatch]);
+
+  const { userData } = useSelector((state) => state.getuserDetail);
+
+
+  useEffect(() => {
+
+
+
+  }, [userData])
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -53,22 +71,50 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
     };
   }, [visibleCount, data.length]);
 
-  const handleClick = (id) => {
+  const handleClick = (id, price) => {
 
-    if(code === 200){
-      toast.error(
-        "Astrologer selected by Your Chat Runing Already!"
-      );
 
-    }else{
-      if(mode === "call"){
-        router.push(`/callrequest/${id}`);
-      }else{
-      router.push(`/chatrequest/${id}`);
+    if (userData?.user_status === 0) {
+      if (code === 200) {
+        toast.error(
+          "Astrologer selected by Your Chat Runing Already!"
+        );
+
+      } else {
+        if (mode === "call") {
+          router.push(`/callrequest/${id}`);
+        } else {
+          router.push(`/chatrequest/${id}`);
+        }
       }
+
+    } else if (userData?.user_status === 1 || userData?.user_status === 2) {
+      const astro_price = price * 5;
+      if (astro_price > userData?.balance_amount) {
+        setQuick(true);
+        setAstroId(id);
+      } else {
+        if (code === 200) {
+          toast.error(
+            "Astrologer selected by Your Chat Runing Already!"
+          );
+
+        } else {
+          if (mode === "call") {
+            router.push(`/callrequest/${id}`);
+          } else {
+            router.push(`/chatrequest/${id}`);
+          }
+        }
+      }
+
+
+    } else {
+
     }
 
-   
+
+
   };
 
   const astrologeroffline = () => {
@@ -111,7 +157,7 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
                       alt="Astro Image"
                       onClick={() =>
                         router.push(
-                          `/${mode}Astro/astroprofile/${astro?.id}`
+                          `/astrologerprofile/${astro?.id}`
                         )
                       }
                     />
@@ -125,14 +171,24 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
                         </CustomButton>
                       )}
 
-                      {astro?.availability == 1 && (
+                      {astro?.availability === 1 && mode === "chat" && (
                         <CustomButton
                           variant="green"
-                          onClick={() => handleClick(astro?.id)}
+                          onClick={() => handleClick(astro?.id, astro?.disc_chat_charge)}
                         >
                           <h5 className="text-[#fff] ">{buttonLabel}</h5>
                         </CustomButton>
                       )}
+
+                      {astro?.availability === 1 && mode === "call" && (
+                        <CustomButton
+                          variant="green"
+                          onClick={() => handleClick(astro?.id, astro?.disc_call_charge)}
+                        >
+                          <h5 className="text-[#fff] ">{buttonLabel}</h5>
+                        </CustomButton>
+                      )}
+
 
                       {astro?.availability == 2 && (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
@@ -142,7 +198,7 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
                     </div>
 
 
-                    
+
                   </div>
                   <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1.5 astro-name-exp">
@@ -187,19 +243,66 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
                     </div>
 
                     <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
+
+
+
+
+
+
+
+
                       <span className="text-base font-semibold text-red-500 line-through">
                         ₹
                         {mode === "call"
-                          ? astro.disc_call_charge
-                          : astro.disc_call_charge}
-                      </span>
-                      <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                        ₹
-                        {mode === "chat"
-                          ? astro.disc_chat_charge
+                          ? astro.astro_call_charges
                           : astro.astro_chat_charges}
-                        /min
                       </span>
+
+
+
+
+
+
+
+
+                      {
+
+                        userData?.user_status === 0 &&
+                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
+
+                          {mode === "chat"
+                            ? "Free"
+                            : "Free"}
+                          /min
+                        </span>
+
+                      }
+
+                      {
+
+                        userData?.user_status === 1 &&
+                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
+                          ₹
+                          {mode === "chat"
+                            ? 5
+                            : 5}
+                          /min
+                        </span>
+
+                      }
+
+                      {
+
+                        userData?.user_status === 2 &&
+                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
+                          ₹
+                          {mode === "chat"
+                            ? astro.disc_chat_charge
+                            : astro.disc_call_charge}
+                          /min
+                        </span>
+
+                      }
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>
@@ -234,6 +337,8 @@ export default function AstroCCard({ mode = "chat",data=[],loading }) {
       )}
 
       <div ref={loaderRef} className="h-10" />
+
+      <IntentRechage showrecharge={quick} astro_id={astroId} reqmode={mode} />
     </section>
   );
 }

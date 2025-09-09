@@ -42,7 +42,8 @@ export default function FilterBar({
   useEffect(() => {
     const token = localStorageHelper.getItem("access_token");
 
-    if (token) {
+   
+if (token) {
       dispatch(getUserFetch());
       setUser(token);
     } else {
@@ -52,8 +53,7 @@ export default function FilterBar({
 
   useEffect(() => {
     if (userData) {
-    
-    }
+}
   }, [userData]);
 
   // Filter button

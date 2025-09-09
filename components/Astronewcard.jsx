@@ -37,13 +37,7 @@ export default function Astronewcard() {
     (state) => state.astrologerReducer
   );
   const astrologerlist = data?.filter((item) => item.availability === 1);
-
-
-
-
-
-
-  const chatredirect = (astroid) => {
+const chatredirect = (astroid) => {
     setAlert(true);
     setTimeout(() => {
       setAlert(false);

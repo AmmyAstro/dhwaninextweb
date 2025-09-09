@@ -24,10 +24,13 @@ export const API_ENDPOINTS = {
    COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
   LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
   Calling_Astrologer:`${API_BASE_URL}astrologer/calling`,
-  Calling_Response:`${API_BASE_URL}astrologer/calling_detail`,
-  SERVICE_BOOKING:`${PAYMENT_MICRO}service/booking`,
+   Calling_Response:`${API_BASE_URL}astrologer/calling_detail`,
+   SERVICE_BOOKING:`${PAYMENT_MICRO}service/booking`,
     SERVICE_BOOKING_PAYMENT:`${PAYMENT_MICRO}service/payment`,
     INTAKE_FROM_SAVE:`${API_AUTH_URL}user/intakefrom`,
+    AstrologerFollow:`${API_BASE_URL}astrologer_follow`,
+    AstrologerFollowHistory:`${API_BASE_URL}get_follow_history`,
+     COMPLETED_CALL:`${CHAT_MICRO}call_complted`,
 
 
 };
