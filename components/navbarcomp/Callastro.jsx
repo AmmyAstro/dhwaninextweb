@@ -42,7 +42,7 @@ export default function Callastro() {
         searchValue={search}
         onSearchChange={e => setSearch(e.target.value)}
         mode="call"
-        openAstrowaitPop={() => setShowAstrowaitPop(true)}
+       
       />
       {showAstrowaitPop && (
         <AstrowaitPop onReject={() => setShowAstrowaitPop(false)} />

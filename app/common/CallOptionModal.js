@@ -13,7 +13,7 @@ import { encryptData } from "../helper/cryptoHelper";
 export default function CallOptionModal({ closeModal, onSelect,onSelectMethod,room_Id,time,astro_Name,astro_id,astro_price,is_promotional }) {
 
 
-  console.log("dasd",time);
+  
   const router = useRouter();
   const [selectedMethod, setSelectedMethod] = useState("");
 

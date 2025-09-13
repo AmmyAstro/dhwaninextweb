@@ -40,6 +40,8 @@ export default function VideoCall() {
       const params = decryptData(encryptedData) || {};
       setChatParams(params);
       if (params?.chattime) {
+
+        console.log("xax",params.chattime);
         setTimeLeft(params.chattime);
       }
     }

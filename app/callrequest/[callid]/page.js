@@ -186,7 +186,12 @@ export default function RequestForm({ params }) {
         maximum_time: chatData?.chatTime || 0,
       };
       socket.emit("call_request", messageData);
-    }
+       const astrlogerdata = {
+        astro_id:  astro_id,
+        status:2,
+      }
+      socket.emit("astrologer_request", astrlogerdata);
+      }
 
   }
 

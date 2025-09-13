@@ -10,6 +10,7 @@ import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
 import { useDispatch, useSelector } from "react-redux";
+import "react-medium-image-zoom/dist/styles.css";
 import {
   sendPaymentDetail,
   resetStatusCode,
@@ -17,6 +18,7 @@ import {
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import toast from "react-hot-toast";
 import CustomButton from "../../components/Custom/CustomButton";
+import Zoom from "react-medium-image-zoom";
 import {
   sendTempChatRequest,
   StatusCodereset,
@@ -29,6 +31,7 @@ import {
 } from "../redux/reducer/chat/chatCompletSlice";
 import { resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import { getUserFetch } from "../redux/reducer/auth/userSlice";
+import imageCompression from "browser-image-compression";
 
 
 const UserChat = ({

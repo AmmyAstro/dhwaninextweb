@@ -57,7 +57,7 @@ export default function RequestForm({ params }) {
     }
 
     dispatch(fetchIntakeRequest());
-    // dispatch(getUserFetch());
+ 
   }, []);
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -103,7 +103,7 @@ export default function RequestForm({ params }) {
 
   const sendRequest = () => {
 
-    console.log("gender",usergender);
+    
 
 
     if (
@@ -174,7 +174,15 @@ export default function RequestForm({ params }) {
         astro_name: astrologer?.full_name || "",
         maximum_time: chattimeInMin || 0,
       };
+
+
+      
       socket.emit("chat_request", messageData);
+      const astrlogerdata = {
+        astro_id:  astro_id,
+        status:2,
+      }
+      socket.emit("astrologer_request", astrlogerdata);
       setTimeout(() => {
         dispatch(resetCode());
         dispatch(
