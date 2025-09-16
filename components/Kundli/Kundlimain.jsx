@@ -18,12 +18,8 @@ import { submitFormRequest } from "../../app/redux/reducer/astrology-api/kundliS
 export default function Kundlimain() {
     const [formData, setFormData] = useState({
         name: "",
-        dobDay: "",
-        dobMonth: "",
-        dobYear: "",
-        birthHour: "",
-        birthMinute: "",
-        birthSecond: "",
+        dob: "",
+        birthTime: "",
         birthPlace: "",
     });
     const router = useRouter();
@@ -34,13 +30,14 @@ export default function Kundlimain() {
 
     const dispatch = useDispatch();
 
-    const handleSubmit = () => {
+    const handleSubmit = (e) => {
+        e.preventDefault();
         dispatch(submitFormRequest({ formData }));
+        router.push("/inKundli/getKundlipage");
+          window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    const goToKun = () => {
-        router.push("/inKundli/getKundlipage");
-    };
+
 
 
     const months = [
@@ -68,7 +65,7 @@ export default function Kundlimain() {
         <section className="kundli-main-page py-5">
             <div className="kundli-page md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center p-2">
                 <div className="head-wrap kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-                    <h4 className="py-2 md:py-5 text-xl md:text-2xl  text-[#000] text-center font-semibold">
+                    <h4 className="py-1 md:pb-4 text-xl md:text-2xl  text-[#000] text-center font-semibold">
                         KUNDLI FREE ONLINE
                     </h4>
                     <div className="kundli-img-txt flex items-start justify-between gap-10">
@@ -131,7 +128,7 @@ export default function Kundlimain() {
                                 <CustomButton
                                     title="Check Compatibility"
                                     onClick={handleSubmit}
-                                    className="mt-4 w-[30%] place-self-center"
+                                    className="mt-2 w-[30%] place-self-center"
                                     variant={"purple"}>
                                     Get Kundli</CustomButton>
 

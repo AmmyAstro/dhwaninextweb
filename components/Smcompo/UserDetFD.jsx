@@ -17,7 +17,7 @@ const UserDetFD = ({
         {title}
       </h2>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-1">
         <CustomInput
           label="Name"
           type="text"
@@ -26,11 +26,11 @@ const UserDetFD = ({
           onChange={handleChange}
           required
           placeholder={namePlaceholder}
-          className="w-full p-2 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
+          className="w-full p-2 mb-3 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
         />
 
         <div className="flex gap-2">
-          <div className="w-1/2">
+          <div className="w-1/2 ">
             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
               Date of Birth
             </label>
@@ -53,7 +53,7 @@ const UserDetFD = ({
               name="birthTime"
               value={formData.birthTime}
               onChange={handleChange}
-              className="w-full p-2 shadow-lg rounded-full text-sm bg-white outline-none border-none"
+              className="w-full p-2 mb-3 shadow-lg rounded-full text-sm bg-white outline-none border-none"
               required
             />
           </div>
@@ -68,14 +68,7 @@ const UserDetFD = ({
           required
           placeholder={birthPlacePlaceholder}
           className="w-full p-2 shadow-lg rounded-full text-sm text-[#666] bg-white outline-none border-none"
-        />
-
-        <button
-          type="submit"
-          className="bg-purple-500 text-white w-full p-2 rounded-full mt-4 hover:bg-purple-700 transition duration-300"
-        >
-          Get Predictions
-        </button>
+        /> 
       </form>
     </div>
   );

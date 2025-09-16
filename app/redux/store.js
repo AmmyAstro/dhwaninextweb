@@ -29,8 +29,6 @@ export const store = configureStore({
     temp_chat: TempChat,
     send_request_chat: sendRequestSlice,
     chat_completed: chatCompletSlice,
-
-    // api reducers by amrender 
     formInput: formInputReducer,
     lalkitab: lalkitabSlice,
     kundliSlice: kundliSlice,

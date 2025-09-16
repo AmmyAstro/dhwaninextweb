@@ -34,12 +34,11 @@ export default function Myday() {
     };
     return (
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
-                    <h5 className="text-sm md:text-xl text-[#000] font-semibold">
-                        <span className="text-red-500">"Prediction : </span>
+                    <h5 className="text-sm md:text-xl place-self-center text-[#000] font-semibold">
+                        <span className="text-red-500">"  Prediction : </span>
                         of the Day"
                     </h5>
                     <section className="basic-details-main w-full flex flex-col gap-5">
-
                         <div>
                             {predarr.map((pred, index) => (
                                 <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-3">
@@ -48,8 +47,8 @@ export default function Myday() {
                                         <span className="text-sm">{pred.prediction}</span>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-2 px-5 md:px-20 gap-5 md:gap-10">
-                                        <div className="flex items-center bg-purple-100 justify-between shadow-lg rounded-full  px-5 py-2 "><span className=" text-sm font-semibold">Lucky Color : </span> <span className="text-sm">{pred.lucky_color}</span></div>
-                                        <div className="flex items-center bg-purple-100 justify-between shadow-lg rounded-full px-5 py-2"><span className=" text-sm font-semibold">Lucky Number : </span> <span className="text-sm">{pred.lucky_number}</span></div>
+                                        <div className="flex items-center bg-purple-300 justify-between shadow-lg rounded-full  px-5 py-2 "><span className=" text-sm font-semibold">Lucky Color : </span> <span className="text-sm">{pred.lucky_color}</span></div>
+                                        <div className="flex items-center bg-purple-300 justify-between shadow-lg rounded-full px-5 py-2"><span className=" text-sm font-semibold">Lucky Number : </span> <span className="text-sm">{pred.lucky_number}</span></div>
 
                                     </div>
                                 </div>

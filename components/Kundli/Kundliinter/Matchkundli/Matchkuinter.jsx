@@ -351,7 +351,7 @@ const arraydata = {
     return (
        
                 <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
-                    <h5 className="text-sm md:text-xl text-[#000] font-semibold"><span className="text-red-500">Free Match Making - Kundli Milan</span> Report
+                    <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Free Match Making - Kundli Milan</span> Report
                     </h5>
                     <section className="basic-details-main w-full">
 
@@ -387,10 +387,7 @@ const arraydata = {
                                         <h5 className="p-1 w-full rounded-full bg-white text-center text-sm font-semibold ">{point.name}</h5>
                                         <div className="p-1 w-full rounded-full bg-white text-center text-xs  "><span>Status : </span>  <span>{point.nmdet.status}</span></div>
 
-                                        {/* {point.id === 1 && (
-                                            <div className="p-1 w-full rounded-full bg-white text-center text-xs  "><span>Points : </span>  <span>{point.nmdet.received_points}</span></div>
-                                        )
-                                        } */}
+                                
 
                                     </div>
                                 ))}

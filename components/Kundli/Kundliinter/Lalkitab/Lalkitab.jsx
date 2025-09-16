@@ -1,20 +1,197 @@
 "use client";
-import { useSelector } from "react-redux";
+const lalarr = [
+    {
+        "sign": 1,
+        "sign_name": "Aries",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    },
+    {
+        "sign": 2,
+        "sign_name": "Taurus",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    },
+    {
+        "sign": 3,
+        "sign_name": "Gemini",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    },
+    {
+        "sign": 4,
+        "sign_name": "Cancer",
+        "planet": [
+            "KETU"
+        ],
+        "planet_small": [
+            "Ke "
+        ],
+        "planet_degree": []
+    },
+    {
+        "sign": 5,
+        "sign_name": "Leo",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    },
+    {
+        "sign": 6,
+        "sign_name": "Virgo",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    },
+    {
+        "sign": 7,
+        "sign_name": "Libra",
+        "planet": [
+            "MOON"
+        ],
+        "planet_small": [
+            "Mo "
+        ],
+        "planet_degree": []
+    },
+    {
+        "sign": 8,
+        "sign_name": "Scorpio",
+        "planet": [
+            "JUPITER ",
+            "SATURN "
+        ],
+        "planet_small": [
+            "Ju ",
+            "Sa "
+        ],
+        "planet_degree": []
+    },
+    {
+        "sign": 9,
+        "sign_name": "Sagittarius",
+        "planet": [
+            "SUN ",
+            "MARS ",
+            "MERCURY ",
+            "VENUS "
+        ],
+        "planet_small": [
+            "Su ",
+            "Ma ",
+            "Me ",
+            "Ve "
+        ],
+        "planet_degree": []
+    },
+    {
+        "sign": 10,
+        "sign_name": "Capricorn",
+        "planet": [
+            "RAHU "
+        ],
+        "planet_small": [
+            "Ra "
+        ],
+        "planet_degree": []
+    },
+    {
+        "sign": 11,
+        "sign_name": "Aquarius",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    },
+    {
+        "sign": 12,
+        "sign_name": "Pisces",
+        "planet": [],
+        "planet_small": [],
+        "planet_degree": []
+    }
+]
+
+const debtarr =
+    [
+        {
+            "debt_name": "Self Debts",
+            "indications": "Fear from King, punishment or payment of penalty in legal suitseven though you are faultless; heart diseases, pain inshoulders, physical weakness, difficulty in eyes, spoiling life.",
+            "events": "The native will become an atheist, do not care dharma/religion,Health will not be favourable; the native will not follow the customs of ancestors."
+        },
+        {
+            "debt_name": "Debts to Relatives",
+            "indications": "killing or getting killed a she buffalo which is going to deliver a calf, performing black magic at the time of construction of a house or laying foundation stone by others, hating those people who mingle with the relatives of the native, keeping away in the functions like birth days of children or family festivals.",
+            "events": "The native cheats his friends, spoils the work done by others or burns the ripe crops in the agricultural fields of others."
+        },
+        {
+            "debt_name": "Father Debts",
+            "indications": "Changing or defaming of family priest, districting the shrine constructed along with residence, cutting or having holy long pepper tree.",
+            "events": "The hair of the any one of the elder’s persons in the family will become white. After turning to white,the hair colour starts becoming pale. Complaining of cough, or events like keeping the stigma of the bad actions of all other people on his head, etc., will happen."
+        }
+    ]
+
+const lalremarr = [
+    {
+        "planet": "Sun",
+        "house": "Ninth",
+        "lal_kitab_desc": [
+            "Benefits and favours from government, good health and financially stronger. ",
+            "The native will get a government job and comforts of vehicles and servants. ",
+            "The native will always be suspicious about others.",
+            "If the Sun is in the 4th house, the native.s father will die in his childhood. ",
+            "If the Sun is in the 10th house and moon is in the 5th house the native will have a very short life. ",
+            "If the 4th house is without any planet, the native will be deprived of government favours and benefits. "
+        ],
+        "lal_kitab_remedies": [
+            "Never wear blue or black clothes.",
+            "Throwing a copper coin in a river or canal for 43 years will be highly beneficial.",
+            "Abstain from liquor and meat."
+        ]
+    }
+]
+const houses = [
+    {
+        khana_number: 1,
+        maalik: "Mars",
+        pakka_ghar: "Sun",
+        kismat: "Mars",
+        soya: true,
+        exalt: ["Sun"],
+        debilitated: ["Saturn"],
+    },
+    {
+        khana_number: 2,
+        maalik: "Venus",
+        pakka_ghar: "Jupiter",
+        kismat: "Moon",
+        soya: false,
+        exalt: ["Moon", "Rahu"],
+        debilitated: "-",
+    },
+
+];
+const planetsData = [
+    { planet: 'Sun', rashi: 'Virgo', soya: true, position: 'NEUTRAL SIGN', nature: 'Malefic' },
+    { planet: 'Moon', rashi: 'Scorpio', soya: false, position: 'DEBILITATED', nature: 'Malefic' },
+    { planet: 'Mars', rashi: 'Scorpio', soya: false, position: 'OWN', nature: 'Malefic' },
+    { planet: 'Mercury', rashi: 'Libra', soya: true, position: 'FRIEND SIGN', nature: 'Malefic' },
+    { planet: 'Jupiter', rashi: 'Scorpio', soya: false, position: 'FRIEND SIGN', nature: 'Benefic' },
+    { planet: 'Venus', rashi: 'Leo', soya: true, position: 'ENEMY SIGN', nature: 'Benefic' },
+    { planet: 'Saturn', rashi: 'Cancer', soya: true, position: 'ENEMY SIGN', nature: 'Malefic' },
+    { planet: 'Rahu', rashi: 'Scorpio', soya: false, position: '-', nature: 'Malefic' },
+    { planet: 'Ketu', rashi: 'Taurus', soya: false, position: '-', nature: 'Malefic' },
+];
+
+
+
+
 
 export default function Lalkitab() {
-    const formData = useSelector((state) => state.lalkitab.formData);
-    const responseData = useSelector((state) => state.lalkitab.responseData);
 
-    if (!formData || !responseData) {
-        return <p className="text-center text-gray-500">Loading or invalid access...</p>;
-    }
-
-   const lalarr = responseData.lal_kitab_horoscope || [];
-    const debtarr = responseData.lal_kitab_debt || [];
-    const lalremarr = responseData.lal_kitab_planet_remedies || [];
-    const houses = responseData.lal_kitab_house_report || [];
-    const planetsData = responseData.lal_kitab_planets || [];
-
+    // const [actFav, setActfav] = useState(0);
     return (
 
         <div className="basic-kundli-charts  flex flex-col gap-2 md:col-span-4 items-center">
@@ -22,9 +199,6 @@ export default function Lalkitab() {
                 <span className="text-red-500 text-xl">"Lal Kitab : </span>
                 Predictions"
             </h5>
-            <h2>Hello, {formData.name}</h2>
-            <p>Your birth date is: {formData.day}-{formData.month}-{formData.year}</p>
-            <p>Your birthplace: {formData.birthplace}</p>
             <section className="basic-details-main w-full flex flex-col gap-5">
 
                 <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
@@ -55,8 +229,6 @@ export default function Lalkitab() {
                         </div>
                     </div>
                 </div>
-
-
 
                 <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
                     <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Lal Kitab Debt</h5>
@@ -102,9 +274,9 @@ export default function Lalkitab() {
                                 </div>
                             </div>
                         ))}
+
                     </div>
                 </div>
-
 
                 <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100 flex flex-col justify-center items-center">
                     <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Lal Kitab Houses</h5>
@@ -149,7 +321,7 @@ export default function Lalkitab() {
                     </div>
                 </div>
 
-                
+
             </section>
         </div>
 
