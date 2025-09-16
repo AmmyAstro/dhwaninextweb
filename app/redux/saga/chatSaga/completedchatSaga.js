@@ -21,6 +21,9 @@ const apichat = (payload) => {
 function* CompletedChat(action) {
   try {
     const response = yield call(apichat, action.payload);
+
+
+
     if (response?.data.status) {
       yield put(chatCompleted(response?.data));
     } else {

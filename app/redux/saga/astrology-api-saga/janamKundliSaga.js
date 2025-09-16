@@ -1,40 +1,55 @@
-import { all, call, put, takeLatest } from 'redux-saga/effects';
+import { call, put, takeLatest } from "redux-saga/effects";
+import axios from "axios";
 import {
   submitFormRequest,
   submitFormSuccess,
-  submitFormFailure
-} from '../../reducer/astrology-api/lalkitabSlice';
-import axios from 'axios';
-import { API_ENDPOINTS } from '../../config/apiConfig';
-import { localStorageHelper } from '../../../../src/helpers/localStorageHelper';
+  submitFormFailure,
+} from "../../reducer/astrology-api/kundliSlice";
+import { API_ENDPOINTS } from "../../config/apiConfig";
 
+// Astrology API credentials
+const USER_ID = "618742";
+const API_KEY = "7c20599eb23be276e8c8ace8bef880c2";
 
-const sendapi = (payload) => {
+// Encode for Basic Auth header
+const basicAuth = "Basic " + btoa(`${USER_ID}:${API_KEY}`);
 
-
-  return axios.post(API_ENDPOINTS.JANAM_KUNDLI, payload);
-
-}
-
-function* handleFormSubmit(action) {
+function* handleKundliFormSubmit(action) {
   try {
-    const { formData } = action.payload;
+    const payload = action.payload;
 
-    const res = yield call(axios.post, API_ENDPOINTS.JANAM_KUNDLI, formData);
+    const formattedData = {
+      day: formData.day,
+      month: formData.month,
+      year: formData.year,
+      hour: formData.hour,
+      min: formData.min,
+      lat: formData.lat,
+      lon: formData.lon,
+      tzone: formData.tzone,
+    };
 
-    if (res.data) {
-      yield put(submitFormSuccess({ formData, responseData: res.data }));
-    } else {
-      throw new Error('No data received');
-    }
-  } catch (err) {
-    yield put(submitFormFailure(err.message));
+ 
+console.log("Headers:", {
+  Authorization: basicAuth,
+  "Content-Type": "application/json",
+});
+console.log("Data:", formattedData);
+
+    console.log("Calling:", API_ENDPOINTS.JANAM_KUNDLI);
+    console.log("Headers:", headers);
+    console.log("Data:", formattedData);
+
+    const response = yield call(axios.post, API_ENDPOINTS.JANAM_KUNDLI, formattedData, { headers });
+
+    yield put(submitFormSuccess({ formData, responseData: response.data }));
+  } catch (error) {
+    console.error("Error in saga:", error);
+    yield put(submitFormFailure(error?.response?.data?.message || error.message));
   }
 }
 
-
-export default function* lalSaga() {
-  yield all([
-    takeLatest(submitFormRequest.type, handleFormSubmit),
-  ]);
+// Watcher saga
+export default function* kundliSaga() {
+  yield takeLatest(submitFormRequest.type, handleKundliFormSubmit);
 }

@@ -4,14 +4,14 @@ import React, { useState } from 'react';
 import { PACKAGES } from "@/components/Homepagecomp/Consultations/Concompo/package";
 
 export default function Healdetail({ data, pkgId, setPkgId }) {
-   const scrollToTop = () => {
+    const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
     return (
 
         <div className="flex flex-col gap-2">
             <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-3xl">{data.hnm}</h1>
-               <div className="flex items-center mt-0 space-x-2">
+            <div className="flex items-center mt-0 space-x-2">
                 <span className="text-base font-semibold text-purple-600 sm:text-xl">Starting From: ₹ {data.startprice}</span>
                 <span className="text-sm text-gray-500">(Per Session)</span>
             </div>
@@ -31,7 +31,7 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
                 <span className="text-sm font-semibold">The healing session is of 20 minutes.</span>
             </div>
 
-            <div className="flex flex-col gap-2 mt-4 text-black">
+            {/* <div className="flex flex-col gap-2 mt-4 text-black">
                 <h5 className="md:text-sm text-[15px] font-semibold">Please select session:</h5>
                 <div className="grid grid-cols-3 gap-4">
                     {PACKAGES.map((p) => (
@@ -48,9 +48,9 @@ export default function Healdetail({ data, pkgId, setPkgId }) {
                         </div>
                     ))}
                 </div>
-            </div>
+            </div> */}
 
-         
+
         </div>
     )
 }

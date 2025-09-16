@@ -36,3 +36,4 @@ const kundliSlice = createSlice({
 
 export const { submitFormRequest, submitFormSuccess, submitFormFailure,resetSuccess } = kundliSlice.actions;
 export default kundliSlice.reducer;
+

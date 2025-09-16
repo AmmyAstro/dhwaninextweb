@@ -75,7 +75,7 @@ export default function Header({ openSignInModal }) {
 
       <div className="items-center justify-end hidden w-1/3 gap-4 sm:flex sm:gap-2 sm:w-1/2">
         <Link
-          href="/userchat"
+          href="/webmob"
           className="max-md:hidden p-1.5 text-[13.5px] sm:text-xs sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Live Session

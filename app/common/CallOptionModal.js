@@ -1,0 +1,148 @@
+"use client";
+import React, { use } from "react";
+import { useState, useEffect, useRef } from "react";
+import ChooseMethod from "./ChooseMethod";
+import AlertLoading from "./AlertLoading";
+import { useRouter } from "next/navigation";
+
+export default function CallOptionModal({ closeModal, onSelect }) {
+  const router = useRouter();
+  const [selectedMethod, setSelectedMethod] = useState("");
+
+  const [callMethod, setCallMethod] = useState(true);
+  const [timeLeft, setTimeLeft] = useState(60);
+
+  const [showcalling, setShowCalling] = useState(true);
+  const [alert, setAlert] = useState(false);
+
+  const webcallredirect = () => {
+    const joinid = 76534364364;
+    const url = `/JoinCall/${joinid}`;
+    router.push(url);
+  };
+
+  const timerRef = useRef(null);
+  useEffect(() => {
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          handlerPhoneCall();
+
+          clearInterval(timerRef.current);
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timerRef.current);
+  }, []);
+
+  const stopTimer = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const formatTime = (seconds) => {
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  };
+
+  const handleSelect = (method) => {
+    setAlert(true);
+    setTimeout(() => {
+      setAlert(false);
+      setSelectedMethod(method);
+      if (method === "Web Call") {
+        setCallMethod(false);
+      } else {
+        setCallMethod(true);
+      }
+    }, 1000);
+  };
+
+  const handlerPhoneCall = () => {
+    setAlert(true);
+    setTimeout(() => {
+      setAlert(false);
+      setShowCalling(false);
+    }, 1000);
+  };
+
+  return (
+    <div>
+      {showcalling ? (
+        <div className=" inset-0 z-50  bg-opacity-50 rounded-lg flex justify-center items-center w-full h-[57vh] mt-10 ">
+          <div className="bg-[#ffffff] rounded-2xl shadow-lg w-14/15 max-w-3xl p-6 h-[70%] relative">
+            {selectedMethod ? (
+              <div>
+                <h3
+                  className="mb-1 text-xl font-bold text-center text-purple-700"
+                  onClick={webcallredirect}
+                >
+                  Web Call Connected ...
+                </h3>
+                <p className="text-xs text-center text-black">
+                  Note:Astrologer Not Received Web Call Auto Connect Mobile
+                  call..
+                </p>
+                <h6 className="mb-1 font-bold text-center text-purple-400 text-blue-50">
+                  Wait Time:{formatTime(timeLeft)}
+                </h6>
+              </div>
+            ) : (
+              <h2 className="mb-1 text-xl font-bold text-center text-purple-700">
+                Choose Call Method
+              </h2>
+            )}
+
+            <div
+              className={`grid justify-around ${
+                selectedMethod ? "grid-cols-1.5" : "grid-cols-2 "
+              } gap-10 px-5 mt-5`}
+            >
+              <button
+                onClick={() => handleSelect("Web Call")}
+                className="flex flex-col items-center p-5 transition shadow-xl cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
+              >
+                <img
+                  src="/prblm/video-conference.gif"
+                  alt="Web Call"
+                  className="w-16 h-16 mb-2 rounded-lg"
+                />
+                <span className="text-xl font-semibold text-purple-800">
+                  Web Call
+                </span>
+              </button>
+
+              {callMethod ? (
+                <button
+                  onClick={() => handlerPhoneCall("Mobile Call")}
+                  className="flex flex-col items-center p-5 transition shadow-md cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
+                >
+                  <img
+                    src="/prblm/phone-contact.gif"
+                    alt="Mobile Call"
+                    className="w-16 h-16 mb-2 rounded-lg"
+                  />
+                  <span className="text-xl font-semibold text-purple-800">
+                    Mobile Call
+                  </span>
+                </button>
+              ) : (
+                <></>
+              )}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <ChooseMethod onSelect={onSelect} choose={setShowCalling} />
+      )}
+
+      <AlertLoading show={alert} title="Please Wait" />
+    </div>
+  );
+}

@@ -6,8 +6,6 @@ import { io } from 'socket.io-client';
 
 const SocketContext = createContext();
 
-
-
 // const SOCKET_URL = "https://socketbackend-hja7.onrender.com/";
 
 const SOCKET_URL = "http://localhost:8001";

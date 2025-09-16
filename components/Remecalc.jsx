@@ -10,7 +10,7 @@ const remedbox = [
   { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png", link: "/formpage", slug: "rudrafol" },
   { id: 4, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/formpage", slug: "lalkitab" },
   { id: 5, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/formpage", slug: "kp" },
-  { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/formpage", slug: "chinese" },
+  // { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/formpage", slug: "chinese" },
 
 ];
 const remdosha = [
@@ -31,24 +31,24 @@ const calbox = [
   { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/singleform", slug: "moonbio" },
 ];
 export default function Remecalc() {
-useScrollZoom(".head-wrap");
+  useScrollZoom(".head-wrap");
 
   return (
-    <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
+    <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-5 px-3 md:px-6">
       <div className="absolute inset-0 flex items-center justify-center">
         <div
           className="w-full h-full bg-cover bg-center opacity-100"
           style={{ backgroundImage: "url('/ds-img/bgreme.webp')" }}
         ></div>
       </div>
-      <div className="remedies-and-query flex flex-col sm:flex-column lg:flex-row items-start justify-between sm:gap-5 lg:gap-15">
-        <div className="heading-astro-remed relative flex flex-col">
-          <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4 text-center font-semibold">
+      <div className="remedies-and-query max-w-7xl w-[85%] flex flex-col  items-start justify-between sm:gap-5 lg:gap-8">
+        <div className="heading-astro-remed relative flex flex-col w-full gap-2">
+          <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
             • Astrology Remedies & <strong>Reports</strong> •
           </h1>
 
-          <div className="flex  items-center gap-2 justify-start">
-            <div className="relative py-3 grid  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
+          <div className="flex  items-center gap-2 justify-start w-full">
+            <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 z-10">
               {remedbox.map((rembx) => (
                 <Link href={{
                   pathname: rembx.link,
@@ -67,13 +67,13 @@ useScrollZoom(".head-wrap");
           </div>
 
 
-          <div className="flex flex-col  items-center gap-0 justify-start">
-            <div className="boxname h-[1.5rem] w-[40%] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-full flex items-center justify-center">
+          <div className="flex flex-col  items-center gap-2 mt-2 justify-start">
+            <div className="boxname p-1 w-[30%] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-full flex items-center justify-center">
               <h4 className="text-white head-wrap transform origin-center text-base font-bold capitalize">
                 DOSHA
               </h4>
             </div>
-            <div className="relative py-2 grid w-full grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
+            <div className="relative py-2 grid w-full grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 z-10">
               {remdosha.map((remd) => (
                 <Link href={{
                   pathname: remd.link,
@@ -92,11 +92,11 @@ useScrollZoom(".head-wrap");
           </div>
         </div>
 
-        <div className="astro-free-calculator  flex flex-col items-center justify-self-center">
-          <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-2 lg:py-4  text-center font-semibold">
+        <div className="astro-free-calculator w-full  flex flex-col items-center justify-center">
+          <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0  text-center font-semibold">
             • Free <strong>Calculators & Compatibility</strong> •
           </h1>
-          <div className="relative py-3 grid max-w-7xl items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6 z-10">
+          <div className="relative py-3 grid max-w-7xl w-full items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 z-10">
             {calbox.map((calcu, index) => (
 
 

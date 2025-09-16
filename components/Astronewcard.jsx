@@ -23,8 +23,10 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "./Custom/CustomButton";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice";
-import { useEffect } from "react";
+
+import { useEffect, useState } from "react";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
+import { AlertLoading } from "@/app/common";
 
 export default function Astronewcard() {
   useScrollZoom(".setup-wrap");
@@ -57,23 +59,30 @@ export default function Astronewcard() {
 
   const dispatch = useDispatch();
   const router = useRouter();
+  const[alert, setAlert] = useState(false);
   const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
   );
-
-
-  //   console.log("Astrologer Data:", data);
-
   const astrologerlist = data?.filter((item) => item.availability === 1);
-
   const chatredirect = (astroid) => {
-    const mode = "chat";
-    router.push(`/homepage/${mode}Astro/astroprofile/${astroid}`);
+    setAlert(true);
+    setTimeout(() => {
+      setAlert(false);
+      router.push(`/chatrequest/${astroid}`);
+    }, 2000);
+  };
+
+    const callredirect = (astroid) => {
+    setAlert(true);
+    setTimeout(() => {
+      setAlert(false);
+      router.push(`/callrequest/${astroid}`);
+    }, 2000);
   };
 
   useEffect(() => {
     dispatch(fetchAstrologers());
-  }, []);
+  }, [dispatch]);
 
   return (
     <section className="flex-col items-center self-center w-full sm:max-w-7xl">
@@ -234,7 +243,7 @@ export default function Astronewcard() {
                         <CustomButton
                           variant={"gcircle"}
                           className=""
-                          onClick={() => chatredirect(astro?.id)}
+                          onClick={() => callredirect(astro?.id)}
                         >
                           <IoCall className="text-xl" />
                         </CustomButton>
@@ -255,6 +264,7 @@ export default function Astronewcard() {
           ))}
         </Swiper>
       </div>
+      <AlertLoading show={alert} title="Please Wait.." />
     </section>
   );
 }

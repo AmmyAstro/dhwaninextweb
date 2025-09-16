@@ -1,3 +1,5 @@
+// import Kundlimain from "../../components/Kundli/Kundlimain";
+
 import Kundlimain from "@/components/Kundli/Kundlimain";
 
 

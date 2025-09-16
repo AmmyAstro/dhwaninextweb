@@ -1,7 +1,7 @@
 'use client';
 import { useState } from "react";
 
-export default function Prodetail({ initialQty = 1, totalQuantity = 10 }) {
+export default function Prodetail({ initialQty = 1, totalQuantity = 10,amount }) {
         const [qty, setQty] = useState(initialQty);
    const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -27,9 +27,9 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10 }) {
             <img src="/ds-img/ser1.webp" alt="Pregnancy Healing" className="object-cover w-12 h-12 rounded sm:w-16 sm:h-16" />
             <div>
               <div className="text-xs font-medium sm:text-base">Pregnancy Healing</div>
-              <span className="text-xs text-white px-3 py-1 rounded-lg hidden sm:block place-self-center bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)]">
+              {/* <span className="text-xs text-white px-3 py-1 rounded-lg hidden sm:block place-self-center bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)]">
                 Selected Astrologer : Healer Gauri
-              </span>
+              </span> */}
             </div>
               
           </div>
@@ -65,7 +65,7 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10 }) {
           </div>
 
           <div className="flex items-center justify-end w-1/3 text-base font-semibold sm:text-lg place-items-center">
-            <span> 5100</span>
+            <span> {amount ?? 0}</span>
           </div>
           
         </div>

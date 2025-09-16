@@ -15,13 +15,20 @@ import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
-import { resetCode, sendChatRequest } from "../../redux/reducer/chat/sendRequestSlice";
+import {
+  resetCode,
+  sendChatRequest,
+} from "../../redux/reducer/chat/sendRequestSlice";
 import { getUserFetch } from "../../redux/reducer/auth/userSlice";
 
+import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
+import { useRouter } from "next/navigation";
 
 export default function RequestForm({ params }) {
   const { chatid } = useParams();
   const astro_id = chatid;
+
+  const router = useRouter();
 
   const socket = useContext(SocketContext);
   const [name, setName] = useState("");
@@ -34,8 +41,10 @@ export default function RequestForm({ params }) {
   const [roomId, setRoomId] = useState("");
   const [alert, setAlert] = useState(false);
   const [astrologer, setAstrologer] = useState(null);
+  const [place, setPlace] = useState("");
 
   const [user, setUser] = useState("");
+  const [usergender, setGender] = useState("");
 
   const dispatch = useDispatch();
   useEffect(() => {
@@ -52,7 +61,7 @@ export default function RequestForm({ params }) {
 
   useEffect(() => {
     if (userData) {
-}
+    }
   }, [userData]);
 
   useEffect(() => {
@@ -120,15 +129,16 @@ export default function RequestForm({ params }) {
 
   useEffect(() => {
     if (chatStatusCode === 200) {
+      setAlert(true);
       setRoomId(chatData?.chatId);
       const messageData = {
         message: " sent a chat request!",
         userName: name || "Unknown",
-        gender: "Male",
+        gender: usergender || "",
         dateOfBirth: dob || "",
         timeOfBirth: time || "",
         occupation: occupation || "Unknown",
-        location: "San Francisco, CA",
+        location: place || "",
         phoneNumber: phone || "",
         room_id: chatData?.chatId || "",
         astro_id: astro_id || "",
@@ -137,11 +147,26 @@ export default function RequestForm({ params }) {
         astro_name: astrologer?.full_name || "",
         maximum_time: chatData?.chatTime || 0,
       };
-
       socket.emit("chat_request", messageData);
       setTimeout(() => {
         dispatch(resetCode());
-        setRequest(true);
+        dispatch(
+          setChatAlertLoading({
+            data: {
+              astro_id: astro_id,
+              room_Id: chatData?.chatId || "",
+              user_id: user?.id || "",
+              astro_name: astrologer?.full_name || "",
+              astro_image: astrologer?.profile_image || "",
+              chat_time: chatData?.chatTime,
+              experts_price: astrologer?.disc_chat_charge,
+            },
+          })
+        );
+
+        router.push("/chatAstro");
+        setAlert(false);
+        // setRequest(true);
       }, 500);
     }
   }, [
@@ -158,6 +183,14 @@ export default function RequestForm({ params }) {
   ]);
 
   const gender = ["Male", "Female", "Other"];
+  const occupation_list = [
+    "Private Job",
+    "Govt Job",
+    "Own Business",
+    "College Student",
+    "None of the Above",
+  ];
+
   return (
     <div className="w-full">
       {!request ? (
@@ -211,6 +244,7 @@ export default function RequestForm({ params }) {
                   options={[, ...gender]}
                   required
                   className="w-full text-black border border-gray-500 focus:border-none"
+                  onChange={(e) => setGender(e.target.value)}
                 />
               </div>
 
@@ -235,12 +269,18 @@ export default function RequestForm({ params }) {
               </div>
 
               <div className="flex flex-col">
-                <CustomInput
-                  label="Occupation"
-                  placeholder="Your occupation"
-                  className="w-full text-black border-b border-gray-500 focus:border-none"
-                  value={occupation}
+                <label className="mb-1 text-sm font-medium text-gray-700">
+                  Occupation <span className="text-red-500">*</span>
+                </label>
+
+                <CustomSelect
+                  variant={"full"}
+                  name="Occupation"
+                  // value={formData.day}
                   onChange={(e) => setOccupation(e.target.value)}
+                  options={[, ...occupation_list]}
+                  required
+                  className="w-full text-black border border-gray-500 focus:border-none"
                 />
               </div>
 
@@ -250,6 +290,7 @@ export default function RequestForm({ params }) {
                   placeholder="Your birth place/location"
                   className="w-full text-black border border-gray-500 focus:border-none"
                   required
+                  onChange={(e) => setPlace(e.target.value)}
                 />
               </div>
 
@@ -266,23 +307,25 @@ export default function RequestForm({ params }) {
             </form>
           </div>
 
-          <div className="flex flex-col text-black recent-container">
-            <h2 className="recent-heading">Continue With Recent Profiles</h2>
+          {intake_data && (
+            <div className="flex flex-col text-black recent-container">
+              <h2 className="recent-heading">Continue With Recent Profiles</h2>
 
-            {intake_data?.map((item, index) => {
-              return (
-                <CustomerRequest
-                  key={item.id}
-                  name={item?.name}
-                  location={item?.birth_place}
-                  dob={item?.dob}
-                  time={item?.btime}
-                  index={index}
-                  onClick={sendRequest}
-                />
-              );
-            })}
-          </div>
+              {intake_data?.map((item, index) => {
+                return (
+                  <CustomerRequest
+                    key={item.id}
+                    name={item?.name}
+                    location={item?.birth_place}
+                    dob={item?.dob}
+                    time={item?.btime}
+                    index={index}
+                    onClick={sendRequest}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
       ) : (
         <div className="w-[70%] place-self-center">

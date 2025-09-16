@@ -19,7 +19,7 @@ export default function Numerohome() {
         day: '',
         month: '',
         year: '',
-        type: 'Cheiro / Chaldean',
+        // type: 'Cheiro / Chaldean',
     });
     const currentYear = new Date().getFullYear();
     const months = [
@@ -42,14 +42,22 @@ export default function Numerohome() {
         });
     };
 
+    const router = useRouter();
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log('Form Data:', formData);
-    };
-    const router = useRouter();
+        // Convert month to number if needed
+        let monthNum = formData.month;
+        if (isNaN(monthNum)) {
+            const monthIndex = months.indexOf(formData.month);
+           monthNum = monthIndex >= 0 ? monthIndex + 1 : '';
 
-    const gotoNumero = () => {
-        router.push("/inKundli/getKundlipage/numerokundli");
+        }
+        // Build query string from formData, replacing month with number
+        const params = new URLSearchParams({
+            ...formData,
+            month: monthNum
+        }).toString();
+        router.push(`/inKundli/getKundlipage/numerokundli?${params}`);
     };
 
     return (
@@ -115,7 +123,7 @@ export default function Numerohome() {
                             </div>
 
                             <div className="flex space-x-4 justify-center">
-                                <CustomButton type="submit" onClick={gotoNumero} variant={"purple"} className='p-2'>
+                                <CustomButton type="submit" variant={"purple"} className='p-2'>
                                     SUBMIT
                                 </CustomButton>
                                 <CustomButton type="button" onClick={handleReset} variant={"purple"} className='p-2'>

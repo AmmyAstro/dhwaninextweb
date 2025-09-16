@@ -11,14 +11,18 @@ import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import SignInModal from "../Homepagecomp/Signin/Signin";
 import toast from "react-hot-toast";
 
-export default function AstroCCard({ mode = "chat" }) {
+
+
+export default function AstroCCard({ mode = "chat",data=[],loading }) {
+
+
+
+  const {code}= useSelector((state) => state.chatAlert);
   const [search, setSearch] = useState("");
   const router = useRouter();
   const dispatch = useDispatch();
 
-  const { data = [], loading } = useSelector(
-    (state) => state.astrologerReducer
-  );
+
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
 
@@ -50,7 +54,21 @@ export default function AstroCCard({ mode = "chat" }) {
   }, [visibleCount, data.length]);
 
   const handleClick = (id) => {
- router.push(`/chatrequest/${id}`);
+
+    if(code === 200){
+      toast.error(
+        "Astrologer selected by Your Chat Runing Already!"
+      );
+
+    }else{
+      if(mode === "call"){
+        router.push(`/callrequest/${id}`);
+      }else{
+      router.push(`/chatrequest/${id}`);
+      }
+    }
+
+   
   };
 
   const astrologeroffline = () => {
@@ -93,7 +111,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       alt="Astro Image"
                       onClick={() =>
                         router.push(
-                          `/homepage/${mode}Astro/astroprofile/${astro?.id}`
+                          `/${mode}Astro/astroprofile/${astro?.id}`
                         )
                       }
                     />
@@ -110,7 +128,7 @@ export default function AstroCCard({ mode = "chat" }) {
                       {astro?.availability == 1 && (
                         <CustomButton
                           variant="green"
-                          onClick={() =>handleClick(astro?.id) }
+                          onClick={() => handleClick(astro?.id)}
                         >
                           <h5 className="text-[#fff] ">{buttonLabel}</h5>
                         </CustomButton>
@@ -122,13 +140,16 @@ export default function AstroCCard({ mode = "chat" }) {
                         </CustomButton>
                       )}
                     </div>
+
+
+                    
                   </div>
                   <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center gap-1.5 astro-name-exp">
                       <h2
                         onClick={() =>
                           router.push(
-                            `/homepage/${mode}Astro/astroprofile/${astro?.id}`
+                            `/${mode}Astro/astroprofile/${astro?.id}`
                           )
                         }
                         className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"
@@ -166,22 +187,19 @@ export default function AstroCCard({ mode = "chat" }) {
                     </div>
 
                     <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
-                    <span className="text-base font-semibold text-red-500 line-through">
+                      <span className="text-base font-semibold text-red-500 line-through">
                         ₹
                         {mode === "call"
                           ? astro.disc_call_charge
                           : astro.disc_call_charge}
-                    
                       </span>
                       <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                      ₹
+                        ₹
                         {mode === "chat"
                           ? astro.disc_chat_charge
                           : astro.astro_chat_charges}
                         /min
                       </span>
-
-                   
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>

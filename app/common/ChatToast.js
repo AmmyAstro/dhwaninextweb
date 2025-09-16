@@ -1,0 +1,240 @@
+"use client";
+
+import { useState, useRef, useEffect, useContext } from "react";
+import Image from "next/image";
+import CustomButton from "../../components/Custom/CustomButton";
+import { useDispatch, useSelector } from "react-redux";
+import SocketContext from "../context/socketContext";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { resetChatAlertData,setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
+import UserChat from "../ChatComponent/UserChat";
+
+export default function ChatToast({
+  name = "Astro Name",
+  imgSrc = "/ds-img/a.jpg",
+  onAccept,
+  onReject,
+}) {
+  const dispatch = useDispatch();
+  const { code, astrologerData,openCode } = useSelector((state) => state.chatAlert);
+
+  const socket = useContext(SocketContext);
+  const router = useRouter();
+
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [showChat, setShowChat] = useState(false);
+  const [room_Id, setRoom_Id] = useState("");
+  const [astro_id, setAstro_Id] = useState("");
+  const [isChatStarted, setIsChatStarted] = useState(false);
+
+  const timerRef = useRef(null);
+
+  useEffect(() => {
+    
+    if (astrologerData?.data) {
+      const {
+        room_Id,
+        astro_id,
+        user_id,
+        astro_name,
+        astro_image,
+        chat_time,
+        experts_price,
+      } = astrologerData?.data;
+
+      setRoom_Id(room_Id);
+      setAstro_Id(astro_id);
+    }
+  }, [astrologerData]);
+
+  useEffect(() => {
+    if (!socket || !room_Id || !astro_id) return;
+
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(timerRef.current);
+
+          socket.emit("autodisconnect", {
+            room_id: room_Id,
+            astroid: astro_id,
+          });
+
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timerRef.current);
+  }, [room_Id, astro_id, socket]);
+
+  const stopTimer = () => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  };
+
+  const formatTime = (seconds) => {
+    const min = Math.floor(seconds / 60);
+    const sec = seconds % 60;
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  };
+
+  useEffect(() => {
+    if (!socket) return;
+
+    socket.on("chat_started_user", (data) => {
+      if (data.roomid === room_Id) {
+        console.log("Chat started by astrologer");
+        setIsChatStarted(true);
+        setTimeLeft(60);
+      }
+    });
+
+    socket.on("chat_rejected_astrologer", (data) => {
+      stopTimer();
+      if (data.roomid === room_Id) {
+        toast.error("Your chat request was rejected");
+        setTimeout(() => {
+          dispatch(resetChatAlertData());
+        }, 1000);
+      }
+    });
+
+    socket.on("chat_reject_auto", (data) => {
+      if (data.room_id === room_Id) {
+        toast.error(
+          "You didn’t accept the chat request in time. Please try again."
+        );
+        stopTimer();
+        dispatch(resetChatAlertData());
+      }
+    });
+
+    socket.on("chat_rejected", (data) => {
+      if (data.roomid === room_Id) {
+        stopTimer();
+        toast.error("The astrologer has rejected your chat request.");
+        setTimeout(() => {
+          dispatch(resetChatAlertData());
+        }, 1000);
+      }
+    });
+
+    socket.on("user_conformation_chat", (data) => {
+      if (data.roomid === room_Id) {
+        stopTimer();
+        setTimeout(() => {
+         
+          dispatch(resetChatAlertData());
+
+        }, 500);
+      }
+    });
+
+    return () => {
+      stopTimer();
+      socket.off("chat_started_user");
+      socket.off("chat_rejected_astrologer");
+      socket.off("chat_reject_auto");
+      socket.off("chat_rejected");
+      socket.off("user_conformation_chat");
+    };
+  }, [socket, room_Id]);
+
+  const handleAccept = () => {
+    socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
+      console.log("Chat accepted response:", response);
+    });
+dispatch(setOpenCode());
+dispatch(resetChatAlertData());
+  };
+
+  const handleReject = () => {
+    socket.emit(
+      "chat_rejected_user",
+      { room_id: room_Id, astroid: astro_id },
+      (res) => console.log("Rejected response:", res)
+    );
+
+    dispatch(resetChatAlertData());
+  };
+
+
+
+
+  return (
+    <>
+      {code === 200 && (
+        <div className="fixed inset-0 flex items-center justify-center bg-[#0000] bg-opacity-40 z-50 bottom-2">
+          <div className="bg-white absolute bottom-0 rounded-full shadow-lg px-8 py-1 flex gap-8 items-center min-w-[340px]">
+            <Image
+              src={`/ds-img/${astrologerData?.data?.astro_image || "a.jpg"}`}
+              alt={astrologerData?.data?.astro_name || name}
+              width={80}
+              height={80}
+              className="object-cover border-4 border-yellow-400 rounded-full w-14 h-14"
+            />
+
+            <div className="flex flex-col items-start">
+              <span className="text-base font-semibold text-gray-800">
+                {astrologerData?.data?.astro_name || name}
+              </span>
+              <div className="text-xs text-gray-400">
+                <span>Wait Time:</span> <span>{formatTime(timeLeft)}</span>
+              </div>
+              <span className="text-sm text-gray-500">
+                Waiting for your response
+              </span>
+            </div>
+
+            {isChatStarted ? (
+              <div className="flex flex-col gap-1 mt-2">
+                <CustomButton
+                  variant={"green"}
+                  onClick={handleAccept}
+                  className="w-20 px-4 py-2 text-sm font-medium text-white bg-green-500 rounded-full shadow hover:bg-green-700"
+                >
+                  Accept
+                </CustomButton>
+                <CustomButton
+                  variant={"redo"}
+                  onClick={handleReject}
+                  className="w-20 px-5 py-2 text-sm font-medium text-white bg-red-500 rounded-full shadow hover:bg-red-700"
+                >
+                  Reject
+                </CustomButton>
+              </div>
+            ) : (
+              <></>
+            )}
+          </div>
+        </div>
+      )}
+
+     
+
+
+      {
+        openCode === 201 &&
+
+        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#00000053] backdrop-blur-md">
+        <div className="bg-white absolute bottom-0 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[600px]">
+          <UserChat
+            room_Id={room_Id}
+            astro_Name={astrologerData?.data?.astro_name}
+            astro_Image={astrologerData?.data?.astro_image}
+            chattime={astrologerData?.data?.chat_time}
+            user_Id={astrologerData?.data?.user_id}
+            astroid={astrologerData?.data?.astro_id}
+            astro_price={astrologerData?.data?.experts_price}
+          />
+        </div>
+      </div>
+      }
+    </>
+  );
+}
