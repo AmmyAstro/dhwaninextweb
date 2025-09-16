@@ -19,7 +19,6 @@ export default function Numerohome() {
         day: '',
         month: '',
         year: '',
-        // type: 'Cheiro / Chaldean',
     });
     const currentYear = new Date().getFullYear();
     const months = [

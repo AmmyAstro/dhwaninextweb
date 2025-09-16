@@ -1,24 +1,23 @@
-'use client';
-
+"use client";
 import { useSelector } from "react-redux";
 import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI"; 
 import CustomButton from "@/components/Custom/CustomButton";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 export default function Gemsugg() {
-  const daUserForm = useSelector((state) => state.daUserForm);
+const formData = useSelector((state) => state.daUserForm);
 
-  console.log("🟣 Redux daUserForm in Gemsuggggggggggggggggggggggg:", daUserForm);
+  console.log("🟣 Redux formData in Gemsugg:", formData);
 
-  const { mainData: gemData, loading, error } = useAPIFetchMHook(
-    useGetGemSuggMutation,
-    daUserForm
-  );
+  const isFormEmpty =
+    !formData?.day || !formData?.month || !formData?.year;
 
-  const isFormEmpty = !daUserForm || !daUserForm.day || !daUserForm.month || !daUserForm.year;
+  const { mainData: gemData, loading, error } = !isFormEmpty
+    ? useAPIFetchMHook(useGetGemSuggMutation, formData)
+    : { mainData: null, loading: false, error: null };
 
   if (isFormEmpty) {
-    return <p className="text-center text-gray-500">Waiting for input form data...</p>;
+    return <p className="text-center text-gray-500">Waiting for input form ...</p>;
   }
 
   if (loading) {

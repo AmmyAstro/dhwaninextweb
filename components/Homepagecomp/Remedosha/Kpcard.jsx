@@ -1,119 +1,168 @@
 "use client";
-import { useGetKPplanetsMutation, useGetKPhouseMutation, useGetKPplanetSigMutation } from "@/app/redux/services/astrologyAPI";
+import {
+  useGetKPplanetsMutation,
+  useGetKPhouseMutation,
+  useGetKPplanetSigMutation,
+} from "@/app/redux/services/astrologyAPI";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
+import { useSelector } from "react-redux";
 
 function roundUp(num, decimalPlaces) {
-    const factor = Math.pow(10, decimalPlaces);
-    return Math.ceil(num * factor) / factor;
+  const factor = Math.pow(10, decimalPlaces);
+  return Math.ceil(num * factor) / factor;
 }
 
 export default function Kpcard() {
-    // ✅ main + extra APIs
-    const { mainData: kp, extraData, loading } = useAPIFetchMHook(
-        useGetKPplanetsMutation,
-        null,
-        true,
-        "",
-        [useGetKPhouseMutation, useGetKPplanetSigMutation]
-    );
 
-    const [houseData, planetSigData] = extraData;
+const formData = useSelector((state) => state.daUserForm);
 
-    if (loading || !kp || !houseData || !planetSigData) {
-        return (
-            <div className="flex flex-col items-center justify-center h-40 gap-2">
-                <span className="loader-all"></span>
-                <span className="text-purple-600 font-medium">
-                    Loading KP Card...
-                </span>
-            </div>
-        );
-    }
+const { mainData: kp, extraData, loading, error } = useAPIFetchMHook(
+  useGetKPplanetsMutation,
+  formData,
+  null,
+  false,
+  "",
+  [useGetKPhouseMutation, useGetKPplanetSigMutation]
+);
 
+const [houseData, planetSigData] = extraData || [];
+
+  if (error) {
+    console.error('KP API Error:', error);
     return (
-        <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-2 p-2">
-            <div className="result-compat text-[#000] flex flex-col gap-5 mt-5">
-                <h5 className="text-xl text-center text-red-500 font-semibold">Krishnamurti Paddhati</h5>
-
-                <div className="basic-det w-full border rounded-lg shadow-lg p-2 border-purple-100">
-                    <h5 className="md:p-5 p-2 text-center md:text-2xl text-xl text-[#000]">KP Planets</h5>
-                    <div className="overflow-x-auto w-[21rem] md:w-full text-[#000] text-xs md:text-sm">
-                        <div className="basic-box flex flex-col gap-1 w-[50rem] md:w-full">
-                            <div className="pl-ul grid grid-cols-11 bg-purple-400 rounded-lg px-5 py-2">
-                                {[
-                                    'Planet ID', 'Name', 'Degree', 'Retro(R)', 'House', 'Sign',
-                                    'Sign Lord', 'Nakshatra', 'Nakshatra Lord', 'Charan', 'Sub Lord'
-                                ].map((head, i) => (
-                                    <h5 key={i} className="text-sm font-semibold">{head}</h5>
-                                ))}
-                            </div>
-
-                            {Array.isArray(kp) && kp.map((kpa, index) => (
-                                <div key={index} className="basic-card grid grid-cols-11 gap-4 bg-purple-200 rounded-lg px-5 py-2">
-                                    <span className="text-sm">{kpa.planet_id}</span>
-                                    <span className="text-sm">{kpa.planet_name}</span>
-                                    <span className="text-sm">{roundUp(kpa.degree, 2)}</span>
-                                    <span className="text-sm">{kpa.is_retro ? "Yes" : "No"}</span>
-                                    <span className="text-sm">{kpa.house}</span>
-                                    <span className="text-sm">{kpa.sign}</span>
-                                    <span className="text-sm">{kpa.sign_lord}</span>
-                                    <span className="text-sm">{kpa.nakshatra}</span>
-                                    <span className="text-sm">{kpa.nakshatra_lord}</span>
-                                    <span className="text-sm">{kpa.charan}</span>
-                                    <span className="text-sm">{kpa.sub_lord}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-
-                <div className="basic-det w-full border rounded-lg shadow-lg md:p-2 p-0 border-purple-100">
-                    <h5 className="md:p-2 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Kp House Significator</h5>
-                    <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
-                        <div className="md:p-6 px-3  grid grid-cols-2 gap-4 max-w-3xl mx-auto">
-                            {Array.isArray(houseData) && houseData.map((house) => (
-                                <div
-                                    key={house.house_id}
-                                    className="border border-purple-300  p-4 rounded-lg shadow bg-white"
-                                >
-                                    <h3 className="text-lg font-semibold mb-2">
-                                        House {house.house_id}
-                                    </h3>
-                                    <p className="text-gray-700">
-                                        Significators: {house.significators.join(', ')}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-                <div className="basic-det w-full border rounded-lg shadow-lg md:p-2 p-0 border-purple-100">
-                    <h5 className="md:p-2 p-2 text-center justify-self-center md:text-2xl text-xl text-[#000]">Kp House Significator</h5>
-                    <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
-                        <div className="md:p-6 px-3  grid grid-cols-2 gap-4 max-w-3xl mx-auto">
-                            {Array.isArray(planetSigData) && planetSigData.map((planet) => (
-                                <div
-                                    key={planet.planet_id}
-                                    className="border border-purple-300  p-4 rounded-lg shadow bg-white"
-                                >
-                                    <h3 className="text-lg font-semibold mb-2">
-                                        House : {planet.planet_id}
-                                    </h3>
-                                    <h3 className="text-lg font-semibold mb-2">
-                                        Planet :  {planet.planet_name}
-                                    </h3>
-                                    <p className="text-gray-700">
-                                        Significators: {planet.significators.join(', ')}
-                                    </p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </section>
+      <div className="flex flex-col items-center justify-center h-40 gap-2">
+        <span className="text-red-500 font-medium">Failed to load KP Card: {error.message || 'Unknown error'}</span>
+      </div>
     );
+  }
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center h-40 gap-2">
+        <span className="loader-all"></span>
+        <span className="text-purple-600 font-medium">
+          Loading KP Card...
+        </span>
+      </div>
+    );
+  }
+
+  if (!kp || !houseData || !planetSigData) {
+    console.warn('KP Card missing data:', { kp, houseData, planetSigData });
+    return (
+      <div className="flex flex-col items-center justify-center h-40 gap-2">
+        <span className="text-red-500 font-medium">KP Card data not available.</span>
+      </div>
+    );
+  }
+
+  return (
+    <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-4 p-2">
+      <div className="result-compat text-[#000] flex flex-col gap-10 mt-5 w-full max-w-6xl">
+        <h5 className="text-2xl text-center text-red-500 font-semibold">
+          Krishnamurti Paddhati (KP)
+        </h5>
+
+        {/* KP Planets */}
+        <Section title="KP Planets">
+          <div className="overflow-x-auto w-full">
+            <div className="min-w-[60rem] flex flex-col gap-2">
+              <div className="grid grid-cols-11 bg-purple-500 text-white font-semibold px-4 py-2 rounded-t-lg">
+                {[
+                  "Planet ID",
+                  "Name",
+                  "Degree",
+                  "Retro(R)",
+                  "House",
+                  "Sign",
+                  "Sign Lord",
+                  "Nakshatra",
+                  "Nakshatra Lord",
+                  "Charan",
+                  "Sub Lord",
+                ].map((head, i) => (
+                  <span key={i} className="text-xs md:text-sm">{head}</span>
+                ))}
+              </div>
+
+              {kp.map((kpa, index) => (
+                <div
+                  key={index}
+                  className="grid grid-cols-11 gap-2 px-4 py-2 bg-purple-100 rounded-lg"
+                >
+                  <span>{kpa.planet_id}</span>
+                  <span>{kpa.planet_name}</span>
+                  <span>{roundUp(kpa.degree, 2)}</span>
+                  <span>{kpa.is_retro ? "Yes" : "No"}</span>
+                  <span>{kpa.house}</span>
+                  <span>{kpa.sign}</span>
+                  <span>{kpa.sign_lord}</span>
+                  <span>{kpa.nakshatra}</span>
+                  <span>{kpa.nakshatra_lord}</span>
+                  <span>{kpa.charan}</span>
+                  <span>{kpa.sub_lord}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* KP Houses */}
+        <Section title="KP Houses Significators">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {houseData.map((house) => (
+              <div
+                key={house.house_id}
+                className="border border-purple-300 p-4 rounded-lg shadow bg-purple-50"
+              >
+                <h3 className="text-lg font-bold text-purple-700 mb-2">
+                  House {house.house_id}
+                </h3>
+                <p className="text-gray-700 text-sm">
+                  Significators:{" "}
+                  <span className="font-medium">
+                    {house.significators.join(", ")}
+                  </span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        {/* KP Planet Significators */}
+        <Section title="KP Planet Significators">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {planetSigData.map((planet) => (
+              <div
+                key={planet.planet_id}
+                className="border border-purple-300 p-4 rounded-lg shadow bg-purple-50"
+              >
+                <h3 className="text-lg font-bold text-purple-700 mb-2">
+                  {planet.planet_name}
+                </h3>
+                <p className="text-gray-700 text-sm mb-1">
+                  <strong>Planet ID:</strong> {planet.planet_id}
+                </p>
+                <p className="text-gray-700 text-sm">
+                  <strong>Significators:</strong>{" "}
+                  {planet.significators.join(", ")}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Section>
+      </div>
+    </section>
+  );
+}
+
+function Section({ title, children }) {
+  return (
+    <section className="w-full">
+      <h2 className="text-xl font-bold text-purple-800 mb-4 text-center">
+        {title}
+      </h2>
+      {children}
+    </section>
+  );
 }

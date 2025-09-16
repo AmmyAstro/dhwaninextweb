@@ -1,12 +1,47 @@
 "use client";
 
+import { useSelector } from "react-redux";
+import { useEffect } from "react";
 import { useGetManglikDoshaMutation } from "@/app/redux/services/astrologyAPI";
-import { useAPIFetchMHook} from "@/Hooks/useAPIFetchMHook";
 
 export default function Manglik() {
-  const { mainData: manglik, loading } = useAPIFetchMHook(useGetManglikDoshaMutation);
+  const formData = useSelector((state) => state.daUserForm); 
+  const [fetchManglik, { data: manglik, isLoading, isError }] =
+    useGetManglikDoshaMutation();
 
-  if (loading || !manglik) {
+
+useEffect(() => {
+  console.log("Manglik.jsx: Form Data:", formData);
+  if (!formData) {
+    console.warn("Manglik.jsx: formData is missing");
+    return;
+  }
+  // Construct dob and tob from available fields
+  const dob = formData.day && formData.month && formData.year
+    ? `${formData.day}-${formData.month}-${formData.year}`
+    : undefined;
+  const tob = formData.hour !== undefined
+    ? `${formData.hour}:${formData.minute !== undefined ? formData.minute : '00'}`
+    : undefined;
+  const payload = {
+    ...formData,
+    dob,
+    tob,
+  };
+  if (!dob || !tob || !formData.lat || !formData.lon) {
+    console.warn("Manglik.jsx: Missing required fields for API", {
+      dob,
+      tob,
+      lat: formData.lat,
+      lon: formData.lon,
+    });
+    return;
+  }
+  fetchManglik(payload);
+}, [formData, fetchManglik]);
+
+
+  if (isLoading) {
     return (
       <div className="flex flex-col items-center justify-center h-40 gap-2">
         <span className="loader-all"></span>
@@ -16,7 +51,25 @@ export default function Manglik() {
       </div>
     );
   }
- 
+
+  if (!manglik) {
+    console.warn("Manglik.jsx: No manglik data returned from API", { manglik });
+    return (
+      <div className="flex flex-col items-center justify-center h-40 gap-2">
+        <span className="text-red-500 font-medium">No Manglik Dosha data available.</span>
+        <span className="text-xs text-gray-500">Check console for details.</span>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="text-red-500 font-medium text-center">
+        Error fetching Manglik Dosha report
+      </div>
+    );
+  }
+
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-4 items-center">
       <div className="container w-full max-w-3xl">

@@ -4,16 +4,16 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 import { useGetPitraDoshaMutation } from "@/app/redux/services/astrologyAPI";
 
 export default function Pitradosh() {
-  const formInput = useSelector((state) => state.formInput);
+  const formData = useSelector((state) => state.daUserForm);
 
-  console.log("🔥 Redux formInput in Pitradosh:", formInput);
+  console.log("🔥 Redux formData in Pitradosh:", formData);
 
   const { mainData : pit, loading } = useAPIFetchMHook(
     useGetPitraDoshaMutation,
-    formInput
+    formData
   );
 
-  if (!formInput || Object.keys(formInput).length === 0) {
+  if (!formData || Object.keys(formData).length === 0) {
     return <p className="text-red-500 text-center">Waiting for valid user data...</p>;
   }
 
@@ -26,7 +26,7 @@ export default function Pitradosh() {
                     • <strong>Pitra Dosha In Kundli</strong> •
                 </h1>
 
-                {/* <div className="love-product-new flex flex-wrap justify-center gap-4">
+                <div className="love-product-new flex flex-wrap justify-center gap-4">
                     <div className="position-relative flex flex-col mt-4 gap-4">
                         <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
                             <div className="flex flex-col items-start gap-2">
@@ -42,10 +42,18 @@ export default function Pitradosh() {
                                     <span className="font-semibold">Conclusion :</span>
                                     <span className="block">{pit.conclusion || "N/A"}</span>
                                 </div>
+                                     <div className="text-[#000] md:text-sm text-sm">
+                                    <span className="font-semibold">Remedies :</span>
+                                    <span className="block">{pit.remedies || "N/A"}</span>
+                                </div>
+                                     <div className="text-[#000] md:text-sm text-sm">
+                                    <span className="font-semibold">Effects :</span>
+                                    <span className="block">{pit.effects || "N/A"}</span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div> */}
+                </div>
             </div>
         </div>
     );

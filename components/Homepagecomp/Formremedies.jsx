@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -8,7 +8,6 @@ import axios from "axios";
 import CustomButton from "../Custom/CustomButton";
 import CustomInput from "../Custom/CustomInput";
 import CustomSelect from "../Custom/CustomSelect";
-// import { setFormInput } from "@/app/redux/services/daUserFormSlice";
 import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
 
 export default function Formremedies({ slug }) {
@@ -26,25 +25,27 @@ export default function Formremedies({ slug }) {
   });
 
   const currentYear = new Date().getFullYear();
-  const months = Array.from({ length: 12 }, (_, i) => i + 1);
-  const days = Array.from({ length: 31 }, (_, i) => i + 1);
-  const years = Array.from({ length: currentYear - 1960 + 1 }, (_, i) => currentYear - i);
-  const hours = Array.from({ length: 24 }, (_, i) => i);
-  const minutes = Array.from({ length: 60 }, (_, i) => i);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const range = (n, start = 0) => Array.from({ length: n }, (_, i) => i + start);
+
+  const options = {
+    days: range(31, 1),
+    months: range(12, 1),
+    years: range(currentYear - 1960 + 1).map((_, i) => currentYear - i),
+    hours: range(24),
+    minutes: range(60),
   };
 
-  // Convert birthplace to lat/lon
+  const handleChange = (e) =>
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+
   const fetchCoordinates = async (place) => {
     try {
-      const resp = await axios.get("https://geocode.maps.co/search", { params: { q: place } });
-      if (resp.data && resp.data[0]) {
-        return {
-          lat: parseFloat(resp.data[0].lat),
-          lon: parseFloat(resp.data[0].lon),
-        };
+      const { data } = await axios.get("https://geocode.maps.co/search", {
+        params: { q: place },
+      });
+      if (data?.[0]) {
+        return { lat: +data[0].lat, lon: +data[0].lon };
       }
     } catch (err) {
       console.error("Geocoding error:", err);
@@ -54,33 +55,31 @@ export default function Formremedies({ slug }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    let { lat, lon } = await fetchCoordinates(formData.birthplace);
-    const tzone = lon / 15;
+    const { lat, lon } = await fetchCoordinates(formData.birthplace);
 
     const finalForm = {
-      name: formData.name,
-      day: Number(formData.day),
-      month: Number(formData.month),
-      year: Number(formData.year),
-      hour: Number(formData.hour),
-      min: Number(formData.min),
+      ...formData,
+      day: +formData.day,
+      month: +formData.month,
+      year: +formData.year,
+      hour: +formData.hour,
+      min: +formData.min,
       lat,
       lon,
-      tzone,
-    }
+      tzone: lon / 15,
+    };
 
-
-    console.log("✅ Final Payload Sent to Redux:", finalForm);
     dispatch(setdaUserForm(finalForm));
-
     router.push(`/formpage/formresult/${slug}`);
   };
 
   return (
-    <section className="kundli-main-page py-5">
-      <div className="w-full md:max-w-7xl flex flex-col gap-5 items-center justify-center">
-        <form onSubmit={handleSubmit} className="bg-[#dfc7fd6e] shadow-lg rounded-lg p-6 space-y-4 w-[90%] md:w-[70%]">
+    <section className="kundli-main-page py-5 w-full flex items-center justify-center">
+      <div className="w-full md:max-w-7xl flex flex-col gap-5 items-center">
+        <form
+          onSubmit={handleSubmit}
+          className="bg-[#dfc7fd6e] shadow-lg rounded-lg p-6 flex flex-col gap-3 w-[40%]"
+        >
           <CustomInput
             label="Name"
             type="text"
@@ -89,22 +88,41 @@ export default function Formremedies({ slug }) {
             value={formData.name}
             onChange={handleChange}
             required
+            className="border-gray-300 shadow"
           />
 
-          {/* DOB */}
+
           <div className="flex space-x-2">
-            <CustomSelect name="day" value={formData.day} onChange={handleChange} options={days} required />
-            <CustomSelect name="month" value={formData.month} onChange={handleChange} options={months} required />
-            <CustomSelect name="year" value={formData.year} onChange={handleChange} options={years} required />
+            {["day", "month", "year"].map((field, idx) => (
+              <CustomSelect
+                key={idx}
+                name={field}
+                value={formData[field]}
+                onChange={handleChange}
+                options={options[field + "s"]}
+                required
+                className="rounded-full text-black bg-white w-[80%] border-gray-300 shadow"
+              />
+            ))}
           </div>
 
-          {/* Time */}
+
           <div className="flex space-x-2">
-            <CustomSelect name="hour" value={formData.hour} onChange={handleChange} options={hours} required />
-            <CustomSelect name="min" value={formData.min} onChange={handleChange} options={minutes} required />
+            {["hour", "min"].map((field, idx) => (
+              <CustomSelect
+                key={idx}
+                name={field}
+                value={formData[field]}
+                onChange={handleChange}
+                options={options[field === "min" ? "minutes" : field + "s"]}
+                required
+                className="rounded-full text-black bg-white w-[80%] border-gray-300 shadow"
+              />
+            ))}
           </div>
 
-          {/* Birthplace */}
+
+
           <CustomInput
             label="Birth Place"
             type="text"
@@ -113,10 +131,14 @@ export default function Formremedies({ slug }) {
             value={formData.birthplace}
             onChange={handleChange}
             required
+            className="border-gray-300 shadow"
+
           />
 
           <div className="flex justify-center">
-            <CustomButton variant="purple" type="submit" className="w-[40%]">SUBMIT</CustomButton>
+            <CustomButton variant="purple" type="submit" className="w-[40%]">
+              SUBMIT
+            </CustomButton>
           </div>
         </form>
       </div>
