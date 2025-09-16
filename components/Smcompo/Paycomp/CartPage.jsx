@@ -7,6 +7,8 @@ import PriceGST from "./PriceGST";
 import PayOPT from "./PayOPT";
 import Booking from "./Booking";
 import { decryptData } from "@/app/helper/cryptoHelper";
+import { addTwoValues, gst } from "@/app/helper/helper";
+
 
 
 
@@ -35,6 +37,17 @@ export default function CartPage() {
     }
   }, [searchParams]);
 
+const totalgst = (amount) => {
+  const parsedAmount = parseInt(amount);
+
+  return gst(parsedAmount); 
+};
+
+
+const finalamount=addTwoValues(parseInt(amount),totalgst(parseInt(amount)));
+
+
+
   return (
     <div className="text-gray-500 lg:w-[70%] w-[100%] md:p-4 p-2 bg-white rounded-xl shadow-md flex flex-col gap-3 my-2 md:my-8">
       <h5 className="sm:text-xl text-base font-semibold bg-purple-400 text-white rounded-full px-15 py-2 place-self-center">
@@ -44,7 +57,26 @@ export default function CartPage() {
       {showProDetail && <Prodetail pack={selectedPack}  amount={amount}/>}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <PriceGST price={selectedPack.price} />
+        
+          <> <div className="p-2 text-white shadow-2xl rounded-xl sm:p-4">
+          <h3 className=" bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)] py-1 px-2 place-self-center w-full rounded-lg text-sm sm:text-lg font-bold mb-2">Payment </h3>
+          <div className="p-2 space-y-2 text-black bg-white rounded-xl sm:p-4">
+            <div className="flex justify-between">
+              <span className="text-sm font-medium">Amount</span>
+              <span className="text-sm">{amount} </span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-sm font-medium">GST @18%</span>
+              <span className="text-sm">{totalgst(parseInt(amount))}</span>
+            </div>
+           
+            <hr />
+            <div className="flex justify-between text-lg font-bold">
+              <span className="text-sm font-medium">Total Payable Amount</span>
+              <span className="text-sm">{addTwoValues(parseInt(amount),totalgst(parseInt(amount)))}</span>
+            </div>
+          </div>
+        </div></>
 
         {
           show ? 
@@ -52,7 +84,8 @@ export default function CartPage() {
 
             :
 
-  <Booking amount={amount} generateid={orderid}/>
+
+  <Booking amount={finalamount} generateid={orderid}/>
         }
       
       

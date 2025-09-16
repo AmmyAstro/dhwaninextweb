@@ -2,10 +2,7 @@
 import React from "react";
 
 function CustomerRequest({ name, dob, location, index,onClick }) {
-
-
-  
-  const bgColors = [
+ const bgColors = [
     "bg-blue-500",
     "bg-fuchsia-500",
     "bg-red-500",

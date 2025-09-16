@@ -16,7 +16,7 @@ import { decryptData } from "@/app/helper/cryptoHelper";
 
 
 
-export default function Booking({ amount,generateid }) {
+export default function Booking({ amount, generateid }) {
 
     const router = useRouter();
 
@@ -24,19 +24,19 @@ export default function Booking({ amount,generateid }) {
     const payAmount = amount || 0;
     const dispatch = useDispatch();
 
-const { resp, statusCode } = useSelector((state) => state.payment);
- const [user, setUserData] = useState("");
+    const { resp, statusCode } = useSelector((state) => state.payment);
+    const [user, setUserData] = useState("");
     const [loading, setLoading] = useState(false);
     const userData = localStorageHelper.getItem("user_detail");
     useEffect(() => {
- if (userData) {
+        if (userData) {
             setUserData(userData);
         }
     }, []);
 
     useEffect(() => {
 
-        console.log("AASsX",statusCode);
+
 
         if (statusCode === 200) {
             setLoading(false);
@@ -45,12 +45,12 @@ const { resp, statusCode } = useSelector((state) => state.payment);
             const timeout = setTimeout(() => {
                 router.push("/chatAstro");
                 dispatch(ResetCode());
-            }, 5000);
+            }, 4000);
 
 
             return () => clearTimeout(timeout);
         }
-    }, [resp,statusCode]);
+    }, [resp, statusCode]);
     const route = useRouter();
     const handleCheckout = async () => {
         try {

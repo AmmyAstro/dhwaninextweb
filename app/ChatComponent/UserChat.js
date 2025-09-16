@@ -10,6 +10,7 @@ import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
 import { useDispatch, useSelector } from "react-redux";
+import "react-medium-image-zoom/dist/styles.css";
 import {
   sendPaymentDetail,
   resetStatusCode,
@@ -17,6 +18,7 @@ import {
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import toast from "react-hot-toast";
 import CustomButton from "../../components/Custom/CustomButton";
+import Zoom from "react-medium-image-zoom";
 import {
   sendTempChatRequest,
   StatusCodereset,
@@ -28,6 +30,9 @@ import {
   chatCode_Reset,
 } from "../redux/reducer/chat/chatCompletSlice";
 import { resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
+import { getUserFetch } from "../redux/reducer/auth/userSlice";
+import imageCompression from "browser-image-compression";
+
 
 const UserChat = ({
   room_Id,
@@ -47,6 +52,15 @@ const UserChat = ({
   );
 
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
+
+  
+    const { userData:userChatData } = useSelector((state) => state.getuserDetail);
+
+    
+
+    useEffect(()=>{
+
+    },[userChatData])
 
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
@@ -196,7 +210,8 @@ const UserChat = ({
         const sessionId = roomId;
         const expert_id = astro_id;
         const astro_amount = astro_price;
-        dispatch(sendRequestChat({ sessionId, astro_amount, expert_id }));
+        const is_promotional= parseInt(userChatData?.user_status);
+        dispatch(sendRequestChat({ sessionId, astro_amount, expert_id,is_promotional }));
       }
     });
 
@@ -230,15 +245,21 @@ const UserChat = ({
       setReview(true);
       setHide(true);
 
-      dispatch(chatCode_Reset());
-      dispatch(resetOpenCode());
+           dispatch(chatCode_Reset());
+            dispatch(resetOpenCode());
+          setCompletedChat(false);
+           dispatch(resetStatusCode());
+           dispatch(getUserFetch());
 
-      const timeout = setTimeout(() => {
-        setCompletedChat(false);
-        router.push("/chatAstro");
-      }, 5000);
 
-      return () => clearTimeout(timeout);
+            toast.success("Chat End successfully!");
+        // router.push("/chatAstro");
+
+      // const timeout = setTimeout(() => {
+       
+      // }, 5000);
+
+      // return () => clearTimeout(timeout);
     }
   }, [chatCode, dispatch, router]);
   useEffect(() => {

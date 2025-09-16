@@ -4,7 +4,7 @@ import CustomInput from "@/components/Custom/CustomInput";
 import CustomSelect from "@/components/Custom/CustomSelect";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
-import { CustomerRequest, AlertLoading } from "@/app/common";
+import { CustomerRequest, AlertLoading, LocationSelector } from "@/app/common";
 import toast from "react-hot-toast";
 import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
@@ -20,6 +20,9 @@ import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import CallRequestCard from "../../CallComponent/CallRequestCard";
 import JoinRoom from "../../CallComponent/JoinRoom";
 import { CallOptionModal } from "../../common";
+import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
+
+
 
 export default function RequestForm({ params }) {
   const { callid } = useParams();
@@ -37,7 +40,7 @@ export default function RequestForm({ params }) {
   const [time, setTime] = useState("");
   const [occupation, setOccupation] = useState("");
   const [place, setPlace] = useState("");
-  const [usergender, setGender] = useState("");
+  const [usergender, setGender] = useState("Male");
 
   // UI State
   const [disabled, setDisabled] = useState(false);
@@ -46,8 +49,14 @@ export default function RequestForm({ params }) {
   const [alert, setAlert] = useState(false);
   const [astrologer, setAstrologer] = useState(null);
   const [user, setUser] = useState("");
-  const [callPopUp, setCallPopUp] = useState(false); // controls popup
+  const [callPopUp, setCallPopUp] = useState(false);
 
+ const { userData } = useSelector((state) => state.getuserDetail);
+
+  useEffect(() => {
+    if (userData) {
+    }
+  }, [userData]);
   useEffect(() => {
     const storedData = localStorageHelper.getItem("user_detail");
     if (storedData) {
@@ -55,11 +64,11 @@ export default function RequestForm({ params }) {
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
-    dispatch(getUserFetch());
-  }, []);
+    // dispatch(getUserFetch());
 
-  const { userData } = useSelector((state) => state.getuserDetail);
+  }, [dispatch]);
 
+ 
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
 
@@ -74,6 +83,12 @@ export default function RequestForm({ params }) {
     }
   }, [astrologerData]);
 
+  const {
+    loading: dataloading,
+    chatData = [],
+    chatStatusCode,
+  } = useSelector((state) => state.send_request_chat);
+
   useEffect(() => {
     const intakesingledata = data?.intakedata?.[0] || null;
     setName(intakesingledata?.name || "");
@@ -82,15 +97,63 @@ export default function RequestForm({ params }) {
     setTime(intakesingledata?.btime || "");
     setOccupation(intakesingledata?.occupation || "");
   }, [data]);
-
   const sendRequest = (e) => {
     e.preventDefault();
     if (!name || !phone || !dob || !time || !occupation) {
       toast.error("Please enter valid input");
     } else {
-      setCallPopUp(true); // Trigger the popup here
+      setAlert(true);
+      const expert_id = parseInt(astro_id);
+      const user_name = name || "";
+      const request_type = "call";
+      const astro_charge = astrologer?.disc_call_charge || 0;
+      const user_amount = userData?.balance_amount || 0;
+       const is_promotional=userData?.user_status;
+      dispatch(
+        sendChatRequest({
+          expert_id,
+          user_name,
+          request_type,
+          astro_charge,
+          user_amount,
+          is_promotional
+        })
+      );
+
     }
-  };
+    }
+
+  
+
+  useEffect(() => {
+
+    if (chatStatusCode === 200) {
+      const roomid = chatData?.chatId;
+      setRoomId(chatData?.chatId);
+      const requesttype = "call";
+      const intakedata = {
+        name: name,
+        gender: usergender,
+        dob: dob,
+        btime: time,
+        occupation: occupation,
+        birth_place: place,
+        mobile: phone,
+        chatid: roomid,
+        request_type: requesttype
+      }
+      dispatch(IntakeFromRequest({
+        intakedata
+      }))
+
+
+      setCallPopUp(true);
+
+    }
+
+  }, [chatStatusCode])
+
+
 
   const gender = ["Male", "Female", "Other"];
   const occupation_list = [
@@ -100,6 +163,38 @@ export default function RequestForm({ params }) {
     "College Student",
     "None of the Above",
   ];
+
+  const handleLocationSelect = (location) => {
+    setPlace(location || "");
+     };
+  const SelectMethod = (method) => {
+    if (method == "webcall") {
+      const messageData = {
+        message: " sent a webcall request!",
+        userName: name || "Unknown",
+        gender: usergender || "",
+        dateOfBirth: dob || "",
+        timeOfBirth: time || "",
+        occupation: occupation || "Unknown",
+        location: place || "",
+        phoneNumber: phone || "",
+        room_id: roomId || "",
+        astro_id: astro_id || "",
+        user_id: user?.id || "",
+        is_promotional: true,
+        astro_name: astrologer?.full_name || "",
+        maximum_time: chatData?.chatTime || 0,
+      };
+      socket.emit("call_request", messageData);
+       const astrlogerdata = {
+        astro_id:  astro_id,
+        status:2,
+      }
+      socket.emit("astrologer_request", astrlogerdata);
+      }
+
+  }
+
 
   return (
     <div className="relative w-full">
@@ -193,13 +288,10 @@ export default function RequestForm({ params }) {
               </div>
 
               <div className="flex flex-col md:col-span-3">
-                <CustomInput
-                  label="Birth Place"
-                  placeholder="Your birth place/location"
-                  className="w-full text-black border border-gray-500 focus:border-none"
-                  required
-                  onChange={(e) => setPlace(e.target.value)}
-                />
+               
+
+                <LocationSelector placeholder="Your birth place/location"
+                  onSelect={handleLocationSelect} />
               </div>
 
               <div className="mt-4 text-center md:col-span-3">
@@ -245,13 +337,23 @@ export default function RequestForm({ params }) {
         </div>
       )}
 
-      <AlertLoading show={loading} title="Please Wait" />
+      <AlertLoading show={dataloading} title="Please Wait" />
 
-     
+
       {callPopUp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000d1] bg-opacity-50">
           <div className="relative z-60 w-[40%]">
-            <CallOptionModal closeModal={() => setCallPopUp(false)} />
+            <CallOptionModal 
+            closeModal={() => setCallPopUp(false)} 
+            onSelectMethod={SelectMethod} 
+            room_Id={roomId || 0} time={chatData?.chatTime / 60} astro_Name={astrologer?.full_name} 
+             astro_id={astro_id}
+          astro_price={astrologer?.disc_call_charge}
+          is_promotional={userData?.user_status}
+            
+            />
+
+              
           </div>
         </div>
       )}

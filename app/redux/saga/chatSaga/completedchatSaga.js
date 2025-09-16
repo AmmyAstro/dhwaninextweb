@@ -19,8 +19,12 @@ const apichat = (payload) => {
 };
 
 function* CompletedChat(action) {
+
+
   try {
     const response = yield call(apichat, action.payload);
+
+
 
 
 

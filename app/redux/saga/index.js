@@ -15,12 +15,10 @@ import CallingStart from './callingSaga/CallingStart';
 import CallingResponseSaga from './callingSaga/CallingResponseSaga';
 import bookingSaga from './bookingSaga/bookingSaga';
 import BookingPaymentSaga from './bookingSaga/BookingPaymentSaga';
-
-
-
-
-
-
+import intakeStoreSaga from './user/intakeStoreSaga';
+import AstrologerFollow from './follow/AstrologerFollow';
+import GetHistory from './follow/GetHistory';
+import completedcallSaga from './callingSaga/completedcallSaga';
 
 
 
@@ -40,6 +38,10 @@ export default function* rootSaga() {
   CallingResponseSaga(),
   bookingSaga(),
   BookingPaymentSaga(),
+  intakeStoreSaga(),
+  AstrologerFollow(),
+  GetHistory(),
+  completedcallSaga()
   ]);
 }
 // ...existing code...

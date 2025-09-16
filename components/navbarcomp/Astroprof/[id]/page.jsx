@@ -25,9 +25,9 @@ const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
   );
 const astro = data?.find((item) => item.id ==  astro_id);
-useEffect(() => {
-    dispatch(fetchAstrologers());
-      }, []);
+// useEffect(() => {
+//     dispatch(fetchAstrologers());
+//       }, []);
 
   if (!astro) return <div>Astrologer Not found</div>;
   const goToReq = () => {

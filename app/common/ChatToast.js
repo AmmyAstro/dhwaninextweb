@@ -7,17 +7,16 @@ import { useDispatch, useSelector } from "react-redux";
 import SocketContext from "../context/socketContext";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { resetChatAlertData,setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
+import { resetChatAlertData, setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import UserChat from "../ChatComponent/UserChat";
 
 export default function ChatToast({
   name = "Astro Name",
   imgSrc = "/ds-img/a.jpg",
   onAccept,
-  onReject,
-}) {
+  onReject }) {
   const dispatch = useDispatch();
-  const { code, astrologerData,openCode } = useSelector((state) => state.chatAlert);
+  const { code, astrologerData, openCode } = useSelector((state) => state.chatAlert);
 
   const socket = useContext(SocketContext);
   const router = useRouter();
@@ -31,7 +30,7 @@ export default function ChatToast({
   const timerRef = useRef(null);
 
   useEffect(() => {
-    
+
     if (astrologerData?.data) {
       const {
         room_Id,
@@ -55,16 +54,19 @@ export default function ChatToast({
       setTimeLeft((prevTime) => {
         if (prevTime <= 1) {
           clearInterval(timerRef.current);
-
           socket.emit("autodisconnect", {
             room_id: room_Id,
             astroid: astro_id,
           });
 
+
+
           return 0;
         }
         return prevTime - 1;
       });
+
+
     }, 1000);
 
     return () => clearInterval(timerRef.current);
@@ -77,15 +79,17 @@ export default function ChatToast({
     }
   };
 
+
   const formatTime = (seconds) => {
     const min = Math.floor(seconds / 60);
     const sec = seconds % 60;
     return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
   };
 
+
+
   useEffect(() => {
     if (!socket) return;
-
     socket.on("chat_started_user", (data) => {
       if (data.roomid === room_Id) {
         console.log("Chat started by astrologer");
@@ -104,15 +108,28 @@ export default function ChatToast({
       }
     });
 
-    socket.on("chat_reject_auto", (data) => {
-      if (data.room_id === room_Id) {
-        toast.error(
-          "You didn’t accept the chat request in time. Please try again."
-        );
-        stopTimer();
-        dispatch(resetChatAlertData());
+    //     socket.on("chat_reject_auto", (data) => {
+    // console.log("asa");
+    //       if (data.room_id === room_Id) {
+
+    //       }
+    //     });
+
+
+    socket.on("chat_reject_auto", async (data) => {
+      if (data.roomId === currentRequest?.room_id) {
+        setIsModalOpen(false);
+        setAutoReject(true);
+        setAcceptChat(false);
+        setMessage("The User has rejected the chat request");
+        setTimeout(() => {
+          setAutoReject(false);
+        }, 3000);
       }
     });
+
+
+
 
     socket.on("chat_rejected", (data) => {
       if (data.roomid === room_Id) {
@@ -124,11 +141,14 @@ export default function ChatToast({
       }
     });
 
+
+
+
     socket.on("user_conformation_chat", (data) => {
       if (data.roomid === room_Id) {
         stopTimer();
         setTimeout(() => {
-         
+
           dispatch(resetChatAlertData());
 
         }, 500);
@@ -149,8 +169,8 @@ export default function ChatToast({
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
       console.log("Chat accepted response:", response);
     });
-dispatch(setOpenCode());
-dispatch(resetChatAlertData());
+    dispatch(setOpenCode());
+    dispatch(resetChatAlertData());
   };
 
   const handleReject = () => {
@@ -215,25 +235,26 @@ dispatch(resetChatAlertData());
         </div>
       )}
 
-     
+
 
 
       {
         openCode === 201 &&
 
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#00000053] backdrop-blur-md">
-        <div className="bg-white absolute bottom-0 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[600px]">
-          <UserChat
-            room_Id={room_Id}
-            astro_Name={astrologerData?.data?.astro_name}
-            astro_Image={astrologerData?.data?.astro_image}
-            chattime={astrologerData?.data?.chat_time}
-            user_Id={astrologerData?.data?.user_id}
-            astroid={astrologerData?.data?.astro_id}
-            astro_price={astrologerData?.data?.experts_price}
-          />
+          <div className="bg-white absolute bottom-0 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[600px]">
+            <UserChat
+              room_Id={room_Id}
+              astro_Name={astrologerData?.data?.astro_name}
+              astro_Image={astrologerData?.data?.astro_image}
+              chattime={astrologerData?.data?.chat_time}
+              user_Id={astrologerData?.data?.user_id}
+              astroid={astrologerData?.data?.astro_id}
+              astro_price={astrologerData?.data?.experts_price}
+
+            />
+          </div>
         </div>
-      </div>
       }
     </>
   );

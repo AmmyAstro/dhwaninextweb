@@ -23,6 +23,9 @@ const CallRequestCard = ({
   const [showchat, setShowChat] = useState(false);
   const [join, setJoin] = useState(false);
   const timerRef = useRef(null);
+
+
+  
   useEffect(() => {
     if (!socket) return;
     timerRef.current = setInterval(() => {
@@ -66,55 +69,13 @@ const CallRequestCard = ({
         setTimeLeft(60);
       }
     });
-    socket.on("chat_rejected_astrologer", (data) => {
-      stopTimer();
-      if (data.roomid === room_Id) {
-        toast.error("Your chat request rejected");
-        setTimeout(() => {
-          route.push("/homepage/chatAstro");
-        }, 1000);
-      }
-    });
-    socket.on("chat_reject_auto", (data) => {
-      alert("Chat request rejected by astrologer due to timeout.", data);
-      if (data.room_id === room_Id) {
-        toast.error(
-          "You didn’t accept the chat request in time. Please try again."
-        );
-        stopTimer();
-        route.push("/homepage/chatAstro");
-      }
-    });
 
-    socket.on("chat_rejected", (data) => {
-      if (data.roomid === room_Id) {
-        stopTimer();
 
-        toast.error("The astrologer has rejected your chat request.");
-        setTimeout(() => {
-          route.push("/homepage/chatAstro");
-        }, 1000);
-      }
-    });
-
-    socket.on("user_conformation_chat", (data) => {
-      if (data.roomid === room_Id) {
-        console.log("Chat started received:", data);
-        stopTimer();
-
-        setTimeout(() => {
-          setShowChat(true);
-        }, 500);
-      }
-    });
 
     return () => {
       stopTimer();
       socket.off("chat_started_user");
-      socket.off("chat_rejected_astrologer");
-      socket.off("chat_reject_auto");
-      socket.off("chat_rejected");
-      socket.off("user_conformation_chat");
+
     };
   }, [socket, room_Id]);
 
@@ -200,15 +161,7 @@ const CallRequestCard = ({
                 <FaCheck className="w-4 h-4" />
                 <span>Connecting...</span>
               </button>
-              {/* 
-            <button
-              onClick={handleReject}
-              aria-label="Reject chat request"
-              className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 bg-red-400 rounded-lg hover:bg-gray-200 hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
-            >
-              <FaTimes className="w-4 h-4" />
-              <span>Decline</span>
-            </button> */}
+
             </div>
           </div>
         </div>

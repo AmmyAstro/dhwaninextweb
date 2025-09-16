@@ -1,4 +1,6 @@
+import { GstAmount } from '@/app/helper/helper';
 import Razorpay from 'razorpay';
+
 
 
 const razorpay = new Razorpay({
@@ -7,7 +9,10 @@ const razorpay = new Razorpay({
 });
 export async function POST(request: Request) {
   try {
+
+    
   const { amount } = await request.json();
+  const finalamount=GstAmount(amount);
    
 if (!amount) {
       return new Response(
@@ -16,7 +21,7 @@ if (!amount) {
       );
     }
 const order = await razorpay.orders.create({
-      amount: amount * 100,  
+      amount: finalamount * 100,  
       currency: 'INR',
       receipt: `receipt#${Math.floor(Math.random() * 1000)}`,
       

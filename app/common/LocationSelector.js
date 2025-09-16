@@ -1,0 +1,84 @@
+"use client";
+
+import React, { useEffect, useState } from 'react';
+import { Country, State, City } from 'country-state-city';
+import CustomInput from '@/components/Custom/CustomInput';
+
+const SearchLocation = ({ placeholder,onSelect  }) => {
+  const [searchTerm, setSearchTerm] = useState('');
+  const [results, setResults] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [allCities, setAllCities] = useState([]);
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    if (searchTerm.length < 4) {
+      setShow(true);
+    }
+    if (searchTerm.length < 2 || allCities.length > 0) return;
+    setIsLoading(true);
+    setTimeout(() => {
+      const countries = Country.getAllCountries();
+
+      const india = countries.find(country => country.name === "India");
+      if (india) {
+        const states = State.getStatesOfCountry(india.isoCode);
+        const cities = states.flatMap(state =>
+          City.getCitiesOfState(india.isoCode, state.isoCode)
+        );
+
+        setAllCities(cities);
+      }
+      setIsLoading(false);
+    }, 0);
+  }, [searchTerm, show]);
+  const handleSearch = (e) => {
+    const term = e.target.value.toLowerCase();
+    setSearchTerm(term);
+    if (term.length < 2) {
+      setResults([]);
+      return;
+    }
+    const matchedCities = allCities
+      .filter(city => city.name.toLowerCase().includes(term))
+      .slice(0, 10);
+    setResults(matchedCities);
+  };
+
+  const SelectLocation = (data) => {
+    setSearchTerm(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
+    onSelect(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
+    setShow(false);
+  }
+
+  return (
+    <div>
+      <CustomInput
+        label="Birth Place"
+        value={searchTerm}
+        placeholder={placeholder}
+        className="w-full text-black border border-gray-500 focus:border-none"
+        required
+        onChange={handleSearch}
+      />
+
+      {isLoading && <p className="text-sm text-gray-500 mt-2">Loading cities...</p>}
+
+
+      {show && results.length > 0 && (
+        <ul className='w-fit border border-gray-200 rounded-lg p-2 mt-2'>
+          {results.map((city, index) => (
+            <li
+              key={index}
+              className='text-black mt-1 cursor-pointer hover:bg-gray-100 px-2 py-1 rounded'
+              onClick={() => SelectLocation({ city })}
+            >
+              {city.name} ({city.stateCode}, {city.countryCode})
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default SearchLocation;

@@ -37,7 +37,7 @@ export default function Mainhomecom() {
         {/* <Pujaupcom/> */}
         <Downapp />
         <Astrostore />
-        <Consulque />
+        {/* <Consulque /> */}
         <Aboutdirect />
         <Credent />
         <Blogsection />

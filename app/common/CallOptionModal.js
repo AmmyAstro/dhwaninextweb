@@ -1,11 +1,19 @@
 "use client";
-import React, { use } from "react";
-import { useState, useEffect, useRef } from "react";
+
+import { useState, useEffect, useRef,useContext } from "react";
 import ChooseMethod from "./ChooseMethod";
 import AlertLoading from "./AlertLoading";
 import { useRouter } from "next/navigation";
+import SocketContext from "../context/socketContext";
+import { encryptData } from "../helper/cryptoHelper";
 
-export default function CallOptionModal({ closeModal, onSelect }) {
+
+
+
+export default function CallOptionModal({ closeModal, onSelect,onSelectMethod,room_Id,time,astro_Name,astro_id,astro_price,is_promotional }) {
+
+
+  
   const router = useRouter();
   const [selectedMethod, setSelectedMethod] = useState("");
 
@@ -15,10 +23,50 @@ export default function CallOptionModal({ closeModal, onSelect }) {
   const [showcalling, setShowCalling] = useState(true);
   const [alert, setAlert] = useState(false);
 
+   const socket = useContext(SocketContext);
+
+
+
+useEffect(() => {
+  if (!socket) return;
+
+  const handleCallStart = (data) => {
+     stopTimer();
+    if (data.roomid === room_Id) {
+      setAlert(true);
+       const leaveTimeout = setTimeout(() => {
+          setAlert(false);
+        webcallredirect();
+        }, 2000);
+
+  
+   
+    }
+  };
+
+  socket.on("call_start_infomation", handleCallStart);
+
+  return () => {
+    
+    socket.off("call_start_infomation", handleCallStart);
+   
+    //  clearTimeout(leaveTimeout);
+  };
+}, [socket]);
+
+
   const webcallredirect = () => {
-    const joinid = 76534364364;
-    const url = `/JoinCall/${joinid}`;
-    router.push(url);
+ const callParams = {
+          roomId: room_Id,
+          chattime: time,
+          astroname:astro_Name,
+          astro_id,
+          astro_price,
+          is_promotional
+
+ };
+        const encrypted = encryptData(callParams);
+        router.push(`/webcall?data=${encrypted}`);
   };
 
   const timerRef = useRef(null);
@@ -57,6 +105,7 @@ export default function CallOptionModal({ closeModal, onSelect }) {
       setAlert(false);
       setSelectedMethod(method);
       if (method === "Web Call") {
+        onSelectMethod("webcall");
         setCallMethod(false);
       } else {
         setCallMethod(true);
