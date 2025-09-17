@@ -20,14 +20,11 @@ const remdosha = [
   { id: 4, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
 ];
 const calbox = [
-  { id: 1, ulname: " Friendship Calculator", src: "/ds-img/ology.webp", link: "/doubleform", slug: "friend" },
-  { id: 2, ulname: "Personal DD/MM/YY", src: "/ds-img/calend.webp", link: "/singleform", slug: "personalnum" },
-  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/singleform", slug: "numero" },
-  { id: 4, ulname: "Moon Sign Calculator", src: "/ds-img/moonsign.webp", link: "/singleform", slug: "moonsign" },
+
+  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/singleform", slug: "numhome" },
   { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/singleform", slug: "nakshatra" },
-  { id: 6, ulname: "Love Calculator", src: "/ds-img/wedding-cost.webp", link: "/doubleform", slug: "lovecal" },
+  // { id: 6, ulname: "Love Calculator", src: "/ds-img/wedding-cost.webp", link: "/doubleform", slug: "lovecal" },
   { id: 7, ulname: " Kundali Milan", src: "/ds-img/not-compatible.png", link: "/doubleform", slug: "kundlical" },
-  { id: 8, ulname: "Zodiac Compatibility ", src: "/ds-img/astrologylove.png", link: "/singleform", slug: "zodiaccal" },
   { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/singleform", slug: "moonbio" },
 ];
 export default function Remecalc() {

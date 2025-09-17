@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
+import { setdaUserForm } from "@/app/redux/services/daUserFormSlice"; // ✅ only action
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -15,11 +15,11 @@ import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
 import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
-    
+
 const Kundlimain = () => {
   const dispatch = useDispatch();
   const router = useRouter();
-  const formRedux = useSelector((state) => state.form);
+  const formRedux = useSelector((state) => state.daUserForm); 
   const [getBirthDetails] = useGetBirthDetailsMutation();
 
   const [formData, setFormData] = useState({
@@ -67,14 +67,18 @@ const Kundlimain = () => {
         year,
         hour,
         min,
-        lat: 28.6139, 
+        lat: 28.6139,
         lon: 77.2090,
         tzone: 5.5,
         birthplace: formData.birthplace,
       };
 
-      dispatch(setFormInput(payload));
-      const response = await getBirthDetails(payload).unwrap();
+      // ✅ Dispatch form data to Redux
+      dispatch(setdaUserForm(payload));
+
+      // Call API
+      await getBirthDetails(payload).unwrap();
+
       router.push("/inKundli/getKundlipage");
     } catch (err) {
       console.error("❌ Birth Details API Error:", err);
@@ -86,9 +90,9 @@ const Kundlimain = () => {
 
   return (
     <section className="kundli-main-page py-5">
-      <div className="kundli-page md:max-w-7xl justify-self-center flex flex-col gap-5 items-center justify-center p-2">
+      <div className="kundli-page md:max-w-7xl flex flex-col gap-5 items-center justify-center p-2">
         <div className="head-wrap kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-          <h4 className="py-1 md:pb-4 text-xl md:text-2xl text-[#000] text-center font-semibold">
+          <h4 className="py-1 md:pb-4 text-xl md:text-2xl text-center font-semibold">
             KUNDLI FREE ONLINE
           </h4>
           <div className="kundli-img-txt flex items-start justify-between gap-10">
@@ -100,7 +104,7 @@ const Kundlimain = () => {
               height={100}
               src="/ds-img/ganeshji-img.jpg"
             />
-            <div className="kundli-para flex flex-col text-[#000] text-sm md:text-sm">
+            <div className="kundli-para flex flex-col text-sm">
               <p>
                 Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time...
               </p>
@@ -177,12 +181,6 @@ const Kundlimain = () => {
                   <strong>Redux Form State:</strong>
                   <pre>{JSON.stringify(formRedux, null, 2)}</pre>
                 </div>
-              </div>
-
-              <div className="head-wrap kundli-cont flex flex-col gap-2 text-[#000] p-5 shadow-lg rounded-lg">
-                <h5 className="md:text-xl text-base font-semibold text-center">
-                  Know more about :
-                </h5>
               </div>
 
               <Kundlioth />

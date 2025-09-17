@@ -27,15 +27,15 @@ export default function Lalkitab() {
     loading,
     error,
   } = useAPIFetchMHook(
-    useGetLalKitabMutation,  
-    formData,                
-    null,                    
-    false,                    
-    "",                      
-    [useGetLalDebtMutation, useGetLalHousesMutation, useGetLalPlanetMutation] 
+    useGetLalKitabMutation,
+    formData,
+    null,
+    false,
+    "",
+    [useGetLalDebtMutation, useGetLalHousesMutation, useGetLalPlanetMutation]
   );
 
- 
+
   const [debtData, houseData, planetData] = extraData || [];
 
   console.log("LalKitab debug:", { kitabData, debtData, houseData, planetData });
@@ -58,7 +58,7 @@ export default function Lalkitab() {
         <span className="text-red-500">"Lal Kitab </span> Prediction and Remedies"
       </h5>
 
-  
+
       <Section title="Lal Kitab Predictions">
         <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
           <div className="basic-box flex flex-col gap-1 w-[40rem] md:w-full">
@@ -82,7 +82,7 @@ export default function Lalkitab() {
         </div>
       </Section>
 
- 
+
       <Section title="Lal Kitab Debts">
         <div className="grid md:grid-cols-1 gap-4">
           {debtData?.map((debt, idx) => (
@@ -95,7 +95,7 @@ export default function Lalkitab() {
         </div>
       </Section>
 
-    <Section title="Lal Kitab Houses">
+      <Section title="Lal Kitab Houses">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {houseData?.map((house, idx) => (
             <div key={idx} className="border-gray-400 bg-purple-100 p-4 rounded-xl shadow text-sm space-y-1 text-black">

@@ -9,7 +9,7 @@ import useScrollZoom from '@/app/Hooks/scrollZoom';
 export default function Kuninter() {
   useScrollZoom(".head-wrap");
   const router = useRouter();
-  const formInput = useSelector((state) => state.form, shallowEqual) || {};
+  const formData = useSelector((state) => state.daUserForm, shallowEqual) || {};
 
   const kundlicards = [
     {
@@ -24,12 +24,12 @@ export default function Kuninter() {
       named: "Get to know about your nature",
       href: "/inKundli/getKundlipage/generalPred",
     },
-    {
-      name: "Western Horoscope",
-      img: "/ds-img/ology.webp",
-      named: "Positions of celestial bodies ",
-      href: "/inKundli/getKundlipage/westernPage",
-    },
+    // {
+    //   name: "Western Horoscope",
+    //   img: "/ds-img/ology.webp",
+    //   named: "Positions of celestial bodies ",
+    //   href: "/inKundli/getKundlipage/westernPage",
+    // },
     {
       name: "Dosha in Kundli",
       img: "/ds-img/k3.png",
@@ -46,7 +46,7 @@ export default function Kuninter() {
       name: "Numerology",
       img: "/ds-img/num.webp",
       named: "Your Lucky number is...",
-      href: `/inKundli/getKundlipage/numerokundli?name=${formInput.name}&day=${formInput.day}&month=${formInput.month}&year=${formInput.year}`,
+      href: `/inKundli/getKundlipage/numerokundli?name=${formData.name}&day=${formData.day}&month=${formData.month}&year=${formData.year}`,
     },
     {
       name: "My Day Today",
@@ -54,12 +54,12 @@ export default function Kuninter() {
       named: "Get predictions about the day",
       href: "/inKundli/getKundlipage/mydaytoday",
     },
-    {
-      name: "Year Analysis",
-      img: "/ds-img/k6.png",
-      named: "How will this year for you?",
-      href: "/inKundli/getKundlipage/varshaphal",
-    },
+    // {
+    //   name: "Year Analysis",
+    //   img: "/ds-img/k6.png",
+    //   named: "How will this year for you?",
+    //   href: "/inKundli/getKundlipage/varshaphal",
+    // },
     {
       name: "Nakshatra",
       img: "/ds-img/nak.jpg",
@@ -90,12 +90,12 @@ export default function Kuninter() {
       named: "Get your Life Report as pdf",
       href: "/inKundli/getKundlipage/ascendant",
     },
-    {
-      name: "GocharPhal (Transit)",
-      img: "/ds-img/transit.png",
-      named: "Position of Planets",
-      href: "/inKundli/getKundlipage/gocharphal",
-    },
+    // {
+    //   name: "GocharPhal (Transit)",
+    //   img: "/ds-img/transit.png",
+    //   named: "Position of Planets",
+    //   href: "/inKundli/getKundlipage/gocharphal",
+    // },
     {
       name: "Char / Yogini Dasha",
       img: "/ds-img/k11.png",
@@ -108,7 +108,7 @@ export default function Kuninter() {
     const requiredFields = ['day', 'month', 'year', 'hour', 'min', 'lat', 'lon', 'tzone', "birthplace"];
 
     const missingFields = requiredFields.filter(
-      (field) => formInput?.[field] === undefined || formInput?.[field] === null
+      (field) => formData?.[field] === undefined || formData?.[field] === null
     );
 
     if (missingFields.length > 0) {

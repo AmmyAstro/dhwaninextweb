@@ -50,7 +50,7 @@ export default function Kundlipage() {
     sadhesati: <Sadhesati />,
     suggestion: <Suggestion />,
     ascendant: <Ascendant />,
-    gocharphal: <Gochartransit />,
+    // gocharphal: <Gochartransit />,
     charyogini: <Charyogd />,
   };
 

@@ -1,7 +1,7 @@
 'use client';
-import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useGetChartKundliMutation } from '@/app/redux/services/astrologyAPI';
+import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 import Basicdetail from './Basicdetail';
 
 
@@ -51,68 +51,60 @@ function beautifyKundliSvg(svg) {
 }
 
 export default function Basichart() {
-  const formInput = useSelector((state) => state.form);
-  const [getChartKundli] = useGetChartKundliMutation();
-  const [chartSvgs, setChartSvgs] = useState([]);
-
+  const formData = useSelector((state) => state.daUserForm);
   const chartTypes = ['chalit', 'D9'];
-
   const chartLabels = {
     chalit: 'Lagna / Ascendant / Basic Birth Chart',
     D9: 'Navamsa (Prospects of marriage)',
   };
 
-  useEffect(() => {
-    const fetchCharts = async () => {
-      if (
-        formInput &&
-        formInput.day &&
-        formInput.month &&
-        formInput.year &&
-        formInput.hour &&
-        formInput.min &&
-        formInput.lat &&
-        formInput.lon &&
-        formInput.tzone
-      ) {
-        const results = await Promise.all(
-          chartTypes.map(async (chartType) => {
-            try {
-              const res = await getChartKundli({
-                chartType,
-                body: formInput,
-              }).unwrap();
+  // Use custom hook to fetch both charts
+  const {
+    mainData: chartData,
+    loading,
+    error,
+  } = useAPIFetchMHook(
+    useGetChartKundliMutation,
+    null,
+    true,
+    '',
+    formData,
+    []
+  );
 
-     
-              const styledSvg = beautifyKundliSvg(res.svg);
+  // chartData will be an array of results for each chartType
+  let chartSvgs = [];
+  if (chartData && Array.isArray(chartData)) {
+    chartSvgs = chartTypes.map((chartType, idx) => {
+      const res = chartData[idx];
+      return {
+        type: chartType,
+        svg: res && res.svg ? beautifyKundliSvg(res.svg) : null,
+      };
+    });
+  }
 
-              return { type: chartType, svg: styledSvg };
-            } catch (err) {
-              console.error(`❌ Error fetching ${chartType} chart:`, err);
-              return { type: chartType, svg: null };
-            }
-          })
-        );
-
-        setChartSvgs(results);
-      }
-    };
-
-    fetchCharts();
-  }, [formInput]);
-
-  if (!formInput || !formInput.day) {
+  if (!formData || !formData.day) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
-  if (!chartSvgs.length) {
-        return (
-            <div className="flex justify-center flex-col gap-4 items-center h-32">
-                <span className="loader-all"></span>
-                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
-            </div>
-        );
-    }
+  if (loading) {
+    return (
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="loader-all"></span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+      </div>
+    );
+  }
+
+  if (error || !chartSvgs.length) {
+    return (
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="text-red-500 font-medium">Failed to load chart data.</span>
+      </div>
+    );
+  }
+
   return (
     <div className="basic-kundli-charts flex flex-col gap-6 items-center">
       <div className="text-sm md:text-xl text-white text-center font-bold bg-[#2f1254] rounded-lg px-10 py-2 w-full shadow-lg">

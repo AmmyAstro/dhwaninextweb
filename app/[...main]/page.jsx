@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { useParams } from "next/navigation";
 import Inhoro from "@/components/navbarcomp/Horoscope/Horoscope";
@@ -70,13 +70,12 @@ import TarotBase from "@/components/navbarcomp/Tarot/Tarotbase";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
 import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
+import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 
 export default function ServicePage() {
-
     const params = useParams();
     const path = params.main || "";
     console.log(path);
-
 
     const navmainComponent = {
         chatAstro: <Chatastro />,
@@ -128,8 +127,8 @@ export default function ServicePage() {
         tomrolink: <Tomrolink />,
         todaylink: <Todaylink />,
         monthlylink: <Monthlylink />,
-        lalkitab:<Lalkitab/>,
-        webmob : <CallOptionModal/>,
+        lalkitab: <Lalkitab />,
+        webmob: <CallOptionModal />,
     };
 
     const getKundlibtn = {
@@ -144,6 +143,7 @@ export default function ServicePage() {
         signin: <SignInModal />,
         astrowaitpop: <AstrowaitPop />,
         tarotbase: <TarotBase />,
+        numerokundli: <Numerokundli />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -186,7 +186,6 @@ export default function ServicePage() {
         sp19: <Spell pageName="sp19" />,
         sp20: <Spell pageName="sp20" />,
         sp21: <Spell pageName="sp21" />,
-
 
         jobpendant: <Index pageName="job" subcategoryName="pendant" />,
         jobcombo: <Index pageName="job" subcategoryName="combo" />,
@@ -250,7 +249,7 @@ export default function ServicePage() {
 
     const paynow = {
         paynow: <CartPage />,
-    }
+    };
 
     let Componentrender = null;
 
@@ -259,9 +258,22 @@ export default function ServicePage() {
     }
 
     const twoLevelKeys = [
-        "inKundli", "spelling", "callAstro", "chatAstro", "tarotmain", "blogComp",
-        "problemLove", "jobprob", "ccpage", "moneyprob", "health", "marriage",
-        "pregnancy", "education", "inHealing", "inKundli"
+        "inKundli",
+        "spelling",
+        "callAstro",
+        "chatAstro",
+        "tarotmain",
+        "blogComp",
+        "problemLove",
+        "jobprob",
+        "ccpage",
+        "moneyprob",
+        "health",
+        "marriage",
+        "pregnancy",
+        "education",
+        "inHealing",
+        "inKundli",
     ];
 
     if (
@@ -273,48 +285,78 @@ export default function ServicePage() {
     }
 
     if (path.length === 3) {
-        if (path[0] === "tarotmain" && path[1] === "tarotyesno" && tarotpredict[path[2]]) {
-            Componentrender = tarotpredict[path[2]];
+        if (path[0] === "singleform" && path[1] === "singleresult" && getKundlibtn[path[2]]) {
+            Componentrender = getKundlibtn[path[2]];
         }
-        else if (path[0] === "tarotmain" && path[1] === "tarotpred" && tarotpredict[path[2]]) {
+
+        if (
+            path[0] === "tarotmain" &&
+            path[1] === "tarotyesno" &&
+            tarotpredict[path[2]]
+        ) {
             Componentrender = tarotpredict[path[2]];
-        }
-        else if (path[0] === "tarotmain" && path[1] === "tarotwish" && tarotpredict[path[2]]) {
+        } else if (
+            path[0] === "tarotmain" &&
+            path[1] === "tarotpred" &&
+            tarotpredict[path[2]]
+        ) {
             Componentrender = tarotpredict[path[2]];
-        }
-        else if (
-            (path[0] === "chatAstro" || path[0] === "callAstro") && path[1] === "repack" && paynow[path[2]]) {
+        } else if (
+            path[0] === "tarotmain" &&
+            path[1] === "tarotwish" &&
+            tarotpredict[path[2]]
+        ) {
+            Componentrender = tarotpredict[path[2]];
+        } else if (
+            (path[0] === "chatAstro" || path[0] === "callAstro") &&
+            path[1] === "repack" &&
+            paynow[path[2]]
+        ) {
             Componentrender = paynow[path[2]];
-        }
-        else if (path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
+        } else if (
+            path[0] === "inHealing" &&
+            getKundlibtn[path[1]] &&
+            tarotpredict[path[2]]
+        ) {
+            Componentrender = tarotpredict[path[2]];
+        } else if (
+            path[0] === "spelling" &&
+            getKundlibtn[path[1]] &&
+            tarotpredict[path[2]]
+        ) {
+            Componentrender = tarotpredict[path[2]];
+        } else if (
+            path[0] === "inKundli" &&
+            getKundlibtn[path[1]] &&
+            tarotpredict[path[2]]
+        ) {
             Componentrender = tarotpredict[path[2]];
         }
-        else if (path[0] === "spelling" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
-            Componentrender = tarotpredict[path[2]];
-        }
-        else if (path[0] === "inKundli" && getKundlibtn[path[1]] && tarotpredict[path[2]]) {
-            Componentrender = tarotpredict[path[2]];
-        }
-    }
-
-    else if (path.length === 4 && path[0] === "inHealing" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
+    } else if (
+        path.length === 4 &&
+        path[0] === "inHealing" &&
+        getKundlibtn[path[1]] &&
+        tarotpredict[path[2]] &&
+        paynow[path[3]]
+    ) {
+        Componentrender = paynow[path[3]];
+    } else if (
+        path.length === 4 &&
+        path[0] === "spelling" &&
+        getKundlibtn[path[1]] &&
+        tarotpredict[path[2]] &&
+        paynow[path[3]]
+    ) {
         Componentrender = paynow[path[3]];
     }
-    else if (path.length === 4 && path[0] === "spelling" && getKundlibtn[path[1]] && tarotpredict[path[2]] && paynow[path[3]]) {
-        Componentrender = paynow[path[3]];
-    }
-
 
     return (
         <>
             {Componentrender ? (
-                Componentrender) : (
-                <div className="text-orange-500">
-                    Page not found
-                </div>
+                Componentrender
+            ) : (
+                <div className="text-blue-500 text-2xl font-semibold ">Page not found - Main Hoem page </div>
             )}
         </>
     );
 }
-
-

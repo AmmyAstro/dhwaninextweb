@@ -14,7 +14,7 @@ export default function Sadesati() {
   const isFormEmpty =
     !formData?.day || !formData?.month || !formData?.year;
 
-  // ✅ use custom hook with multiple APIs
+
   const {
     mainData: satiData,
     extraData,
@@ -22,12 +22,12 @@ export default function Sadesati() {
     error,
   } = !isFormEmpty
     ? useAPIFetchMHook(
-        useGetSadheSatiMutation,     // main API
-        formData,                   // payload
-        null,                       // no dependent API
-        false,                      // no dependent condition
-        "",                         // filter not needed
-        [useGetSadheRemeMutation, useGetSadheDetailsMutation] // extra APIs
+        useGetSadheSatiMutation,     
+        formData,                
+        null,                      
+        false,                   
+        "",                       
+        [useGetSadheRemeMutation, useGetSadheDetailsMutation] 
       )
     : { mainData: null, extraData: [], loading: false, error: null };
 
@@ -66,7 +66,7 @@ export default function Sadesati() {
         <span className="text-red-500">"Sadhesati{" "} </span> Report
       </h5>
 
-      {/* ✅ Basic Status Data */}
+  
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
         <Card label="Is Present" value={satiData.sadhesati_status ? "Yes" : "No"} />
         <Card label="Saturn Sign" value={satiData.saturn_sign || "—"} />
@@ -74,7 +74,7 @@ export default function Sadesati() {
         <Card label="Moon Sign" value={satiData.moon_sign || "—"} />
       </div>
 
-      {/* ✅ What is Sadhesati */}
+     
       <div className="mt-6 bg-violet-100 rounded-lg p-6 shadow">
         <h4 className="text-lg font-semibold text-purple-900 mb-2">
           What is Sadhesati?
@@ -84,7 +84,7 @@ export default function Sadesati() {
         </p>
       </div>
 
-      {/* ✅ Remedies */}
+ 
       <div className="mt-6 bg-purple-100 rounded-lg p-6 shadow">
         <h4 className="text-lg font-semibold text-purple-900 mb-4">
           Remedies for Sadhe Sati
@@ -96,7 +96,7 @@ export default function Sadesati() {
         </ul>
       </div>
 
-      {/* ✅ Timeline */}
+     
       <div className="mt-6 overflow-x-auto bg-white rounded-lg shadow border">
         <h4 className="text-lg bg-purple-200 font-semibold text-center text-gray-800 px-6 py-4 border-b">
           Sadhesati Timeline

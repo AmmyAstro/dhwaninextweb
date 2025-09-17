@@ -1,48 +1,77 @@
-"use client";
+'use client';
 
 import CustomButton from "../Custom/CustomButton";
 import { useState } from "react"; 
 import { useRouter } from "next/navigation"; 
 import UserDetFD from "../Smcompo/UserDetFD";
 
-
-
-
 export default function Formdcalc({ slug }) {
-        const [formData, setFormData] = useState({
-            name: "",
-            dobDay: "",
-            dobMonth: "",
-            dobYear: "",
-            birthHour: "",
-            birthMinute: "",
-            birthSecond: "",
-            birthPlace: "",
-        });
-        const router = useRouter();
-     
-        const handleChange = (e) => {
-            setFormData({ ...formData, [e.target.name]: e.target.value });
+    const router = useRouter();
+
+    const [boyData, setBoyData] = useState({
+        name: "",
+        dobDay: "",
+        dobMonth: "",
+        dobYear: "",
+        birthHour: "",
+        birthMinute: "",
+        birthSecond: "",
+        birthPlace: "",
+    });
+
+    const [girlData, setGirlData] = useState({
+        name: "",
+        dobDay: "",
+        dobMonth: "",
+        dobYear: "",
+        birthHour: "",
+        birthMinute: "",
+        birthSecond: "",
+        birthPlace: "",
+    });
+
+    const handleBoyChange = (e) => {
+        setBoyData({ ...boyData, [e.target.name]: e.target.value });
+    };
+
+    const handleGirlChange = (e) => {
+        setGirlData({ ...girlData, [e.target.name]: e.target.value });
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+       
+        const payload = {
+            m_day: +boyData.dobDay,
+            m_month: +boyData.dobMonth,
+            m_year: +boyData.dobYear,
+            m_hour: +boyData.birthHour,
+            m_min: +boyData.birthMinute,
+            m_lat: 0,
+            m_lon: 0,
+            m_tzone: 5.5,
+            m_birthplace: boyData.birthPlace,
+
+            f_day: +girlData.dobDay,
+            f_month: +girlData.dobMonth,
+            f_year: +girlData.dobYear,
+            f_hour: +girlData.birthHour,
+            f_min: +girlData.birthMinute,
+            f_lat: 0,
+            f_lon: 0,
+            f_tzone: 5.5,
+            f_birthplace: girlData.birthPlace,
         };
-        const handleSubmit = (formData) => {
-            console.log("Submitted data:", formData);
-        };
-        const goToDoub = () => {
-         router.push(`/doubleform/doubleresult/${slug}`);
-        };
+
+        console.log("Payload for API:", payload);
+
+        // Navigate to results page
+        router.push(`/doubleform/doubleresult/${slug}`);
+    };
+
     const months = [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
+        "January","February","March","April","May","June","July","August","September","October","November","December"
     ];
     const days = Array.from({ length: 31 }, (_, i) => i + 1);
     const years = Array.from({ length: 100 }, (_, i) => 1950 + i);
@@ -50,25 +79,23 @@ export default function Formdcalc({ slug }) {
     const minutesAndSeconds = Array.from({ length: 60 }, (_, i) => i);
 
     return (
-
-        <div className="basic-kundli-charts pt-3 max-w-6xl  flex flex-col gap-3 md:col-span-4 items-center">
+        <div className="basic-kundli-charts pt-3 max-w-6xl flex flex-col gap-3 md:col-span-4 items-center">
             <div className="h-f-par flex flex-col gap-3 items-center justify-center place-self-center w-[95%] md:w-[100%] bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-                <h5 className="text-xl md:text-xl text-[#000] font-semibold"><span className="text-red-500">Test Compatibility</span> - Free Calculator
+                <h5 className="text-xl md:text-xl text-[#000] font-semibold">
+                    <span className="text-red-500">Test Compatibility</span> - Free Calculator
                 </h5>
-                <span className="text-[#000] text-sm">Generate a brief report on the dynamics of a dynamics between two individuals.
-                    It offers insights and advice on their personalities, communication styles, potential challenges, and ways to overcome them.</span>
+                <span className="text-[#000] text-sm">
+                    Generate a brief report on the dynamics between two individuals.
+                </span>
             </div>
 
-            <section className="basic-details-main w-full">
-  
-
-                   <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
-                    <div className="flex items-center justify-center gap-4">
+            <form onSubmit={handleSubmit} className="basic-details-main w-full">
+                <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
+                    <div className="flex items-center justify-center gap-4 flex-wrap">
                         <UserDetFD
-                            title="Your Details"
-                            formData={formData}
-                            handleChange={handleChange}
-                            handleSubmit={handleSubmit}
+                            title="Boy's Details"
+                            formData={boyData}
+                            handleChange={handleBoyChange}
                             days={days}
                             months={months}
                             years={years}
@@ -76,10 +103,9 @@ export default function Formdcalc({ slug }) {
                             minutesAndSeconds={minutesAndSeconds}
                         />
                         <UserDetFD
-                            title="Your Partner's Details"
-                            formData={formData}
-                            handleChange={handleChange}
-                            handleSubmit={handleSubmit}
+                            title="Girl's Details"
+                            formData={girlData}
+                            handleChange={handleGirlChange}
                             days={days}
                             months={months}
                             years={years}
@@ -89,26 +115,13 @@ export default function Formdcalc({ slug }) {
                     </div>
 
                     <CustomButton
-                        title="Check Compatibility"  
-                        onClick={goToDoub}
+                        type="submit"
                         className="mt-4 w-[30%] place-self-center"
                         variant={"purple"}>
-                        Check Compatibility</CustomButton>
-
+                        Check Compatibility
+                    </CustomButton>
                 </div>
-
-                <div className="result-compat border border-gray-400 rounded-lg p-5  text-[#000] flex flex-col gap-5 mt-5">
-
-                    <div className="flex flex-col gap-2">
-                        <h5 className="text-[#000] text-base text-center"><span className="text-red-400 font-semibold">What Is </span> Friendship Calculator?</h5>
-                        <span className="text-xs md:text-sm text-[#000]">
-                            <p>The friendship calculator by date of birth tests your friendship's potential, helping you determine whether you and your friend are meant to be together for a long time. Though there are no fixed parameters to judge a friendship, this calculator is a fun yet insightful way to check the compatibility percentage between you two.</p>
-                            <p>Moreover, the best friend calculator can help you decide if you should be as invested in your friendship as you are. It provides approximate results based on certain astrological concepts that take into consideration names, birth details and zodiac signs. These details are used to analyse trust, loyalty, and love levels between two friends.</p>
-                        </span>
-                    </div>
-                </div>
-            </section>
+            </form>
         </div>
-
     );
 }
