@@ -23,8 +23,8 @@ const calbox = [
 
   { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/singleform", slug: "numhome" },
   { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/singleform", slug: "nakshatra" },
-  // { id: 6, ulname: "Love Calculator", src: "/ds-img/wedding-cost.webp", link: "/doubleform", slug: "lovecal" },
-  { id: 7, ulname: " Kundali Milan", src: "/ds-img/not-compatible.png", link: "/doubleform", slug: "kundlical" },
+    { id: 9, ulname: "Kundli Milan ", src: "/ds-img/not-compatible.png",link: "/doubleform", slug: "kundlislug" },
+
   { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/singleform", slug: "moonbio" },
 ];
 export default function Remecalc() {
@@ -96,11 +96,7 @@ export default function Remecalc() {
           <div className="relative py-3 grid max-w-7xl w-full items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 z-10">
             {calbox.map((calcu, index) => (
 
-
-              <Link href={{
-                pathname: calcu.link,
-                query: { slug: calcu.slug },
-              }}
+              <Link   href={calcu.link? {pathname: calcu.link,query: { slug: calcu.slug },}: `/${calcu.slug}` }
                 key={index} className="calculator-card-top head-wrap  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="md:text-sm text-xs   text-[#000] ">
                   {calcu.ulname}
@@ -114,7 +110,18 @@ export default function Remecalc() {
                   loading="lazy" unoptimized />
               </Link>
             ))}
-
+            {/* <Link href="/matchkundl" className="calculator-card-top head-wrap  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
+              <h3 className="md:text-sm text-xs   text-[#000] ">
+                Kundli Milan
+              </h3>
+              <Image
+                className="w-9 sm:w-10 lg:w-11"
+                src="/ds-img/not-compatible.png"
+                alt="free calculator image"
+                height={15}
+                width={15}
+                loading="lazy" unoptimized />
+            </Link> */}
           </div>
 
         </div>

@@ -51,7 +51,6 @@ import Spelling from "@/components/Healing/Spellcompo/Spelling";
 import Heal from "@/components/Healing/Healcompo/Index";
 import Spell from "@/components/Healing/Spellcompo/Index";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
-import Matchkundli from "@/components/Kundli/Kundliinter/Matchkundli/Matchkundli";
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
 import RePack from "@/components/Smcompo/RePack";
@@ -71,10 +70,12 @@ import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
 import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
+import Matchresult from "@/components/Homepagecomp/MatchResult/Matchresult";
+import KundliMilanPage from "@/components/Kundli/Kundliinter/Matchkundli/KundliMilanPage";
 
 export default function ServicePage() {
     const params = useParams();
-    const path = params.main || "";
+    const path = Array.isArray(params.main) ? params.main : [params.main];
     console.log(path);
 
     const navmainComponent = {
@@ -115,7 +116,6 @@ export default function ServicePage() {
         devotional: <Devotional />,
         spelling: <Spelling />,
         signin: <SignInModal />,
-        mm: <Matchkundli />,
         doubleform: <Doubleform />,
         ccpage: <AstroCCard />,
         aboutp: <AboutP />,
@@ -129,6 +129,8 @@ export default function ServicePage() {
         monthlylink: <Monthlylink />,
         lalkitab: <Lalkitab />,
         webmob: <CallOptionModal />,
+        // kundlislug: <KundliMilanPage />,
+
     };
 
     const getKundlibtn = {
