@@ -42,12 +42,12 @@ export default function Kuninter() {
       named: "Kundli Milan (Guna Milan)",
       href: "/inKundli/getKundlipage/matchkundli",
     },
-    {
-      name: "Numerology",
-      img: "/ds-img/num.webp",
-      named: "Your Lucky number is...",
-      href: `/inKundli/getKundlipage/numerokundli?name=${formData.name}&day=${formData.day}&month=${formData.month}&year=${formData.year}`,
-    },
+  {
+    name: "Numerology",
+    img: "/ds-img/num.webp",
+    named: "Your Lucky number is...",
+    href: "/inKundli/getKundlipage/numerokundli",
+  },
     {
       name: "My Day Today",
       img: "/ds-img/k5.webp",

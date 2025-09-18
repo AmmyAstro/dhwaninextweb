@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { setdaUserForm } from "@/app/redux/services/daUserFormSlice"; // ✅ only action
+import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-
 import Kundlioth from "../Smcompo/Kundlioth";
 import Bestsell from "../Smcompo/Bestsell";
 import Kunservice from "../Smcompo/Kunservice";
@@ -15,11 +14,13 @@ import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
 import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
+import CustomInput from "../Custom/CustomInput";
+import CustomButton from "../Custom/CustomButton";
 
 const Kundlimain = () => {
   const dispatch = useDispatch();
   const router = useRouter();
-  const formRedux = useSelector((state) => state.daUserForm); 
+  const formRedux = useSelector((state) => state.daUserForm);
   const [getBirthDetails] = useGetBirthDetailsMutation();
 
   const [formData, setFormData] = useState({
@@ -73,10 +74,8 @@ const Kundlimain = () => {
         birthplace: formData.birthplace,
       };
 
-      // ✅ Dispatch form data to Redux
       dispatch(setdaUserForm(payload));
 
-      // Call API
       await getBirthDetails(payload).unwrap();
 
       router.push("/inKundli/getKundlipage");
@@ -90,116 +89,142 @@ const Kundlimain = () => {
 
   return (
     <section className="kundli-main-page py-5">
-      <div className="kundli-page md:max-w-7xl flex flex-col gap-5 items-center justify-center p-2">
-        <div className="head-wrap kundloi-top flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-          <h4 className="py-1 md:pb-4 text-xl md:text-2xl text-center font-semibold">
-            KUNDLI FREE ONLINE
+      <div className="kundli-img-txt col-span-2 flex md:max-w-7xl  items-center justify-center bg-gradient-to-r from-pink-100 to-yellow-100 shadow-xl rounded-2xl p-5">
+        {/* <Image
+          alt="ganesh ji image"
+          className="kundli-imgs hidden md:block w-30 h-30 rounded-full object-contain"
+          loading="lazy"
+          width={100}
+          height={100}
+          unoptimized
+          src="/ds-img/ganeshji.png"
+        /> */}
+        <div className="kundli-para flex text-black flex-col text-sm">
+          <h4 className="py-1 md:pb-1 text-xl md:text-2xl text-center uppercase font-bold">
+            Discover Your Future with a Free Online Personalized Kundli
           </h4>
-          <div className="kundli-img-txt flex items-start justify-between gap-10">
-            <Image
-              alt="ganesh ji image"
-              className="kundli-imgs hidden md:block w-80 h-50 rounded-lg"
-              loading="lazy"
-              width={100}
-              height={100}
-              src="/ds-img/ganeshji-img.jpg"
-            />
-            <div className="kundli-para flex flex-col text-sm">
-              <p>
-                Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time...
-              </p>
-            </div>
-          </div>
+          <p>
+            Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time... undli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time
+          </p>
         </div>
+      </div>
 
-        <div className="kundli-sec-side-item w-full">
-          <div className="kundli-side flex flex-col md:grid grid-cols-4 gap-5">
-            <div className="kundli-section col-span-3 flex flex-col gap-5">
-              <div className="w-full md:w-1/2 p-4 bg-purple-200 shadow-lg rounded-lg place-self-center">
-                <h2 className="text-xl font-semibold mb-6 text-center text-purple-700">
-                  Enter Your Birth Details
-                </h2>
-                <form onSubmit={handleSubmit} className="max-w-md mx-auto space-y-6">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border rounded-md shadow-sm text-sm"
-                      required
-                    />
-                  </div>
+      <div className="kundli-page mt-5 md:max-w-7xl grid grid-cols-7  gap-5 items-start justify-center p-2">
+        <div className="flex flex-col col-span-5 gap-5 w-full">
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
-                    <input
-                      type="date"
-                      name="dob"
-                      value={formData.dob}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border rounded-md shadow-sm text-sm"
-                      required
-                    />
-                  </div>
+          <div className="head-wrap  grid grid-cols-6 gap-5 text-black kundloi-top   ">
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Birth Time</label>
-                    <input
-                      type="time"
-                      name="birthTime"
-                      value={formData.birthTime}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border rounded-md shadow-sm text-sm"
-                      required
-                    />
-                  </div>
+            <div className="kundli-img-txt col-span-2 flex flex-col items-center  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
+              <Image
+                alt="ganesh ji image"
+                className="kundli-imgs hidden md:block w-58 h-52 "
+                loading="lazy"
+                width={100}
+                height={100}
+                unoptimized
+                src="/ds-img/ganeshji.png"
+              />
+              <div className="kundli-para flex flex-col text-sm mt-2">
+                <h4 className="py-1 md:pb-2 text-xl md:text-2xl text-center font-semibold">
+                  KUNDLI FREE ONLINE
+                </h4>
+                <p>
+                  Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time...
+                </p>
+              </div>
+            </div>
 
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Birth Place</label>
-                    <input
-                      type="text"
-                      name="birthplace"
-                      value={formData.birthplace}
-                      onChange={handleChange}
-                      className="w-full px-4 py-2 border rounded-md shadow-sm text-sm"
-                      required
-                    />
-                  </div>
+            <div className=" w-full   col-span-4 p-4 bg-purple-200 shadow-lg rounded-2xl place-self-center">
+              <h2 className="text-xl mt-3 font-semibold mb-5 text-center text-purple-700">
+                Get Personalized Kundli - Enter Your Details
+              </h2>
+              <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col gap-4 px-4">
+                <div>
+                  <CustomInput
+                    label="Name"
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2 border-gray-300 text-sm"
+                    required
+                  />
+                </div>
 
-                  <button
-                    type="submit"
-                    className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-md shadow"
-                    disabled={loading}
-                  >
-                    {loading ? "Submitting..." : "Submit"}
-                  </button>
-                </form>
+                <div>
+                  <CustomInput
+                    label="Date of Birth"
+                    type="date"
+                    name="dob"
+                    value={formData.dob}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2 border-gray-300 text-sm"
+                    required
+                  />
+                </div>
 
-                <div className="mt-6 p-4 bg-gray-100 rounded text-xs text-gray-700">
+                <div>
+                  <CustomInput
+                    label="Birth Time"
+                    type="time"
+                    name="birthTime"
+                    value={formData.birthTime}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2 border-gray-300 text-sm"
+                    required
+                  />
+                </div>
+
+                <div>
+                  <CustomInput
+                    label="Birth Place"
+                    type="text"
+                    name="birthplace"
+                    value={formData.birthplace}
+                    onChange={handleChange}
+                    className="w-full px-4 py-2 border-gray-300 text-sm"
+                    required
+                  />
+                </div>
+
+                <CustomButton
+                  type="submit"
+                  className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex  rounded-full shadow-lg"
+                  disabled={loading}
+                >
+                  {loading ? "Submitting..." : "Submit"}
+                </CustomButton>
+              </form>
+
+              {/* <div className="mt-6 p-4 bg-gray-100 rounded text-xs text-gray-700">
                   <strong>Redux Form State:</strong>
                   <pre>{JSON.stringify(formRedux, null, 2)}</pre>
-                </div>
-              </div>
-
-              <Kundlioth />
+                </div> */}
             </div>
+          </div>
 
-            <div className="side-sec">
-              <div className="k-side-top w-full border-0 rounded-lg flex flex-col gap-5">
+          <Kundlioth/>
+
+        </div>
+
+        <div className="kundli-sec-side-item col-span-2 w-full">
+          <div className="kundli-side rounded-2xl shadow-xl p-3   gap-5">
+
+            <div className="side-sec ">
+              <div className="k-side-top  border-0  flex flex-col gap-5">
                 <Bestsell />
-                <Kunservice />
+                {/* <Kunservice /> */}
                 <Sidebanner />
               </div>
             </div>
           </div>
 
-          <Freereport />
-          <Recastro />
+        
         </div>
-      </div>
 
+      </div>
+  <Freereport />
+          <Recastro />
       <FAQue />
       <Callchatsec />
     </section>

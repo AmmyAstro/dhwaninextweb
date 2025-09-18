@@ -43,7 +43,9 @@ const chatredirect = (astroid) => {
     }, 1000);
   };
 
-   
+   console.log("Redux data:", data);
+console.log("Filtered astrologers:", astrologerlist);
+
 
     return (
         <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-2 ">

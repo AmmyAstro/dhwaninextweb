@@ -70,8 +70,6 @@ import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
 import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
-import Matchresult from "@/components/Homepagecomp/MatchResult/Matchresult";
-import KundliMilanPage from "@/components/Kundli/Kundliinter/Matchkundli/KundliMilanPage";
 
 export default function ServicePage() {
     const params = useParams();

@@ -3,25 +3,18 @@
 import { useState, useEffect } from "react";
 
 export const useAPIFetchMHook = (
-  mainApiMutation,
+  mainTrigger, // already the trigger function
   daUserForm,
-  dependentApiMutation,
+  dependentTrigger = null,
   dependentCondition = true,
   dependentFilterId = "",
-  extraMutations = []
+  extraTriggers = [] // already trigger functions
 ) => {
   const [mainData, setMainData] = useState(null);
   const [dependentData, setDependentData] = useState([]);
   const [extraData, setExtraData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-
-  const getMain = typeof mainApiMutation === "function" ? mainApiMutation()[0] : null;
-  const getDependent = typeof dependentApiMutation === "function" ? dependentApiMutation()[0] : null;
-
-  const extraTriggers = extraMutations
-    .map((mutation) => (typeof mutation === "function" ? mutation()[0] : null))
-    .filter(Boolean);
 
   // Validate payload
   const isValidPayload = (payload) => {
@@ -54,22 +47,22 @@ export const useAPIFetchMHook = (
       return;
     }
 
-    setLoading(true);
-    setError(null);
-
     const fetchData = async () => {
+      setLoading(true);
+      setError(null);
+
       try {
         let res = null;
 
         // Main API call
-        if (getMain) {
-          res = await getMain(payload).unwrap();
+        if (mainTrigger) {
+          res = await mainTrigger(payload).unwrap();
           setMainData(res);
         }
 
         // Dependent API call
-        if (getDependent && dependentCondition && res?.present) {
-          const depRes = await getDependent(payload).unwrap();
+        if (dependentTrigger && dependentCondition && res?.present) {
+          const depRes = await dependentTrigger(payload).unwrap();
           const filtered = depRes?.suggestions?.filter(
             (s) => s.puja_id === dependentFilterId
           ) || [];
@@ -95,6 +88,7 @@ export const useAPIFetchMHook = (
 
     fetchData();
   }, [JSON.stringify(daUserForm)]);
-console.log("📤 API Payloaddddddddddddddddddddddddddddddddddd:", payload);
+
+  console.log("📤 API Payload:", payload);
   return { mainData, dependentData, extraData, loading, error };
 };

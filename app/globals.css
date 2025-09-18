@@ -1007,7 +1007,7 @@ body {
 /* Kundli page main  */
 .kundli-other-item {
   background-image: linear-gradient(to right, #c54e5a6b, #7042ac98) !important;
-  border-radius: 5px;
+  /* border-radius: 5px; */
   padding: 15px 10px;
   border: 0px solid #2f1254;
   box-shadow: 0 0 5px 5px rgba(0, 0, 0, 0.1);

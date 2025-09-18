@@ -13,10 +13,8 @@ import {
 } from '@/app/redux/services/astrologyAPI';
 
 const KundliMilan = () => {
-    // ✅ Redux se data lao (Formdcalc se fill hua)
     const matchData = useSelector((state) => state.daUserForm.matchForm);
 
-    // ✅ Local states for API responses
     const [localMatchData, setLocalMatchData] = useState(null);
     const [matchObsData, setMatchObsData] = useState(null);
     const [astroData, setAstroData] = useState(null);
@@ -29,7 +27,6 @@ const KundliMilan = () => {
     const [triggerManglik] = useGetMatchManglikMutation();
     const [triggerMatchReport] = useGetMatchMrepoMutation();
 
-    // ✅ Component mount hote hi API hit karo
     useEffect(() => {
         if (!matchData?.boyData || !matchData?.girlData) return;
 
@@ -125,7 +122,6 @@ const KundliMilan = () => {
                         <Image src="/ds-img/newmatchgrl.png" alt="girl" width={50} height={50} />
                     </div>
 
-                    {/* ✅ Boy & Girl Details */}
                     <div className="grid grid-cols-1 text-black md:grid-cols-2 gap-6 text-sm">
                         <div className="bg-purple-200 p-4 rounded-lg flex flex-col gap-1">
                             <p><strong>Name:</strong> {matchData?.boyData?.name}</p>
