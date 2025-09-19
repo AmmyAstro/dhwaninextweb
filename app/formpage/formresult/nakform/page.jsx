@@ -1,5 +1,4 @@
-
- 'use client';
+'use client';
 
 import { useSelector } from 'react-redux';
 import useScrollZoom from '@/app/Hooks/scrollZoom';
@@ -9,9 +8,14 @@ import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 export default function Nakscalc() {
   useScrollZoom('.head-wrap');
 
-const formData = useSelector((state) => state.daUserForm);
+  const formData = useSelector((state) => state.daUserForm);
+const [getDailyPred] = useGetDailyPredMutation();
+  const { mainData: daily, loading, error } = useAPIFetchMHook(
+    getDailyPred,
+    formData
+  );
 
-  const isFormEmpty =
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -19,13 +23,8 @@ const formData = useSelector((state) => state.daUserForm);
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  const { mainData: daily, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(useGetDailyPredMutation, formData)
-    : { mainData: null, loading: false, error: null };
-
-  if (isFormEmpty) {
+    !formData?.tzone
+  ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 

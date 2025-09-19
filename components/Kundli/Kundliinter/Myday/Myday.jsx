@@ -13,7 +13,19 @@ export default function Myday() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
+  const [getDailyPred] = useGetDailyPredMutation();
+  const [getNumeroPred] = useGetNumeroPredMutation();
+
+  const {
+    mainData,
+    extraData,
+    loading,
+    error,
+  } = useAPIFetchMHook(getDailyPred, formData, null, true, "", [
+    getNumeroPred,
+  ]);
+
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -21,24 +33,9 @@ export default function Myday() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  // ✅ Fetch both Daily + Numero predictions together
-  const { mainData, extraData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(
-        useGetDailyPredMutation, // main API
-        formData,
-        null,
-        true,
-        "",
-        [useGetNumeroPredMutation] // extra APIs array
-      )
-    : { mainData: null, extraData: [], loading: false, error: null };
-
-  if (isFormEmpty) {
-    return (
-      <p className="text-center text-gray-400">Waiting for user data...</p>
-    );
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {
@@ -64,7 +61,6 @@ export default function Myday() {
     );
   }
 
-  // ✅ Merge API results (DailyPred = mainData, NumeroPred = extraData[0])
   const daily = { ...mainData };
   const numero = extraData?.[0] || {};
 
@@ -76,15 +72,12 @@ export default function Myday() {
 
       <section className="basic-details-main w-full flex flex-col gap-6">
         <div className="head-wrap flex flex-col gap-10">
-          {/* Numero Prediction */}
           {numero?.prediction && (
             <div className="p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg border border-orange-300">
               <h3 className="text-lg text-center font-bold text-black mb-2">
                 Today's Prediction - {numero?.prediction_date}
               </h3>
-              <p className="text-sm mb-2 leading-relaxed">
-                {numero?.prediction}
-              </p>
+              <p className="text-sm mb-2 leading-relaxed">{numero?.prediction}</p>
 
               <div className="flex flex-col justify-center md:flex-row gap-5 text-sm font-semibold">
                 <span className="bg-purple-300 flex justify-between items-center px-5 text-base py-2 w-[30%] rounded-full text-black">
@@ -102,9 +95,7 @@ export default function Myday() {
                   <div className="flex flex-col justify-center md:flex-row gap-5 text-sm font-semibold">
                     <span className="bg-purple-300 px-5 flex w-[30%] justify-between items-center text-base py-2 rounded-full text-black">
                       <span>Moon Sign:</span>{" "}
-                      <span className="font-bold">
-                        {daily.birth_moon_sign}
-                      </span>
+                      <span className="font-bold">{daily.birth_moon_sign}</span>
                     </span>
                     <span className="bg-purple-300 px-5 flex w-[30%] justify-between items-center text-base py-2 rounded-full text-black">
                       <span>Nakshatra:</span>{" "}
@@ -118,7 +109,6 @@ export default function Myday() {
             </div>
           )}
 
-          {/* Daily Prediction Details */}
           {daily?.prediction &&
             Object.entries(daily.prediction).map(([key, value], i) => (
               <div

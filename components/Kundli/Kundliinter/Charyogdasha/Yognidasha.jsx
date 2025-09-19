@@ -13,7 +13,18 @@ export default function Yoginidasha() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
+  const [GetYogDasha] = useGetYogDashaMutation();
+  const [getCrtYog] = useGetCrtYogDMutation();
+
+  const { mainData: majorYogData, extraData, loading, error } = useAPIFetchMHook(
+    GetYogDasha,
+    formData,
+    null,
+    true,
+    '',
+    [getCrtYog]
+  );
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -21,20 +32,8 @@ export default function Yoginidasha() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  const { mainData: majorYogData, extraData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(
-        useGetYogDashaMutation,
-        formData,
-        null,
-        true,
-        '',
-        [useGetCrtYogDMutation]
-      )
-    : { mainData: null, extraData: [], loading: false, error: null };
-
-  if (isFormEmpty) {
+    !formData?.tzone
+  ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 

@@ -8,14 +8,21 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 export default function Pujasugg() {
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty = !formData?.day || !formData?.month || !formData?.year;
 
-  const { mainData: pujaData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(useGetPujaSuggMutation, formData)
-    : { mainData: null, loading: false, error: null };
+const [getPujaSugg] = useGetPujaSuggMutation();
 
-  if (isFormEmpty) {
-    return <p className="text-center text-gray-500">Waiting for input data...</p>;
+  const { mainData: pujaData, loading, error } = useAPIFetchMHook(getPujaSugg, formData);
+  if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {

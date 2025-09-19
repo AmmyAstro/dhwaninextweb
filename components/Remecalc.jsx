@@ -21,11 +21,11 @@ const remdosha = [
 ];
 const calbox = [
 
-  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/singleform", slug: "numhome" },
-  { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/singleform", slug: "nakshatra" },
+  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/formpage", slug: "numeroform" },
+  { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/formpage", slug: "nakform" },
     { id: 9, ulname: "Kundli Milan ", src: "/ds-img/not-compatible.png",link: "/doubleform", slug: "kundlislug" },
 
-  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/singleform", slug: "moonbio" },
+  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/formpage", slug: "moonbio" },
 ];
 export default function Remecalc() {
   useScrollZoom(".head-wrap");

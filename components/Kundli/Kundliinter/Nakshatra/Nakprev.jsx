@@ -8,13 +8,15 @@ import useScrollZoom from "@/app/Hooks/scrollZoom";
 export default function Nakprev() {
   useScrollZoom(".head-wrap");
 
-  // ✅ Get formData from daUserForm slice
   const formData = useSelector((state) => state.daUserForm);
 
   console.log("🟣 Redux formData in Nakprev:", formData);
 
-  // ✅ check if form data is empty
-  const isFormEmpty =
+  const [getNakPrev] = useGetNakPrevMutation();
+
+  const { mainData: prev, loading, error } = useAPIFetchMHook(getNakPrev,formData);
+ 
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -22,20 +24,11 @@ export default function Nakprev() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  // ✅ useAPIFetchMHook if formData exists
-  const { mainData: prev, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(useGetNakPrevMutation, formData)
-    : { mainData: null, loading: false, error: null };
-
-  if (isFormEmpty) {
-    return (
-      <p className="text-center text-gray-500">
-        Waiting for input form ...
-      </p>
-    );
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-500">No details filled. Waiting for input form ...</p>;
   }
+
 
   if (loading) {
     return (
@@ -48,27 +41,23 @@ export default function Nakprev() {
     );
   }
 
-  if (error) {
-    return <p className="text-center text-red-500">{error}</p>;
-  }
+
+  if (error) {return <p className="text-center text-red-500">{error}</p>;}
 
   if (!prev || !prev.prediction) {
-    return (
-      <p className="text-center text-red-500">
-        Failed to fetch prediction.
-      </p>
-    );
+    return (<p className="text-center text-red-500">Failed to fetch prediction.</p>);
   }
+
 
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4">
       <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
-        <span className="text-red-500">Nakshatra Prediction:</span> of
-        Yesterday
+        <span className="text-red-500">Nakshatra Prediction:</span> of Yesterday
       </h5>
 
       <section className="basic-details-main w-full flex flex-col gap-6">
         <div className="head-wrap flex flex-col gap-5">
+         
           <div className="p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
             <div className="flex flex-col justify-center items-center md:flex-row gap-5 text-sm font-semibold">
               <span className="bg-purple-300 px-5 flex w-full md:w-[45%] justify-between items-center text-base py-2 rounded-full text-black">
@@ -82,6 +71,7 @@ export default function Nakprev() {
             </div>
           </div>
 
+       
           {Object.entries(prev.prediction).map(([key, value], index) => (
             <div
               key={index}

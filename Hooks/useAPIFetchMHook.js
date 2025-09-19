@@ -3,12 +3,12 @@
 import { useState, useEffect } from "react";
 
 export const useAPIFetchMHook = (
-  mainTrigger, // already the trigger function
+  mainTrigger,
   daUserForm,
   dependentTrigger = null,
   dependentCondition = true,
   dependentFilterId = "",
-  extraTriggers = [] // already trigger functions
+  extraTriggers = []
 ) => {
   const [mainData, setMainData] = useState(null);
   const [dependentData, setDependentData] = useState([]);
@@ -28,6 +28,7 @@ export const useAPIFetchMHook = (
     );
   };
 
+  // Build payload only if form exists
   const payload = daUserForm
     ? {
         day: Number(daUserForm.day),
@@ -42,8 +43,12 @@ export const useAPIFetchMHook = (
     : null;
 
   useEffect(() => {
+    // If payload is invalid, reset state & skip API
     if (!isValidPayload(payload)) {
-      console.warn("⚠️ Invalid payload → API call skipped:", payload);
+      setMainData(null);
+      setDependentData([]);
+      setExtraData([]);
+      setLoading(false);
       return;
     }
 
@@ -63,9 +68,10 @@ export const useAPIFetchMHook = (
         // Dependent API call
         if (dependentTrigger && dependentCondition && res?.present) {
           const depRes = await dependentTrigger(payload).unwrap();
-          const filtered = depRes?.suggestions?.filter(
-            (s) => s.puja_id === dependentFilterId
-          ) || [];
+          const filtered =
+            depRes?.suggestions?.filter(
+              (s) => s.puja_id === dependentFilterId
+            ) || [];
           setDependentData(filtered);
         }
 
@@ -87,7 +93,13 @@ export const useAPIFetchMHook = (
     };
 
     fetchData();
-  }, [JSON.stringify(daUserForm)]);
+  }, [
+    mainTrigger,
+    dependentTrigger,
+    dependentCondition,
+    dependentFilterId,
+    JSON.stringify(payload), // safer than daUserForm
+  ]);
 
   console.log("📤 API Payload:", payload);
   return { mainData, dependentData, extraData, loading, error };

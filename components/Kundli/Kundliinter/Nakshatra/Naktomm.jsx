@@ -10,7 +10,10 @@ export default function Naktomm() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
+  const [getNakNext] = useGetNakNextMutation();
+  const { mainData: next, loading, error } = useAPIFetchMHook(getNakNext, formData);
+
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -18,16 +21,9 @@ export default function Naktomm() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  const { mainData: next, loading, error } = useAPIFetchMHook(
-    useGetNakNextMutation,
-    formData,
-    !isFormEmpty
-  );
-
-  if (isFormEmpty) {
-    return <p className="text-center text-gray-400">Waiting for user data...</p>;
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-500">No details filled. Waiting for input form ...</p>;
   }
 
   if (loading) {
@@ -46,7 +42,7 @@ export default function Naktomm() {
   if (!next?.prediction) {
     return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
   }
-console.log('daUserForm:', formData);
+  console.log('daUserForm:', formData);
 
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4">

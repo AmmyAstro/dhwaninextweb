@@ -10,7 +10,11 @@ export default function Naktoday() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
+const [getDailyPred] = useGetDailyPredMutation();
+
+  const { mainData: daily, loading, error } = useAPIFetchMHook(getDailyPred,formData);
+
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -18,17 +22,9 @@ export default function Naktoday() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  // Only fetch if form is filled
-  const { mainData: daily, loading, error } = useAPIFetchMHook(
-    useGetDailyPredMutation,
-    formData,
-    !isFormEmpty
-  );
-
-  if (isFormEmpty) {
-    return <p className="text-center text-gray-400">Waiting for user data...</p>;
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-500">No details filled. Waiting for input form ...</p>;
   }
 
   if (loading) {

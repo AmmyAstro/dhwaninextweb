@@ -15,7 +15,7 @@ import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { useState } from "react";
 import { ChatToast } from "./common";
 import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
-import ScrollToTop from "@/Hooks/ScrollToTop";
+import ScrollToTop from "../Hooks/ScrollTop";
 
 
 

@@ -2,7 +2,6 @@
 import { useEffect } from "react";
 
 /**
- * Adds `.in-view` class to elements when they intersect the viewport.
  * @param {string} selector 
  * @param {number} threshold 
  */

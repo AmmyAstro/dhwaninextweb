@@ -7,8 +7,10 @@ export default function General() {
   const formData = useSelector((state) => state.daUserForm);
 
   console.log("🟣 Redux formData in General:", formData);
-
-  const isFormEmpty =
+  const [getGenPred] = useGetGenPredMutation();
+  const { mainData: gendata, loading: genload, error: generr } = useAPIFetchMHook(getGenPred, formData);
+   
+   if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -16,14 +18,9 @@ export default function General() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  const { mainData: gendata, loading: genload, error: generr } = !isFormEmpty
-    ? useAPIFetchMHook(useGetGenPredMutation, formData)
-    : { mainData: null, loading: false, error: null };
-
-  if (isFormEmpty) {
-    return <p className="text-center text-gray-500">Waiting for user data...</p>;
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (genload) {

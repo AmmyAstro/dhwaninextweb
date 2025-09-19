@@ -19,11 +19,19 @@ export default function Moonbio() {
     !formData?.lon ||
     !formData?.tzone;
 
-  const { mainData: daily, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(useGetMoonBioMutation, formData)
-    : { mainData: null, loading: false, error: null };
+    const [getMoonBio] = useGetMoonBioMutation();
+  const { mainData: daily, loading, error } = useAPIFetchMHook(getMoonBio, formData);
 
-  if (isFormEmpty) {
+ if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 

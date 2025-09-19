@@ -70,6 +70,7 @@ import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
 import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
+import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
 
 export default function ServicePage() {
     const params = useParams();
@@ -144,6 +145,8 @@ export default function ServicePage() {
         astrowaitpop: <AstrowaitPop />,
         tarotbase: <TarotBase />,
         numerokundli: <Numerokundli />,
+        nakhome : <Nakshatra/>,
+
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -355,7 +358,7 @@ export default function ServicePage() {
             {Componentrender ? (
                 Componentrender
             ) : (
-                <div className="text-blue-500 text-2xl font-semibold ">Page not found - Main Hoem page </div>
+                <div className="text-blue-500 text-2xl font-semibold ">Page not found - Main Home page </div>
             )}
         </>
     );

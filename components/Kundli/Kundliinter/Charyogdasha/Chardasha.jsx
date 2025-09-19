@@ -12,7 +12,19 @@ export default function Chardasha() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
+  const [getCharDasha] = useGetCharDashaMutation();
+  const [getCurrent] = useGetCurrentDMutation();
+
+
+  const { mainData: majorData, extraData, loading, error } =  useAPIFetchMHook( getCharDasha,
+        formData,
+        null,
+        true,
+        '',
+        [getCurrent]
+      );
+
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -20,20 +32,8 @@ export default function Chardasha() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  const { mainData: majorData, extraData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(
-        useGetCharDashaMutation,
-        formData,
-        null,
-        true,
-        '',
-        [useGetCurrentDMutation]
-      )
-    : { mainData: null, extraData: [], loading: false, error: null };
-
-  if (isFormEmpty) {
+    !formData?.tzone
+  ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 

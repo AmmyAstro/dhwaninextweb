@@ -25,23 +25,23 @@ export default function Doshas() {
     const [active, setActive] = useState("manglik");
     const [show, setShow] = useState(true);
 
-    // API mutations
+   
     const [getManglik] = useGetManglikDoshaMutation();
     const [getKal] = useGetKalDoshaMutation();
     const [getPitra] = useGetPitraDoshaMutation();
     const [getSade] = useGetSadeSatiDoshaMutation();
 
-    // Custom hook: main + extra APIs
+
     const { mainData, extraData, loading, error } = useAPIFetchMHook(
-        getManglik,       // main API
-        daUserForm,       // Redux form data
-        null,             // dependent API (none)
-        true,             // dependentCondition
-        "",               // dependentFilterId
-        [getKal, getPitra, getSade] // extra APIs
+        getManglik,      
+        daUserForm,      
+        null,            
+        true,            
+        "",               
+        [getKal, getPitra, getSade] 
     );
 
-    // Map data for easy access by active tab
+   
     const dataMap = {
         manglik: mainData,
         kal: extraData[0],

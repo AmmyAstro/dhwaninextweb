@@ -13,7 +13,18 @@ export default function AscendantReport() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
+const [getGenAscRep] =useGetGenAscRepMutation();
+const [getGenNakRep] = useGetGenNakRepMutation();
+
+  const { mainData: ascData, extraData, loading, error } =  useAPIFetchMHook(
+        getGenAscRep,
+        formData,
+        null,
+        true,
+        '',
+        [getGenNakRep]
+      );
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -21,20 +32,8 @@ export default function AscendantReport() {
     !formData?.min ||
     !formData?.lat ||
     !formData?.lon ||
-    !formData?.tzone;
-
-  const { mainData: ascData, extraData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(
-        useGetGenAscRepMutation,
-        formData,
-        null,
-        true,
-        '',
-        [useGetGenNakRepMutation]
-      )
-    : { mainData: null, extraData: [], loading: false, error: null };
-
-  if (isFormEmpty) {
+    !formData?.tzone
+  ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
