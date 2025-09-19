@@ -1,23 +1,95 @@
 "use client";
-import React, { useEffect, useState } from "react";
-import { StartCalling } from "../redux/reducer/Calling/CallingSlice";
+import React, { useRef, useEffect, useState } from "react";
+import { resetCallingCode, StartCalling, } from "../redux/reducer/Calling/CallingSlice";
 import { useDispatch, useSelector } from "react-redux";
 import AlertLoading from "./AlertLoading";
 import { getCallingRequest } from "../redux/reducer/Calling/CallingResponse";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import { sendRequestCall } from "../redux/reducer/Calling/callCompletSlice";
+import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 
 
-export default function ChooseMethod({ onSelect, choose }) {
+
+
+
+
+export default function ChooseMethod({ onSelect, choose,sessionId,expert_id,is_promotional,astro_amount }) {
+
   const dispatch = useDispatch();
+  const router = useRouter();
+
+  const intervalRef = useRef(null);
 
   const { loading, response, callingCode, errorData } = useSelector(
     (state) => state.callingreducer
   );
+
+  const { callstatus, loadingcalling } = useSelector((state) => state.callingresponse);
+  useEffect(() => {
+    const rawCallStatus = callstatus?.callstatus;
+    if (typeof rawCallStatus === 'string') {
+      try {
+        const parsedCallStatus = JSON.parse(rawCallStatus);
+        if (parsedCallStatus?.New_Hangup_Cause === "ANSWERED") {
+      dispatch(sendRequestCall({ sessionId, astro_amount, expert_id, is_promotional }));
+          toast.success("Call Complted Successfully");
+              if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+          }
+         } else if (parsedCallStatus?.New_Hangup_Cause === "AGENT_NO_ANSWER") {
+          toast.success("Call Not Answered");
+            if (intervalRef.current) {
+            clearInterval(intervalRef.current);
+          }
+        
+        } else {
+        }
+
+      } catch (error) {
+
+      }
+    } else {
+
+    }
+  }, [callstatus?.callstatus, close]);
+
+  //   useEffect(() => {
+  //   if (chatCode === 200) {
+  //     dispatch(callCode_Reset());
+  //        dispatch(resetCode());
+  //     dispatch(resetCallingCode());
+      
+  //     setLoadingState(false);
+  //      if (typeof close === "function") close();
+  //      router.push("/callAstro");
+   
+  //   }
+  // }, [chatCode, dispatch, router]);
+
+
+  useEffect(() => {
+    const callId = response?.success?.call_id;
+    if (!callId) return;
+    intervalRef.current = setInterval(() => {
+      dispatch(getCallingRequest({ unique_call_id: String(callId) }));
+    }, 8000);
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [response?.success?.call_id, dispatch]);
+
+
+  useEffect(() => {
+  }, [response, dispatch])
   const [data, setData] = useState("");
   useEffect(() => {
     // callingRedirect();
-dispatch(getCallingRequest({unique_call_id:"bc4e0d60-e0f4-45ab-8bd0-c35017e4e466"}));
   }, []);
   useEffect(() => {
+
     if (callingCode === 200) {
       setData(response?.message);
     }
@@ -26,7 +98,7 @@ dispatch(getCallingRequest({unique_call_id:"bc4e0d60-e0f4-45ab-8bd0-c35017e4e466
     dispatch(
       StartCalling({
         agent_number: "+919675760189",
-        customer_number: "+919319490800",
+        customer_number: "+919319490843",
       })
     );
   };
@@ -57,6 +129,7 @@ dispatch(getCallingRequest({unique_call_id:"bc4e0d60-e0f4-45ab-8bd0-c35017e4e466
       </div>
 
       <AlertLoading show={loading} title="Please Wait" />
+      <AlertLoading show={loadingcalling} title="Calling..." />
     </div>
   );
 }

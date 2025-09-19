@@ -145,17 +145,11 @@ export default function RequestForm({ params }) {
       dispatch(IntakeFromRequest({
         intakedata
       }))
-
-
-      setCallPopUp(true);
-
-    }
+setCallPopUp(true);
+}
 
   }, [chatStatusCode])
-
-
-
-  const gender = ["Male", "Female", "Other"];
+const gender = ["Male", "Female", "Other"];
   const occupation_list = [
     "Private Job",
     "Govt Job",
@@ -163,8 +157,7 @@ export default function RequestForm({ params }) {
     "College Student",
     "None of the Above",
   ];
-
-  const handleLocationSelect = (location) => {
+   const handleLocationSelect = (location) => {
     setPlace(location || "");
      };
   const SelectMethod = (method) => {

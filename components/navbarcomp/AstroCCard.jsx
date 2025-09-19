@@ -47,7 +47,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
     if (storedData) {
       setAuth(false);
     }
-    // dispatch(fetchAstrologers());
+
 
   }, [dispatch]);
 
@@ -77,13 +77,15 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
       });
     });
 
-    const handleFree = (data) => {
-
-      setBusyAstros((prev) => {
-        const id = parseInt(data.astro_id);
-        return prev.filter((astroId) => astroId !== id);
-      });
-    };
+const handleFree = (data) => {
+  const id = parseInt(data.astro_id);
+   setBusyAstros((prev) => {
+    if (!prev.includes(id)) {
+      return prev; 
+    }
+    return prev.filter((astroId) => astroId !== id);
+  });
+}
 
 
     socket.on("astrologerfree", handleFree);
@@ -197,7 +199,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                 <div className="flex flex-col items-center justify-between w-full gap-2 astro-image-price-box md:flex-row md:gap-3">
                   <div className="w-[30%] flex flex-col items-center justify-between gap-1 pt-5 astro-image-name place-self-center sm:gap-2">
                     <Image
-                      src={`/ds-img/${astro?.profile_image}`}
+                   src={astro?.profile_image ? `/ds-img/${astro.profile_image}` : '/man.png'}
                       className="object-cover border-4 border-yellow-400 rounded-full shadow-md w-22 h-22 sm:w-22 sm:h-22"
                       width={50}
                       height={50}
@@ -324,13 +326,6 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                           ? astro.astro_call_charges
                           : astro.astro_chat_charges}
                       </span>
-
-
-
-
-
-
-
 
                       {
 

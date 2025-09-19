@@ -31,12 +31,13 @@ export default function Mainhomecom() {
      
         <Problembase />
         <Remecalc />
-        <Astroserv />
+        {/* <Astroserv /> */}
 
         {/* <Pujahome/> */}
         {/* <Pujaupcom/> */}
+          <Astrostore />
         <Downapp />
-        <Astrostore />
+      
         {/* <Consulque /> */}
         <Aboutdirect />
         <Credent />

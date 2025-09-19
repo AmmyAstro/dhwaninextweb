@@ -31,7 +31,7 @@ export const API_ENDPOINTS = {
     AstrologerFollow:`${API_BASE_URL}astrologer_follow`,
     AstrologerFollowHistory:`${API_BASE_URL}get_follow_history`,
      COMPLETED_CALL:`${CHAT_MICRO}call_complted`,
-
+      COMPLETED_PHONECALL:`${CHAT_MICRO}phonecall_complted`,
 
 };
 

@@ -32,6 +32,7 @@ import {
 import { resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import { getUserFetch } from "../redux/reducer/auth/userSlice";
 import imageCompression from "browser-image-compression";
+import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 
 
 const UserChat = ({
@@ -53,14 +54,14 @@ const UserChat = ({
 
   const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
 
-  
-    const { userData:userChatData } = useSelector((state) => state.getuserDetail);
 
-    
+  const { userData: userChatData } = useSelector((state) => state.getuserDetail);
 
-    useEffect(()=>{
 
-    },[userChatData])
+
+  useEffect(() => {
+
+  }, [userChatData])
 
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
@@ -210,8 +211,8 @@ const UserChat = ({
         const sessionId = roomId;
         const expert_id = astro_id;
         const astro_amount = astro_price;
-        const is_promotional= parseInt(userChatData?.user_status);
-        dispatch(sendRequestChat({ sessionId, astro_amount, expert_id,is_promotional }));
+        const is_promotional = parseInt(userChatData?.user_status);
+        dispatch(sendRequestChat({ sessionId, astro_amount, expert_id, is_promotional }));
       }
     });
 
@@ -245,21 +246,13 @@ const UserChat = ({
       setReview(true);
       setHide(true);
 
-           dispatch(chatCode_Reset());
-            dispatch(resetOpenCode());
-          setCompletedChat(false);
-           dispatch(resetStatusCode());
-           dispatch(getUserFetch());
+      dispatch(chatCode_Reset());
+      dispatch(resetOpenCode());
+      setCompletedChat(false);
+      dispatch(resetStatusCode());
+      dispatch(getUserFetch());
+      toast.success("Chat End successfully!");
 
-
-            toast.success("Chat End successfully!");
-        // router.push("/chatAstro");
-
-      // const timeout = setTimeout(() => {
-       
-      // }, 5000);
-
-      // return () => clearTimeout(timeout);
     }
   }, [chatCode, dispatch, router]);
   useEffect(() => {
@@ -324,6 +317,7 @@ const UserChat = ({
       customer_recharge_complted();
       dispatch(resetStatusCode());
       dispatch(StatusCodereset());
+      dispatch(resetCode());
     }
   }, [status_Code]);
 
@@ -428,7 +422,7 @@ const UserChat = ({
         (response) => {
           console.log("Leave chat response:", response);
           if (response.status === "leave") {
-            console.log("Chat ended successfully");
+
           } else {
             alert("Failed to end the chat. Please try again.");
           }
@@ -442,14 +436,14 @@ const UserChat = ({
   // payment user
 
   const customer_recharge = () => {
-    socket.emit("customer_recharge", { room_id: roomId }, (response) => {});
+    socket.emit("customer_recharge", { room_id: roomId }, (response) => { });
   };
 
   const customer_recharge_complted = () => {
     socket.emit(
       "customer_recharge_complted",
       { room_id: roomId, due_time: dueTime },
-      (response) => {}
+      (response) => { }
     );
   };
 
@@ -648,11 +642,10 @@ const UserChat = ({
               {messages.map((msg, index) => (
                 <div
                   key={index}
-                  className={`flex flex-col ${
-                    msg.sender === "user"
-                      ? "self-end bg-purple-200"
-                      : "self-start bg-yellow-100"
-                  } rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1`}
+                  className={`flex flex-col ${msg.sender === "user"
+                    ? "self-end bg-purple-200"
+                    : "self-start bg-yellow-100"
+                    } rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1`}
                 >
                   <div className="flex flex-col gap-1 msgs-det">
                     <span>{msg.message} </span>
@@ -840,9 +833,8 @@ const UserChat = ({
                 {[1, 2, 3, 4, 5].map((star) => (
                   <span
                     key={star}
-                    className={`text-2xl cursor-pointer ${
-                      star <= rating ? "text-yellow-400" : "text-gray-300"
-                    }`}
+                    className={`text-2xl cursor-pointer ${star <= rating ? "text-yellow-400" : "text-gray-300"
+                      }`}
                     onClick={() => setRating(star)}
                   >
                     ★
