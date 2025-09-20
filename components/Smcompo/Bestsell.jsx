@@ -34,7 +34,7 @@ export default function Bestsell() {
 useScrollZoom(".head-wrap")
     return (
         <section className="w-full">
-            <div className="side-pop p-3 flex flex-col gap-3 border-2 rounded-lg">
+            <div className="side-pop p-3 flex flex-col gap-3 border-1 border-gray-200 shadow-lg rounded-2xl">
                 <span className="text-[#000] text-center font-semibold text-xl"> Shop Best Sellers At Store</span>
                 <div className="pop-imgs  grid grid-cols-2 justify-between gap-3">
                     {bestsell.map((bestsell, index) => (

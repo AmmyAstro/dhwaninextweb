@@ -11,34 +11,27 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 export default function Sadesati() {
   const formData = useSelector((state) => state.daUserForm);
 
-  const isFormEmpty =
-    !formData?.day || !formData?.month || !formData?.year;
+const [getSadheSati] = useGetSadheSatiMutation();
+const [getSadheReme] = useGetSadheRemeMutation();
+const [getSadheDetails] = useGetSadheDetailsMutation();
 
-  // ✅ use custom hook with multiple APIs
-  const {
-    mainData: satiData,
-    extraData,
-    loading,
-    error,
-  } = !isFormEmpty
-    ? useAPIFetchMHook(
-        useGetSadheSatiMutation,     // main API
-        formData,                   // payload
-        null,                       // no dependent API
-        false,                      // no dependent condition
-        "",                         // filter not needed
-        [useGetSadheRemeMutation, useGetSadheDetailsMutation] // extra APIs
-      )
-    : { mainData: null, extraData: [], loading: false, error: null };
+
+  const { mainData: satiData, extraData,loading, error,} = 
+  useAPIFetchMHook( getSadheSati,formData,null,false,"",[getSadheReme, getSadheDetails] );
+    
 
   const [remeData, detailsData] = extraData || [];
-
-  if (isFormEmpty) {
-    return (
-      <p className="text-center text-gray-400">
-        Waiting for input form data...
-      </p>
-    );
+  if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {
@@ -66,7 +59,7 @@ export default function Sadesati() {
         <span className="text-red-500">"Sadhesati{" "} </span> Report
       </h5>
 
-      {/* ✅ Basic Status Data */}
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
         <Card label="Is Present" value={satiData.sadhesati_status ? "Yes" : "No"} />
         <Card label="Saturn Sign" value={satiData.saturn_sign || "—"} />
@@ -74,7 +67,7 @@ export default function Sadesati() {
         <Card label="Moon Sign" value={satiData.moon_sign || "—"} />
       </div>
 
-      {/* ✅ What is Sadhesati */}
+
       <div className="mt-6 bg-violet-100 rounded-lg p-6 shadow">
         <h4 className="text-lg font-semibold text-purple-900 mb-2">
           What is Sadhesati?
@@ -84,7 +77,7 @@ export default function Sadesati() {
         </p>
       </div>
 
-      {/* ✅ Remedies */}
+
       <div className="mt-6 bg-purple-100 rounded-lg p-6 shadow">
         <h4 className="text-lg font-semibold text-purple-900 mb-4">
           Remedies for Sadhe Sati
@@ -96,7 +89,7 @@ export default function Sadesati() {
         </ul>
       </div>
 
-      {/* ✅ Timeline */}
+
       <div className="mt-6 overflow-x-auto bg-white rounded-lg shadow border">
         <h4 className="text-lg bg-purple-200 font-semibold text-center text-gray-800 px-6 py-4 border-b">
           Sadhesati Timeline

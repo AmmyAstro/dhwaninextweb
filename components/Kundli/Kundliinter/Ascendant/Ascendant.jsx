@@ -1,68 +1,40 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
+import useScrollZoom from '@/app/Hooks/scrollZoom';
+import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 import {
   useGetGenAscRepMutation,
   useGetGenNakRepMutation,
-} from "@/app/redux/services/astrologyAPI";
+} from '@/app/redux/services/astrologyAPI';
+import { useSelector } from 'react-redux';
 
 export default function AscendantReport() {
-  const formInput = useSelector((state) => state.form);
+  useScrollZoom('.head-wrap');
 
-  const [getGenAscRep] = useGetGenAscRepMutation();
-  const [getGenNakRep] = useGetGenNakRepMutation();
+  const formData = useSelector((state) => state.daUserForm);
 
-  const [ascFinalData, setAscFinalData] = useState(null);
-  const [nakFinalData, setNakFinalData] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
+const [getGenAscRep] =useGetGenAscRepMutation();
+const [getGenNakRep] = useGetGenNakRepMutation();
 
-  useEffect(() => {
-    if (!formInput) return;
-
-    const { day, month, year, hour, min, lat, lon, tzone } = formInput;
-
-    if (day && month && year && hour && min && lat && lon && tzone) {
-      setLoading(true);
-      setErrorMessage("");
-
-      // ASCENDANT API
-      getGenAscRep({ day, month, year, hour,min, lat, lon, tzone })
-        .unwrap()
-        .then((res) => {
-          setTimeout(() => {
-            setAscFinalData(res);
-          }, 0);
-        })
-        .catch((err) => {
-          console.error("Ascendant API error:", err);
-          setErrorMessage("Failed to load Ascendant report.");
-        });
-
-      // NAKSHATRA API
-      getGenNakRep({ day, month, year, hour, min, lat, lon, tzone })
-        .unwrap()
-        .then((res) => {
-          setTimeout(() => {
-            setNakFinalData(res);
-          }, 0);
-        })
-        .catch((err) => {
-          console.error("Nakshatra API error:", err);
-          setErrorMessage("Failed to load Nakshatra report.");
-        });
-    }
-  }, [formInput]);
-
-  useEffect(() => {
-    if (ascFinalData && nakFinalData) {
-      setLoading(false);
-    }
-  }, [ascFinalData, nakFinalData]);
-
-  if (!formInput) {
-    return <p className="text-center text-gray-500">Waiting for input data...</p>;
+  const { mainData: ascData, extraData, loading, error } =  useAPIFetchMHook(
+        getGenAscRep,
+        formData,
+        null,
+        true,
+        '',
+        [getGenNakRep]
+      );
+  if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {
@@ -74,13 +46,11 @@ export default function AscendantReport() {
     );
   }
 
-  if (errorMessage || !ascFinalData || !nakFinalData) {
-    return (
-      <p className="text-center text-red-500">
-        {errorMessage || "Failed to load report data."}
-      </p>
-    );
+  if (error || !ascData || !extraData[0]) {
+    return <p className="text-center text-red-500">{error || 'Failed to load report data.'}</p>;
   }
+
+  const nakData = extraData[0];
 
   return (
     <section className="w-full px-4 py-6 text-black">
@@ -92,9 +62,9 @@ export default function AscendantReport() {
         <div className="flex flex-col gap-1 mt-3">
           <div className="flex items-center gap-2">
             <h2 className="font-semibold">Ascendant:</h2>
-            <span>{ascFinalData.asc_report.ascendant}</span>
+            <span>{ascData?.asc_report?.ascendant}</span>
           </div>
-          <p>{ascFinalData.asc_report.report}</p>
+          <p>{ascData?.asc_report?.report}</p>
         </div>
       </div>
 
@@ -103,10 +73,10 @@ export default function AscendantReport() {
         <h5 className="text-center md:text-xl text-[#000] font-semibold mb-2">
           <span className="text-red-500 text-xl">General Nakshatra: </span>Report
         </h5>
-        {["physical", "character", "education", "family", "health"].map((key) => (
+        {['physical', 'character', 'education', 'family', 'health'].map((key) => (
           <div key={key} className="mb-4">
             <h2 className="font-semibold capitalize">{key}:</h2>
-            {nakFinalData[key]?.map((item, idx) => (
+            {nakData[key]?.map((item, idx) => (
               <p key={idx}>{item}</p>
             ))}
           </div>

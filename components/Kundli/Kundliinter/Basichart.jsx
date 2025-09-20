@@ -1,10 +1,11 @@
 'use client';
-import { useState, useEffect } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
 import { useGetChartKundliMutation } from '@/app/redux/services/astrologyAPI';
+// import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 import Basicdetail from './Basicdetail';
 
-
+// --- Helper to colorize planets/numbers in SVG ---
 function colorizeKundliSvg(svg) {
   const colorMap = {
     Su: "#ff6f00", Mo: "#800080", Ma: "#ff00fe", Me: "#0000ff",
@@ -20,127 +21,116 @@ function colorizeKundliSvg(svg) {
     (match, attrs, inner) => {
       const key = inner.split(/[\s\-]/)[0];
       const fill = colorMap[key] || "#000000";
-
-      attrs = attrs
-        .replace(/style="[^"]*"/gi, '')
-        .replace(/fill="[^"]*"/gi, '');
-
+      attrs = attrs.replace(/style="[^"]*"/gi, '').replace(/fill="[^"]*"/gi, '');
       return `<text${attrs} fill="${fill}" style="fill:${fill}">${inner}</text>`;
     }
   );
 }
 
+// --- Beautify SVG for display ---
 function beautifyKundliSvg(svg) {
   svg = colorizeKundliSvg(svg);
-
   svg = svg.replace(
     /<svg([^>]*)>/,
     `<svg$1 style="background-color:#f1ebffb3; border-radius: 12px; padding: 9px;">`
   );
-
   svg = svg.replace(/stroke="black"/gi, `stroke="#FFD700"`);
-
   svg = svg.replace(/<text([^>]*)>/g, `<text$1 font-size="16" font-weight="600" fill="#333" dx="-4">`);
-
   svg = svg.replace(
     /<svg([^>]*)width="([^"]+)"([^>]*)height="([^"]+)"([^>]*)>/,
     `<svg$1 viewBox="0 0 350 350"$3$5>`
   );
-
   return svg;
 }
 
 export default function Basichart() {
-  const formInput = useSelector((state) => state.form);
+  const formData = useSelector((state) => state.daUserForm);
   const [getChartKundli] = useGetChartKundliMutation();
-  const [chartSvgs, setChartSvgs] = useState([]);
 
-  const chartTypes = ['chalit', 'D9'];
+  const [chartData, setChartData] = React.useState({});
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState(null);
 
-  const chartLabels = {
-    chalit: 'Lagna / Ascendant / Basic Birth Chart',
-    D9: 'Navamsa (Prospects of marriage)',
-  };
+  React.useEffect(() => {
+    if (
+      !formData?.day || !formData?.month || !formData?.year ||
+      !formData?.hour || !formData?.min || !formData?.lat ||
+      !formData?.lon || !formData?.tzone
+    ) return;
 
-  useEffect(() => {
     const fetchCharts = async () => {
-      if (
-        formInput &&
-        formInput.day &&
-        formInput.month &&
-        formInput.year &&
-        formInput.hour &&
-        formInput.min &&
-        formInput.lat &&
-        formInput.lon &&
-        formInput.tzone
-      ) {
-        const results = await Promise.all(
-          chartTypes.map(async (chartType) => {
-            try {
-              const res = await getChartKundli({
-                chartType,
-                body: formInput,
-              }).unwrap();
-
-     
-              const styledSvg = beautifyKundliSvg(res.svg);
-
-              return { type: chartType, svg: styledSvg };
-            } catch (err) {
-              console.error(`❌ Error fetching ${chartType} chart:`, err);
-              return { type: chartType, svg: null };
-            }
-          })
+      setLoading(true);
+      try {
+        const chartTypes = ["chalit", "D9"];
+        const responses = await Promise.all(
+          chartTypes.map((type) =>
+            getChartKundli({ chartType: type, body: formData }).unwrap()
+              .then((res) => ({ type, res }))
+              .catch(() => ({ type, res: null }))
+          )
         );
 
-        setChartSvgs(results);
+        const merged = {};
+        responses.forEach(({ type, res }) => {
+          if (res && res.svg) {
+            merged[type] = res;
+          }
+        });
+
+        setChartData(merged);
+      } catch (err) {
+        console.error("Chart API error:", err);
+        setError(err);
+      } finally {
+        setLoading(false);
       }
     };
 
     fetchCharts();
-  }, [formInput]);
+  }, [formData, getChartKundli]);
 
-  if (!formInput || !formInput.day) {
-    return <p className="text-center text-gray-400">Waiting for user data...</p>;
-  }
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p className="text-red-500">Failed to load chart data.</p>;
 
-  if (!chartSvgs.length) {
-        return (
-            <div className="flex justify-center flex-col gap-4 items-center h-32">
-                <span className="loader-all"></span>
-                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
-            </div>
-        );
-    }
+  const chartTypes = ["chalit", "D9"];
+  const chartLabels = {
+    chalit: "Lagna / Ascendant / Basic Birth Chart",
+    D9: "Navamsa (Prospects of marriage)",
+  };
+
   return (
+    
     <div className="basic-kundli-charts flex flex-col gap-6 items-center">
       <div className="text-sm md:text-xl text-white text-center font-bold bg-[#2f1254] rounded-lg px-10 py-2 w-full shadow-lg">
         Dhwani Astro Kundli Birth Chart & Planetary Positions
       </div>
-
-      <div className="lag-nav-chart w-full grid md:grid-cols-2 gap-6">
-        {chartSvgs.map((chart) => (
-          <div key={chart.type} className="lagna-chart flex flex-col items-center gap-2">
-            <h5 className="text-xs md:text-sm text-white bg-[#2f12549e] rounded-full px-6 py-1 capitalize">
-              {chartLabels[chart.type] || chart.type}
-            </h5>
-            <div className="chart-img w-full">
-              {chart.svg ? (
-                <div
-                  className="w-full h-auto object-contain flex items-center justify-center"
-                  dangerouslySetInnerHTML={{ __html: chart.svg }}
-                />
-              ) : (
-                <p className="text-center text-red-500">Chart not available</p>
-              )}
-            </div>
+    <div className="lag-nav-chart w-full grid md:grid-cols-2 gap-6">
+      {chartTypes.map((type) => (
+        <div key={type} className="lagna-chart flex flex-col items-center gap-2">
+          <h5 className="text-xs md:text-sm text-white bg-[#2f12549e] rounded-full px-6 py-1 capitalize">
+            {chartLabels[type]}
+          </h5>
+          <div className="chart-img w-full">
+            {chartData[type]?.svg ? (
+              <div
+                dangerouslySetInnerHTML={{
+                  __html: beautifyKundliSvg(chartData[type].svg),
+                }}
+              />
+            ) : (
+              <p className="text-center text-red-500">Chart not available</p>
+            )}
           </div>
-        ))}
-      </div>
-
+        </div>
+      ))}
+    </div>
+    
       <Basicdetail />
     </div>
   );
 }
- []
+
+
+
+
+

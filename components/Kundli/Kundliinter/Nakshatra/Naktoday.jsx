@@ -1,54 +1,53 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import useScrollZoom from '@/app/Hooks/scrollZoom';
 import { useGetDailyPredMutation } from '@/app/redux/services/astrologyAPI';
-import { useSelector } from 'react-redux';
+import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 
 export default function Naktoday() {
   useScrollZoom('.head-wrap');
 
-  const [getDailyPred] = useGetDailyPredMutation();
-  const [daily, setDaily] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const formData = useSelector((state) => state.daUserForm);
 
-  const formInput = useSelector((state) => state.form);
+const [getDailyPred] = useGetDailyPredMutation();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!formInput) return;
-      const { day, month, year, hour, min, lat, lon, tzone } = formInput;
-      if (!day || !month || !year || !hour || !min || !lat || !lon || !tzone) return;
+  const { mainData: daily, loading, error } = useAPIFetchMHook(getDailyPred,formData);
 
-      setLoading(true);
-      try {
-        const response = await getDailyPred({ day, month, year, hour, min, lat, lon, tzone }).unwrap();
-        setDaily(response);
-      } catch (err) {
-        console.error('API Error:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-500">No details filled. Waiting for input form ...</p>;
+  }
 
-    fetchData();
-  }, [formInput]);
+  if (loading) {
+    return (
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="loader-all"></span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+      </div>
+    );
+  }
 
-  if (!formInput) return <p className="text-center text-gray-400">Waiting for user data...</p>;
-  if (loading){
-        return (
-            <div className="flex justify-center flex-col gap-4 items-center h-32">
-                <span className="loader-all"></span>
-                <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
-            </div>
-        );
-    }
-  if (!daily || !daily.prediction) return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
+  if (error) {
+    return <p className="text-center text-red-500">{error}</p>;
+  }
+
+  if (!daily?.prediction) {
+    return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
+  }
 
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4">
       <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
-        <span className="text-red-500">"Nakshatra Prediction: </span> of Today"
+        <span className="text-red-500">Nakshatra Prediction: </span> of Today
       </h5>
 
       <section className="basic-details-main w-full flex flex-col gap-6">

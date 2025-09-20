@@ -9,17 +9,22 @@ const formData = useSelector((state) => state.daUserForm);
 
   console.log("🟣 Redux formData in Gemsugg:", formData);
 
-  const isFormEmpty =
-    !formData?.day || !formData?.month || !formData?.year;
+const [getGemSugg] = useGetGemSuggMutation();
 
-  const { mainData: gemData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(useGetGemSuggMutation, formData)
-    : { mainData: null, loading: false, error: null };
+  const { mainData: gemData, loading, error } = useAPIFetchMHook(getGemSugg, formData);
 
-  if (isFormEmpty) {
-    return <p className="text-center text-gray-500">Waiting for input form ...</p>;
+  if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
-
   if (loading) {
     return <p className="text-center text-purple-600">Loading Gemstone Suggestions...</p>;
   }

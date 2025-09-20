@@ -11,17 +11,19 @@ export default function Rudrasugg() {
 
   console.log("🟤 Redux formData in Rudrasugg:", formData);
 
-  const isFormEmpty =
+  const [getRudraSugg] = useGetRudraSuggMutation();
+  const { mainData: rudraData, loading, error } = useAPIFetchMHook(getRudraSugg, formData);
+  if (
     !formData?.day ||
     !formData?.month ||
-    !formData?.year;
-
-  const { mainData: rudraData, loading, error } = !isFormEmpty
-    ? useAPIFetchMHook(useGetRudraSuggMutation, formData)
-    : { mainData: null, loading: false, error: null };
-
-  if (isFormEmpty) {
-    return <p className="text-center text-gray-500">Waiting for input form...</p>;
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {

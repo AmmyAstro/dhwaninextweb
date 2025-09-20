@@ -14,28 +14,29 @@ export default function Kalsharph() {
   const isFormEmpty =
     !formData?.day || !formData?.month || !formData?.year;
 
-  const {
-    mainData: kalData,
-    extraData: pujaData,
-    loading,
-    error,
-  } = !isFormEmpty
-    ? useAPIFetchMHook(
-        useGetKalDoshaMutation,
+
+const [getKalDosha] = useGetKalDoshaMutation();
+const [getPujaSugg] = useGetPujaSuggMutation();
+
+  const { mainData: kalData,extraData: pujaData,loading,error,} = useAPIFetchMHook( getKalDosha,
         formData,
         null,
         false,
         "KAL_SARPA",
-        [useGetPujaSuggMutation] // dependent API
-      )
-    : { mainData: null, extraData: [], loading: false, error: null };
+        [getPujaSugg] 
+      );
 
-  if (isFormEmpty) {
-    return (
-      <p className="text-center text-gray-500">
-        Waiting for input form...
-      </p>
-    );
+  if (
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year ||
+    !formData?.hour ||
+    !formData?.min ||
+    !formData?.lat ||
+    !formData?.lon ||
+    !formData?.tzone
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {

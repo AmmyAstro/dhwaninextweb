@@ -15,6 +15,7 @@ import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { useState } from "react";
 import { ChatToast } from "./common";
 import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
+import ScrollToTop from "../Hooks/ScrollTop";
 
 
 
@@ -54,6 +55,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
+          <ScrollToTop/>
           <ZodiacProvider>
             <SocketProvider>
               <div className="fixed top-0 left-0 head_nav_top_all z-333">

@@ -431,6 +431,15 @@ export const astrologyApi = createApi({
       }),
     }),
 
+    
+    getMoonBio: builder.mutation({
+      query: (body) => ({
+        url: 'moon_biorhythm',
+        method: 'POST',
+        body,
+      }),
+    }),
+
     getChartKundli: builder.mutation({
       query: ({ chartType, body }) => {
         const finalType = chartType === 'chalit' ? ':chalit' : chartType;
@@ -500,5 +509,6 @@ export const {
   useGetKPplanetsMutation,
   useGetKPhouseMutation,
   useGetKPplanetSigMutation,
+  useGetMoonBioMutation,
 
 } = astrologyApi;

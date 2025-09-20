@@ -39,7 +39,7 @@ export default function Suggestion() {
                     according to your Kundli"
                 </h5>      
                   <div className="basic-list">
-                    <div className="basic-li flex bg-purple-50 rounded-lg border border-purple-100 py-5 items-center gap-5 justify-around">
+                    <div className="basic-li flex bg-purple-100 rounded-2xl shadow-xl border border-purple-100 py-5 items-center gap-5 justify-around">
                         {suggarr.map((sugg) => (
                             <div
                                 key={sugg.id}
