@@ -3,46 +3,63 @@ import React, { useRef, useEffect, useState } from "react";
 import { resetCallingCode, StartCalling, } from "../redux/reducer/Calling/CallingSlice";
 import { useDispatch, useSelector } from "react-redux";
 import AlertLoading from "./AlertLoading";
-import { getCallingRequest } from "../redux/reducer/Calling/CallingResponse";
+import { getCallingRequest, resetCallingState } from "../redux/reducer/Calling/CallingResponse";
 import toast from "react-hot-toast";
 import { useRouter } from "next/navigation";
-import { sendRequestCall } from "../redux/reducer/Calling/callCompletSlice";
+import { callCode_Reset, sendRequestCall } from "../redux/reducer/Calling/callCompletSlice";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
+import { phonecallStarted, resetPhonecode } from "../redux/reducer/Calling/phonecallSlice";
 
 
 
-
-
-
-export default function ChooseMethod({ onSelect, choose,sessionId,expert_id,is_promotional,astro_amount }) {
-
+export default function ChooseMethod({ onSelect, choose, sessionId, expert_id, astro_amount }) {
   const dispatch = useDispatch();
   const router = useRouter();
 
   const intervalRef = useRef(null);
 
-  const { loading, response, callingCode, errorData } = useSelector(
-    (state) => state.callingreducer
-  );
+  const { loading, response, callingCode, errorData } = useSelector((state) => state.callingreducer);
+  const { dataphonecall, phonecallloading, phonecode } = useSelector((state) => state.phonecall);
+  const { userData } = useSelector((state) => state.getuserDetail);
 
+  useEffect(() => { }, [userData]);
+
+  useDispatch(() => {
+
+  }, [dataphonecall])
   const { callstatus, loadingcalling } = useSelector((state) => state.callingresponse);
+  useEffect(() => { }, [phonecode])
   useEffect(() => {
     const rawCallStatus = callstatus?.callstatus;
+
+
+    console.log("dasd", rawCallStatus);
     if (typeof rawCallStatus === 'string') {
       try {
         const parsedCallStatus = JSON.parse(rawCallStatus);
         if (parsedCallStatus?.New_Hangup_Cause === "ANSWERED") {
-      dispatch(sendRequestCall({ sessionId, astro_amount, expert_id, is_promotional }));
+          const firsttime = parsedCallStatus?.pickup_time;
+          const secounttime = parsedCallStatus?.hangup_time;
+          const is_promotional = userData?.user_status;
+          const chatstatus = 5;
+          dispatch(phonecallStarted({ sessionId, astro_amount, expert_id, is_promotional, firsttime, secounttime, chatstatus }));
+          dispatch(resetCallingState());
           toast.success("Call Complted Successfully");
-              if (intervalRef.current) {
+          if (intervalRef.current) {
             clearInterval(intervalRef.current);
           }
-         } else if (parsedCallStatus?.New_Hangup_Cause === "AGENT_NO_ANSWER") {
+        } else if (parsedCallStatus?.New_Hangup_Cause === "AGENT_NO_ANSWER") {
+          const chatstatus = 4;
+          const firsttime = parsedCallStatus?.pickup_time;
+          const secounttime = parsedCallStatus?.hangup_time;
+          const is_promotional = userData?.user_status;
+          dispatch(phonecallStarted({ sessionId, astro_amount, expert_id, is_promotional, firsttime, secounttime, chatstatus }));
+           dispatch(resetCallingState());
           toast.success("Call Not Answered");
-            if (intervalRef.current) {
+          if (intervalRef.current) {
             clearInterval(intervalRef.current);
           }
-        
+
         } else {
         }
 
@@ -54,26 +71,29 @@ export default function ChooseMethod({ onSelect, choose,sessionId,expert_id,is_p
     }
   }, [callstatus?.callstatus, close]);
 
-  //   useEffect(() => {
-  //   if (chatCode === 200) {
-  //     dispatch(callCode_Reset());
-  //        dispatch(resetCode());
-  //     dispatch(resetCallingCode());
-      
-  //     setLoadingState(false);
-  //      if (typeof close === "function") close();
-  //      router.push("/callAstro");
-   
-  //   }
-  // }, [chatCode, dispatch, router]);
 
 
   useEffect(() => {
+    if (phonecode === 200) {
+      dispatch(resetPhonecode());
+      dispatch(callCode_Reset());
+      dispatch(resetCode());
+      dispatch(resetCallingCode());
+
+      close();
+      router.push("/callAstro");
+    }
+
+  }, [phonecode, dispatch, router]);
+
+
+  useEffect(() => {
+
     const callId = response?.success?.call_id;
     if (!callId) return;
     intervalRef.current = setInterval(() => {
       dispatch(getCallingRequest({ unique_call_id: String(callId) }));
-    }, 8000);
+    }, 1000);
     return () => {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
@@ -86,7 +106,7 @@ export default function ChooseMethod({ onSelect, choose,sessionId,expert_id,is_p
   }, [response, dispatch])
   const [data, setData] = useState("");
   useEffect(() => {
-    // callingRedirect();
+    callingRedirect();
   }, []);
   useEffect(() => {
 
@@ -129,7 +149,7 @@ export default function ChooseMethod({ onSelect, choose,sessionId,expert_id,is_p
       </div>
 
       <AlertLoading show={loading} title="Please Wait" />
-      <AlertLoading show={loadingcalling} title="Calling..." />
+      <AlertLoading show={phonecallloading} title="Calling..." />
     </div>
   );
 }

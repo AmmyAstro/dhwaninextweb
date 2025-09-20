@@ -25,7 +25,7 @@ export default function Callastro() {
 
   useEffect(() => {
 
-    dispatch(fetchAstrologers());
+    
   }, [dispatch]);
 
 

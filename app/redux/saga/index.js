@@ -19,6 +19,8 @@ import intakeStoreSaga from './user/intakeStoreSaga';
 import AstrologerFollow from './follow/AstrologerFollow';
 import GetHistory from './follow/GetHistory';
 import completedcallSaga from './callingSaga/completedcallSaga';
+import phonecallSaga from './callingSaga/phonecallSaga';
+
 
 
 
@@ -41,6 +43,7 @@ export default function* rootSaga() {
   intakeStoreSaga(),
   AstrologerFollow(),
   GetHistory(),
-  completedcallSaga()
+  completedcallSaga(),
+  phonecallSaga()
   ]);
 }

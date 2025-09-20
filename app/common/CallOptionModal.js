@@ -75,7 +75,6 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
 
     };
 
-    console.log("callParams", callParams);
     const encrypted = encryptData(callParams);
     router.push(`/webcall?data=${encrypted}`);
   };
@@ -201,7 +200,7 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
         </div>
       ) : (
         <ChooseMethod onSelect={onSelect} choose={setShowCalling} 
-        sessionId={room_Id} expert_id={astro_id} is_promotional={is_promotional} astro_amount={astro_price}
+        sessionId={room_Id} expert_id={astro_id} ispromotional={is_promotional} astro_amount={astro_price}
 
 
         

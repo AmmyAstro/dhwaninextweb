@@ -14,7 +14,7 @@ function* fetchKnowlityData(action) {
   try {
     const response = yield call(callingApi, action.payload);
 
-    console.log("sdas", response);
+   
 
     yield put(CallingAstrologer(response?.data));
   } catch (error) {

@@ -10,7 +10,7 @@ const callingApi = async (payload) => {
 };
 function* fetchKnowlityData(action) {
 
-  console.log("Calling Payload:", action.payload.unique_call_id);
+
   try {
     const response = yield call(callingApi, action.payload);
 
@@ -19,8 +19,7 @@ function* fetchKnowlityData(action) {
     
     const callstatus = parsedMessage.events || "Unknown";
 
-    
-    console.log("Call Status:", callstatus);
+   
 
     yield put(getCallingResponse({ callstatus }));
   } catch (error) {

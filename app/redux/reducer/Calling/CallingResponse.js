@@ -22,11 +22,16 @@ const CallingResponse = createSlice({
         getCallingResFail: (state,action) => {
             state.loadingcalling = false;
             state.callstatus = action.payload;
-        }
+        },
+          resetCallingState: (state) => {
+      state.loadingcalling = false;
+      state.callstatus = null;
+      state.error = null;
+    }
 
 
     }
 
 })
-export const { getCallingRequest, getCallingResponse, getCallingResFail } = CallingResponse.actions;
+export const { getCallingRequest, getCallingResponse, getCallingResFail,resetCallingState } = CallingResponse.actions;
 export default CallingResponse.reducer;
