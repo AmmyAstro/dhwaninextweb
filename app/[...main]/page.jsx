@@ -66,7 +66,10 @@ import RequestForm from "../chatrequest/[chatid]/page";
 import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
-
+import TarotBase from "@/components/navbarcomp/Tarot/Tarotbase";
+import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
+import CallOptionModal from "@/components/Smcompo/CallOptionModal";
+import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 
 export default function ServicePage() {
 
@@ -85,6 +88,7 @@ export default function ServicePage() {
         blogComp: <Blogcomp />,
         problemLove: <Loveproblem />,
         panchangmain: <Panchangmain />,
+        chaughadiyamuhurat: <Chaugadiya />,
         tarotmain: <Tarot />,
         numerohome: <Numerohome />,
         formdcalc: <Formdcalc />,
@@ -124,6 +128,8 @@ export default function ServicePage() {
         tomrolink: <Tomrolink />,
         todaylink: <Todaylink />,
         monthlylink: <Monthlylink />,
+        lalkitab:<Lalkitab/>,
+        webmob : <CallOptionModal/>,
     };
 
     const getKundlibtn = {
@@ -137,7 +143,7 @@ export default function ServicePage() {
         repack: <RePack />,
         signin: <SignInModal />,
         astrowaitpop: <AstrowaitPop />,
-
+        tarotbase: <TarotBase />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,

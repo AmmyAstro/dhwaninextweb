@@ -25,7 +25,7 @@ const Index = ({ pageName, subcategoryName }) => {
     }
 
     return (
-      <section className="healing_service_new mt-2 justify-self-center sm:max-w-7xl w-full p-4">
+      <section className="healing_service_new mt-0 justify-self-center sm:max-w-7xl w-full p-4">
         <div className="container flex flex-col gap-8">
           <Procompo data={subData.cards} heading={subData.heading || "• Dhwani Astro Products •"} />
         </div>
@@ -35,7 +35,7 @@ const Index = ({ pageName, subcategoryName }) => {
 
   // Else render all subcategories
   return (
-    <section className="healing_service_new mt-2 justify-self-center sm:max-w-7xl w-full p-4">
+    <section className="healing_service_new mt-0 justify-self-center sm:max-w-7xl w-full p-4">
       <div className="container flex flex-col gap-8">
         {Object.entries(pageContent).map(([key, value]) => (
           value.cards?.length > 0 && (

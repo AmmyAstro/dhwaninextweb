@@ -1,13 +1,14 @@
 "use client";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 
 export default function AboutUs() {
-
+useScrollZoom(".head-wrap");
   return (
     <section className="bg-gradient-to-r from-purple-900  to-purple-900  p-5 mb-[1px]">
       <div
-        className="flex flex-col items-center justify-between gap-3 about-us-da max-w-7xl lg:gap-10 sm:flex-column lg:flex-row justify-self-center ">
+        className="flex flex-col head-wrap items-center justify-between gap-3 about-us-da max-w-7xl lg:gap-10 sm:flex-column lg:flex-row justify-self-center ">
         <div className="image-da justify-self-center">
           <Image src="/ds-img/logo.webp" alt="about us image" className="w-43 h-15 sm:w-60 sm:h-20 justify-self-center" unoptimized
             width={200} height={200} />

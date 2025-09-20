@@ -23,6 +23,7 @@ export default function CustomButton({
   className = "",
   children,
   variant,
+  ...props
 }) {
   const [isMounted, setIsMounted] = useState(false);
 
@@ -47,15 +48,15 @@ export default function CustomButton({
   return isMounted ? (
     <button
       type={type}
-      onClick={onClick}
+      onClick={onClick} {...props}
       className={`cursor-pointer shadow ${variantClasses[variant]} ${className}`}
     >
       {children}
     </button>
   ) : (
     <button
-      type={type}
-      onClick={loginpopup}
+      type={type} {...props}
+      onClick={onClick}
       className={`cursor-pointer shadow ${variantClasses[variant]} ${className}`}
     >
       {children}

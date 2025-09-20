@@ -9,8 +9,10 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Freereport() {
+    useScrollZoom(".head-wrap");
     const freereport = [
         {
             id: 1,
@@ -53,11 +55,9 @@ export default function Freereport() {
     return (
         <section className=" flex-col w-full items-center self-center sm:max-w-7xl my-2  ">
             <div className="py-3">
-                <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
+                <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
                     • Free Astrology <strong> Services & Reports</strong> •
                 </h1>
-
-
             </div>
             <div className="slider-freereport  w-full relative">
 
@@ -114,7 +114,7 @@ export default function Freereport() {
                                     pathname: freere.link,
                                     query: { slug: freere.slug },
                                 }}
-                                className="p-3 border-2 border-stone-500 rounded-lg flex flex-col md:flex-row  items-center justify-between w-40 md:w-full mt-2">
+                                className="p-3 border-2 head-wrap border-stone-500 rounded-lg flex flex-col md:flex-row  items-center justify-between w-40 md:w-full mt-2">
                                 <Image className=" w-15 h-15 md:w-20 md:h-20" width={50} height={50} src={freere.src} alt="report images" unoptimized />
 
                                 <div className="">

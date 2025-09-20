@@ -1,11 +1,14 @@
 "use client";
 
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import CustomInput from "@/components/Custom/CustomInput";
+import Searchtop from "@/components/Smcompo/Searchtop";
 import Image from "next/image";
 import Link from "next/link";
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 
 export default function Spelling() {
+    useScrollZoom(".head-wrap");
     const spelling = [
         { name: "Love Spell", img: "/prblm/sp1.jpg", pri: "999", description: "Pranic Healing is a natural, no-touch energy healing technique that aims to balance and harmonize the body's energy.", link: "/spelling/sp1" },
         { name: "Career Spell", img: "/prblm/sp2.jpg", pri: "1000", description: "Pregnancy Healing helps you recover from a tough or long birth by improving your physical and emotional well-being.", link: "/spelling/sp2" },
@@ -33,31 +36,13 @@ export default function Spelling() {
 
     return (
         <section className=" relative p-2 sm:p-5 flex w-full flex-col items-center self-center ">
-         <div className="w-full ui-group">
-            <div className="flex flex-row items-center gap-5 text-center bl-rec">
-              <span className="uproline"></span>
-    
-              <form action="#" method="get">
-                <span className="dash-span-inp w-[23rem] rounded-full bg-white flex items-center">
-    
-                  <CustomInput
-                    type="search"
-                    name="search"
-                    className="dash-inp focus:none text-black focus:ring-0 outline-0 border-0 placeholder:text-[#666] placeholder:text-xs"
-                    placeholder="Looking for something? Just type it..."
-                  />
-                  <IoSearch className="text-[#000]" />
-                </span>
-              </form>
-              <span className="uproline"></span>
-            </div>
-          </div>
+    <Searchtop/>
 
             <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
                 {spelling.map((spell, index) => (
                     <div
                         key={index}
-                        className="element-item cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
+                        className="element-item head-wrap cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
                         data-category="cat-Service"
                     >
                         <div className="block">

@@ -6,11 +6,11 @@ import { IoFilterOutline, IoSearch } from "react-icons/io5";
 export default function Searchtop() {
     return (
             <div className="ui-group w-full">
-                <div className=" bl-rec text-center flex flex-row items-center justify-center gap-5">
-                    <span className="uproline hidden sm:flex"></span>
+                <div className=" bl-rec text-center flex flex-row items-center w-full justify-center gap-5">
+                    <span className="uproline w-full hidden sm:flex"></span>
 
-                    <form action="#" method="get">
-                        <span className="dash-span-inp w-[21rem] md:w-[23rem] rounded-full bg-white flex ">
+                    <form action="#" method="get" className="w-full">
+                        <span className="dash-span-inp w-full  rounded-full items-center bg-white flex ">
                      
                             <CustomInput
                                 type="search"
@@ -21,7 +21,7 @@ export default function Searchtop() {
                             <IoSearch className="text-[#000]" />
                         </span>
                     </form>
-                    <span className="uproline hidden sm:flex"></span>
+                    <span className="uproline w-full hidden sm:flex"></span>
                 </div>
             </div>
     );

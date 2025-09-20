@@ -1,3 +1,5 @@
+'use client';
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -41,20 +43,18 @@ const kuother = [
 ];
 
 export default function Kundliother() {
-
+useScrollZoom(".head-wrap");
     return (
         <section className="w-full">
             <div className="side-pop lg:p-3 py-2 flex flex-col gap-3 border-2 rounded-lg">
                 <span className="text-[#000] text-center font-semibold text-xl"> Kundli and Astrology Services</span>
                 <div className="grid grid-cols-2 gap-2 p-2">
                     {kuother.map((kuot, index) => (
-                        <Link key={index} href={kuot.link} className=" p-3 border flex flex-col items-center gap-2 justify-center border-b-gray-600 rounded-lg">
+                        <Link key={index} href={kuot.link} className="head-wrap p-3 border flex flex-col items-center gap-2 justify-center border-b-gray-600 rounded-lg">
                             <Image src={kuot.src} width={100} height={100} className="w-13 h-13 rounded-full" alt="kundli images" />
                             <h5 className="text-[#000] text-xs font-semibold text-center">{kuot.name}</h5>
                         </Link>
                     ))}
-
-
                 </div>
             </div>
         </section>

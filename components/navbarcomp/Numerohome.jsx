@@ -8,16 +8,17 @@ import { useRouter } from "next/navigation";
 import CustomInput from '../Custom/CustomInput';
 import CustomButton from '../Custom/CustomButton';
 import CustomSelect from '../Custom/CustomSelect';
+import useScrollZoom from '@/app/Hooks/scrollZoom';
 
 
 
 export default function Numerohome() {
+    useScrollZoom(".head-wrap");
     const [formData, setFormData] = useState({
         name: '',
         day: '',
         month: '',
         year: '',
-        type: 'Cheiro / Chaldean',
     });
     const currentYear = new Date().getFullYear();
     const months = [
@@ -40,20 +41,28 @@ export default function Numerohome() {
         });
     };
 
+    const router = useRouter();
     const handleSubmit = (e) => {
         e.preventDefault();
-        console.log('Form Data:', formData);
-    };
-    const router = useRouter();
+        // Convert month to number if needed
+        let monthNum = formData.month;
+        if (isNaN(monthNum)) {
+            const monthIndex = months.indexOf(formData.month);
+           monthNum = monthIndex >= 0 ? monthIndex + 1 : '';
 
-    const gotoNumero = () => {
-        router.push("/inKundli/getKundlipage/numerokundli");
+        }
+        // Build query string from formData, replacing month with number
+        const params = new URLSearchParams({
+            ...formData,
+            month: monthNum
+        }).toString();
+        router.push(`/inKundli/getKundlipage/numerokundli?${params}`);
     };
 
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="text-[#000] md:p-5  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+                <div className="text-[#000] md:p-5 head-wrap bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-[#2f1254] text-xl sm:text-2xl text-center font-semibold">• About <strong>Numerology</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
                         The divine technique of evaluating many parts of one's life and predicting the future using numbers is known as numerology. It basically builds a link between the frequency of these numbers and certain events that happen to a person. It also correlates numbers with English alphabets in order to decipher their numerological meaning and the impact of one's name, address, and other personal information on one's life.
@@ -62,7 +71,7 @@ export default function Numerohome() {
                 </div>
 
                 <div className="kundli-sec-side-item w-full  flex flex-col">
-                    <div className="text-black w-[70%] mx-auto mt-2 p-4 bg-purple-100 border-2 border-purple-500 shadow-md rounded-md">
+                    <div className="text-black w-[70%] head-wrap mx-auto mt-2 p-4 bg-purple-100 border-2 border-purple-500 shadow-md rounded-md">
                         <h2 className="text-xl md:text-2xl text-center font-semibold mb-6">Get Ruling Number Predictions</h2>
                         <form onSubmit={handleSubmit}>
 
@@ -113,10 +122,10 @@ export default function Numerohome() {
                             </div>
 
                             <div className="flex space-x-4 justify-center">
-                                <CustomButton type="submit" onClick={gotoNumero} variant={"purple"}>
+                                <CustomButton type="submit" variant={"purple"} className='p-2'>
                                     SUBMIT
                                 </CustomButton>
-                                <CustomButton type="button" onClick={handleReset} variant={"purple"} >
+                                <CustomButton type="button" onClick={handleReset} variant={"purple"} className='p-2'>
                                     RESET
                                 </CustomButton>
                             </div>

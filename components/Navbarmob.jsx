@@ -3,11 +3,14 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRightLong } from "react-icons/fa6";
+import { FaArrowRightLong, FaClock } from "react-icons/fa6";
 import { HiMiniBars3BottomLeft } from "react-icons/hi2";
-import {  FaTimes, FaChevronDown } from "react-icons/fa";
+import { FaTimes, FaChevronDown } from "react-icons/fa";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Navbarmob() {
+  useScrollZoom(".head-wrap")
+
   const [isOpen, setIsOpen] = useState(false);
   const [isDhwaniOpen, setIsDhwaniOpen] = useState(false);
   const [isFreeOpen, setIsFreeOpen] = useState(false);
@@ -34,7 +37,7 @@ export default function Navbarmob() {
     { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
     { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/numerohome" },
     { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli" },
-    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchHoro" },
+    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli" },
     { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
   ];
 
@@ -43,7 +46,7 @@ export default function Navbarmob() {
   return (
     <>
       <button className="sm:hidden fixed top-3 left-3 z-50 text-[#fff]" onClick={() => setIsOpen(true)}>
-        <HiMiniBars3BottomLeft  size={25} />
+        <HiMiniBars3BottomLeft size={25} />
       </button>
 
       <div className={`sm:hidden fixed inset-0 z-51 bg-[#00000076] bg-opacity-50 transition-opacity duration-300 ease-in-out ${isOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}>
@@ -129,14 +132,14 @@ export default function Navbarmob() {
         <ul className="flex items-center justify-evenly">
           {navbaritems.map((navit) => (
             <li key={navit.id} className="desk-nav-li">
-              <Link href={navit.href} className="flex flex-col items-center gap-1">
+              <Link href={navit.href} className="flex flex-col head-wrap items-center gap-1">
                 <Image className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9" src={navit.src} width={35} height={35} alt={navit.alt} />
                 <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</span>
               </Link>
             </li>
           ))}
           <li className="drop-free-new desk-nav-li">
-            <Link href="#" className="flex flex-col items-center gap-1 ">
+            <Link href="#" className="flex flex-col items-center gap-1 head-wrap ">
               <Image
                 className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/store.png"
@@ -219,7 +222,7 @@ export default function Navbarmob() {
             </ul>
           </li>
           <li className="drop-free-new desk-nav-li">
-            <Link href="#" className="flex flex-col items-center gap-1 ">
+            <Link href="#" className="flex flex-col items-center gap-1 head-wrap">
               <Image
                 className="img-head-nav  sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/prize.png"
@@ -230,7 +233,7 @@ export default function Navbarmob() {
               />
               <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Free Services</span>
             </Link>
-            <ul className="free-service-drop-n">
+            <ul className="free-service-drop-n w-[215px]">
               <li>
                 <Link href={"/inHoroscope"} className="free-drp-a flex items-center ">
                   <Image
@@ -268,7 +271,7 @@ export default function Navbarmob() {
                 </Link>
               </li>
               <li>
-                <Link href={"/inKundli/getKundlipage/matchHoro"} className="free-drp-a flex items-center">
+                <Link href={"/inKundli/getKundlipage/matchkundli"} className="free-drp-a flex items-center">
                   <Image
                     className="free-drp-img"
                     src="/ds-img/menu-match.webp"
@@ -289,6 +292,13 @@ export default function Navbarmob() {
                     alt="free image"
                   />
                   <p className="free-ser-spn text-[#000] text-xs">Panchang</p>
+                </Link>
+              </li>
+              <li>
+                <Link href={"/chaughadiyamuhurat"} className="free-drp-a flex items-center">
+                  <FaClock className="text-[#8334e4] text-2xl" />
+
+                  <p className="free-ser-spn text-[#000] text-xs">Choghadiya Muhurat</p>
                 </Link>
               </li>
             </ul>

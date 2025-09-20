@@ -9,8 +9,10 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { SiComma } from "react-icons/si";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Testimon() {
+  useScrollZoom(".head-wrap");
   const testim = [
     {
       id: 1,
@@ -52,19 +54,19 @@ export default function Testimon() {
   return (
     <section className="flex w-full flex-col items-center self-center sm:max-w-7xl pt-2  px-3">
       <div className="py-3">
-      <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-        • Client Testimonials <strong> & Success Stories</strong> •
-      </h1>
-      
+        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+          • Client Testimonials <strong> & Success Stories</strong> •
+        </h1>
+
       </div>
       <div className="slider-astrocard-home  w-full relative">
-           {/* Custom Navigation Buttons */}
-           <div className="absolute top-1/2 sm:left-[-0px] left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
-                    <button className="swiper-button-prev-tst">‹</button>
-                </div>
-                <div className="absolute top-1/2 sm:right-[-0px] right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
-                    <button className="swiper-button-next-tst">›</button>
-                </div>
+        {/* Custom Navigation Buttons */}
+        <div className="absolute top-1/2 sm:left-[-0px] left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
+          <button className="swiper-button-prev-tst">‹</button>
+        </div>
+        <div className="absolute top-1/2 sm:right-[-0px] right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
+          <button className="swiper-button-next-tst">›</button>
+        </div>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           spaceBetween={20}
@@ -72,7 +74,7 @@ export default function Testimon() {
           navigation={{
             nextEl: ".swiper-button-next-tst",
             prevEl: ".swiper-button-prev-tst",
-        }} 
+          }}
           // pagination={{ clickable: true }}
           autoplay={false}
           loop={true}
@@ -85,30 +87,30 @@ export default function Testimon() {
           }}
           breakpoints={{
             320: {
-              slidesPerView: 2, 
+              slidesPerView: 2,
               spaceBetween: 10,
             },
             480: {
-              slidesPerView: 2, 
+              slidesPerView: 2,
               spaceBetween: 15,
             },
             768: {
-              slidesPerView: 3, 
+              slidesPerView: 3,
               spaceBetween: 15,
             },
             1024: {
-              slidesPerView: 3, 
+              slidesPerView: 3,
               spaceBetween: 20,
             },
             1280: {
-              slidesPerView: 3, 
+              slidesPerView: 3,
               spaceBetween: 20,
             },
           }}
         >
           {testim.map((test) => (
-            <SwiperSlide key={test.id}>
-              <Link href="#">
+            <SwiperSlide key={test.id} className="head-wrap">
+              <Link href="#" >
                 <div className="relative  bg-white shadow-lg rounded-lg p-3 text-center">
                   <div className="absolute left-1/2 -top-10 transform -translate-x-1/2">
                     <Image
@@ -134,11 +136,11 @@ export default function Testimon() {
                     </p>
 
                     <p className="text-gray-600 mt-3 text-xs sm:text-sm">
-                   <span className="flex "> <SiComma  className="text-yellow-400 rotate-180"/>   <SiComma  className="text-yellow-400 rotate-180"/></span>
+                      <span className="flex "> <SiComma className="text-yellow-400 rotate-180" />   <SiComma className="text-yellow-400 rotate-180" /></span>
 
-           {test.para}
-                      <span className="flex justify-end"> <SiComma  className="text-yellow-400"/>   <SiComma  className="text-yellow-400"/></span>
-                      </p>
+                      {test.para}
+                      <span className="flex justify-end"> <SiComma className="text-yellow-400" />   <SiComma className="text-yellow-400" /></span>
+                    </p>
                   </div>
                 </div>
               </Link>

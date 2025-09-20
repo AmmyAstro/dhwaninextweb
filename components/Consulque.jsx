@@ -1,10 +1,12 @@
 "use client";
 
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"
 
 export default function Consulque() {
+  useScrollZoom(".head-wrap");
   const consult = [
     {
       id: 1,
@@ -61,14 +63,14 @@ export default function Consulque() {
   return (
     <div className="astro-paid-dis-exp flex flex-col sm:flex-row gap-10 sm:w-[90%] self-center">
       <div className="astro-paid-consultation flex flex-col items-center justify-center w-full">
-        <h1 className="relative text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-1 sm:py-5 text-center font-semibold">
+        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-1 sm:py-5 text-center font-semibold">
           • Book Session <strong>/ Get your Consultaion Call</strong> •
         </h1>
         <div className="relative py-3  items-center justify-center w-full grid grid-cols-2 sm:grid-cols-3 gap-6 z-10">
           {consult.map((conque) => (
             <Link href={conque.href}
               key={conque.id}
-              className="relative consul-card-top bg-violet-200  rounded-lg sm:rounded-lg lg:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
+              className="relative head-wrap consul-card-top bg-violet-200  rounded-lg sm:rounded-lg lg:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
             >
               <h3 className=" absolute text-sm sm:text-base lg:text-lg text-[#2f1254] font-semibold">
                 {conque.ulname}

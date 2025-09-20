@@ -1,12 +1,13 @@
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 
-const API_BASE_URL ="http://localhost:5002/api/";
+const API_BASE_URL = "http://localhost:5002/api/";
 const API_AUTH_URL = "http://localhost:5003/api/";
-const PAYMENT_MICRO="http://localhost:5005/api/";
-const CHAT_MICRO="http://localhost:8001/api/";
+const PAYMENT_MICRO = "http://localhost:5005/api/";
+const CHAT_MICRO = "http://localhost:8001/api/";
 
 
 const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
+// const JANAM_KUNDLI_API_URL = "https://json.astrologyapi.com/";
 
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
@@ -33,6 +34,9 @@ export const API_ENDPOINTS = {
      COMPLETED_CALL:`${CHAT_MICRO}call_complted`,
       COMPLETED_PHONECALL:`${CHAT_MICRO}phonecall_complted`,
 
+//   LAL_KITAB: `${ASTROLOGY_API_BASE_URL}v1/lalkitab_horoscope`,
+// JANAM_KUNDLI: `${ASTROLOGY_API_BASE_URL}v1/birth_details`,
+
 };
 
 
@@ -41,4 +45,4 @@ export const getAuthHeaders = () => {
   return token;
 };
 
-export default {API_ENDPOINTS,getAuthHeaders};
+export default { API_ENDPOINTS, getAuthHeaders };

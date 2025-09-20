@@ -2,10 +2,12 @@
 import Link from "next/link";
 import { IoCall, IoMail } from "react-icons/io5";
 import CustomButton from "../Custom/CustomButton";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Personal() {
+  useScrollZoom(".head-wrap");
   return (
-    <div className=" call-chat-nw w-full rounded-lg p-3 flex flex-col gap-3 py-5">
+    <div className=" call-chat-nw head-wrap w-full rounded-lg p-3 flex flex-col gap-3 py-5">
       <div className="cc-top-con">
         <h3 className=" text-center text-red-400 text-base md:text-xl ">
           Get Personalized Horoscope & Predictions 2025

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from "react";
-import Image from "next/image"; // ✅ REQUIRED!
+import Image from "next/image";
 
 import Pujasugg from "./Pujasugg";
 import Gemsugg from "./Gemsugg";

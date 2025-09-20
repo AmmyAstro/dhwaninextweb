@@ -3,6 +3,7 @@ import Freereport from "../../Smcompo/Freereport";
 import Recastro from "../../Smcompo/Recastro";
 import CustomButton from "@/components/Custom/CustomButton";
 import { useRouter } from 'next/navigation';
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 const tyesnoinarray = [
     {
@@ -12,6 +13,7 @@ const tyesnoinarray = [
     }
 ]
 export default function Tarotyesnoin() {
+    useScrollZoom(".head-wrap");
 const Router = useRouter();
 
     return (
@@ -23,10 +25,10 @@ const Router = useRouter();
                     >
                         <div className="flex flex-col gap-2">
                             <div className="kundloi-top flex flex-col px-1">
-                                <h5 className="text-base text-center md:text-xl text-[#000] font-semibold">
+                                <h5 className="text-base head-wrap text-center md:text-xl text-[#000] font-semibold">
                                     <span className="text-red-500">"Tarot Reading " </span>
                                 </h5>
-                                <div className="kundli-img-txt flex flex-col items-start ">
+                                <div className="kundli-img-txt head-wrap flex flex-col items-start ">
                                     <div className="flex flex-col md:flex-row items-center justify-between gap-10">
                                         <Image
                                             alt="ganesh ji image"
@@ -48,7 +50,7 @@ const Router = useRouter();
                                     </div>
                                 </div>
 
-                                <div className="mt-3 shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  sm:h-32 sm:w-full xl:h-35   h-28"
+                                <div className="mt-3 head-wrap shadow-lg place-self-center relative rounded-lg overflow-hidden object-cover flex items-center justify-center w-full  sm:h-32 sm:w-full xl:h-35   h-28"
                                     href={"/homepage/tarotmain/tarotpred"}><Image alt="Image 1" loading="lazy" unoptimized width={35} height={35} decoding="async" data-nimg="1" className="prblm-image bg-center bg-cover"
                                         src={"/prblm/tarotbg.jpeg"} />
                                     <div className="flex items-center justify-center absolute md:bottom-10 bottom-8 w-[100%] left-0">
@@ -57,7 +59,7 @@ const Router = useRouter();
 
                                 <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-start py-5 md:py-12 md:px-4 px-1">
 
-                                    <div className="bg-white shadow-md rounded-lg flex flex-col md:flex-row max-w-3xl w-full p-3 md:p-6">
+                                    <div className="bg-white head-wrap shadow-md rounded-lg flex flex-col md:flex-row max-w-3xl w-full p-3 md:p-6">
 
                                         <div className="flex-shrink-0 mx-auto md:mx-0 mb-4 md:mb-0">
                                             <Image
@@ -81,7 +83,7 @@ const Router = useRouter();
 
 
                                             <div className="mt-6  flex items-center justify-center">
-                                                <CustomButton variant={"purple"} onClick={() => {Router.push("/tarotmain/tarotyesno")}} className="place-items-center">
+                                                <CustomButton variant={"purple"} onClick={() => {Router.push("/tarotmain/tarotyesno")}} className="bg-purple-700 px-3 place-items-center">
                                                     Pick Another Card
                                                 </CustomButton>
                                             </div>

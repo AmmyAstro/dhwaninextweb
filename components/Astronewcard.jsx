@@ -7,7 +7,6 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-
 import { IoCall } from "react-icons/io5";
 import { IoIosChatbubbles } from "react-icons/io";
 import { useRouter } from "next/navigation";
@@ -29,10 +28,40 @@ import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice
 
 
 import { useEffect, useState,useContext } from "react";
+import { useEffect, useState } from "react";
+import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { AlertLoading } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 
 export default function Astronewcard() {
+  useScrollZoom(".setup-wrap");
+  // useEffect(() => {
+  //   const blogWrappers = document.querySelectorAll(".setup-wrap");
+  //   const observer = new IntersectionObserver(
+  //     (entries) => {
+  //       entries.forEach((entry) => {
+  //         if (entry.isIntersecting) {
+  //           entry.target.classList.add("in-view");
+  //         } else {
+  //           entry.target.classList.remove("in-view");
+  //         }
+  //       });
+  //     },
+  //     { threshold: 0.5 }
+  //   );
+
+  //   blogWrappers.forEach((wrapper) => {
+  //     observer.observe(wrapper);
+  //   });
+
+  //   return () => {
+  //     blogWrappers.forEach((wrapper) => {
+  //       observer.unobserve(wrapper);
+  //     });
+  //   };
+  // }, []);
+
+
   const dispatch = useDispatch();
   const router = useRouter();
   const[alert, setAlert] = useState(false);
@@ -113,41 +142,43 @@ const handleFree = (data) => {
 
   return (
     <section className="flex-col items-center self-center w-full sm:max-w-7xl">
-      <div className="flex flex-col items-center justify-center p-4 sm:max-w-7xl">
+      <div className="flex flex-col items-center justify-center rounded-full p-4 sm:max-w-7xl">
         <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
           • Consult with our <strong>Top Premium Astrologers</strong> •
         </h1>
-        <div className="relative z-10 grid items-start justify-center w-full grid-cols-4 gap-1 py-2 mt-3 shadow-lg user-sign-up sm:grid-cols-4 lg:grid-cols-4 sm:gap-6">
-          <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
-            <FaUserPlus className="icreact bg-violet-400 " />
-            <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
-              Sign Up with <br />
-              <strong>Dhwani Astro</strong>
-            </h3>
-          </div>
+        <div className="setup-wrap w-full">
+          <div className="relative rounded-xl md:rounded-full z-10 grid items-start justify-center w-full grid-cols-4 gap-1 py-2 mt-3 shadow-lg user-sign-up sm:grid-cols-4 lg:grid-cols-4 sm:gap-6">
+            <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
+              <FaUserPlus className="icreact bg-violet-400 " />
+              <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
+                Sign Up with <br />
+                <strong>Dhwani Astro</strong>
+              </h3>
+            </div>
 
-          <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
-            <FaMoneyBillAlt className="icreact bg-purple-300 text-[#000" />
-            <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
-              Put Money in <br />
-              <strong> Dhwani Astro Wallet</strong>
-            </h3>
-          </div>
+            <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
+              <FaMoneyBillAlt className="icreact bg-purple-300 text-[#000" />
+              <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
+                Put Money in <br />
+                <strong> Dhwani Astro Wallet</strong>
+              </h3>
+            </div>
 
-          <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
-            <MdOutlineGroups className="icreact bg-fuchsia-300" />
-            <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
-              Click on <br />
-              <strong>Call and Chat</strong>
-            </h3>
-          </div>
+            <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
+              <MdOutlineGroups className="icreact bg-fuchsia-300" />
+              <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
+                Click on <br />
+                <strong>Call and Chat</strong>
+              </h3>
+            </div>
 
-          <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
-            <FaGrinStars className="icreact bg-violet-400" />
-            <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
-              <strong>Rate & Review</strong> <br />
-              after consultation
-            </h3>
+            <div className="flex flex-col items-center justify-center gap-2 p-1 text-center service-card-sign rounded-xl sm:p-3">
+              <FaGrinStars className="icreact bg-violet-400" />
+              <h3 className="text-[10px] sm:text-xs text-[#2f1254] sm:font-semibold">
+                <strong>Rate & Review</strong> <br />
+                after consultation
+              </h3>
+            </div>
           </div>
         </div>
       </div>

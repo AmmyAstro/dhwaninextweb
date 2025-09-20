@@ -1,19 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+const initialState = {
+  formData: {
+    namee: '',
+    day: '',
+    month: '',
+    year: '',
+    birthHour: '',
+    birthMinute: '',
+    birthplace: '',
+    type: 'Cheiro / Chaldean',
+  },
+};
+
 const formInputSlice = createSlice({
   name: 'formInput',
-  initialState: {
-    formData: {
-      name: '',
-      day: '',
-      month: '',
-      year: '',
-      birthHour: '',
-      birthMinute: '',
-      birthplace: '',
-      type: 'Cheiro / Chaldean',
-    },
-  },
+  initialState,
   reducers: {
     setFormData: (state, action) => {
       state.formData = { ...state.formData, ...action.payload };
@@ -23,6 +25,7 @@ const formInputSlice = createSlice({
     },
   },
 });
+
 
 export const { setFormData, resetFormData } = formInputSlice.actions;
 export const selectFormData = (state) => state.formInput.formData;

@@ -1,52 +1,92 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client";
+
 import Image from "next/image";
-import { useState } from "react";
+import { useSelector } from "react-redux";
+import { useGetRudraSuggMutation } from "@/app/redux/services/astrologyAPI";
+import CustomButton from "@/components/Custom/CustomButton";
+import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
-
-const rudrarr = [
-    {
-        src: "/img/three+twelve.jpg",
-        "rudraksha_key": "three_faced_twelve_faced",
-        "name": "Three + Twelve Faced Rudraksha (Teen + Baarah Mukhi)",
-        "recommend": "You are recommended to wear a combination of THREE and TWELVE FACED Rudraksha.",
-        "detail": "Twelve face rudraksha is symbol of Aditya. This symbolises lord Vishnu too. It should be worn by people wanting to attain influential and powerful positions. It is an extremely blessed bead and provides protection against many evils and perils. The bead is said to increase charisma and charm. Helps in ruling and creating a powerful aura round oneself. Malefic effects of the Sun are controlled."
-    }
-]
 export default function Rudrasugg() {
+  const formData = useSelector((state) => state.daUserForm);
+
+  console.log("🟤 Redux formData in Rudrasugg:", formData);
+
+  const isFormEmpty =
+    !formData?.day ||
+    !formData?.month ||
+    !formData?.year;
+
+  const { mainData: rudraData, loading, error } = !isFormEmpty
+    ? useAPIFetchMHook(useGetRudraSuggMutation, formData)
+    : { mainData: null, loading: false, error: null };
+
+  if (isFormEmpty) {
+    return <p className="text-center text-gray-500">Waiting for input form...</p>;
+  }
+
+  if (loading) {
     return (
-
-                    <section className="basic-details-main w-full flex flex-col gap-5">
-                        <div>
-                            {rudrarr.map((ruarr, index) => (
-                                <div key={index} className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3">
-                                    <div className="flex flex-col gap-2">
-                                        <span className="text-center text-xl">Rudraksha Suggestions  </span>
-                                        <div className="flex flex-col gap-3 text-sm">
-                                            <Image src={ruarr.src} width={100} height={100} alt="rudraksha image" />
-                                            <div className="flex  gap-5 bg-purple-100 rounded-lg px-4 py-2">
-                                                <h5 className="font-semibold">Rudraksha Name : </h5>
-                                                <span>{ruarr.name}</span>
-                                            </div>
-                                            <div className="flex gap-5  bg-purple-100 rounded-lg px-4 py-2">
-                                                <h5 className="font-semibold">Rudraksha Key : </h5>
-                                                <span>{ruarr.rudraksha_key}</span>
-                                            </div>
-                                            <div className="flex flex-col  justify-around bg-purple-100 rounded-lg px-4 py-2">
-                                                <h5 className="font-semibold">Recommendation : </h5>
-                                                <span>{ruarr.recommend}</span>
-                                            </div>
-                                            <div className="flex flex-col  justify-around bg-purple-100 rounded-lg px-4 py-2">
-                                                <h5 className="font-semibold">Rudraksha Details  : </h5>
-                                                <span>{ruarr.detail}</span>
-                                            </div>
-
-                                        </div>
-                                    </div>
-
-                                </div>
-                            ))}
-                        </div>
-                    </section>
- 
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="loader-all"></span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Rudraksha Suggestions...</span>
+      </div>
     );
+  }
+
+  if (error) {
+    return <p className="text-center text-red-500">{error}</p>;
+  }
+
+  if (!rudraData) return null;
+
+  return (
+    <section className="basic-details-main w-full flex flex-col gap-5">
+      <div className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3 bg-purple-100">
+        <span className="text-center text-xl font-semibold text-purple-700">
+          Rudraksha Suggestion
+        </span>
+
+        <div className="flex flex-col gap-3 text-sm">
+          <div className="flex justify-center">
+            <Image
+              src={`https://json.astrologyapi.com/v1${rudraData.img_url}`}
+              width={120}
+              height={120}
+              alt="rudraksha image"
+              className="rounded"
+            />
+          </div>
+
+          <div className="flex gap-5 bg-purple-100 rounded-lg px-4 py-2">
+            <h5 className="font-semibold">Rudraksha Name:</h5>
+            <span>{rudraData.name}</span>
+          </div>
+
+          <div className="flex gap-5 bg-purple-100 rounded-lg px-4 py-2">
+            <h5 className="font-semibold">Rudraksha Key:</h5>
+            <span>{rudraData.rudraksha_key}</span>
+          </div>
+
+          <div className="flex flex-col bg-purple-100 rounded-lg px-4 py-2">
+            <h5 className="font-semibold">Recommendation:</h5>
+            <span>{rudraData.recommend}</span>
+          </div>
+
+          <div className="flex flex-col bg-purple-100 rounded-lg px-4 py-2">
+            <h5 className="font-semibold">Details:</h5>
+            <span>{rudraData.detail}</span>
+          </div>
+
+          <div className="mt-4">
+            <CustomButton
+              variant="purple"
+              className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition w-fit"
+            >
+              Buy Now
+            </CustomButton>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
