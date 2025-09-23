@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { AlertLoading } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import toast from "react-hot-toast";
+import React, { useContext } from 'react';
 
 
 
@@ -32,42 +33,8 @@ const astrologerlist = data?.filter((item) => item.availability === 1);
 useEffect(()=>{
 },[astrologerlist])
 
-  const [busyastro, setBusyAstro] = useState(null);
-
-  useEffect(() => {
-    if (!socket) {
-      console.log("socket not available");
-      return;
-    }
-
-    socket.on("astrologer_request_busy", (data) => {
-
-      setBusyAstros((prev) => {
-        const id = parseInt(data.astro_id);
-        if (!prev.includes(id)) {
-          return [...prev, id];
-        }
-        return prev;
-      });
-    });
-
-    const handleFree = (data) => {
-
-      setBusyAstros((prev) => {
-        const id = parseInt(data.astro_id);
-        return prev.filter((astroId) => astroId !== id);
-      });
-    };
 
 
-    socket.on("astrologerfree", handleFree);
-
-
-    return () => {
-      socket.off("astrologer_request_busy");
-      socket.off("astrologerfree", handleFree);
-    };
-  }, [socket]);
 
 const chatredirect = (astroid) => {
     setAlert(true);
@@ -165,17 +132,13 @@ const chatredirect = (astroid) => {
                                 </div>
                                 <div className="w-full md:px-10 flex items-center justify-between ">
 
-                                    {
-                                        busyAstros.includes(astro?.id) ? 
-
- <><CustomButton type="button" variant={"yellow"} onClick={astrologerbusy} className=""> Busy</CustomButton>
- <CustomButton type="button" variant={"yellow"} onClick={astrologerbusy} className=""> Busy</CustomButton></>
-                                        :
+                                      
+                                  
  <><CustomButton type="button" variant={"green"}
                                                 onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton><CustomButton type="button" variant={"green"}
                                                     onClick={() => callredirect(reca?.id)} className=""> Call</CustomButton></>
 
-                                    }
+                                    
 
                                    
                                 </div>

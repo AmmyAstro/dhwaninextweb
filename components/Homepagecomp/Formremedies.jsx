@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import {  useState } from "react";
 import { useDispatch } from "react-redux";
 import { useRouter } from "next/navigation";
 import axios from "axios";
@@ -17,10 +17,16 @@ import Recastro from "../Smcompo/Recastro";
 import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
 import Image from "next/image";
+import { AlertLoading } from "@/app/common";
+import { FaSalesforce } from "react-icons/fa";
+
+
 
 export default function Formremedies({ slug }) {
   const dispatch = useDispatch();
   const router = useRouter();
+
+  const [alert,setAlert] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -63,10 +69,10 @@ export default function Formremedies({ slug }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setAlert(true);
     const { lat, lon } = await fetchCoordinates(formData.birthplace);
 
-    const finalForm = {
-      ...formData,
+    const finalForm = {  ...formData,
       day: +formData.day,
       month: +formData.month,
       year: +formData.year,
@@ -77,7 +83,12 @@ export default function Formremedies({ slug }) {
       tzone: lon / 15,
     };
 
+
+
+
+
     dispatch(setdaUserForm(finalForm));
+    setAlert(false);
     router.push(`/formpage/formresult/${slug}`);
   };
 
@@ -232,6 +243,8 @@ export default function Formremedies({ slug }) {
       <Recastro />
       <FAQue />
       <Callchatsec />
+
+      <AlertLoading show={alert} title="Please Wait.." />
     </section>
   );
 }
