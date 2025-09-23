@@ -203,12 +203,12 @@ const Kundlimain = () => {
             </div>
           </div>
 
-          <Kundlioth/>
+          <Kundlioth />
 
         </div>
 
         <div className="kundli-sec-side-item col-span-2 w-full">
-          <div className="kundli-side rounded-2xl shadow-xl p-3   gap-5">
+          <div className="kundli-side rounded-2xl    gap-5">
 
             <div className="side-sec ">
               <div className="k-side-top  border-0  flex flex-col gap-5">
@@ -219,12 +219,12 @@ const Kundlimain = () => {
             </div>
           </div>
 
-        
+
         </div>
 
       </div>
-  <Freereport />
-          <Recastro />
+      <Freereport />
+      <Recastro />
       <FAQue />
       <Callchatsec />
     </section>

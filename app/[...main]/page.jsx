@@ -71,6 +71,7 @@ import CallOptionModal from "@/components/Smcompo/CallOptionModal";
 import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
+import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
 
 export default function ServicePage() {
     const params = useParams();
@@ -248,6 +249,7 @@ export default function ServicePage() {
         tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
         paynow: <CartPage />,
+        yogdasha: <Charyogd/>,
     };
 
     const paynow = {

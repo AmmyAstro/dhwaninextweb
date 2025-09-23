@@ -17,38 +17,38 @@ export default function Freereport() {
         {
             id: 1,
             src: "/ds-img/dating.gif",
-            name: "Love Calculator",
-            link: "/homepage/doubleform", slug: "lovecal"
+            name: "Love Compatibilty",
+            link: "/doubleform", slug: "kundlislug"
         },
         {
             id: 2,
             src: "/ds-img/mars.gif",
             name: "Manglik Dosha ",
-            link: "/homepage/formpage", slug: "manglik",
+            link: "/formpage", slug: "manglik",
         },
         {
             id: 3,
             src: "/ds-img/solar-system.gif",
-            name: "Gochar Phal (Transit)",
-            link: "/homepage/formpage", slug: "transitwest",
+            name: "Lal Kitab",
+            link: "/formpage", slug: "lalkitab",
         },
         {
             id: 4,
             src: "/ds-img/uranus.gif",
             name: "Sade Sati Report",
-            link: "/homepage/formpage", slug: "sadesati",
+            link: "/formpage", slug: "sadesati",
         },
         {
             id: 5,
             src: "/ds-img/horoscope.gif",
-            name: "Year Analysis ",
-            link: "/homepage/formpage", slug: "varshaphal",
+            name: "Moon Sign ",
+            link: "/formpage", slug: "moonbio",
         },
         {
             id: 6,
             src: "/ds-img/taurus.gif",
             name: "Ascendant Report ",
-            link: "/homepage/formpage", slug: "ascendant",
+            link: "/formpage", slug: "ascendant",
         },
     ];
 
@@ -76,7 +76,7 @@ export default function Freereport() {
                         prevEl: ".swiper-button-prev-free",
                     }}
                     // pagination={{ clickable: true }}
-                    autoplay={false}
+                    autoplay={true}
                     loop={true}
                     className="mySiperfree w-[21rem] md:w-full"
                     style={{

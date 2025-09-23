@@ -17,11 +17,11 @@ export default function Callchatsec() {
         </h3>
       </div>
       <div className="flex items-center justify-center gap-5">
-        <Link href={"/homepage/callAstro"} className="head-wrap">
+        <Link href="/chatAstro" className="head-wrap">
           <CustomButton type="button" variant={"red"} className="" >  <IoIosChatbubbles className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> Chat With Astrologers</span></CustomButton></Link>
 
-        <Link href={"/homepage/chatAstro"} className="head-wrap">
+        <Link href="/callAstro" className="head-wrap">
           <CustomButton type="button" variant={"red"} className="" >  <IoCall className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> Talk To Astrologers</span></CustomButton>
         </Link>

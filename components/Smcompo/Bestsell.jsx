@@ -1,30 +1,34 @@
 'use client';
 import useScrollZoom from "@/app/Hooks/scrollZoom";
+import { link } from "@heroui/react";
 import Image from "next/image";
 
 const bestsell = [
     {
         id: 0,
         name: "Pendant",
-        src: "/ds-img/st1.webp",
+        src: "/ds-img/machpennd.jpg",        
+        link: "https://shop.dhwaniastro.com/collections/pendants",
     },
     {
         id: 1,
-        name: "Divine Mala",
-
-        src: "/ds-img/st6.webp",
+        name: "Kada",
+        src: "/ds-img/kada.jpg",
+        link:"https://shop.dhwaniastro.com/collections/kada",
 
     },
     {
         id: 2,
         name: "Bracelet",
+        src: "/ds-img/Business.png",
+        link: "https://shop.dhwaniastro.com/collections/bracelets",
 
-        src: "/ds-img/st3.webp",
     },
     {
         id: 3,
-        name: "Love Bracelet",
-        src: "/ds-img/st3.webp",
+        name: "Divine Mala",
+        src: "/ds-img/dmala.jpg",
+        link:"https://shop.dhwaniastro.com/collections/mala",
 
     },
 
@@ -35,10 +39,10 @@ useScrollZoom(".head-wrap")
     return (
         <section className="w-full">
             <div className="side-pop p-3 flex flex-col gap-3 border-1 border-gray-200 shadow-lg rounded-2xl">
-                <span className="text-[#000] text-center font-semibold text-xl"> Shop Best Sellers At Store</span>
+                <span className="text-[#000] text-center font-semibold text-xl"> Shop Best Sellers At Shopify</span>
                 <div className="pop-imgs  grid grid-cols-2 justify-between gap-3">
                     {bestsell.map((bestsell, index) => (
-                        <div key={index} className="head-wrap pop-img-txt flex-col items-center justify-items-center">
+                        <div key={index} className="head-wrap cursor-pointer pop-img-txt  gap-1 flex flex-col items-center justify-center">
                             <Image
                                 alt="best seller image "
                                 className="kundli-imgs md:w-32 md:h-25 w-35 h-30 rounded-lg shadow-lg object-cover"
@@ -48,7 +52,7 @@ useScrollZoom(".head-wrap")
                                 unoptimized
                                 src={bestsell.src}
                             />
-                            <span className="text-[#000]  text-xs"> {bestsell.name}</span>
+                            <span className="text-[#000] text-center font-semibold text-xs"> {bestsell.name}</span>
                         </div>
                     ))}
 

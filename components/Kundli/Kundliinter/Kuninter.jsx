@@ -121,17 +121,9 @@ export default function Kuninter() {
   };
 
   return (
-    <section className="w-full flex flex-col items-center justify-center md:p-5 p-2 gap-8">
+    <section className="w-full flex flex-col items-center justify-between h-full md:p-5 p-2 gap-8">
       <div className="w-full grid md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4">
-        <button
-          onClick={() => {
-            localStorage.removeItem('persist:root');
-            window.location.reload(); 
-          }}
-          className="p-2 kundli-cards text-white rounded"
-        >
-          Clear Redux Persist Cache
-        </button>
+      
         {kundlicards.map((kunca, index) => (
 
           <button key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-[#000] shadow-lg rounded-lg gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
