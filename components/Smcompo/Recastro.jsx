@@ -18,7 +18,7 @@ import { AlertLoading } from "@/app/common";
 
 
 export default function Recastro() {
- const [alert,setAlert]=useState(false);
+ const [alert,setAlert]=useState(false); 
       const router = useRouter();
      const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
