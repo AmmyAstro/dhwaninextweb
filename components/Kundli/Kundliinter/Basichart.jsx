@@ -89,7 +89,10 @@ export default function Basichart() {
     fetchCharts();
   }, [formData, getChartKundli]);
 
-  if (loading) return <p>Loading...</p>;
+  if (loading) return <div className="flex justify-center flex-col gap-4 items-center h-32">
+    <span className="loader-all"></span>
+    <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+  </div>;
   if (error) return <p className="text-red-500">Failed to load chart data.</p>;
 
   const chartTypes = ["chalit", "D9"];
@@ -99,32 +102,32 @@ export default function Basichart() {
   };
 
   return (
-    
+
     <div className="basic-kundli-charts flex flex-col gap-6 items-center">
       <div className="text-sm md:text-xl text-white text-center font-bold bg-[#2f1254] rounded-lg px-10 py-2 w-full shadow-lg">
         Dhwani Astro Kundli Birth Chart & Planetary Positions
       </div>
-    <div className="lag-nav-chart w-full grid md:grid-cols-2 gap-6">
-      {chartTypes.map((type) => (
-        <div key={type} className="lagna-chart flex flex-col items-center gap-2">
-          <h5 className="text-xs md:text-sm text-white bg-[#2f12549e] rounded-full px-6 py-1 capitalize">
-            {chartLabels[type]}
-          </h5>
-          <div className="chart-img w-full">
-            {chartData[type]?.svg ? (
-              <div
-                dangerouslySetInnerHTML={{
-                  __html: beautifyKundliSvg(chartData[type].svg),
-                }}
-              />
-            ) : (
-              <p className="text-center text-red-500">Chart not available</p>
-            )}
+      <div className="lag-nav-chart w-full grid md:grid-cols-2 gap-6">
+        {chartTypes.map((type) => (
+          <div key={type} className="lagna-chart flex flex-col items-center gap-2">
+            <h5 className="text-xs md:text-sm text-white bg-[#2f12549e] rounded-full px-6 py-1 capitalize">
+              {chartLabels[type]}
+            </h5>
+            <div className="chart-img w-full">
+              {chartData[type]?.svg ? (
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: beautifyKundliSvg(chartData[type].svg),
+                  }}
+                />
+              ) : (
+                <p className="text-center text-red-500">Chart not available</p>
+              )}
+            </div>
           </div>
-        </div>
-      ))}
-    </div>
-    
+        ))}
+      </div>
+
       <Basicdetail />
     </div>
   );

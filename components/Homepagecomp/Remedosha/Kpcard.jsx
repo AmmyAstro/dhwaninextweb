@@ -15,14 +15,17 @@ function roundUp(num, decimalPlaces) {
 export default function Kpcard() {
 
 const formData = useSelector((state) => state.daUserForm);
+const [getKpPlanets] = useGetKPplanetsMutation();
+const [getKpHouse] = useGetKPhouseMutation();
+const [getKpPlanetSign] = useGetKPplanetSigMutation();
 
 const { mainData: kp, extraData, loading, error } = useAPIFetchMHook(
-  useGetKPplanetsMutation,
+  getKpPlanets,
   formData,
   null,
   false,
   "",
-  [useGetKPhouseMutation, useGetKPplanetSigMutation]
+  [getKpHouse, getKpPlanetSign]
 );
 
 const [houseData, planetSigData] = extraData || [];

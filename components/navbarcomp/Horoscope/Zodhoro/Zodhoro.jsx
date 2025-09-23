@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 
-import Monthly from "@/components/navbarcomp/Horoscope/Zodyester/Monthly";
+// import Monthly from "@/components/navbarcomp/Horoscope/Zodyester/Monthly";
 import Today from "@/components/navbarcomp/Horoscope/Zodyester/Today";
 import Tomorrow from "@/components/navbarcomp/Horoscope/Zodyester/Tomorrow";
 // import Weekly from "@/components/navbarcomp/Horoscope/Zodyester/Weekly";
@@ -14,7 +14,7 @@ const tabs = [
   { id: "yesterday", label: "Yesterday", component: <Yesterday /> },
   { id: "today", label: "Today", component: <Today /> },
   { id: "tomorrow", label: "Tomorrow", component: <Tomorrow /> },  
-  { id: "monthly", label: "Monthly", component: <Monthly /> },
+  // { id: "monthly", label: "Monthly", component: <Monthly /> },
 ];
 
 export default function Zodhoro() {

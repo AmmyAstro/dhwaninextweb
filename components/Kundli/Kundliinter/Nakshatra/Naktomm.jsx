@@ -47,7 +47,7 @@ export default function Naktomm() {
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4">
       <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
-        <span className="text-red-500">Nakshatra Prediction: </span> of Tomorrow
+        <span className="text-red-500">Nakshatra Prediction: </span> Tomorrow
       </h5>
 
       <section className="basic-details-main w-full flex flex-col gap-6">

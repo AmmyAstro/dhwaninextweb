@@ -1,9 +1,10 @@
 "use client";
-import { configureStore } from "@reduxjs/toolkit";
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
 import { persistStore, persistReducer } from "redux-persist";
-import storage from "redux-persist/lib/storage"; // localStorage
+import storage from "redux-persist/lib/storage"; 
 import createSagaMiddleware from "redux-saga";
-import { combineReducers } from "redux";
+import rootSaga from "./saga";
+import { astrologyApi } from "./services/astrologyAPI";
 
 import authSlice from "./reducer/auth/authSlice";
 import astrologerSlice from "./reducer/astrologer/astrlogerSlice";
@@ -15,9 +16,9 @@ import TempChat from "./reducer/chat/TempSlice.js";
 import sendRequestSlice from "./reducer/chat/sendRequestSlice.js";
 import chatCompletSlice from "./reducer/chat/chatCompletSlice.js";
 import ChatAlertSlice from "./reducer/chat/ChatAlertSlice.js";
-import lalkitabSlice from './reducer/astrology-api/lalkitabSlice.js';
-import formInputReducer from './reducer/formInput/formInputSlice.js';
-import CallingSlice from './reducer/Calling/CallingSlice.js';
+import lalkitabSlice from "./reducer/astrology-api/lalkitabSlice.js";
+import formInputReducer from "./reducer/formInput/formInputSlice.js";
+import CallingSlice from "./reducer/Calling/CallingSlice.js";
 import CallingResponse from "./reducer/Calling/CallingResponse.js";
 import BookingReducer from "./reducer/Booking/BookingReducer.js";
 import PaymentSlice from "./reducer/Booking/PaymentSlice.js";
@@ -27,7 +28,30 @@ import getFollowHistory from "./reducer/astrologer/getFollowHistory.js";
 import callCompletSlice from "./reducer/Calling/callCompletSlice.js";
 import phonecallSlice from "./reducer/Calling/phonecallSlice.js";
 
-import rootSaga from "./saga";
+// ammy slice reducer 
+import daUserFormReducer from "./services/daUserFormSlice";
+
+
+
+const persistConfig = {
+  key: "daUserForm",
+  storage,
+  whitelist: [
+    "name",
+    "day",
+    "month",
+    "year",
+    "hour",
+    "min",
+    "lat",
+    "lon",
+    "tzone",
+    "birthplace",
+  ],
+};
+
+const persistedDaUserFormReducer = persistReducer(persistConfig, daUserFormReducer);
+
 
 
 const rootReducer = combineReducers({
@@ -51,29 +75,25 @@ const rootReducer = combineReducers({
   followastrologer: UserFollowSlice,
   getfollowhistory: getFollowHistory,
   call_completed: callCompletSlice,
-  phonecall: phonecallSlice
+  phonecall: phonecallSlice,
+
+
+  // Amrender Slice 
+  daUserForm: persistedDaUserFormReducer,
+  [astrologyApi.reducerPath]: astrologyApi.reducer,
 });
 
 
-const persistConfig = {
-  key: "root",
-  storage,
-  whitelist: ["astrologerReducer", "auth", "getuserDetail"],
-
-
-};
-
-const persistedReducer = persistReducer(persistConfig, rootReducer);
 
 const sagaMiddleware = createSagaMiddleware();
 
 export const store = configureStore({
-  reducer: persistedReducer,
+  reducer: rootReducer,
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
-      thunk: false,
+      thunk: true, 
       serializableCheck: false,
-    }).concat(sagaMiddleware),
+    }).concat(sagaMiddleware, astrologyApi.middleware),
 });
 
 sagaMiddleware.run(rootSaga);

@@ -3,17 +3,10 @@
 import { useParams } from "next/navigation";
 import Basichart from "@/components/Kundli/Kundliinter/Basichart";
 import General from "@/components/Kundli/Kundliinter/Generallife/General";
-import Natal from "@/components/Kundli/Kundliinter/Western/Natal";
-import Numero from "@/components/Kundli/Kundliinter/Western/Numero";
-import Compatwest from "@/components/Kundli/Kundliinter/Western/Compatwest";
-import Solar from "@/components/Kundli/Kundliinter/Western/Solar";
-import Lunar from "@/components/Kundli/Kundliinter/Western/Lunar";
-import Transit from "@/components/Kundli/Kundliinter/Western/Transit";
 import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
 import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/KundliMilanPage";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Myday from "@/components/Kundli/Kundliinter/Myday/Myday";
-import Varshaphal from "@/components/Kundli/Kundliinter/Varshaphal/Varshaphal"; 
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import Sadhesati from "@/components/Kundli/Kundliinter/Sadhesati/Sadhesati";
@@ -41,7 +34,6 @@ export default function Kundlipage() {
     matchkundli: Matchkuinter, 
     numerokundli: Numerokundli,
     mydaytoday: Myday,
-    varshaphal: Varshaphal,
     nakshatra: Nakshatra,
     lalkitab: Lalkitab,
     sadhesati: Sadhesati,

@@ -17,7 +17,7 @@ const remdosha = [
   { id: 1, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/formpage", slug: "sadesati" },
   { id: 2, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/formpage", slug: "kalsharp" },
   { id: 3, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/formpage", slug: "manglik" },
-  
+  { id: 4, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
 ];
 const calbox = [
 
