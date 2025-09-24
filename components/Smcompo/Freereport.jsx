@@ -62,10 +62,10 @@ export default function Freereport() {
             <div className="slider-freereport  w-full relative">
 
                 <div className="absolute top-1/2 left-[-2px] sm:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
-                    <button className="swiper-button-prev-free">‹</button>
+                    <button className="swiper-button-prev-free rounded-lg">‹</button>
                 </div>
                 <div className="absolute top-1/2 right-[-0px] sm:right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
-                    <button className="swiper-button-next-free">›</button>
+                    <button className="swiper-button-next-free rounded-lg">›</button>
                 </div>
                 <Swiper
                     modules={[Navigation, Pagination, Autoplay]}
