@@ -30,6 +30,7 @@ import phonecallSlice from "./reducer/Calling/phonecallSlice.js";
 
 // ammy slice reducer 
 import daUserFormReducer from "./services/daUserFormSlice";
+import idSlice from "./reducer/chat/idSlice.js";
 
 
 
@@ -77,9 +78,10 @@ const rootReducer = combineReducers({
   call_completed: callCompletSlice,
   phonecall: phonecallSlice,
 
-
+  id_slice:idSlice,
   // Amrender Slice 
   daUserForm: persistedDaUserFormReducer,
+
   [astrologyApi.reducerPath]: astrologyApi.reducer,
 });
 

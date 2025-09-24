@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { resetChatAlertData, setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import UserChat from "../ChatComponent/UserChat";
+import { setIdRequest } from "../redux/reducer/chat/idSlice";
 
 export default function ChatToast({
   name = "Astro Name",
@@ -26,11 +27,6 @@ export default function ChatToast({
   const [room_Id, setRoom_Id] = useState("");
   const [astro_id, setAstro_Id] = useState("");
   const [isChatStarted, setIsChatStarted] = useState(false);
-
-
-
-
-
 
   const timerRef = useRef(null);
 
@@ -53,29 +49,29 @@ export default function ChatToast({
   }, [astrologerData]);
 
   useEffect(() => {
-  if (!socket || !room_Id || !astro_id) return;
+    if (!socket || !room_Id || !astro_id) return;
 
-  if (timerRef.current) {
-    clearInterval(timerRef.current);
-  }
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+    }
 
-  timerRef.current = setInterval(() => {
-    setTimeLeft((prevTime) => {
-      if (prevTime <= 1) {
-        clearInterval(timerRef.current);
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(timerRef.current);
 
-     autoconnect();
-        return 0;
-      }
+          autoconnect();
+          return 0;
+        }
 
-      return prevTime - 1;
-    });
-  }, 1000);
+        return prevTime - 1;
+      });
+    }, 1000);
 
-  return () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-  };
-}, [room_Id, astro_id, socket, dispatch]);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [room_Id, astro_id, socket, dispatch]);
 
 
   const stopTimer = () => {
@@ -84,10 +80,10 @@ export default function ChatToast({
       timerRef.current = null;
     }
   };
-const resetTimer = () => {
-  stopTimer();
-  setTimeLeft(timeLeft); 
-};
+  const resetTimer = () => {
+    stopTimer();
+    setTimeLeft(timeLeft);
+  };
 
   const formatTime = (seconds) => {
     const min = Math.floor(seconds / 60);
@@ -112,6 +108,8 @@ const resetTimer = () => {
       if (data.roomid === room_Id) {
         stopTimer();
         toast.error("Your chat request was rejected");
+
+        dispatch(setIdRequest(astro_id));
         dispatch(resetChatAlertData());
         setIsChatStarted(false);
         resetTimer();
@@ -123,7 +121,7 @@ const resetTimer = () => {
         stopTimer();
         toast.error("The astrologer has rejected your chat request.");
         dispatch(resetChatAlertData());
-         resetTimer();
+        resetTimer();
       }
     };
 
@@ -135,20 +133,20 @@ const resetTimer = () => {
     };
 
 
-       const handleAutoChat = (data) =>{
-        if (data.roomId === room_Id) {
+    const handleAutoChat = (data) => {
+      if (data.roomId === room_Id) {
         stopTimer();
-         toast.error("Your chat request was rejected");
+        toast.error("Your chat request was rejected");
         dispatch(resetChatAlertData());
         resetTimer();
         setIsChatStarted(false);
-      } 
+      }
     }
     socket.on("chat_started_user", handleChatStarted);
     socket.on("chat_rejected_astrologer", handleAstroReject);
     socket.on("chat_rejected", handleChatRejected);
     socket.on("user_conformation_chat", handleUserConfirmation);
-    socket.on("chat_reject_auto",handleAutoChat);
+    socket.on("chat_reject_auto", handleAutoChat);
 
     return () => {
       stopTimer();
@@ -156,7 +154,7 @@ const resetTimer = () => {
       socket.off("chat_rejected_astrologer", handleAstroReject);
       socket.off("chat_rejected", handleChatRejected);
       socket.off("user_conformation_chat", handleUserConfirmation);
-      socket.off("chat_reject_auto",handleAutoChat);
+      socket.off("chat_reject_auto", handleAutoChat);
     };
   }, [socket, room_Id, astrologerData, dispatch]);
 
@@ -175,16 +173,16 @@ const resetTimer = () => {
       (res) => console.log("Rejected response:", res)
     );
 
+
+
     stopTimer();
-   
-    
+
+
 
 
   };
-
-
-  const autoconnect = () =>{
-      socket.emit(
+  const autoconnect = () => {
+    socket.emit(
       "autodisconnect",
       { room_id: room_Id, astro_id: astro_id },
       (res) => console.log("Rejected response:", res)

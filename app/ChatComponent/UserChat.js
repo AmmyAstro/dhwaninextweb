@@ -491,7 +491,7 @@ const UserChat = ({
           if (order.success) {
             const userId = user?.id;
             const paymentId = order.payment_id;
-            const totalamount = order.paymentamount;
+            const totalamount = amount;
             const method = order.paymentmethod;
 
             dispatch(

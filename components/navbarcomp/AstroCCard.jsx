@@ -13,6 +13,7 @@ import toast from "react-hot-toast";
 import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
 import { IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
+import { useSelect } from "@heroui/react";
 
 
 
@@ -29,6 +30,18 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
   const router = useRouter();
   const dispatch = useDispatch();
 
+
+
+const {id} = useSelector((state) =>state.id_slice);
+
+
+
+
+
+useEffect(()=>{
+setSameUser(id);
+
+},[id])
 
 
 
@@ -64,12 +77,12 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
   }, [userData])
 
 
-   
-useEffect(()=>{
+
+  useEffect(() => {
 
 
-  console.log("asa",sameUser);
-},[sameUser])
+    console.log("asa", sameUser);
+  }, [sameUser])
 
   useEffect(() => {
     if (!socket) {
@@ -88,7 +101,7 @@ useEffect(()=>{
     });
 
     const handleFree = (data) => {
-       
+
       const id = parseInt(data.astro_id);
 
 
@@ -117,8 +130,8 @@ useEffect(()=>{
 
 
 
-  useEffect(() => { 
-    console.log("XXXA",sameUser);
+  useEffect(() => {
+    console.log("XXXA", sameUser);
   }, [sameUser])
 
   useEffect(() => {
