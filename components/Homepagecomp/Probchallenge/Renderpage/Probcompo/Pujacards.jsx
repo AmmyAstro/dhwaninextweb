@@ -3,32 +3,32 @@
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
-export default function Pujacards({data, heading}) {
-useScrollZoom(".head-wrap");
+export default function Pujacards({ data, heading }) {
+    useScrollZoom(".head-wrap");
     return (
         <div className="flex flex-col items-center gap-2">
-            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold" dangerouslySetInnerHTML={{__html : heading}}>
-            
+            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold" dangerouslySetInnerHTML={{ __html: heading }}>
+
             </h1>
 
 
             <div className="love-product-new grid md:grid-cols-3 lg:grid-cols-4 grid-cols-2 gap-4">
-                { data.map((card, index) => (
-                       <Link key={index} target="-" href={card.href}
-                       className="head-wrap max-w-xs rounded-xl overflow-hidden  bg-white"
-                   >
-                       <div className="relative rounded-lg overflow-hidden w-full md:h-64 h-40">
-                           <Image
-                               src={card.srcc}
-                               alt="Puja for Relationship Problems"
-                               fill
-                               className="object-cover" />
-                       </div>
-                       <div className="p-2">
-                           <h3 className="text-xs md:text-sm font-semibold text-gray-800 truncate">
-                               {card.nm}
-                           </h3>
-                           <div className="mt-1 flex items-center space-x-2">
+                {data.map((card, index) => (
+                    <Link key={index} target="-" href={card.href}
+                        className="head-wrap max-w-xs rounded-xl overflow-hidden  bg-white"
+                    >
+                        <div className="relative rounded-lg overflow-hidden w-full md:h-64 h-40">
+                            <Image
+                                src={card.srcc}
+                                alt="Puja for Relationship Problems"
+                                fill
+                                className="object-cover" />
+                        </div>
+                        <div className="p-2 flex flex-col gap-1">
+                            <h3 className="text-xs md:text-sm font-semibold text-gray-800 truncate">
+                                {card.nm}
+                            </h3>
+                            {/* <div className="mt-1 flex items-center space-x-2">
                                <span className="line-through text-gray-400 md:text-sm text-xs">
                                    {card.old}
                                </span>
@@ -38,11 +38,13 @@ useScrollZoom(".head-wrap");
                                <span className="bg-purple-100 text-purple-700 md:text-xs text-[10px]  font-semibold px-2 py-0.5 rounded">
                                    {card.off}
                                </span>
-                           </div>
-                       </div>
-                   </Link>
+                           </div> */}
+                            <span className="text-white  self-center items-center w-fit  bg-purple-400 rounded-full px-4 py-0 tracking-widest font-light text-xs ">Click to know more...</span>
+
+                        </div>
+                    </Link>
                 ))}
-             
+
 
             </div>
         </div>

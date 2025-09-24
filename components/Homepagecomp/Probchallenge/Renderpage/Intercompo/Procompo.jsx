@@ -1,5 +1,6 @@
 "use client";
 
+import Freereport from "@/components/Smcompo/Freereport";
 import Image from "next/image";
 
 import Link from "next/link";
@@ -7,6 +8,7 @@ import Link from "next/link";
 export default function Procompo({ data, heading }) {
 
     return (
+        <>
 
         <div className="flex flex-col items-center gap-2">
             <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold" dangerouslySetInnerHTML={{ __html: heading }}>
@@ -27,11 +29,12 @@ export default function Procompo({ data, heading }) {
                                 fill
                                 className="object-cover" />
                         </div>
-                        <div className="p-2">
-                            <h3 className="text-xs md:text-sm font-semibold text-gray-800 truncate">
+                        <div className="p-2 flex flex-col gap-1">
+                            <h3 className="text-xs md:text-sm font-semibold text-start text-gray-800 truncate">
                                 {card.nm}
                             </h3>
-                            <div className="mt-1 flex items-center space-x-2">
+                            <span className="text-white  self-center items-center w-fit  bg-purple-400 rounded-full px-4 py-0 tracking-widest font-light text-xs ">Click to know more...</span>
+                            {/* <div className="mt-1 flex items-center space-x-2">
                                 <span className="line-through text-gray-400 md:text-sm text-xs">
                                     {card.old}
                                 </span>
@@ -41,7 +44,7 @@ export default function Procompo({ data, heading }) {
                                 <span className="bg-purple-100 text-purple-700 md:text-xs text-[10px]  font-semibold px-2 py-0.5 rounded">
                                     {card.off}
                                 </span>
-                            </div>
+                            </div> */}
                         </div>
                     </Link>
                 ))}
@@ -49,5 +52,7 @@ export default function Procompo({ data, heading }) {
             </div>
 
         </div>
+<Freereport/>
+        </>
     );
 }
