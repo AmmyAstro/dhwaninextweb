@@ -13,7 +13,14 @@ export async function POST(request: Request) {
     
   const { amount } = await request.json();
   const finalamount=GstAmount(amount);
-   
+
+
+
+
+
+
+
+  
 if (!amount) {
       return new Response(
         JSON.stringify({ error: 'Amount is required' }),
@@ -23,11 +30,12 @@ if (!amount) {
 const order = await razorpay.orders.create({
       amount: finalamount * 100,  
       currency: 'INR',
-      receipt: `receipt#${Math.floor(Math.random() * 1000)}`,
       
+      receipt: `receipt#${Math.floor(Math.random() * 1000)}`
     });
  return new Response(JSON.stringify(order), {
-      status: 200, 
+      status: 200,
+    
     });
 
   } catch (error) {

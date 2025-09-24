@@ -64,7 +64,7 @@ export default function RequestForm({ params }) {
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
-    // dispatch(getUserFetch());
+
 
   }, [dispatch]);
 
@@ -170,7 +170,7 @@ const gender = ["Male", "Female", "Other"];
         timeOfBirth: time || "",
         occupation: occupation || "Unknown",
         location: place || "",
-        phoneNumber: phone || "",
+        phoneNumber:"**********",
         room_id: roomId || "",
         astro_id: astro_id || "",
         user_id: user?.id || "",

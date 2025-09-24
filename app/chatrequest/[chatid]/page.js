@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 
+
 import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
@@ -21,7 +22,7 @@ import {
 } from "../../redux/reducer/chat/sendRequestSlice";
 import { getUserFetch } from "../../redux/reducer/auth/userSlice";
 
-import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
+import { resetChatAlertData, setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
 
@@ -103,18 +104,19 @@ export default function RequestForm({ params }) {
 
   const sendRequest = () => {
 
-    
-
-
     if (
       name == "" ||
       phone == "" ||
       dob == "" ||
       time == "" ||
-      occupation == ""
+      occupation == "" 
+     
     ) {
       toast.error("Please enter a valid Input");
     } else {
+
+
+
       setAlert(true);
       const expert_id = parseInt(astro_id);
       const user_name = name || "";
@@ -132,6 +134,7 @@ export default function RequestForm({ params }) {
           is_promotional
         })
       );
+      dispatch(resetChatAlertData());
       setDisabled(true);
     }
   };
@@ -166,7 +169,7 @@ export default function RequestForm({ params }) {
         timeOfBirth: time || "",
         occupation: occupation || "Unknown",
         location: place || "",
-        phoneNumber: phone || "",
+        phoneNumber: "***********",
         room_id: chatData?.chatId || "",
         astro_id: astro_id || "",
         user_id: user?.id || "",

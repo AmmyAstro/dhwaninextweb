@@ -27,6 +27,11 @@ export default function ChatToast({
   const [astro_id, setAstro_Id] = useState("");
   const [isChatStarted, setIsChatStarted] = useState(false);
 
+
+
+
+
+
   const timerRef = useRef(null);
 
   useEffect(() => {
@@ -48,29 +53,30 @@ export default function ChatToast({
   }, [astrologerData]);
 
   useEffect(() => {
-    if (!socket || !room_Id || !astro_id) return;
+  if (!socket || !room_Id || !astro_id) return;
 
-    timerRef.current = setInterval(() => {
-      setTimeLeft((prevTime) => {
-        if (prevTime <= 1) {
-          clearInterval(timerRef.current);
-          socket.emit("autodisconnect", {
-            room_id: room_Id,
-            astroid: astro_id,
-          });
+  if (timerRef.current) {
+    clearInterval(timerRef.current);
+  }
 
+  timerRef.current = setInterval(() => {
+    setTimeLeft((prevTime) => {
+      if (prevTime <= 1) {
+        clearInterval(timerRef.current);
 
+     autoconnect();
+        return 0;
+      }
 
-          return 0;
-        }
-        return prevTime - 1;
-      });
+      return prevTime - 1;
+    });
+  }, 1000);
 
+  return () => {
+    if (timerRef.current) clearInterval(timerRef.current);
+  };
+}, [room_Id, astro_id, socket, dispatch]);
 
-    }, 1000);
-
-    return () => clearInterval(timerRef.current);
-  }, [room_Id, astro_id, socket]);
 
   const stopTimer = () => {
     if (timerRef.current) {
@@ -78,7 +84,10 @@ export default function ChatToast({
       timerRef.current = null;
     }
   };
-
+const resetTimer = () => {
+  stopTimer();
+  setTimeLeft(timeLeft); 
+};
 
   const formatTime = (seconds) => {
     const min = Math.floor(seconds / 60);
@@ -87,83 +96,69 @@ export default function ChatToast({
   };
 
 
-
   useEffect(() => {
     if (!socket) return;
-    socket.on("chat_started_user", (data) => {
+
+    const handleChatStarted = (data) => {
+
+
       if (data.roomid === room_Id) {
-        console.log("Chat started by astrologer");
         setIsChatStarted(true);
         setTimeLeft(60);
       }
-    });
+    };
 
-    socket.on("chat_rejected_astrologer", (data) => {
-      stopTimer();
+    const handleAstroReject = (data) => {
       if (data.roomid === room_Id) {
+        stopTimer();
         toast.error("Your chat request was rejected");
-        setTimeout(() => {
-          dispatch(resetChatAlertData());
-        }, 1000);
+        dispatch(resetChatAlertData());
+        setIsChatStarted(false);
+        resetTimer();
       }
-    });
+    };
 
-    //     socket.on("chat_reject_auto", (data) => {
-    // console.log("asa");
-    //       if (data.room_id === room_Id) {
-
-    //       }
-    //     });
-
-
-    socket.on("chat_reject_auto", async (data) => {
-      if (data.roomId === currentRequest?.room_id) {
-        setIsModalOpen(false);
-        setAutoReject(true);
-        setAcceptChat(false);
-        setMessage("The User has rejected the chat request");
-        setTimeout(() => {
-          setAutoReject(false);
-        }, 3000);
-      }
-    });
-
-
-
-
-    socket.on("chat_rejected", (data) => {
+    const handleChatRejected = (data) => {
       if (data.roomid === room_Id) {
         stopTimer();
         toast.error("The astrologer has rejected your chat request.");
-        setTimeout(() => {
-          dispatch(resetChatAlertData());
-        }, 1000);
+        dispatch(resetChatAlertData());
+         resetTimer();
       }
-    });
+    };
 
-
-
-
-    socket.on("user_conformation_chat", (data) => {
+    const handleUserConfirmation = (data) => {
       if (data.roomid === room_Id) {
         stopTimer();
-        setTimeout(() => {
-
-          dispatch(resetChatAlertData());
-
-        }, 500);
+        dispatch(resetChatAlertData());
       }
-    });
+    };
+
+
+       const handleAutoChat = (data) =>{
+        if (data.roomId === room_Id) {
+        stopTimer();
+         toast.error("Your chat request was rejected");
+        dispatch(resetChatAlertData());
+        resetTimer();
+        setIsChatStarted(false);
+      } 
+    }
+    socket.on("chat_started_user", handleChatStarted);
+    socket.on("chat_rejected_astrologer", handleAstroReject);
+    socket.on("chat_rejected", handleChatRejected);
+    socket.on("user_conformation_chat", handleUserConfirmation);
+    socket.on("chat_reject_auto",handleAutoChat);
 
     return () => {
       stopTimer();
-      socket.off("chat_started_user");
-      socket.off("chat_rejected_astrologer");
-      socket.off("chat_reject_auto");
-      socket.off("chat_rejected");
-      socket.off("user_conformation_chat");
+      socket.off("chat_started_user", handleChatStarted);
+      socket.off("chat_rejected_astrologer", handleAstroReject);
+      socket.off("chat_rejected", handleChatRejected);
+      socket.off("user_conformation_chat", handleUserConfirmation);
+      socket.off("chat_reject_auto",handleAutoChat);
     };
-  }, [socket, room_Id]);
+  }, [socket, room_Id, astrologerData, dispatch]);
 
   const handleAccept = () => {
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
@@ -180,9 +175,21 @@ export default function ChatToast({
       (res) => console.log("Rejected response:", res)
     );
 
-    dispatch(resetChatAlertData());
+    stopTimer();
+   
+    
+
+
   };
 
+
+  const autoconnect = () =>{
+      socket.emit(
+      "autodisconnect",
+      { room_id: room_Id, astro_id: astro_id },
+      (res) => console.log("Rejected response:", res)
+    );
+  }
 
 
 
