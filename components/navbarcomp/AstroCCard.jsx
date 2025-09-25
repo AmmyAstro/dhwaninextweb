@@ -32,18 +32,11 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
-const {id} = useSelector((state) =>state.id_slice);
+  const { id } = useSelector((state) => state.id_slice);
 
-
-
-
-
-useEffect(()=>{
-setSameUser(id);
-
-},[id])
-
-
+  useEffect(() => {
+    setSameUser(parseInt(id));
+  }, [id])
 
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
@@ -70,18 +63,11 @@ setSameUser(id);
   const { userData } = useSelector((state) => state.getuserDetail);
 
 
-  useEffect(() => {
-
-
-
-  }, [userData])
-
+  useEffect(() => { }, [userData])
 
 
   useEffect(() => {
 
-
-    console.log("asa", sameUser);
   }, [sameUser])
 
   useEffect(() => {
@@ -130,9 +116,6 @@ setSameUser(id);
 
 
 
-  useEffect(() => {
-    console.log("XXXA", sameUser);
-  }, [sameUser])
 
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {
@@ -251,7 +234,7 @@ setSameUser(id);
 
 
 
-
+                      {console.log("sameUser:", sameUser, "astro?.id:", astro?.id)}
                       {sameUser === astro?.id ? (
                         <CustomButton
                           variant="green"
