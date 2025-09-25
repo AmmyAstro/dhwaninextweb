@@ -9,7 +9,7 @@ export default function Aboutdirect() {
   return (
  
     <div
-    className=" about-director-section py-8 px-4 max-w-7xl flex flex-col items-center justify-center self-center">
+    className=" about-director-section py-8 px-4 max-w-7xl flex flex-col gap-4 items-center justify-center self-center">
     <h1 className="relative head-wrap  text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
       • Know More About Dhwani Astro & Astrology <strong>Direct from the Director & Founder</strong> •
     </h1>

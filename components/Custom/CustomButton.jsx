@@ -27,14 +27,21 @@ export default function CustomButton({
 }) {
   const [isMounted, setIsMounted] = useState(false);
 
+  
+
   useEffect(() => {
+  const interval = setInterval(() => {
     const token = localStorageHelper.getItem("access_token");
-    if (token) {
-      setIsMounted(true);
-    }
-  }, []);
+    setIsMounted(!!token);
+  }, 1000); 
+
+  return () => clearInterval(interval);
+}, []);
+
+
 
   const loginpopup = () => {
+    
     toast.error("Your Are Offline Please Connect to Login");
   };
 
@@ -49,7 +56,7 @@ export default function CustomButton({
   ) : (
     <button
       type={type} {...props}
-      onClick={onClick}
+      onClick={loginpopup}
       className={`cursor-pointer shadow ${variantClasses[variant]} ${className}`}
     >
       {children}

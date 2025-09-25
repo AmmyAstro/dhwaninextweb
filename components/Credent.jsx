@@ -61,7 +61,7 @@ export default function Credent() {
   return (
     <section>
       <div className="discuss-expert px-3">
-        <div className="astro-paid-consultation flex flex-col items-center justify-center">
+        <div className="astro-paid-consultation flex flex-col gap-4 items-center justify-center">
           <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
             • Dhwani Astro <strong>Promises & Credentials At a glance</strong> •
           </h1>

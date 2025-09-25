@@ -29,7 +29,6 @@ const sendRequestSlice = createSlice({
   },
 });
 
-export const { sendChatRequest, sendChatReqAdd, sendChatReqFail, resetCode } =
-  sendRequestSlice.actions;
+export const { sendChatRequest, sendChatReqAdd, sendChatReqFail, resetCode }=sendRequestSlice.actions;
 
 export default sendRequestSlice.reducer;

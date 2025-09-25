@@ -10,13 +10,6 @@ import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/navbarcomp/Blogcomp";
 import Panchangmain from "@/components/navbarcomp/Panchang/Panchangmain";
-import Tarot from "@/components/navbarcomp/Tarot/Tarotmain";
-import Tarotyesno from "@/components/navbarcomp/Tarot/Tarotyesno";
-import Tarotyesnoin from "@/components/navbarcomp/Tarot/Tarotyesnoin";
-import Tarotpred from "@/components/navbarcomp/Tarot/Tarotpred";
-import Tarotpredin from "@/components/navbarcomp/Tarot/Tarotpredin";
-import Tarotwish from "@/components/navbarcomp/Tarot/Tarotwish";
-import Tarotwishin from "@/components/navbarcomp/Tarot/Tarotwishin";
 import Astroprofile from "../../components/navbarcomp/Astroprof/[id]/page";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
@@ -65,12 +58,12 @@ import RequestForm from "../chatrequest/[chatid]/page";
 import Todaylink from "../Horofootlinks/Today/page";
 import Monthlylink from "../Horofootlinks/Monthly/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
-import TarotBase from "@/components/navbarcomp/Tarot/Tarotbase";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
 import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
+import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
 
 export default function ServicePage() {
     const params = useParams();
@@ -88,7 +81,6 @@ export default function ServicePage() {
         problemLove: <Loveproblem />,
         panchangmain: <Panchangmain />,
         chaughadiyamuhurat: <Chaugadiya />,
-        tarotmain: <Tarot />,
         numerohome: <Numerohome />,
         formdcalc: <Formdcalc />,
         formscalc: <Formscalc />,
@@ -134,18 +126,14 @@ export default function ServicePage() {
 
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
-        tarotyesno: <Tarotyesno />,
-        tarotpred: <Tarotpred />,
-        tarotwish: <Tarotwish />,
         astroprofile: <Astroprofile />,
         inblog: <Inblog />,
         chat: <RequestForm />,
         repack: <RePack />,
         signin: <SignInModal />,
         astrowaitpop: <AstrowaitPop />,
-        tarotbase: <TarotBase />,
         numerokundli: <Numerokundli />,
-        nakhome : <Nakshatra/>,
+        nakhome: <Nakshatra />,
 
 
         pranic: <Heal pageName="pranic" />,
@@ -243,11 +231,9 @@ export default function ServicePage() {
     };
 
     const tarotpredict = {
-        tarotyesnoin: <Tarotyesnoin />,
-        tarotpredin: <Tarotpredin />,
-        tarotwishin: <Tarotwishin />,
         selectastro: <Selectastro />,
         paynow: <CartPage />,
+        yogdasha: <Charyogd />,
     };
 
     const paynow = {
@@ -291,26 +277,7 @@ export default function ServicePage() {
         if (path[0] === "singleform" && path[1] === "singleresult" && getKundlibtn[path[2]]) {
             Componentrender = getKundlibtn[path[2]];
         }
-
-        if (
-            path[0] === "tarotmain" &&
-            path[1] === "tarotyesno" &&
-            tarotpredict[path[2]]
-        ) {
-            Componentrender = tarotpredict[path[2]];
-        } else if (
-            path[0] === "tarotmain" &&
-            path[1] === "tarotpred" &&
-            tarotpredict[path[2]]
-        ) {
-            Componentrender = tarotpredict[path[2]];
-        } else if (
-            path[0] === "tarotmain" &&
-            path[1] === "tarotwish" &&
-            tarotpredict[path[2]]
-        ) {
-            Componentrender = tarotpredict[path[2]];
-        } else if (
+        else if (
             (path[0] === "chatAstro" || path[0] === "callAstro") &&
             path[1] === "repack" &&
             paynow[path[2]]

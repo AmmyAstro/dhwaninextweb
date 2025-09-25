@@ -9,17 +9,25 @@ const callingApi = async (payload) => {
   return axios.post(API_ENDPOINTS.Calling_Response, payload);
 };
 function* fetchKnowlityData(action) {
+
+
   try {
- const response = yield call(callingApi, action.payload);
-const parsedMessage = JSON.parse(response.data.message);
-const callstatus=parsedMessage.events.New_Hangup_Cause;
+    const response = yield call(callingApi, action.payload);
 
-     yield put(getCallingResponse(response?.data));
+    const parsedMessage = JSON.parse(response?.data?.message);
+
+    
+    const callstatus = parsedMessage.events || "Unknown";
+
+   
+
+    yield put(getCallingResponse({ callstatus }));
   } catch (error) {
-
+    console.error("Error fetching call data:", error);
     yield put(getCallingResFail(error.message));
   }
 }
+
 
 export default function* CallingResponseSaga() {
   yield takeLatest(getCallingRequest.type, fetchKnowlityData);

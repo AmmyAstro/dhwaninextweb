@@ -15,6 +15,9 @@ import { IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 
 
+// import { showChatButton, hideChatButton } from './chatButtonSlice';
+
+
 
 
 
@@ -31,6 +34,15 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
+  const { id } = useSelector((state) => state.id_slice);
+
+
+  useEffect(() => {
+    setSameUser(parseInt(id));
+  }, [id])
+
+
+ 
 
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
@@ -42,23 +54,27 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
   const [busyastro, setBusyAstro] = useState(null);
 
+
+  const [sameUser, setSameUser] = useState(0);
+
   useEffect(() => {
     const storedData = localStorageHelper.getItem("user");
     if (storedData) {
       setAuth(false);
     }
-    // dispatch(fetchAstrologers());
+
 
   }, [dispatch]);
 
   const { userData } = useSelector((state) => state.getuserDetail);
 
 
+  useEffect(() => { }, [userData])
+
+
   useEffect(() => {
 
-
-
-  }, [userData])
+  }, [sameUser])
 
   useEffect(() => {
     if (!socket) {
@@ -67,7 +83,6 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
     }
 
     socket.on("astrologer_request_busy", (data) => {
-
       setBusyAstros((prev) => {
         const id = parseInt(data.astro_id);
         if (!prev.includes(id)) {
@@ -79,21 +94,33 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
     const handleFree = (data) => {
 
+      const id = parseInt(data.astro_id);
+
+
+
       setBusyAstros((prev) => {
-        const id = parseInt(data.astro_id);
+        if (!prev || prev.length === 0) {
+          setSameUser(id);
+          return prev || [];
+        }
+
+        if (!prev.includes(id)) {
+          return prev;
+        }
+
+
         return prev.filter((astroId) => astroId !== id);
       });
     };
-
-
     socket.on("astrologerfree", handleFree);
-
-
     return () => {
       socket.off("astrologer_request_busy");
       socket.off("astrologerfree", handleFree);
     };
   }, [socket]);
+
+
+
 
 
   useEffect(() => {
@@ -197,7 +224,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                 <div className="flex flex-col items-center justify-between w-full gap-2 astro-image-price-box md:flex-row md:gap-3">
                   <div className="w-[30%] flex flex-col items-center justify-between gap-1 pt-5 astro-image-name place-self-center sm:gap-2">
                     <Image
-                      src={`/ds-img/${astro?.profile_image}`}
+                      src={astro?.profile_image ? `/ds-img/${astro.profile_image}` : '/man.png'}
                       className="object-cover border-4 border-yellow-400 rounded-full shadow-md w-22 h-22 sm:w-22 sm:h-22"
                       width={50}
                       height={50}
@@ -214,51 +241,34 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
-                      {busyAstros.includes(astro?.id) ? (
-
+                      {sameUser === astro?.id ? (
+                        <CustomButton
+                          variant="green"
+                          onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
+                        >
+                          <h5 className="text-[#fff]">{buttonLabel}</h5>
+                        </CustomButton>
+                      ) : busyAstros.includes(astro?.id) ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
                           <h5 className="text-[#fff]">Busy</h5>
                         </CustomButton>
-                      ) : (
+                      ) : astro?.availability === 0 ? (
+                        <CustomButton variant="redo" onClick={astrologeroffline}>
+                          <h5 className="text-[#fff]">Offline</h5>
+                        </CustomButton>
+                      ) : astro?.availability === 1 ? (
+                        <CustomButton
+                          variant="green"
+                          onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
+                        >
+                          <h5 className="text-[#fff]">{buttonLabel}</h5>
+                        </CustomButton>
+                      ) : astro?.availability === 2 ? (
+                        <CustomButton variant="yellow" onClick={astrologerbusy}>
+                          <h5 className="text-[#fff]">Busy</h5>
+                        </CustomButton>
+                      ) : null}
 
-                        <>
-                          {astro?.availability === 0 && (
-                            <CustomButton variant="redo" onClick={astrologeroffline}>
-                              <h5 className="text-[#fff]">Offline</h5>
-                            </CustomButton>
-                          )}
-
-                          {astro?.availability === 1 && mode === "chat" && (
-                            <CustomButton
-                              variant="green"
-                              onClick={() => handleClick(astro?.id, astro?.disc_chat_charge)}
-                            >
-                              <h5 className="text-[#fff]">{buttonLabel}</h5>
-                            </CustomButton>
-                          )}
-
-                          {astro?.availability === 1 && mode === "call" && (
-                            <CustomButton
-                              variant="green"
-                              onClick={() => handleClick(astro?.id, astro?.disc_call_charge)}
-                            >
-                              <h5 className="text-[#fff]">{buttonLabel}</h5>
-                            </CustomButton>
-                          )}
-
-
-                          {astro?.availability === 2 && (
-                            <CustomButton
-                              variant="yellow"
-                              onClick={astrologerbusy}
-                            >
-                              <h5 className="text-[#fff]">Busy</h5>
-                            </CustomButton>
-                          )}
-
-
-                        </>
-                      )}
 
 
 
@@ -272,7 +282,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                       <h2
                         onClick={() =>
                           router.push(
-                            `/${mode}Astro/astroprofile/${astro?.id}`
+                            `/astrologerprofile/${astro?.id}`
                           )
                         }
                         className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"
@@ -324,13 +334,6 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                           ? astro.astro_call_charges
                           : astro.astro_chat_charges}
                       </span>
-
-
-
-
-
-
-
 
                       {
 

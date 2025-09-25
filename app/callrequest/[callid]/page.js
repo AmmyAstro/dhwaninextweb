@@ -51,7 +51,7 @@ export default function RequestForm({ params }) {
   const [user, setUser] = useState("");
   const [callPopUp, setCallPopUp] = useState(false);
 
- const { userData } = useSelector((state) => state.getuserDetail);
+  const { userData } = useSelector((state) => state.getuserDetail);
 
   useEffect(() => {
     if (userData) {
@@ -64,11 +64,11 @@ export default function RequestForm({ params }) {
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
-    // dispatch(getUserFetch());
+
 
   }, [dispatch]);
 
- 
+
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
 
@@ -108,7 +108,7 @@ export default function RequestForm({ params }) {
       const request_type = "call";
       const astro_charge = astrologer?.disc_call_charge || 0;
       const user_amount = userData?.balance_amount || 0;
-       const is_promotional=userData?.user_status;
+      const is_promotional = userData?.user_status;
       dispatch(
         sendChatRequest({
           expert_id,
@@ -121,9 +121,9 @@ export default function RequestForm({ params }) {
       );
 
     }
-    }
+  }
 
-  
+
 
   useEffect(() => {
 
@@ -145,16 +145,10 @@ export default function RequestForm({ params }) {
       dispatch(IntakeFromRequest({
         intakedata
       }))
-
-
       setCallPopUp(true);
-
     }
 
   }, [chatStatusCode])
-
-
-
   const gender = ["Male", "Female", "Other"];
   const occupation_list = [
     "Private Job",
@@ -163,10 +157,9 @@ export default function RequestForm({ params }) {
     "College Student",
     "None of the Above",
   ];
-
   const handleLocationSelect = (location) => {
     setPlace(location || "");
-     };
+  };
   const SelectMethod = (method) => {
     if (method == "webcall") {
       const messageData = {
@@ -177,7 +170,7 @@ export default function RequestForm({ params }) {
         timeOfBirth: time || "",
         occupation: occupation || "Unknown",
         location: place || "",
-        phoneNumber: phone || "",
+        phoneNumber: "**********",
         room_id: roomId || "",
         astro_id: astro_id || "",
         user_id: user?.id || "",
@@ -186,12 +179,12 @@ export default function RequestForm({ params }) {
         maximum_time: chatData?.chatTime || 0,
       };
       socket.emit("call_request", messageData);
-       const astrlogerdata = {
-        astro_id:  astro_id,
-        status:2,
+      const astrlogerdata = {
+        astro_id: astro_id,
+        status: 2,
       }
       socket.emit("astrologer_request", astrlogerdata);
-      }
+    }
 
   }
 
@@ -288,7 +281,7 @@ export default function RequestForm({ params }) {
               </div>
 
               <div className="flex flex-col md:col-span-3">
-               
+
 
                 <LocationSelector placeholder="Your birth place/location"
                   onSelect={handleLocationSelect} />
@@ -343,17 +336,17 @@ export default function RequestForm({ params }) {
       {callPopUp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000d1] bg-opacity-50">
           <div className="relative z-60 w-[40%]">
-            <CallOptionModal 
-            closeModal={() => setCallPopUp(false)} 
-            onSelectMethod={SelectMethod} 
-            room_Id={roomId || 0} time={chatData?.chatTime / 60} astro_Name={astrologer?.full_name} 
-             astro_id={astro_id}
-          astro_price={astrologer?.disc_call_charge}
-          is_promotional={userData?.user_status}
-            
+            <CallOptionModal
+              closeModal={() => setCallPopUp(false)}
+              onSelectMethod={SelectMethod}
+              room_Id={roomId || 0} time={chatData?.chatTime / 60} astro_Name={astrologer?.full_name}
+              astro_id={astro_id}
+              astro_price={astrologer?.disc_call_charge}
+              is_promotional={userData?.user_status}
+
             />
 
-              
+
           </div>
         </div>
       )}

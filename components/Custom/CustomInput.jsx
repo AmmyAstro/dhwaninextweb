@@ -12,9 +12,9 @@ export default function CustomInput({ label, type = "text", error, value, onChan
       <input
         type={type}
         value={value ?? ""}
-        onChange={onChange}
+       onChange={onChange || (() => {})}
         {...props}
-        className={`w-full text-gray-800 text-sm sm:text-sm px-4 py-2 border placeholder:text-gray-300 bg-white rounded-full focus:outline-none focus:ring-0 ${error ? "border-red-500" : ""
+        className={`w-full text-gray-800 text-sm sm:text-sm px-4 py-2 border border-gray-300 placeholder:text-gray-300 bg-white rounded-full focus:outline-none focus:ring-0 ${error ? "border-red-500" : ""
           } ${props.className || ""}`} />
       {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
     </div>

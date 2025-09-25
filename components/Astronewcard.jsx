@@ -10,6 +10,8 @@ import "swiper/css/pagination";
 import { IoCall } from "react-icons/io5";
 import { IoIosChatbubbles } from "react-icons/io";
 import { useRouter } from "next/navigation";
+
+
 import {
   FaStarHalfAlt,
   FaUserPlus,
@@ -24,9 +26,12 @@ import CustomButton from "./Custom/CustomButton";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice";
 
-import { useEffect, useState } from "react";
+
+import { useEffect, useState,useContext } from "react";
+
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { AlertLoading } from "@/app/common";
+import SocketContext from "@/app/context/socketContext";
 
 export default function Astronewcard() {
   useScrollZoom(".setup-wrap");
@@ -63,6 +68,12 @@ export default function Astronewcard() {
   const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
   );
+
+    const socket = useContext(SocketContext);
+
+    const [astroId, setAstroId] = useState(0);
+  const [busyAstros, setBusyAstros] = useState([]);
+
   const astrologerlist = data?.filter((item) => item.availability === 1);
 const chatredirect = (astroid) => {
     setAlert(true);
@@ -83,6 +94,51 @@ const chatredirect = (astroid) => {
   useEffect(() => {
     dispatch(fetchAstrologers());
   }, [dispatch]);
+
+
+    useEffect(() => {
+    if (!socket) {
+      console.log("socket not available");
+      return;
+    }
+
+    socket.on("astrologer_request_busy", (data) => {
+
+      setBusyAstros((prev) => {
+        const id = parseInt(data.astro_id);
+        if (!prev.includes(id)) {
+          return [...prev, id];
+        }
+        return prev;
+      });
+    });
+
+const handleFree = (data) => {
+  const id = parseInt(data.astro_id);
+   setBusyAstros((prev) => {
+    if (!prev.includes(id)) {
+      return prev; 
+    }
+    return prev.filter((astroId) => astroId !== id);
+  });
+}
+
+
+    socket.on("astrologerfree", handleFree);
+
+
+    return () => {
+      socket.off("astrologer_request_busy");
+      socket.off("astrologerfree", handleFree);
+    };
+  }, [socket]);
+
+  
+  const astrologeroffline = () => {
+    toast.error(
+      "Astrologer selected by you is offline now so please choose another astrologer."
+    );
+  };
 
   return (
     <section className="flex-col items-center self-center w-full sm:max-w-7xl">
@@ -239,15 +295,24 @@ const chatredirect = (astroid) => {
                       </div>
                     </div>
                     <div className="flex justify-around w-full mt-1 space-x-4 md:mt-3">
-                      {astro?.availability == 1 && (
-                        <CustomButton
-                          variant={"gcircle"}
-                          className=""
-                          onClick={() => callredirect(astro?.id)}
-                        >
-                          <IoCall className="text-xl" />
-                        </CustomButton>
-                      )}
+
+
+                      {busyAstros.includes(astro?.id) ? (
+  <CustomButton variant="yellow" onClick={astrologerbusy}>
+    <h5 className="text-[#fff]">Busy</h5>
+  </CustomButton>
+) : (
+  astro?.availability === 1 && (
+    <CustomButton
+      variant="gcircle"
+      className=""
+      onClick={() => callredirect(astro?.id)}
+    >
+      <IoCall className="text-xl" />
+    </CustomButton>
+  )
+)}
+
 
                       <CustomButton
                         variant={"gcircle"}

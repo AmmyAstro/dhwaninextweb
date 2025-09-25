@@ -64,13 +64,13 @@ export default function Remecalc() {
           </div>
 
 
-          <div className="flex flex-col  items-center gap-2 mt-2 justify-start">
+          <div className="flex flex-col  items-center gap-4 mt-2 justify-start">
             <div className="boxname p-1 w-[30%] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-full flex items-center justify-center">
               <h4 className="text-white head-wrap transform origin-center text-base font-bold capitalize">
                 DOSHA
               </h4>
             </div>
-            <div className="relative py-2 grid w-full grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 z-10">
+            <div className="relative py-2 w-full itmes-center justify-center grid  grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 z-10">
               {remdosha.map((remd) => (
                 <Link href={{
                   pathname: remd.link,
@@ -89,11 +89,11 @@ export default function Remecalc() {
           </div>
         </div>
 
-        <div className="astro-free-calculator w-full  flex flex-col items-center justify-center">
+        <div className="astro-free-calculator w-full  flex flex-col gap-4 items-center justify-center">
           <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0  text-center font-semibold">
             • Free <strong>Calculators & Compatibility</strong> •
           </h1>
-          <div className="relative py-3 grid max-w-7xl w-full items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-6 z-10">
+          <div className="relative py-3 grid  max-w-7xl w-full items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 z-10">
             {calbox.map((calcu, index) => (
 
               <Link   href={calcu.link? {pathname: calcu.link,query: { slug: calcu.slug },}: `/${calcu.slug}` }

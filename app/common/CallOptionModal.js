@@ -1,19 +1,21 @@
 "use client";
 
-import { useState, useEffect, useRef,useContext } from "react";
+import { useState, useEffect, useRef, useContext } from "react";
 import ChooseMethod from "./ChooseMethod";
 import AlertLoading from "./AlertLoading";
 import { useRouter } from "next/navigation";
 import SocketContext from "../context/socketContext";
 import { encryptData } from "../helper/cryptoHelper";
+import toast from "react-hot-toast";
 
 
 
 
-export default function CallOptionModal({ closeModal, onSelect,onSelectMethod,room_Id,time,astro_Name,astro_id,astro_price,is_promotional }) {
+
+export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, room_Id, time, astro_Name, astro_id, astro_price, is_promotional }) {
 
 
-  
+
   const router = useRouter();
   const [selectedMethod, setSelectedMethod] = useState("");
 
@@ -23,50 +25,58 @@ export default function CallOptionModal({ closeModal, onSelect,onSelectMethod,ro
   const [showcalling, setShowCalling] = useState(true);
   const [alert, setAlert] = useState(false);
 
-   const socket = useContext(SocketContext);
+  const socket = useContext(SocketContext);
 
 
 
-useEffect(() => {
-  if (!socket) return;
+  useEffect(() => {
+    if (!socket) return;
 
-  const handleCallStart = (data) => {
-     stopTimer();
-    if (data.roomid === room_Id) {
-      setAlert(true);
-       const leaveTimeout = setTimeout(() => {
+    const handleCallStart = (data) => {
+      stopTimer();
+      if (data.roomid === room_Id) {
+        setAlert(true);
+        const leaveTimeout = setTimeout(() => {
           setAlert(false);
-        webcallredirect();
+          webcallredirect();
         }, 2000);
 
-  
-   
-    }
-  };
 
-  socket.on("call_start_infomation", handleCallStart);
 
-  return () => {
-    
-    socket.off("call_start_infomation", handleCallStart);
-   
-    //  clearTimeout(leaveTimeout);
-  };
-}, [socket]);
+      }
+    };
+
+    socket.on("call_start_infomation", handleCallStart);
+    socket.on("call_rejected", (data) => {
+      stopTimer();
+      if (data.roomid === room_Id) {
+          toast.error("Call Rejected by Astrologer");
+          closeModal();
+      
+      }
+    });
+
+    return () => {
+
+      socket.off("call_start_infomation", handleCallStart);
+      socket.off("call_rejected");
+    };
+  }, [socket]);
 
 
   const webcallredirect = () => {
- const callParams = {
-          roomId: room_Id,
-          chattime: time,
-          astroname:astro_Name,
-          astro_id,
-          astro_price,
-          is_promotional
+    const callParams = {
+      roomId: room_Id,
+      chattime:time,
+      astroname: astro_Name,
+      astro_id,
+      astro_price,
+      is_promotional
 
- };
-        const encrypted = encryptData(callParams);
-        router.push(`/webcall?data=${encrypted}`);
+    };
+
+    const encrypted = encryptData(callParams);
+    router.push(`/webcall?data=${encrypted}`);
   };
 
   const timerRef = useRef(null);
@@ -121,6 +131,8 @@ useEffect(() => {
     }, 1000);
   };
 
+
+
   return (
     <div>
       {showcalling ? (
@@ -149,9 +161,8 @@ useEffect(() => {
             )}
 
             <div
-              className={`grid justify-around ${
-                selectedMethod ? "grid-cols-1.5" : "grid-cols-2 "
-              } gap-10 px-5 mt-5`}
+              className={`grid justify-around ${selectedMethod ? "grid-cols-1.5" : "grid-cols-2 "
+                } gap-10 px-5 mt-5`}
             >
               <button
                 onClick={() => handleSelect("Web Call")}
@@ -188,7 +199,12 @@ useEffect(() => {
           </div>
         </div>
       ) : (
-        <ChooseMethod onSelect={onSelect} choose={setShowCalling} />
+        <ChooseMethod onSelect={onSelect} choose={setShowCalling} 
+        sessionId={room_Id} expert_id={astro_id} ispromotional={is_promotional} astro_amount={astro_price}
+
+
+        
+        />
       )}
 
       <AlertLoading show={alert} title="Please Wait" />

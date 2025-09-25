@@ -6,6 +6,10 @@ const PAYMENT_MICRO = "http://localhost:5005/api/";
 const CHAT_MICRO = "http://localhost:8001/api/";
 
 
+
+export const customer_url ="http://localhost:3000/dashboard";
+
+
 const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
 // const JANAM_KUNDLI_API_URL = "https://json.astrologyapi.com/";
 
@@ -32,7 +36,7 @@ export const API_ENDPOINTS = {
     AstrologerFollow:`${API_BASE_URL}astrologer_follow`,
     AstrologerFollowHistory:`${API_BASE_URL}get_follow_history`,
      COMPLETED_CALL:`${CHAT_MICRO}call_complted`,
-
+      COMPLETED_PHONECALL:`${CHAT_MICRO}phonecall_complted`,
 
 //   LAL_KITAB: `${ASTROLOGY_API_BASE_URL}v1/lalkitab_horoscope`,
 // JANAM_KUNDLI: `${ASTROLOGY_API_BASE_URL}v1/birth_details`,

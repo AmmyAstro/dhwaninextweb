@@ -14,11 +14,17 @@ import CustomButton from "../Custom/CustomButton";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useState } from "react";
 import { AlertLoading } from "@/app/common";
+import SocketContext from "@/app/context/socketContext";
+import toast from "react-hot-toast";
+import React, { useContext } from 'react';
+
 
 
 
 export default function Recastro() {
- const [alert,setAlert]=useState(false); 
+
+  const socket = useContext(SocketContext);
+ const [alert,setAlert]=useState(false);
       const router = useRouter();
      const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
@@ -26,6 +32,9 @@ export default function Recastro() {
 const astrologerlist = data?.filter((item) => item.availability === 1);
 useEffect(()=>{
 },[astrologerlist])
+
+
+
 
 const chatredirect = (astroid) => {
     setAlert(true);
@@ -43,9 +52,13 @@ const chatredirect = (astroid) => {
     }, 1000);
   };
 
-   console.log("Redux data:", data);
-console.log("Filtered astrologers:", astrologerlist);
+    const astrologerbusy = () => {
+    toast.success(
+      "Astrologer selected by you is Busy now so please choose another astrologer."
+    );
+  };
 
+   
 
     return (
         <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-2 ">
@@ -119,10 +132,15 @@ console.log("Filtered astrologers:", astrologerlist);
                                 </div>
                                 <div className="w-full md:px-10 flex items-center justify-between ">
 
-                                    <CustomButton type="button" variant={"green"}
-                                        onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton>
-                                    <CustomButton type="button" variant={"green"}
-                                        onClick={() => callredirect(reca?.id)} className=""> Call</CustomButton>
+                                      
+                                  
+ <><CustomButton type="button" variant={"green"}
+                                                onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton><CustomButton type="button" variant={"green"}
+                                                    onClick={() => callredirect(reca?.id)} className=""> Call</CustomButton></>
+
+                                    
+
+                                   
                                 </div>
                             </div>
                         </SwiperSlide>

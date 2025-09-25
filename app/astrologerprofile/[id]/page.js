@@ -25,18 +25,19 @@ export default function Astroprofile() {
     );
     const astro = data?.find((item) => item.id == id);
     if (!astro) return <div>Astrologer Not found</div>;
-    const [astrofollow, setAstroFollow] = useState();
+    const [astrofollow, setAstroFollow] = useState("");
     const [hide, setHide] = useState(true);
     const [showConfirmModal, setShowConfirmModal] = useState(false);
     const { loading } = useSelector((state) => state.followastrologer);
     const { resposeData } = useSelector((state) => state.getfollowhistory);
 
 
+
+
     useEffect(() => {
-       
-        dispatch(getHistoryRequest({astro_id:parseInt(id)}));
-    }, [])
-const follow = () => {
+        dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
+    }, [dispatch])
+    const follow = () => {
         dispatch(fetchUsersRequest({
             astro_id: parseInt(id),
             follow_status: 1
@@ -65,7 +66,11 @@ const follow = () => {
 
         }
     }
-
+    useEffect(() => {
+        if (resposeData?.follow_status !== undefined) {
+            setAstroFollow(resposeData.follow_status);
+        }
+    }, [resposeData]);
 
 
 
@@ -86,7 +91,6 @@ const follow = () => {
                             alt={astro.full_name}
                             width={100}
                             height={100}
-                            //   layout="fill"
                             objectFit="cover"
                             className="overflow-hidden border-4 border-yellow-400 rounded-full lg:w-50 lg:h-50 w-30 h-30"
                         />
@@ -104,15 +108,15 @@ const follow = () => {
                                 Follow
                             </button>
                         }
-                        {
-                            hide &&
-                            <button className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit"
-                                onClick={follow}>
-                                Follow
-                            </button>
 
 
-                        }
+
+
+
+
+
+
+
                     </div>
                     <div className="flex flex-col gap-5 sm:flex-row md:items-start sm:gap-5 lg:gap-20">
                         <div className="flex flex-col gap-2 py-2 text-sm md:text-base">
@@ -121,11 +125,11 @@ const follow = () => {
                             </h2>
                             <div className="flex items-center gap-2 text-sm sm:text-sm lg:text-base"><span className="w-3 h-3 bg-green-600 rounded-full"></span><span className="text-base font-semibold text-green-600">Available</span></div>
                             <div className="flex items-center gap-4 text-sm sm:text-sm lg:text-base"><span className="font-semibold text-black">{astro?.rating}/5</span>  <StarRating className="text-yellow-500" onRate={(val) => console.log('Rated:', val)} /> </div>
-                            <span className="text-sm font-semibold text-black sm:text-sm lg:text-base">775+ Satisfied Consultations</span>
+                            <span className="text-sm font-semibold text-black sm:text-sm lg:text-base">{astro?.id}+ Satisfied Consultations</span>
                             <div className="flex mt-0 text-sm text-gray-700 sm:gap-1 sm:text-sm lg:text-base lg:gap-4">
-                                <span className="font-bold ">₹ 24/min</span>
+                                {/* <span className="font-bold ">₹ 24/min</span>
                                 <span className="font-bold "><FiMessageCircle className="inline w-4 h-4 mr-1" />116 mins</span>
-                                <span className="font-bold "><FaPhoneAlt className="inline w-4 h-4 mr-1" />1K mins</span>
+                                <span className="font-bold "><FaPhoneAlt className="inline w-4 h-4 mr-1" />1K mins</span> */}
                             </div>
                         </div>
 
@@ -153,8 +157,8 @@ const follow = () => {
 
                             <div className="flex items-center justify-center gap-5 mt-6 text-sm sm:flex-col lg:flex-row md:text-base">
 
-                                <SingleButton astro_charge_chat={astro.astro_call_charges} 
-                                astro_charge_call={astro.astro_chat_charges} disprice_chat={astro?.disc_chat_charge} disprice_call={astro?.disc_chat_charge}
+                                <SingleButton astro_charge_chat={astro.astro_call_charges}
+                                    astro_charge_call={astro.astro_chat_charges} disprice_chat={astro?.disc_chat_charge} disprice_call={astro?.disc_chat_charge}
                                     availability={astro?.availability} astro_id={id} />
 
                             </div>

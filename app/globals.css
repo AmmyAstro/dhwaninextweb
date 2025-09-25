@@ -167,7 +167,7 @@ body {
   border: 1px solid #ddd;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   z-index: 1000;
-  /* width: 200px; */
+  width: 200px;
   border-radius: 8px;
   padding: 1rem;
 }
@@ -721,7 +721,6 @@ body {
   border: none;
   padding: .2rem .8rem;
   font-size: 25px;
-  border-radius: 10%;
   cursor: pointer;
   transition: background 0.3s;
 }
@@ -893,8 +892,21 @@ body {
 .blog-cat-nw {
   box-shadow: 0px 2px 15px rgb(223 199 252 / 59%);
   padding: 1rem;
-  border-radius: 10px;
 }
+.bl-cat-main-nw::-webkit-scrollbar {
+  width: 8px; 
+}
+
+.bl-cat-main-nw::-webkit-scrollbar-thumb {
+  background-color: #888; 
+  border-radius: 9999px; 
+}
+
+.bl-cat-main-nw::-webkit-scrollbar-track {
+  background: #eee; 
+  border-radius: 9999px;
+}
+
 
 .b-fest-con-nw {
   padding: .5rem .8rem;

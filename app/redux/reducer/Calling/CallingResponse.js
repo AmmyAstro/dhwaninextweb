@@ -2,31 +2,36 @@ import { createSlice } from "@reduxjs/toolkit";
 
 
 
-const initialState = {
-    loading: false,
-    response: []
-}
 
 const CallingResponse = createSlice({
-    name: 'callingresponse',
-    initialState,
+ name: 'callingresponse',
+  initialState: {
+    loadingcalling: false,
+    callstatus: null,
+    error: null,
+  },
     reducers: {
         getCallingRequest: (state) => {
             state.loading = true;
         },
         getCallingResponse: (state, action) => {
 
-            state.loading = false;
-            state.response = action.payload;
+            state.loadingcalling = false;
+            state.callstatus = action.payload;
         },
         getCallingResFail: (state,action) => {
-            state.loading = false;
-            state.response = action.payload;
-        }
+            state.loadingcalling = false;
+            state.callstatus = action.payload;
+        },
+          resetCallingState: (state) => {
+      state.loadingcalling = false;
+      state.callstatus = null;
+      state.error = null;
+    }
 
 
     }
 
 })
-export const { getCallingRequest, getCallingResponse, getCallingResFail } = CallingResponse.actions;
+export const { getCallingRequest, getCallingResponse, getCallingResFail,resetCallingState } = CallingResponse.actions;
 export default CallingResponse.reducer;

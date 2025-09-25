@@ -25,8 +25,13 @@ const [getGemSugg] = useGetGemSuggMutation();
   ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
-  if (loading) {
-    return <p className="text-center text-purple-600">Loading Gemstone Suggestions...</p>;
+if (loading) {
+    return (
+      <div className="flex justify-center flex-col gap-4 items-center h-32">
+        <span className="loader-all"></span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Puja Suggestions...</span>
+      </div>
+    );
   }
 
   if (error) {

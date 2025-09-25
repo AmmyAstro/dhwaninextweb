@@ -11,6 +11,8 @@ import { setBookingInput } from '@/app/redux/reducer/Booking/BookingReducer';
 import { AlertLoading } from '@/app/common';
 import { validateEmail, validatePhone } from '@/app/helper/validation';
 import { encryptData } from '@/app/helper/cryptoHelper';
+import Freereport from '@/components/Smcompo/Freereport';
+import Searchtop from '@/components/Smcompo/Searchtop';
 
 
 
@@ -29,16 +31,14 @@ const Heal = ({ pageName }) => {
 
   const { loading, statusCode, response } = useSelector((state) => state.bookingserver);
   const [formDat, setformDat] = useState({
-    namee: '',
-    dob: '',
-    tob: '',
-    pob: '',
-    mail: '',
-    num: '',
-    gender: '',
-
-
-    txt: '',
+    name: "",
+    dob: "",
+    tob: "",
+    pob: "",
+    mail: "",
+    num: "",
+    gender: "",
+    txt: "",
   });
   if (!pageContent) {
     return <div >Page not found</div>;
@@ -53,6 +53,11 @@ const Heal = ({ pageName }) => {
 
     toast.success('Session selected. Proceeding to booking...');
   };
+
+  const handleForm = () => {
+    setFormInput(false);
+    setHealData(true);
+  }
 
   const goToPay = () => {
     if (
@@ -82,29 +87,31 @@ const Heal = ({ pageName }) => {
 
 
   };
-useEffect(() => {
-  if (response?.status === true) {
-    const amount = encryptData(pageContent?.secondSection?.startprice);
-    const orderId = encryptData(response?.Resp?.id);
+  useEffect(() => {
+    if (response?.status === true) {
+      const amount = encryptData(pageContent?.secondSection?.startprice);
+      const orderId = encryptData(response?.Resp?.id);
 
-    toast.success('Proceeding to payment...');
+      toast.success('Proceeding to payment...');
 
-    router.push(
-      `/inHealing/${pageName}/paynow?amount=${amount}&orderId=${orderId}`
-    );
-  }
-}, [response]);
+      router.push(
+        `/inHealing/${pageName}/paynow?amount=${amount}&orderId=${orderId}`
+      );
+    }
+  }, [response]);
 
   return (
-    <div className="flex w-full  items-start justify-center px-2 sm:px-4  py-5 md:py-10">
+    <div className="flex w-full flex-col items-center gap-10 justify-center px-2 sm:px-4  py-5 md:py-5">
+      <Searchtop/>
+
       <div className="bg-white shadow-2xl rounded-3xl overflow-hidden max-w-7xl w-[85%]  flex flex-col sm:flex-row items-start">
         <div className="md:w-1/2  flex items-center flex-col justify-center p-4">
           <Imagecom data={pageContent.firstSection} />
           {formInput &&
-            <div className="name-price w-full flex flex-col bg-purple-200 border items-center justify-center border-purple-300 shadow-lg rounded-lg px-5 py-3 mt-8">
-              <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-3xl">{pageContent.secondSection.hnm}</h1>
+            <div className="name-price w-full flex flex-col bg-purple-200 border items-center justify-center border-purple-300 shadow-lg rounded-full px-5 py-3 mt-8">
+              <h1 className="mb-0 text-xl font-bold text-purple-700 sm:text-2xl">{pageContent.secondSection.hnm}</h1>
               <div className="flex items-center mt-0 space-x-2">
-                <span className="text-base font-semibold text-purple-600 sm:text-xl">Starting From: ₹ {pageContent.secondSection.startprice}</span>
+                <span className="text-base font-semibold text-purple-600 sm:text-lg">Starting From: ₹ {pageContent.secondSection.startprice}</span>
                 <span className="text-sm text-gray-500">(Per Session)</span>
               </div>
             </div>
@@ -117,23 +124,20 @@ useEffect(() => {
             <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />}
           {formInput &&
             <>
-              <Forminp formDat={formDat} setformDat={setformDat} />
+              <Forminp formDat={formDat} setformDat={setformDat} onClose={handleForm } />
 
-              <CustomButton variant={"purple"}
-                className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"
-                onClick={goToPay}>
-                Proceed to Payment
-              </CustomButton> </>
+           </>
           }
           {healData &&
-            <CustomButton variant={"purple"}
-              className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"
+            <CustomButton variant={"gcircle"}
+              className="mt-5    duration-300 place-self-center w-[50%]"
               onClick={handleBooking}>
               Book Now
             </CustomButton>
           }
         </div>
       </div>
+          <Freereport />
       <AlertLoading show={loading} title="please Wait.." />
     </div>
   );

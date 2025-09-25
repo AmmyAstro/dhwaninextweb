@@ -33,10 +33,20 @@ const categories = [
     { name: "Gemstones", smanme: "G" },
     { name: "Predictions", smanme: "P" },
 ];
+const mvblarr = [
+    { src: "/prblm/jobp4.jpg", state: "3 Zodiac Signs that will see a rise in wealth in 2025" },
+    { src: "/prblm/jobp4.jpg", state: "5 Remedies that will helop you in this year" },
+    { src: "/prblm/marriage.jpeg", state: "10 Universe Signs in wealth in 2025" },
+]
+const recblarr = [
+    { src: "/prblm/educat.jpeg", state: "3 Zodiac Signs that will see a rise in wealth in 2025" },
+    { src: "/prblm/jobb.jpeg", state: "5 Remedies that will helop you in this year" },
+    { src: "/prblm/educat.jpeg", state: "10 Universe Signs in wealth in 2025 ghrthjr rth 44hw h6" },
+]
 export default function Inblog() {
     return (
-        <section className="blog-inside flex flex-col items-start justify-center  w-[100%]  sm:w-full lg:flex-row  py-5 sm:py-10 sm:px-5 px-3 gap-5">
-            <div className="blogsec-in  w-[60%]  flex flex-col items-start justify-start gap-5">
+        <section className="blog-category-main flex flex-col lg:flex-row w-[100%] md:w-[90%] py-10 gap-5">
+            <div className="blog-sec-callchat flex flex-col gap-3 md:gap-5  basis-3/4 items-center justify-start">
                 <div className=" flex  flex-col gap-3 justify-center items-center">
                     <h6 className="text-[#000] text-xl lg:text-2xl font-semibold">
                         Onam Festival 2024: Dates, Rituals and Significance
@@ -85,7 +95,7 @@ export default function Inblog() {
                                 </p>
                                 <div className=" flex  sm:flex-col w-full gap-2">
                                     <Link href={"/homepage/callAstro"}>
-                                        
+
                                         <button
                                             type="button"
                                             className="rounded-full hover:scale-102 cursor-pointer w-full bg-green-600 p-3 text-xs"
@@ -94,7 +104,7 @@ export default function Inblog() {
                                         </button>
                                     </Link>
                                     <Link href={"/homepage/chatAstro"}>
-                                        
+
                                         <button
                                             type="button"
                                             className="rounded-full hover:scale-102 w-full cursor-pointer bg-green-600 p-3 text-xs"
@@ -120,7 +130,7 @@ export default function Inblog() {
                                     Onam Festival 2024: Dates
                                 </h5>
                                 <p className="text-sm text-[#000]">
-                                    The main Onam festival is celebrated on 12th September 2024 on 
+                                    The main Onam festival is celebrated on 12th September 2024 on
                                     Sunday. However, the ritual is related to the Onam Festival
                                     this year starting on 6th September 2024 on Thursday and will
                                     continue till 17th September 2024 on Tuesday. There are
@@ -149,9 +159,9 @@ export default function Inblog() {
 
                 <Callchatsec />
             </div>
-            <div className="category-sec w-[25%] flex items-start justify-center">
+            <div className="category-sec basis-1/4 flex items-start justify-center">
                 <div className="da-store-card-nw grid grid-cols-1 sm:grid-cols-2  lg:grid-cols-1 gap-5  items-start">
-                    <div className="blog-cat-nw">
+                    <div className="blog-cat-nw rounded-2xl">
                         <h6 className=" text-xl font-semibold text-center  text-[#000]">
                             Dhwani Shop
                         </h6>
@@ -177,21 +187,51 @@ export default function Inblog() {
                         </div>
                     </div>
 
-                    <div className="blog-cat-nw">
-                        <h6 className="text-xl font-semibold text-center  text-[#000]">
-                            Category
-                        </h6>
-                        <div className="bl-cat-main-nw grid grid-cols-3 lg:grid-cols-2">
+                    <div className="blog-cat-nw rounded-2xl md:block">
+                        <h6 className="text-xl font-semibold text-center  text-[#000]">Category</h6>
+                        <div className="bl-cat-main-nw grid grid-cols-3 lg:grid-cols-2 max-h-[400px] overflow-y-scroll">
                             {categories.map((categories, index) => (
-                                <Link href="#" key={index} className="text-decoration-none place-self-center">
-                                    <div className="category-nw w-30 flex flex-col  items-center justify-center">
-                                        <div className="bl-cat-nw">{categories.smanme}</div>
-                                        <h6 className="text-xs font-semibold text-[#000] text-center">
-                                            {categories.name}
-                                        </h6>
-                                    </div>
+                                <Link href="#" key={index} className="category-nw flex flex-col  items-center justify-center">
+                                    <div className="bl-cat-nw">{categories.smanme}</div>
+                                    <h6 className="text-xs md:font-semibold text-[#000] text-center">{categories.name}</h6>
                                 </Link>
                             ))}
+                        </div>
+                    </div>
+                    <div className="flex flex-col gap-4">
+                        <div className="most-wrapper">
+                            <div className="blog-cat zoom-image bg-purple-200 rounded-xl p-2">
+                                <h5 className="text-center  text-black text-lg font-semibold py-2">Most Viewed </h5>
+                                <div className="flex flex-col gap-2">
+                                    {mvblarr.map((mv, index) => (
+                                        <Link key={index} href="https://store.dhwaniastro.com/" className="text-decoration-none">
+                                            <div className=" bg-[#ffffffba] pr-2 rounded-full  flex gap-2 items-center hover:scale-102">
+                                                <div className="trend-bi w-14 h-14 rounded-full overflow-hidden object-cover"><Image src={mv.src} className="trend-img object-cover  w-full h-full" width={100} height={100} alt="" />
+                                                </div>
+                                                <p className="text-[14px] w-[15rem] text-gray-600 line-clamp-2">{mv.state}</p>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                        <div className="rec-wrapper">
+                            <div className="blog-cat zoom-image bg-purple-200 rounded-xl p-2">
+                                <h5 className="text-center  text-black text-lg font-semibold py-2">Recent Blogs </h5>
+                                <div className="flex flex-col gap-2">
+                                    {recblarr.map((rec, index) => (
+                                        <Link key={index} href="https://store.dhwaniastro.com/" className="text-decoration-none">
+                                            <div className="bg-[#ffffffba] pr-2 rounded-full  flex gap-2 items-center hover:scale-102">
+                                                <div className="trend-bi w-14 h-14 rounded-full overflow-hidden object-cover"><Image src={rec.src} className="trend-img object-cover  w-full h-full" width={100} height={100} alt="" />
+                                                </div>
+                                                <p className="text-[14px] w-[15rem] text-gray-600 line-clamp-2">{rec.state}</p>
+
+                                            </div>
+                                        </Link>
+                                    ))}
+
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

@@ -13,10 +13,15 @@ import {
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import { useSearchParams } from 'next/navigation';
 
-export default function PayOPT({ amount }) {
+export default function PayOPT({ amount,oriamount }) {
+
+
+
+  
  const searchParams = useSearchParams();
 
   const payAmount = amount || 0;
+
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
   const [user, setUserData] = useState("");
@@ -27,7 +32,8 @@ export default function PayOPT({ amount }) {
     }
   }, []);
 
-    
+      useEffect(() => {
+}, [oriamount]);
 
   useEffect(() => {
     if (statusCode === 200) {
@@ -52,6 +58,9 @@ export default function PayOPT({ amount }) {
       });
 
       const order = await res.json();
+
+
+     
 
       if (order.error) {
         alert("Error creating order");
@@ -80,11 +89,16 @@ export default function PayOPT({ amount }) {
           });
           const order = await res.json();
 
+
+          // console.log("hello",order);
+
           if (order.success) {
             const userId = user?.id;
             const paymentId = order.payment_id;
-            const totalamount = order.paymentamount;
+            // const totalamount = order.paymentamount;
             const method = order.paymentmethod;
+
+            const totalamount=oriamount || 0;
 
             const res = dispatch(
               sendPaymentDetail({ userId, paymentId, totalamount, method })

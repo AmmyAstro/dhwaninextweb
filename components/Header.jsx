@@ -9,6 +9,8 @@ import { resetPaymentStatus } from "../app/redux/reducer/auth/userSlice";
 import { useDispatch } from "react-redux";
 import { RxDashboard } from "react-icons/rx";
 import { BiSupport } from "react-icons/bi";
+import { customer_url } from "@/app/redux/config/apiConfig";
+
 
 export default function Header({ openSignInModal }) {
   //  user profile
@@ -74,12 +76,13 @@ export default function Header({ openSignInModal }) {
       </div>
 
       <div className="items-center justify-end hidden w-1/3 gap-4 sm:flex sm:gap-2 sm:w-1/2">
-        <Link
-          href="/webmob"
+        {/* <Link
+          href="/userchat"
+   
           className="max-md:hidden p-1.5 text-[13.5px] sm:text-xs sm:w-24 font-medium text-[#000] rounded-md bg-[#f5f5a8]"
         >
           Live Session
-        </Link>
+        </Link> */}
         <Link
           href={"/blogComp"}
           className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 sm:text-xs font-medium text-[#000] rounded-md bg-[#f5f5a8]"
@@ -145,8 +148,9 @@ export default function Header({ openSignInModal }) {
               <ul className="user-profile-dropdown gap-4 space-y-3 bg-[#ffffff29] shadow-xl rounded-lg p-2">
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
-                    href={"http://localhost:3001/dashboard"}
+                    href={customer_url}
                     className="free-drp-a flex items-center"
+                    target=""
                   >
                     <RxDashboard className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">
@@ -156,14 +160,14 @@ export default function Header({ openSignInModal }) {
                 </li>
                 <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link
-                    href={"/numerohome"}
+                    href={customer_url}
                     className="free-drp-a flex items-center "
                   >
                     <FaWallet className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">Wallet</p>
                   </Link>
                 </li>
-                <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">  
+                {/* <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">  
                   <Link
                     href={"/inKundli/getKundlipage/matchHoro"}
                     className="free-drp-a flex items-center"
@@ -171,16 +175,13 @@ export default function Header({ openSignInModal }) {
                    <BiSupport  className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">Support Chat</p>
                   </Link>
-                </li>
-                <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
-                  <Link
-                    href={"/inKundli/getKundlipage/matchHoro"}
-                    className="free-drp-a flex items-center"
-                  >
+                </li> */}
+                {/* <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr"   onClick={LogOut}>
+                 
                     <FaSignOutAlt className="user-drp-img text-xl text-purple-900 font-semibold" />
                     <p className="user-drp-txt text-[#fff] text-sm font-semibold">Sign Out</p>
-                  </Link>
-                </li>
+                 
+                </li> */}
               </ul>
             </div>
           )}

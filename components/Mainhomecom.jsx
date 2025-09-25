@@ -25,18 +25,19 @@ export default function Mainhomecom() {
         {/* <Header />
     <Navbarmob/> */}
 </div>
-      <div className="flex flex-col pt-0 main_body-content">
+      <div className="flex flex-col gap-5 pt-0 main_body-content">
         <Banner />
         <Astronewcard />
      
         <Problembase />
         <Remecalc />
-        <Astroserv />
+        {/* <Astroserv /> */}
 
         {/* <Pujahome/> */}
         {/* <Pujaupcom/> */}
+          <Astrostore />
         <Downapp />
-        <Astrostore />
+      
         {/* <Consulque /> */}
         <Aboutdirect />
         <Credent />

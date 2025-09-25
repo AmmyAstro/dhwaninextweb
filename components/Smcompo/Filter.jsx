@@ -15,24 +15,21 @@ import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import CustomInput from "../Custom/CustomInput";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 
-
 export default function FilterBar({
   title,
   balance = 0,
   onFilter,
-  onSort,  
+  onSort,
   searchValue,
   onSearchChange,
   searchPlaceholder = "Search by Name",
   mode,
-  openAstrowaitPop
+  openAstrowaitPop,
 }) {
   const dispatch = useDispatch();
   const router = useRouter();
 
   const { loading, userData } = useSelector((state) => state.getuserDetail);
-
-
 
   const [user, setUser] = useState("");
   const onRecharge = () => {
@@ -42,8 +39,7 @@ export default function FilterBar({
   useEffect(() => {
     const token = localStorageHelper.getItem("access_token");
 
-   
-if (token) {
+    if (token) {
       dispatch(getUserFetch());
       setUser(token);
     } else {
@@ -53,7 +49,7 @@ if (token) {
 
   useEffect(() => {
     if (userData) {
-}
+    }
   }, [userData]);
 
   // Filter button
@@ -113,7 +109,6 @@ if (token) {
   const [selected, setSelected] = useState("popularity");
 
   const sortOptions = [
-    { id: "popularity", label: "Popularity" },
     { id: "expHigh", label: "Experience : High to Low" },
     { id: "expLow", label: "Experience : Low to High" },
     { id: "priceHigh", label: "Price : High to Low" },
@@ -129,7 +124,10 @@ if (token) {
 
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
-      <button onClick={openAstrowaitPop} className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold cursor-pointer">
+      <button
+        onClick={openAstrowaitPop}
+        className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold cursor-pointer"
+      >
         {title}
       </button>
 
@@ -167,11 +165,12 @@ if (token) {
               </button>
 
               {showPopup && (
-                <div className="bg-gradient-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-lg p-4 space-y-3 w-100">
+                <div className="bg-gradient-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-2xl p-4 space-y-3 w-100">
                   <div className="bg-white w-[100%] max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
                     <button
                       onClick={() => setShowPopup(false)}
-                      className="absolute text-xl font-bold text-gray-500 top-2 right-3 hover:text-black">
+                      className="absolute text-xl font-bold text-gray-500 top-2 right-3 hover:text-black"
+                    >
                       <RxCrossCircled />
                     </button>
 
@@ -247,7 +246,7 @@ if (token) {
                 <h5 className="text-[#000]">Sort</h5>
               </button>
               {isSortOpen && (
-                <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-lg shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
+                <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
                   {sortOptions.map((option) => (
                     <label
                       key={option.id}
@@ -269,12 +268,8 @@ if (token) {
                 </div>
               )}
             </div>
-
           </div>
 
-
-
-           
           <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
             <CustomInput
               type="text"
@@ -285,11 +280,6 @@ if (token) {
             />
             <IoSearch className="text-[#000]" />
           </div>
-
-          
-
-
-
         </div>
       </div>
     </div>
