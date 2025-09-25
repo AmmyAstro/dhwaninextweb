@@ -16,6 +16,7 @@ import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
 import CustomInput from "../Custom/CustomInput";
 import CustomButton from "../Custom/CustomButton";
+import { LocationSelector } from "@/app/common";
 
 const Kundlimain = () => {
   const dispatch = useDispatch();
@@ -85,6 +86,16 @@ const Kundlimain = () => {
       setLoading(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  };
+
+  
+   const handleLocationSelect = (location) => {
+    
+
+
+    console.log(location);
+ 
+   
   };
 
   return (
@@ -176,7 +187,7 @@ const Kundlimain = () => {
                 </div>
 
                 <div>
-                  <CustomInput
+                  {/* <CustomInput
                     label="Birth Place"
                     type="text"
                     name="birthplace"
@@ -184,7 +195,9 @@ const Kundlimain = () => {
                     onChange={handleChange}
                     className="w-full px-4 py-2 border-gray-300 text-sm"
                     required
-                  />
+                  /> */}
+                <LocationSelector placeholder="Your birth place/location" 
+                              onSelect={handleLocationSelect}/>
                 </div>
 
                 <CustomButton
