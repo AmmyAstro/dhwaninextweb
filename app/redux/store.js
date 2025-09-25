@@ -30,10 +30,13 @@ import phonecallSlice from "./reducer/Calling/phonecallSlice.js";
 
 // ammy slice reducer 
 import daUserFormReducer from "./services/daUserFormSlice";
+import idSlice from "./reducer/chat/idSlice.js";
+
+import chatButton from "./reducer/chat/chatButton.js";
 
 
 
-const persistConfig = {
+const daUserFormPersistConfig = {
   key: "daUserForm",
   storage,
   whitelist: [
@@ -46,21 +49,37 @@ const persistConfig = {
     "lat",
     "lon",
     "tzone",
-    "birthplace",
+    "birthplace"
   ],
 };
 
-const persistedDaUserFormReducer = persistReducer(persistConfig, daUserFormReducer);
+
+// const astrologerPersistConfig = {
+//   key: "astrologerReducer",
+//   storage,
+// };
+
+
+const userDetailPersistConfig = {
+  key: "getuserDetail",
+  storage,
+}
+
+
+
+const persistedDaUserFormReducer = persistReducer(daUserFormPersistConfig, daUserFormReducer);
+// const persistedAstrologerReducer = persistReducer(astrologerPersistConfig, astrologerSlice);
+const persistedUserReducer = persistReducer(userDetailPersistConfig, userSlice);
 
 
 
 const rootReducer = combineReducers({
   auth: authSlice,
-  astrologerReducer: astrologerSlice,
+ astrologerReducer: astrologerSlice,
   intake: intakeSlice,
   packrecharge: packSlice,
   recharge_payment: rechargeSlice,
-  getuserDetail: userSlice,
+  getuserDetail: persistedUserReducer,
   temp_chat: TempChat,
   send_request_chat: sendRequestSlice,
   chat_completed: chatCompletSlice,
@@ -77,10 +96,12 @@ const rootReducer = combineReducers({
   call_completed: callCompletSlice,
   phonecall: phonecallSlice,
 
-
+  id_slice:idSlice,
   // Amrender Slice 
-  daUserForm: persistedDaUserFormReducer,
-  [astrologyApi.reducerPath]: astrologyApi.reducer,
+ daUserForm: persistedDaUserFormReducer, 
+ chatbutton:chatButton,
+
+  [astrologyApi.reducerPath]: astrologyApi.reducer
 });
 
 

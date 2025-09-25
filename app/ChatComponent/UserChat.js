@@ -29,10 +29,15 @@ import {
   sendRequestChat,
   chatCode_Reset,
 } from "../redux/reducer/chat/chatCompletSlice";
-import { resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
+import { resetChatAlertData, resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import { getUserFetch } from "../redux/reducer/auth/userSlice";
 import imageCompression from "browser-image-compression";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
+import { setIdRequest } from "../redux/reducer/chat/idSlice";
+import { hideChatButton } from "../redux/reducer/chat/chatButton";
+
+
+
 
 
 const UserChat = ({
@@ -213,6 +218,8 @@ const UserChat = ({
         const astro_amount = astro_price;
         const is_promotional = parseInt(userChatData?.user_status);
         dispatch(sendRequestChat({ sessionId, astro_amount, expert_id, is_promotional }));
+       
+        
       }
     });
 
@@ -243,14 +250,18 @@ const UserChat = ({
 
   useEffect(() => {
     if (chatCode === 200) {
+
+ 
       setReview(true);
       setHide(true);
-
-      dispatch(chatCode_Reset());
+       dispatch(chatCode_Reset());
       dispatch(resetOpenCode());
       setCompletedChat(false);
       dispatch(resetStatusCode());
       dispatch(getUserFetch());
+       dispatch(resetChatAlertData());
+     dispatch(setIdRequest(astroid));
+     dispatch(hideChatButton());
       toast.success("Chat End successfully!");
 
     }
@@ -491,7 +502,7 @@ const UserChat = ({
           if (order.success) {
             const userId = user?.id;
             const paymentId = order.payment_id;
-            const totalamount = order.paymentamount;
+            const totalamount = amount;
             const method = order.paymentmethod;
 
             dispatch(

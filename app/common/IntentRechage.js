@@ -90,7 +90,7 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
                     if (order.success) {
                         const userId = user?.id;
                         const paymentId = order.payment_id;
-                        const totalamount = order.paymentamount;
+                        const totalamount = amount || 0;
                         const method = order.paymentmethod;
 
                         const res = dispatch(

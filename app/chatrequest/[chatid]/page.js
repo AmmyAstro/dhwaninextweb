@@ -11,6 +11,7 @@ import toast from "react-hot-toast";
 import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
 
+
 import { useParams } from "next/navigation";
 
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
@@ -21,7 +22,7 @@ import {
 } from "../../redux/reducer/chat/sendRequestSlice";
 import { getUserFetch } from "../../redux/reducer/auth/userSlice";
 
-import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
+import { resetChatAlertData, setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
 
@@ -102,19 +103,56 @@ export default function RequestForm({ params }) {
   }, [data]);
 
   const sendRequest = () => {
+      if (
+      name == "" ||
+      phone == "" ||
+      dob == "" ||
+      time == "" ||
+      occupation == "" || place == ""
+      ) {
+      toast.error("Please enter a valid Input");
+    } else {
+     setAlert(true);
+      const expert_id = parseInt(astro_id);
+      const user_name = name || "";
+      const request_type = "chat";
+      const astro_charge = astrologer?.disc_chat_charge || 0;
+      const user_amount = userData?.balance_amount || 0;
+      const is_promotional=userData?.user_status;
+        dispatch(
+        sendChatRequest({
+          expert_id,
+          user_name,
+          request_type,
+          astro_charge,
+          user_amount,
+          is_promotional
+        })
+      );
+      dispatch(resetChatAlertData());
+      setDisabled(true);
+    }
+  };
 
-    
 
+  // card request
+
+
+
+   const sendRequestcard = () => {
 
     if (
       name == "" ||
       phone == "" ||
       dob == "" ||
       time == "" ||
-      occupation == ""
+      occupation == "" 
+     
     ) {
       toast.error("Please enter a valid Input");
     } else {
+
+       setDisabled(true);
       setAlert(true);
       const expert_id = parseInt(astro_id);
       const user_name = name || "";
@@ -132,9 +170,11 @@ export default function RequestForm({ params }) {
           is_promotional
         })
       );
-      setDisabled(true);
+      dispatch(resetChatAlertData());
+     
     }
   };
+  // 
   useEffect(() => {
     if (chatStatusCode === 200) {
       const roomid = chatData?.chatId;
@@ -166,7 +206,7 @@ export default function RequestForm({ params }) {
         timeOfBirth: time || "",
         occupation: occupation || "Unknown",
         location: place || "",
-        phoneNumber: phone || "",
+        phoneNumber: "***********",
         room_id: chatData?.chatId || "",
         astro_id: astro_id || "",
         user_id: user?.id || "",
@@ -359,7 +399,8 @@ export default function RequestForm({ params }) {
                     dob={item?.dob}
                     time={item?.btime}
                     index={index}
-                    onClick={sendRequest}
+                    onClick={sendRequestcard}
+                     disabled={disabled} 
                   />
                 );
               })}

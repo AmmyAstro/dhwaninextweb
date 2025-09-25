@@ -50,7 +50,7 @@ export default function CartPage({ rechargedata }) {
             </div>
           </div>
         </div>
-        <PayOPT amount={total} />
+        <PayOPT amount={rechargedata?.package_amount} oriamount={rechargedata?.package_amount}/>
       </div>
     </div>
   );
