@@ -56,7 +56,7 @@ export default function CustomButton({
   ) : (
     <button
       type={type} {...props}
-      onClick={onClick}
+      onClick={loginpopup}
       className={`cursor-pointer shadow ${variantClasses[variant]} ${className}`}
     >
       {children}

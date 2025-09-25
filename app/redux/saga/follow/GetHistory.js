@@ -8,32 +8,28 @@ import { getHistoryRequest, getFetchHistory, getFetchHistoryFail } from "../../r
 
 
 const apiData = (payload) => {
-
-    const token = getAuthHeaders();
-    const headers = {
-        Authorization: `${token}`
-    };
-
-
-    return axios.get(API_ENDPOINTS.AstrologerFollowHistory, payload, { headers })
-
-
-
-
-}
-
+  const token = getAuthHeaders();
+  const headers = {
+    Authorization: `${token}`,
+    "Content-Type": "application/json",
+  };
+  return axios.get(API_ENDPOINTS.AstrologerFollowHistory, {
+    headers,
+    params: payload,
+  });
+};
 
 function* getHistory(action) {
 
 
     try {
-        const res = yield call(apiData, action.payload);
+        const res = yield call(apiData,action.payload);
 
-        console.log('sadas', res);
+      
         yield put(getFetchHistory(res?.data));
     } catch (error) {
 
-        console.log("asdas", error.message);
+ 
         yield put(getFetchHistoryFail(error.message));
 
     }

@@ -10,6 +10,8 @@ import toast from "react-hot-toast";
 import { resetChatAlertData, setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import UserChat from "../ChatComponent/UserChat";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
+import { showChatButton, hideChatButton } from "../redux/reducer/chat/chatButton";
+
 
 export default function ChatToast({
   name = "Astro Name",
@@ -21,6 +23,8 @@ export default function ChatToast({
 
   const socket = useContext(SocketContext);
   const router = useRouter();
+
+  const { isVisible } = useSelector((state) => state.chatbutton);
 
   const [timeLeft, setTimeLeft] = useState(60);
   const [showChat, setShowChat] = useState(false);
@@ -99,7 +103,8 @@ export default function ChatToast({
 
 
       if (data.roomid === room_Id) {
-        setIsChatStarted(true);
+
+        dispatch(showChatButton());
         setTimeLeft(60);
       }
     };
@@ -111,7 +116,7 @@ export default function ChatToast({
 
         dispatch(setIdRequest(astro_id));
         dispatch(resetChatAlertData());
-        setIsChatStarted(false);
+        dispatch(hideChatButton());
         resetTimer();
       }
     };
@@ -139,7 +144,8 @@ export default function ChatToast({
         toast.error("Your chat request was rejected");
         dispatch(resetChatAlertData());
         resetTimer();
-        setIsChatStarted(false);
+        dispatch(hideChatButton());
+        dispatch(setIdRequest(astro_id));
       }
     }
     socket.on("chat_started_user", handleChatStarted);
@@ -160,26 +166,18 @@ export default function ChatToast({
 
   const handleAccept = () => {
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
-      console.log("Chat accepted response:", response);
+
     });
     dispatch(setOpenCode());
     dispatch(resetChatAlertData());
   };
-
   const handleReject = () => {
     socket.emit(
       "chat_rejected_user",
       { room_id: room_Id, astroid: astro_id },
       (res) => console.log("Rejected response:", res)
     );
-
-
-
     stopTimer();
-
-
-
-
   };
   const autoconnect = () => {
     socket.emit(
@@ -188,9 +186,6 @@ export default function ChatToast({
       (res) => console.log("Rejected response:", res)
     );
   }
-
-
-
   return (
     <>
       {code === 200 && (
@@ -216,7 +211,7 @@ export default function ChatToast({
               </span>
             </div>
 
-            {isChatStarted ? (
+            {isVisible ? (
               <div className="flex flex-col gap-1 mt-2">
                 <CustomButton
                   variant={"green"}

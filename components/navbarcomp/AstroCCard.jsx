@@ -13,7 +13,9 @@ import toast from "react-hot-toast";
 import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
 import { IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
-import { useSelect } from "@heroui/react";
+
+
+// import { showChatButton, hideChatButton } from './chatButtonSlice';
 
 
 
@@ -33,10 +35,14 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
   const { id } = useSelector((state) => state.id_slice);
+    const {isVisible} = useSelector((state) => state.chatbutton);
 
   useEffect(() => {
     setSameUser(parseInt(id));
   }, [id])
+
+
+ 
 
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
@@ -234,7 +240,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
-                      {console.log("sameUser:", sameUser, "astro?.id:", astro?.id)}
+
                       {sameUser === astro?.id ? (
                         <CustomButton
                           variant="green"
@@ -276,7 +282,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                       <h2
                         onClick={() =>
                           router.push(
-                            `/${mode}Astro/astroprofile/${astro?.id}`
+                            `/astrologerprofile/${astro?.id}`
                           )
                         }
                         className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"

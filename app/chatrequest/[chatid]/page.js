@@ -103,21 +103,16 @@ export default function RequestForm({ params }) {
   }, [data]);
 
   const sendRequest = () => {
-
-    if (
+      if (
       name == "" ||
       phone == "" ||
       dob == "" ||
       time == "" ||
-      occupation == "" 
-     
-    ) {
+      occupation == "" || place == ""
+      ) {
       toast.error("Please enter a valid Input");
     } else {
-
-
-
-      setAlert(true);
+     setAlert(true);
       const expert_id = parseInt(astro_id);
       const user_name = name || "";
       const request_type = "chat";
@@ -138,6 +133,48 @@ export default function RequestForm({ params }) {
       setDisabled(true);
     }
   };
+
+
+  // card request
+
+
+
+   const sendRequestcard = () => {
+
+    if (
+      name == "" ||
+      phone == "" ||
+      dob == "" ||
+      time == "" ||
+      occupation == "" 
+     
+    ) {
+      toast.error("Please enter a valid Input");
+    } else {
+
+       setDisabled(true);
+      setAlert(true);
+      const expert_id = parseInt(astro_id);
+      const user_name = name || "";
+      const request_type = "chat";
+      const astro_charge = astrologer?.disc_chat_charge || 0;
+      const user_amount = userData?.balance_amount || 0;
+      const is_promotional=userData?.user_status;
+        dispatch(
+        sendChatRequest({
+          expert_id,
+          user_name,
+          request_type,
+          astro_charge,
+          user_amount,
+          is_promotional
+        })
+      );
+      dispatch(resetChatAlertData());
+     
+    }
+  };
+  // 
   useEffect(() => {
     if (chatStatusCode === 200) {
       const roomid = chatData?.chatId;
@@ -362,7 +399,8 @@ export default function RequestForm({ params }) {
                     dob={item?.dob}
                     time={item?.btime}
                     index={index}
-                    onClick={sendRequest}
+                    onClick={sendRequestcard}
+                     disabled={disabled} 
                   />
                 );
               })}

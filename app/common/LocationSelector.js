@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { Country, State, City } from 'country-state-city';
 import CustomInput from '@/components/Custom/CustomInput';
 
-const SearchLocation = ({ placeholder,onSelect  }) => {
+const SearchLocation = ({ placeholder, onSelect }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -45,10 +45,12 @@ const SearchLocation = ({ placeholder,onSelect  }) => {
   };
 
   const SelectLocation = (data) => {
+
     setSearchTerm(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
-    onSelect(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
+    onSelect(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}, ${data.city?.latitude} , ${data.city?.longitude}`);
     setShow(false);
   }
+// console.log("my dattaaaaaaaaaaaaaa", data);
 
   return (
     <div>
