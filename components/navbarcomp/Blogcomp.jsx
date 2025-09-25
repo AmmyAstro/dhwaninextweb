@@ -46,8 +46,8 @@ export default function Blogcomp() {
             ulname: "Phalguna Purnima 2025 Muhurat Date, Time, Significance & More ",
             dat: "September 11, 2024",
             vw: "666",
-            textpa:
-                "Purnima is one of the most auspicious days of the year. let' s explore Phalguna Purnima 2025 Muhurat Date, Time, Significance & More.",
+            textpa: "Purnima is one of the most auspicious days of the year. let' s explore Phalguna Purnima 2025 Muhurat Date, Time, Significance & More.",
+            link: "/blogComp/inblog",
         },
         {
             id: 2,
@@ -57,6 +57,8 @@ export default function Blogcomp() {
             vw: "1232",
             textpa:
                 "Purnima is one of the most auspicious days of the year. let' s explore Phalguna Purnima 2025 Muhurat Date, Time, Significance & More.",
+            link: "/blogComp/inblog",
+
         },
         {
             id: 3,
@@ -66,6 +68,8 @@ export default function Blogcomp() {
             vw: "8732",
             textpa:
                 " A complete lunar eclipse or Blood Moon is visible in March. In this blog, we mentioned Blood Moon 2025 Date, Time, Visibility, and Astrological Effects.",
+            link: "/blogComp/inblog",
+
         },
         {
             id: 4,
@@ -75,6 +79,8 @@ export default function Blogcomp() {
             vw: "12372",
             textpa:
                 "Do you want to know the zodiac signs that will have a baby in 2025? Let’s find out the top zodiac signs expecting a baby in 2025.",
+            link: "/blogComp/inblog",
+
         },
         {
             id: 5,
@@ -84,6 +90,8 @@ export default function Blogcomp() {
             vw: "2",
             textpa:
                 "As per Hinduism, the name you select for your kid has some special energy.  In this blog we explore Namkaran Muhurat 2025 Dates, Time, Significance and More.",
+            link: "/blogComp/inblog",
+
         },
     ];
     const categories = [
@@ -137,7 +145,7 @@ export default function Blogcomp() {
                                 <h6 className="text-[10px] md:font-semibold text-[#000] text-center">{categories.name}</h6>
                             </div>
                         </Link>
-                    ))} 
+                    ))}
                 </div>
             </div>
             <Searchtop />
@@ -147,10 +155,10 @@ export default function Blogcomp() {
                 <div className="blog-sec-callchat flex flex-col gap-3 md:gap-5  basis-3/4 items-center justify-start">
                     <div className="blog-main-box grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 md:gap-5 content-start">
                         {blogarray.map((blg, index) => (
-                            <div key={index} className="blog-and-gem blog-bx-wrapper ">
+                            <Link href={blg.link} key={index} className="blog-and-gem blog-bx-wrapper ">
 
                                 <div className="blog-bx-nw gap-2 md:gap-0  grid grid-cols-5 hover:scale-102   md:flex flex-col">
-                                    <Link href="#" className="col-span-2 ">
+                                    <div className="col-span-2 ">
                                         <Image
                                             src={blg.src}
                                             alt="image here"
@@ -158,69 +166,24 @@ export default function Blogcomp() {
                                             height={100}
                                             className="bl-img-nw md:h-42 h-26 hover:scale-102"
                                         />
-                                    </Link>
+                                    </div>
 
                                     <div className="bl-con-nw col-span-3 flex flex-col p-2  justify-between">
-                                        <div className="flex  flex-col-reverse items-start">
-                                            <Link href="#" className="decoration-none">
-                                                <h6 className="text-sm font-semibold line-clamp-2 md:text-sm text-start text-[#4c307a]">{blg.ulname}</h6>
-                                            </Link>
-
-                                            {/* <div className="bldate-nw hidden md:block  items-center justify-between ">
-                                                <span className="bldat1-nw  flex items-center justify-between flex-col">
-                                                    <span className="texxx-nw text-xs md:text-[.8rem] text-[#000]">
-                                                        {blg.textpa.slice(0, 75)}{blg.textpa.length > 75 ? '...' : ''}
-                                                    </span>
-                                                </span>
-                                            </div> */}
-
-                                            <div className="bldate-nw blog-date-card flex flex-col md:flex-row items-start justify-between ">
-                                                <span className="bldat1-nw flex items-start justify-start place-self-center flex-col gap-2">
-                                                    <span className="bl-d-t-nw flex items-start b border-b-2 border-gray-300 text-[#000] gap-1">
-                                                        {/* <FaCalendarAlt className="text-[12px]" /> */}
-                                                        <span className="text-xs text-gray-400 font-semibold  sm:text-xs">{blg.dat}</span>
-                                                    </span>
-                                                    {/* <span className="bl-d-c-nw text-xs sm:text-xs text-[#000]">
-                                                        By: Suman Ghosh
-                                                    </span> */}
-                                                </span>
-
-                                                {/* <span className="bldat1-nw bld-mob hidden md:flex   items-end justify-between gap-2 md:flex-col">
-                                                    <span className="bl-d-c-nw flex items-center text-[#000] gap-2">
-                                                        <FaRegCommentDots className="text-xs sm:text-xs" />
-                                                        <span className="text-xs sm:text-xs">Comments</span>
-                                                    </span>
-                                                    <span className="bl-d-t-nw flex items-center gap-3 text-[#000]">
-                                                        <FaXTwitter className=" text-xs sm:text-xs" />
-
-                                                        <FaHeart className="text-red-500 text-xs sm:text-xs" />
-                                                    </span>
-
-                                                </span> */}
-                                            </div>
+                                        <div className="decoration-none">
+                                            <h6 className="text-sm font-semibold line-clamp-2 md:text-sm text-start text-[#4c307a]">{blg.ulname}</h6>
                                         </div>
 
-                                        <Link
-                                            href="/homepage/blogComp/inblog"
-                                            className=" items-center justify-center py-2 hidden "
-                                        >
-
-                                            <CustomButton variant={"btngrad"}>Read Blog</CustomButton>
-                                        </Link>
                                         <div className="review_upper_image-nw">
                                             <FaEye className="text-[#0008] md:text-[#fff] text-xs" />
                                             <span>
-                                                <p
-                                                    className="pvc_stats font-semibold total_only text-xs text-[#0008] md:text-[#fff]"
-                                                >
+                                                <p className="pvc_stats font-semibold total_only text-xs text-[#0008] md:text-[#fff]">
                                                     &nbsp;4185&nbsp;
                                                 </p>
                                             </span>
                                         </div>
                                     </div>
                                 </div>
-
-                            </div>
+                            </Link>
                         ))}
                     </div>
 

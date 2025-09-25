@@ -18,7 +18,7 @@ export default function Navbarmob() {
   const navbaritems = [
     { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/chatAstro" },
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/callAstro" },
-    { id: 3, src: "/ds-img/tarotx.png", alt: "Tarot", ulname: "Tarot Reading", href: "/tarotmain" },
+    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: "Today Panchang", href: "/panchangmain" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "https://shop.dhwaniastro.com/collections/kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/inHealing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
