@@ -35,7 +35,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
   const { id } = useSelector((state) => state.id_slice);
-    const {isVisible} = useSelector((state) => state.chatbutton);
+
 
   useEffect(() => {
     setSameUser(parseInt(id));
