@@ -20,10 +20,9 @@ const remdosha = [
   { id: 4, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
 ];
 const calbox = [
-
   { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/formpage", slug: "numeroform" },
   { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/formpage", slug: "nakform" },
-    { id: 9, ulname: "Kundli Milan ", src: "/ds-img/not-compatible.png",link: "/doubleform", slug: "kundlislug" },
+  { id: 9, ulname: "Kundli Milan ", src: "/ds-img/not-compatible.png", link: "/doubleform", slug: "kundlislug" },
 
   { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/formpage", slug: "moonbio" },
 ];
@@ -32,61 +31,67 @@ export default function Remecalc() {
 
   return (
     <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-5 px-3 md:px-6">
+
       <div className="absolute inset-0 flex items-center justify-center">
-        <div
-          className="w-full h-full bg-cover bg-center opacity-100"
-          style={{ backgroundImage: "url('/ds-img/bgreme.webp')" }}
-        ></div>
+        <div className="w-full h-full bg-cover bg-center opacity-100"
+          style={{ backgroundImage: "url('/ds-img/bgreme.webp')" }}>
+        </div>
       </div>
+
       <div className="remedies-and-query max-w-7xl w-[85%] flex flex-col  items-start justify-between sm:gap-5 lg:gap-8">
-        <div className="heading-astro-remed relative flex flex-col w-full gap-2">
-          <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
-            • Astrology Remedies & <strong>Reports</strong> •
-          </h1>
 
-          <div className="flex  items-center gap-2 justify-start w-full">
-            <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 z-10">
-              {remedbox.map((rembx) => (
-                <Link href={{
-                  pathname: rembx.link,
-                  query: { slug: rembx.slug },
-                }}
-                  key={rembx.id}
-                  className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
-                >
-                  <h3 className="sm:text-sm text-xs text-[#000] ">
-                    {rembx.ulname}
-                  </h3>
-                  <Image className="w-9 sm:w-10 lg:w-11" src={rembx.src} width={50} height={50} alt="service image" />
-                </Link>
-              ))}
+        <div className="grid grid-cols-2 items-start justify-center sm:gap-5 lg:gap-8 w-full">
+
+          <div className="heading-astro-remed relative flex flex-col w-full gap-2">
+            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
+              • Astrology Remedies & <strong>Reports</strong> •
+            </h1>
+
+            <div className="flex  items-center gap-2 justify-start w-full">
+              <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
+                {remedbox.map((rembx) => (
+                  <Link href={{
+                    pathname: rembx.link,
+                    query: { slug: rembx.slug },
+                  }}
+                    key={rembx.id}
+                    className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                  >
+                    <h3 className="sm:text-sm text-xs text-[#000] ">
+                      {rembx.ulname}
+                    </h3>
+                    <Image className="w-9 sm:w-10 lg:w-11" src={rembx.src} width={50} height={50} alt="service image" />
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
 
+          <div className="heading-astro-remed relative flex flex-col w-full gap-2">
+            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
+              • Astrology  <strong>Doshas</strong> •
+            </h1>
 
-          <div className="flex flex-col  items-center gap-4 mt-2 justify-start">
-            <div className="boxname p-1 w-[30%] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-full flex items-center justify-center">
-              <h4 className="text-white head-wrap transform origin-center text-base font-bold capitalize">
-                DOSHA
-              </h4>
-            </div>
-            <div className="relative py-2 w-full itmes-center justify-center grid  grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 z-10">
-              {remdosha.map((remd) => (
-                <Link href={{
-                  pathname: remd.link,
-                  query: { slug: remd.slug },
-                }}
-                  key={remd.id}
-                  className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
-                >
-                  <h3 className="sm:text-sm text-xs text-[#000] ">
-                    {remd.ulname}
-                  </h3>
-                  <Image className="w-9 sm:w-10 lg:w-11" src={remd.src} width={50} height={50} alt="service image" />
-                </Link>
-              ))}
+            <div className="flex  items-center gap-2 justify-start w-full">
+              <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
+                {remdosha.map((remd) => (
+                  <Link href={{
+                    pathname: remd.link,
+                    query: { slug: remd.slug },
+                  }}
+                    key={remd.id}
+                    className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                  >
+                    <h3 className="sm:text-sm text-xs text-[#000] ">
+                      {remd.ulname}
+                    </h3>
+                    <Image className="w-9 sm:w-10 lg:w-11" src={remd.src} width={50} height={50} alt="service image" />
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
+
         </div>
 
         <div className="astro-free-calculator w-full  flex flex-col gap-4 items-center justify-center">
@@ -96,7 +101,7 @@ export default function Remecalc() {
           <div className="relative py-3 grid  max-w-7xl w-full items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 z-10">
             {calbox.map((calcu, index) => (
 
-              <Link   href={calcu.link? {pathname: calcu.link,query: { slug: calcu.slug },}: `/${calcu.slug}` }
+              <Link href={calcu.link ? { pathname: calcu.link, query: { slug: calcu.slug }, } : `/${calcu.slug}`}
                 key={index} className="calculator-card-top head-wrap  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="md:text-sm text-xs   text-[#000] ">
                   {calcu.ulname}
@@ -126,6 +131,6 @@ export default function Remecalc() {
 
         </div>
       </div>
-    </div>
+    </div >
   );
 }

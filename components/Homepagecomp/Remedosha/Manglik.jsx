@@ -72,13 +72,14 @@ useEffect(() => {
 
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-4 items-center">
-      <div className="container w-full max-w-3xl">
-        <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1 sm:py-5 text-center font-semibold">
-          • <strong>Manglik Dosha In Kundli</strong> •
-        </h1>
+      <div className="flex flex-col gap-3 w-full max-w-7xl">     
+        
+          <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+          <span className="text-red-500">"Manglik Dosha </span> In Kundli"
+        </h5>
 
         {/* Main Report */}
-        <div className="rounded-lg border-2 border-violet-300 p-4 bg-white shadow-sm flex flex-col gap-2">
+        <div className="rounded-2xl border-2 border-violet-300 p-4 bg-purple-100 shadow-sm flex flex-col gap-2">
           <div className="text-sm text-black">
             <strong>Effectiveness of Manglik Dosha: </strong>
             {manglik.manglik_status}
@@ -101,8 +102,8 @@ useEffect(() => {
         <div className="flex flex-col gap-4 mt-4 text-sm text-black">
           {/* Manglik Cancel Rule */}
           {manglik.manglik_cancel_rule?.length > 0 && (
-            <div className="bg-gray-100 rounded-lg p-4">
-              <strong>Manglik Cancel Rule:</strong>
+            <div className="bg-purple-100 rounded-2xl p-4">
+              <strong className="text-purple-600">Manglik Cancel Rule:</strong>
               <ul className="list-disc list-inside ml-4 mt-1">
                 {manglik.manglik_cancel_rule.map((rule, i) => (
                   <li key={i}>{rule}</li>
@@ -113,10 +114,10 @@ useEffect(() => {
 
           {/* Based On Aspects & Houses */}
           {manglik.manglik_present_rule && (
-            <div className="bg-gray-100 rounded-lg p-4 flex flex-col gap-3">
+            <div className="bg-purple-100 rounded-2xl p-4 flex flex-col gap-3">
               {manglik.manglik_present_rule.based_on_aspect?.length > 0 && (
                 <div>
-                  <strong>Based On Aspects:</strong>
+                  <strong className="text-purple-600">Based On Aspects:</strong>
                   <ul className="list-disc list-inside ml-4 mt-1">
                     {manglik.manglik_present_rule.based_on_aspect.map(
                       (aspect, i) => (
@@ -128,7 +129,7 @@ useEffect(() => {
               )}
               {manglik.manglik_present_rule.based_on_house?.length > 0 && (
                 <div>
-                  <strong>Based On Houses:</strong>
+                  <strong className="text-purple-600">Based On Houses:</strong>
                   <ul className="list-disc list-inside ml-4 mt-1">
                     {manglik.manglik_present_rule.based_on_house.map(
                       (house, i) => (

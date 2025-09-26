@@ -16,7 +16,7 @@ const PanchangPage = ({ data }) => {
     const [date, setDate] = useState("");
     const [locationName, setLocationName] = useState("New Delhi");
     const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
-    const [searchText, setSearchText] = useState("New Delhi"); 
+    const [searchText, setSearchText] = useState("New Delhi");
     const [suggestions, setSuggestions] = useState([]);
     const [showSuggestions, setShowSuggestions] = useState(false);
     const [userTyped, setUserTyped] = useState(false);
@@ -28,7 +28,7 @@ const PanchangPage = ({ data }) => {
         lat: coords.lat,
         lon: coords.lon,
         tzone: 5.5,
-        hour: new Date().getHours(), 
+        hour: new Date().getHours(),
         min: new Date().getMinutes(),
     });
 
@@ -37,14 +37,14 @@ const PanchangPage = ({ data }) => {
             id: "chaugadiya",
             label: "Chaugadiya Muhurata ",
             src: "/ds-img/kundli.webp",
-            component: <Chaugadiya inputParams={inputParams}/>, 
+            component: <Chaugadiya inputParams={inputParams} />,
         },
-        {
-            id: "abhijit",
-            label: "Abhijit Muhurata",
-            src: "/ds-img/chdwa-rem.webp",
-            component: <Abhijit />,
-        },
+        // {
+        //     id: "abhijit",
+        //     label: "Abhijit Muhurata",
+        //     src: "/ds-img/chdwa-rem.webp",
+        //     component: <Abhijit />,
+        // },
         {
             id: "hora",
             label: "Hora Muhurata ",
@@ -59,7 +59,7 @@ const PanchangPage = ({ data }) => {
         // },
     ];
 
-   const [getPanchang, { data: fetchedPanchangData, isLoading }] = useGetAdvPanchangMutation();
+    const [getPanchang, { data: fetchedPanchangData, isLoading }] = useGetAdvPanchangMutation();
 
     const getToday = () => new Date().toISOString().split("T")[0];
 
@@ -151,7 +151,7 @@ const PanchangPage = ({ data }) => {
                         });
                     }
                 },
-                () => {}
+                () => { }
             );
         }
     }, [userTyped]);
@@ -170,7 +170,7 @@ const PanchangPage = ({ data }) => {
         setShowSuggestions(false);
     };
 
-      const SectionBlock = ({ title, data }) => (
+    const SectionBlock = ({ title, data }) => (
         <div className="text-black w-full shadow-lg  border-gray-200 border rounded-lg px-5 py-2 bg-purple-50">
             <h2 className="font-semibold text-center text-lg text-black mb-2">{title}</h2>
             <div className="space-y-2">
@@ -194,49 +194,49 @@ const PanchangPage = ({ data }) => {
             </div>
         </div>
     );
-                                 
+
     return (
         <div className="kundli-page w-full md:max-w-7xl flex flex-col gap-5 items-center my-5">
             <div className="flex flex-col gap-5 items-center w-full my-5">
-                <div className="kundloi-top head-wrap flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-                    <div className="kundli-img-txt flex flex-col items-start">
-                        <div className="flex flex-col md:flex-row items-center justify-between gap-10">
-                            <Image
-                                alt="ganesh ji image"
-                                className="kundli-imgs hidden md:block w-70 h-40 rounded-lg"
-                                loading="lazy"
-                                width={100}
-                                height={100}
-                                src="/ds-img/ganeshji-img.jpg"
-                            />
-                            <div className="kundli-para flex flex-col text-[#000] text-sm md:text-sm gap-3">
-                                <h5 className="text-sm text-center md:text-xl font-semibold">
-                                    <span className="text-red-500">"Today's Panchang : </span>
-                                    (AAJ KA PANCHANG)"
-                                </h5>
-                                <p>
-                                    Panchang is the Hindu calender followed by Vedic astrology,
-                                    which provides complete details on each day's Tithis and
-                                    auspicious and inauspicious timings. Today's panchang on anytime
-                                    astro is based on Vijay Vishwa Panchang, which is the rarest
-                                    Panchang, used by Astrologers for hundreds of years. Through
-                                    Daily Panchang, you can get all the information about the time,
-                                    date, and day to determine the Muhurat for everything.
-                                    Astrologers suggest people should follow the Day Panchang while
-                                    doing new work for performing any auspicious event.
-                                </p>
-                            </div>
+                <div className="kundloi-top head-wrap flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
+
+                    <div className="flex flex-col md:flex-row items-center justify-between gap-10">
+                        <Image
+                            alt="ganesh ji image"
+                            className="kundli-imgs hidden md:block w-70 h-40 rounded-lg"
+                            loading="lazy"
+                            width={100}
+                            height={100}
+                            src="/ds-img/ganeshji-img.jpg"
+                        />
+                        <div className="kundli-para flex flex-col text-[#000] text-sm md:text-sm gap-3">
+                            <h5 className="text-sm text-center md:text-xl font-semibold">
+                                <span className="text-red-500">"Today's Panchang : </span>
+                                (AAJ KA PANCHANG)"
+                            </h5>
+                            <p>
+                                Panchang is the Hindu calender followed by Vedic astrology,
+                                which provides complete details on each day's Tithis and
+                                auspicious and inauspicious timings. Today's panchang on anytime
+                                astro is based on Vijay Vishwa Panchang, which is the rarest
+                                Panchang, used by Astrologers for hundreds of years. Through
+                                Daily Panchang, you can get all the information about the time,
+                                date, and day to determine the Muhurat for everything.
+                                Astrologers suggest people should follow the Day Panchang while
+                                doing new work for performing any auspicious event.
+                            </p>
                         </div>
                     </div>
+
                 </div>
 
-                <div className="md:w-[90%] w-[90%] p-6 px-10 bg-[#dfc7fd] shadow-lg self-center rounded-full">
+                <div className="md:w-[90%] w-[90%] p-8 px-10 bg-purple-200 shadow-lg self-center rounded-2xl">
                     <div className="text-[#000] head-wrap flex flex-col gap-4 md:flex-row justify-between items-center w-full">
                         <div className="text-sm md:text-base flex flex-col gap-1 items-start font-semibold w-[60%]">
                             <span className="location flex items-center gap-2">
                                 {" "}
                                 <FaLocationDot />
-                                 {locationName}
+                                {locationName}
                             </span>
                             <span className="tod-date flex items-center gap-2">
                                 {" "}
@@ -312,8 +312,8 @@ const PanchangPage = ({ data }) => {
 
                 {isLoading && <p>Loading Panchang...</p>}
                 {fetchedPanchangData && (
-                    <>
-                        <div className="md:w-[90%] w-[90%] grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 text-black">
+                    <div className="rounded-2xl p-3 py-5 shadow-xl flex flex-col items-center md:w-[90%] w-[90%]"> 
+                        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 text-black">
                             {["sunrise", "sunset", "moonrise", "moonset"].map((key) => (
                                 <div key={key} className="p-4 bg-[#dfc7fd] rounded-full shadow text-center">
                                     <div className="text-lg font-semibold capitalize mb-1">
@@ -358,22 +358,22 @@ const PanchangPage = ({ data }) => {
                                 <SectionBlock title="Yamghant Kaal" data={fetchedPanchangData.yamghant_kaal} />
                             )}
                         </div>
-                    </>
+                    </div>
                 )}
             </div>
 
-            <div className="side-sec border border-gray-200 p-5 shadow-lg rounded-lg w-[90%]">
+            <div className="side-sec   p-5  w-[90%]">
                 <h5 className="head-wrap text-center md:text-xl text-[#000] font-semibold py-2">
                     <span className="text-red-500">"Get to know about : </span>
                     Best Muhurata"
                 </h5>
                 <div className="basic-list">
-                    <div className="basic-li md:grid md:grid-cols-3 grid grid-cols-2 bg-purple-200 shadow-lg rounded-lg border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
+                    <div className="basic-li md:grid md:grid-cols-2 grid grid-cols-2 bg-purple-200 shadow-lg rounded-2xl border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
                         {pancharray.map((panch) => (
                             <div
                                 key={panch.id}
                                 onClick={() => setpanchTab(panch.id)}
-                                className={`head-wrap panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-2 md:text-base lg:py-3 rounded-lg ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
+                                className={`head-wrap panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-2 md:text-base lg:py-3 rounded-full ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
                                     }`}
                             >
                                 <Image

@@ -14,21 +14,21 @@ function roundUp(num, decimalPlaces) {
 
 export default function Kpcard() {
 
-const formData = useSelector((state) => state.daUserForm);
-const [getKpPlanets] = useGetKPplanetsMutation();
-const [getKpHouse] = useGetKPhouseMutation();
-const [getKpPlanetSign] = useGetKPplanetSigMutation();
+  const formData = useSelector((state) => state.daUserForm);
+  const [getKpPlanets] = useGetKPplanetsMutation();
+  const [getKpHouse] = useGetKPhouseMutation();
+  const [getKpPlanetSign] = useGetKPplanetSigMutation();
 
-const { mainData: kp, extraData, loading, error } = useAPIFetchMHook(
-  getKpPlanets,
-  formData,
-  null,
-  false,
-  "",
-  [getKpHouse, getKpPlanetSign]
-);
+  const { mainData: kp, extraData, loading, error } = useAPIFetchMHook(
+    getKpPlanets,
+    formData,
+    null,
+    false,
+    "",
+    [getKpHouse, getKpPlanetSign]
+  );
 
-const [houseData, planetSigData] = extraData || [];
+  const [houseData, planetSigData] = extraData || [];
 
   if (error) {
     console.error('KP API Error:', error);
@@ -61,9 +61,10 @@ const [houseData, planetSigData] = extraData || [];
 
   return (
     <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-4 p-2">
-      <div className="result-compat text-[#000] flex flex-col gap-10 mt-5 w-full max-w-6xl">
-        <h5 className="text-2xl text-center text-red-500 font-semibold">
-          Krishnamurti Paddhati (KP)
+      <div className="result-compat text-[#000] flex flex-col gap-4 mt-2 w-full max-w-6xl">
+
+        <h5 className="text-sm md:text-2xl text-[#000] place-self-center font-semibold">
+          <span className="text-red-500">"Krishnamurti </span> Paddhati (KP)"
         </h5>
 
         {/* KP Planets */}
@@ -91,7 +92,7 @@ const [houseData, planetSigData] = extraData || [];
               {kp.map((kpa, index) => (
                 <div
                   key={index}
-                  className="grid grid-cols-11 gap-2 px-4 py-2 bg-purple-100 rounded-lg"
+                  className="grid grid-cols-11 text-sm gap-2 px-4 py-2 bg-purple-100 rounded-lg"
                 >
                   <span>{kpa.planet_id}</span>
                   <span>{kpa.planet_name}</span>
@@ -161,7 +162,7 @@ const [houseData, planetSigData] = extraData || [];
 
 function Section({ title, children }) {
   return (
-    <section className="w-full">
+    <section className="w-full mt-2">
       <h2 className="text-xl font-bold text-purple-800 mb-4 text-center">
         {title}
       </h2>

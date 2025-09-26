@@ -55,12 +55,12 @@ const [getSadheDetails] = useGetSadheDetailsMutation();
 
   return (
     <div className="px-4 py-6 max-w-7xl mx-auto">
-      <h5 className="text-xl md:text-xl text-[#000] font-semibold flex items-center justify-center mb-4">
-        <span className="text-red-500">"Sadhesati{" "} </span> Report
+      <h5 className="text-xl md:text-2xl text-[#000] font-semibold  text-center mb-4">
+        <span className="text-red-500">"Sadhesati {" "} </span> Report
       </h5>
 
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-2xl bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
         <Card label="Is Present" value={satiData.sadhesati_status ? "Yes" : "No"} />
         <Card label="Saturn Sign" value={satiData.saturn_sign || "—"} />
         <Card label="Saturn Retrograde" value={satiData.is_saturn_retrograde ? "Yes" : "No"} />
@@ -68,7 +68,7 @@ const [getSadheDetails] = useGetSadheDetailsMutation();
       </div>
 
 
-      <div className="mt-6 bg-violet-100 rounded-lg p-6 shadow">
+      <div className="mt-6 bg-violet-100 rounded-2xl p-6 shadow">
         <h4 className="text-lg font-semibold text-purple-900 mb-2">
           What is Sadhesati?
         </h4>
@@ -78,9 +78,9 @@ const [getSadheDetails] = useGetSadheDetailsMutation();
       </div>
 
 
-      <div className="mt-6 bg-purple-100 rounded-lg p-6 shadow">
+      <div className="mt-6 bg-purple-100 rounded-2xl p-6 shadow">
         <h4 className="text-lg font-semibold text-purple-900 mb-4">
-          Remedies for Sadhe Sati
+          Remedies for Sadhe Sati :
         </h4>
         <ul className="list-disc pl-6 space-y-2 text-sm md:text-base text-gray-700">
           {remeData.remedies?.map((remedy, index) => (
@@ -90,9 +90,9 @@ const [getSadheDetails] = useGetSadheDetailsMutation();
       </div>
 
 
-      <div className="mt-6 overflow-x-auto bg-white rounded-lg shadow border">
-        <h4 className="text-lg bg-purple-200 font-semibold text-center text-gray-800 px-6 py-4 border-b">
-          Sadhesati Timeline
+      <div className="mt-6 overflow-x-auto bg-white rounded-2xl shadow border">
+        <h4 className="text-lg bg-purple-200 font-semibold text-center text-gray-800 px-6 py-4 ">
+          Sadhe Sati Timeline
         </h4>
         <table className="min-w-full divide-y divide-gray-200 text-sm">
           <thead className="bg-gray-100">
@@ -125,7 +125,7 @@ const [getSadheDetails] = useGetSadheDetailsMutation();
 
 function Card({ label, value }) {
   return (
-    <div className="flex items-center shadow font-semibold justify-around bg-purple-100 rounded-lg text-black flex-col sm:flex-row md:rounded-full px-2 md:px-5 py-2">
+    <div className="flex items-center shadow font-semibold justify-around bg-purple-50 rounded-lg text-black flex-col sm:flex-row md:rounded-full px-2 md:px-5 py-2">
       <h4 className="text-base text-purple-700 font-semibold">{label}</h4>
       <p className="text-base font-light">{value}</p>
     </div>

@@ -18,7 +18,7 @@ export default function Navbarmob() {
   const navbaritems = [
     { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/chatAstro" },
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/callAstro" },
-    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: "Today Panchang", href: "/panchangmain" },
+    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: "Today's Panchang", href: "/panchangmain" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "https://shop.dhwaniastro.com/collections/kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/inHealing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
@@ -35,10 +35,19 @@ export default function Navbarmob() {
 
   const freeServicesItems = [
     { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
-    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/numerohome" },
-    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli" },
+    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/formpage" },
+    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli", slug: "numeroform" },
     { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli" },
     { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
+  ];
+  const serdrop = [
+    { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope", slug: "" },
+    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
+    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
+    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
+    { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain", slug: "" },
+    { id: 6, name: "Choghadiya Muhurat", src: "/ds-img/panchang.webp", href: "/chaughadiyamuhurat", slug: "" },
+
   ];
 
 
@@ -112,7 +121,10 @@ export default function Navbarmob() {
                 <ul className="pl-8 mt-2 space-y-2">
                   {freeServicesItems.map((item) => (
                     <li key={item.id}>
-                      <Link href={item.href} className="flex items-center space-x-3 text-[#2f1254] hover:text-[#8334e4]">
+                      <Link href={{
+                        pathname: item.link,
+                        query: { slug: item.slug },
+                      }} className="flex items-center space-x-3 text-[#2f1254] hover:text-[#8334e4]">
                         <Image src={item.src} width={20} height={20} alt={item.name} />
                         <span className="text-sm">{item.name}</span>
                       </Link>
@@ -221,6 +233,9 @@ export default function Navbarmob() {
               </li>
             </ul>
           </li>
+
+
+
           <li className="drop-free-new desk-nav-li">
             <Link href="#" className="flex flex-col items-center gap-1 head-wrap">
               <Image
@@ -233,74 +248,28 @@ export default function Navbarmob() {
               />
               <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Free Services</span>
             </Link>
-            <ul className="free-service-drop-n w-[215px]">
-              <li>
-                <Link href={"/inHoroscope"} className="free-drp-a flex items-center ">
-                  <Image
-                    className="free-drp-img"
-                    src="/ds-img/horoscope.webp"
-                    width={35}
-                    height={35}
-                    alt="free image"
-                  />
-                  <p className="free-ser-spn text-[#000] text-xs">Horoscope</p>
-                </Link>
-              </li>
-              <li>
-                <Link href={"/numerohome"} className="free-drp-a flex items-center ">
-                  <Image
-                    className="free-drp-img"
-                    src="/ds-img/numerology.webp"
-                    width={35}
-                    height={35}
-                    alt="free image"
-                  />
-                  <p className="free-ser-spn text-[#000] text-xs">Numerology</p>
-                </Link>
-              </li>
-              <li>
-                <Link href={"/inKundli"} className="free-drp-a flex items-center ">
-                  <Image
-                    className="free-drp-img"
-                    src="/ds-img/kundli.webp"
-                    width={35}
-                    height={35}
-                    alt="free image"
-                  />
-                  <p className="free-ser-spn text-[#000] text-xs">Kundli</p>
-                </Link>
-              </li>
-              <li>
-                <Link href={"/inKundli/getKundlipage/matchkundli"} className="free-drp-a flex items-center">
-                  <Image
-                    className="free-drp-img"
-                    src="/ds-img/menu-match.webp"
-                    width={35}
-                    height={35}
-                    alt="free image"
-                  />
-                  <p className="free-ser-spn text-[#000] text-xs">Match Making</p>
-                </Link>
-              </li>
-              <li>
-                <Link href={"/panchangmain"} className="free-drp-a flex items-center">
-                  <Image
-                    className="free-drp-img"
-                    src="/ds-img/panchang.webp"
-                    width={35}
-                    height={35}
-                    alt="free image"
-                  />
-                  <p className="free-ser-spn text-[#000] text-xs">Panchang</p>
-                </Link>
-              </li>
-              <li>
-                <Link href={"/chaughadiyamuhurat"} className="free-drp-a flex items-center">
-                  <FaClock className="text-[#8334e4] text-2xl" />
+            <ul className="free-service-drop-n ">
+              {serdrop.map((sdrp) => (
+                <li key={sdrp.id} >
+                  <Link href={
+                    sdrp.slug
+                      ? { pathname: sdrp.href, query: { slug: sdrp.slug } }
+                      : { pathname: sdrp.href }
+                  }
+                    className="free-drp-a flex items-center ">
+                    <Image
+                      className="free-drp-img"
+                      src={sdrp.src}
+                      width={35}
+                      height={35}
+                      alt="free image"
+                    />
+                    <p className="free-ser-spn text-[#000] text-xs">{sdrp.name}</p>
+                  </Link>
+                </li>
+              ))
+              }
 
-                  <p className="free-ser-spn text-[#000] text-xs">Choghadiya Muhurat</p>
-                </Link>
-              </li>
             </ul>
           </li>
         </ul>

@@ -30,6 +30,36 @@ export default function Formdcalc({ slug }) {
     );
   };
 
+
+  const handleBoyLocationSelect = (loc) => {
+    dispatch(
+      setMatchData({
+        boyData: {
+          ...matchData.boyData,
+          birthplace: loc.label,   
+          lat: loc.lat,
+          lon: loc.lng,
+        },
+        girlData: matchData.girlData,
+      })
+    );
+  };
+
+ 
+  const handleGirlLocationSelect = (loc) => {
+    dispatch(
+      setMatchData({
+        boyData: matchData.boyData,
+        girlData: {
+          ...matchData.girlData,
+          birthplace: loc.label,
+          lat: loc.lat,
+          lon: loc.lng,
+        },
+      })
+    );
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -47,7 +77,7 @@ export default function Formdcalc({ slug }) {
       boyData: matchData.boyData,
       girlData: matchData.girlData,
     };
-    console.log("✅ Payload for API:", payload);
+    console.log("✅ Payload for APIxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", payload);
 
     router.push(`/doubleform/doubleresult/${slug}`);
   };
@@ -70,11 +100,13 @@ export default function Formdcalc({ slug }) {
               title="Boy's Details"
               formData={matchData.boyData || {}}   
               handleChange={handleBoyChange}
+              handleLocationSelect={handleBoyLocationSelect}
             />
             <UserDetFD
               title="Girl's Details"
               formData={matchData.girlData || {}}  
               handleChange={handleGirlChange}
+              handleLocationSelect={handleGirlLocationSelect}
             />
           </div>
 

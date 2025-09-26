@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function AboutP() {
 
     return (
-        <div className="w-full">
+        <div className="w-full flex flex-col items-center">
             <section className="horo-icons-zod relative w-full mx-auto py-5 mt-[6px] h-[9rem] sm:py-5 px-4 rounded-b-xl  overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
@@ -24,7 +24,7 @@ export default function AboutP() {
             </section>
           
             <div className="max-w-7xl place-self-center text-black py-5">
-                <div className="flex flex-col gap-5">
+                <div className="flex flex-col items-center  gap-5">
                     <div className="abp">
                         <p className="text-base text-center">Dhwani Astro is India's most renowned astrology consultancy company. We're an online marketplace for
                             astrology and related counselling services. As an increasing number of millennials turn to psychic and spiritual
@@ -60,7 +60,7 @@ export default function AboutP() {
                                     DAIVAGYA SHIROMANI PANDIT GAJANAND DIXIT
                                 </h2>
                                 <h3 className="font-semibold text-lg text-gray-700 italic mt-1">Mentor</h3>
-                                <p className="mt-4 text-sm md:text-base leading-relaxed text-gray-700">
+                                <p className="mt-4 text-sm md:text-sm leading-relaxed text-gray-700">
                                     A renowned Vedic Astrologer, Scholar & Life Coach having experience of more than 35+ years in the Field of Vedic Astrology.
                                     <br />
                                     He opted the path of Vedic Culture and Sciences to enshrine the roots of wisdom, spirituality, dharma, self awareness and Devotion. He does In-depth evaluation of Horoscopes concerning to extensive Influential & Acclaimed Personalities all across the globe including Royal Families, Celebrities, Sportspersons, Industrialists, Highest Ranking Government (Bureaucrats) & Military Officials, Top Notch Businessmen, and Politicians.
@@ -89,7 +89,7 @@ export default function AboutP() {
                                     Dhwani Jain
                                 </h2>
                                 <h3 className="font-semibold text-lg text-gray-700 italic mt-1">Founder</h3>
-                                <p className="mt-4 text-sm md:text-base leading-relaxed text-gray-700">
+                                <p className="mt-4 text-sm md:text-sm leading-relaxed text-gray-700">
                                     A Legal consultant by profession, Mrs Dhwani found her path into spirituality 12 years ago, when she met her guru. And it was under his guidance and blessings, she discovered the real meaning of life.
                                     <br />
                                     Her journey started with meditation, but little did she know that it would lead her to a new world of spirituality and cosmic healing. Breaking the boundaries of border, she started consulting vastu, astrology, tarot reading, and healing online. Her strong desire to reach as many as she could, lead to the start of our digital platform Dhwani Astro.

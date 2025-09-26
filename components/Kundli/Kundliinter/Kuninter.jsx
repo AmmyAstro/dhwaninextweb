@@ -126,7 +126,7 @@ export default function Kuninter() {
       
         {kundlicards.map((kunca, index) => (
 
-          <button key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-[#000] shadow-lg rounded-lg gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
+          <button key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-[#000] shadow-lg rounded-2xl hover:scale-102 gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
             <h5 className="text-xs md:text-xs text-center font-normal">{kunca.name}</h5>
             <Image src={kunca.img} alt={kunca.name} width={50} height={50} className="w-10 h-10 md:w-15 md:h-15 rounded-full" />
             <span className="text-center md:text-xs  text-[10px]">{kunca.named}</span>

@@ -173,8 +173,8 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
     };
 
     return (
-        <div className="w-full md:max-w-7xl flex flex-col gap-5 items-center my-10 text-black">
-            <div className="flex flex-col gap-4 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+        <div className="w-full md:max-w-7xl flex flex-col rounded-2xl shadow-lg p-4 gap-5 items-center my-10 text-black">
+            <div className="flex flex-col gap-4 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-2xl rounded-2xl p-5">
                 <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
                     <span className="text-red-500">"Abhijit Muhurata : </span>
                     (AAJ KA ABHIJIT MUHURATA)"
@@ -191,10 +191,10 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
             </div>
 
 
-            <div className="md:w-[90%] astrology-remedies-section h-[10rem]  rounded-lg flex  items-center justify-between relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
+            <div className="md:w-[90%] astrology-remedies-section h-[10rem]  rounded-2xl flex  items-center justify-between relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
-                        className="w-full h-full  bg-cover bg-center rounded-lg opacity-95"
+                        className="w-full h-full  bg-cover bg-center rounded-2xl opacity-95"
                         style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
                     ></div>
                 </div>
@@ -381,7 +381,7 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
 
 
 
-            <div className="flex flex-col gap-2 w-[90%] p-5 border border-gray-200 bg-purple-200 rounded-lg">
+            <div className="flex flex-col gap-2 w-[90%] p-5 border border-gray-200 bg-purple-200 rounded-2xl">
                 <h2 className="text-lg font-semibold text-center">About the Abhijit Muhurata</h2>
                 <div className="text-base ">
                     <b>Abhijit Muhurat </b> is auspicious time during midday which approximately lasts for 48 minutes. Abhijit Muhurat is capable of destroying innumerable Doshas and it is considered one of the best Muhurats to start all sort of auspicious works. Abhijit Muhurat is a powerful election and can be chosen for day-to-day life activities without going into intricacies of finding a suitable Muhurat for the day.<br />

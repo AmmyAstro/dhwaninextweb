@@ -53,8 +53,8 @@ export default function Lalkitab() {
   if (!kitabData || !debtData || !houseData || !planetData) return Loader;
 
   return (
-    <div className="px-4 pb-10 flex flex-col items-center gap-1">
-      <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
+    <div className="px-4 pb-10  flex flex-col items-center gap-3">
+      <h5 className="text-sm md:text-2xl text-[#000] place-self-center font-semibold">
         <span className="text-red-500">"Lal Kitab </span> Prediction and Remedies"
       </h5>
 
@@ -86,12 +86,12 @@ export default function Lalkitab() {
         </div>
       </Section>
 
-      <Section title="Lal Kitab Debts">
+      <Section title="Lal Kitab Debts" >
         <div className="grid md:grid-cols-1 gap-4">
           {debtData?.map((debt, idx) => (
             <div
               key={idx}
-              className="border border-purple-300 p-4 rounded-lg shadow-sm bg-purple-50"
+              className="border border-purple-300 p-4 rounded-2xl shadow-sm bg-purple-50"
             >
               <h4 className="text-purple-700 font-bold text-lg mb-2">{debt.debt_name}</h4>
               <p className="text-sm text-gray-700 mb-1">
@@ -115,12 +115,12 @@ export default function Lalkitab() {
               <h5 className="text-purple-700 font-bold text-base mb-1">
                 House {house.khana_number}
               </h5>
-              <p className="text-xs"><strong>Maalik: </strong>{house.maalik}</p>
-              <p className="text-xs"><strong>Pakka Ghar: </strong>{house.pakka_ghar}</p>
-              <p className="text-xs"><strong>Kismat: </strong>{house.kismat}</p>
-              <p className="text-xs"><strong>Soya: </strong>{house.soya ? "Yes" : "No"}</p>
-              <p className="text-xs"><strong>Exalt: </strong>{Array.isArray(house.exalt) ? house.exalt.join(", ") : house.exalt}</p>
-              <p className="text-xs"><strong>Debilitated: </strong>{Array.isArray(house.debilitated) ? house.debilitated.join(", ") : house.debilitated}</p>
+              <p className="text-xs"><strong>Maalik {" "}: {" "}</strong>{house.maalik}</p>
+              <p className="text-xs"><strong>Pakka Ghar{" "}:{" "} </strong>{house.pakka_ghar}</p>
+              <p className="text-xs"><strong>Kismat{" "}:{" "} </strong>{house.kismat}</p>
+              <p className="text-xs"><strong>Soya{" "}:{" "} </strong>{house.soya ? "Yes" : "No"}</p>
+              <p className="text-xs"><strong>Exalt{" "}: {" "}</strong>{Array.isArray(house.exalt) ? house.exalt.join(", ") : house.exalt}</p>
+              <p className="text-xs"><strong>Debilitated{" "}:{" "} </strong>{Array.isArray(house.debilitated) ? house.debilitated.join(", ") : house.debilitated}</p>
             </div>
           ))}
         </div>
@@ -134,10 +134,10 @@ export default function Lalkitab() {
               className="border-gray-400 bg-purple-100 p-2 rounded-md shadow-sm flex flex-col gap-1 text-black"
             >
               <h2 className="font-bold text-purple-700">{planet.planet}</h2>
-              <p className="text-xs"><strong>Rashi: </strong>{planet.rashi}</p>
-              <p className="text-xs"><strong>Soya: </strong>{planet.soya ? "Yes" : "No"}</p>
-              <p className="text-xs"><strong>Position: </strong>{planet.position}</p>
-              <p className="text-xs"><strong>Nature: </strong>{planet.nature}</p>
+              <p className="text-xs"><strong>Rashi{" "}: {" "}</strong>{planet.rashi}</p>
+              <p className="text-xs"><strong>Soya{" "}:{" "} </strong>{planet.soya ? "Yes" : "No"}</p>
+              <p className="text-xs"><strong>Position{" "}:{" "} </strong>{planet.position}</p>
+              <p className="text-xs"><strong>Nature{" "}:{" "} </strong>{planet.nature}</p>
             </div>
           ))}
         </div>
@@ -148,7 +148,7 @@ export default function Lalkitab() {
 
 function Section({ title, children }) {
   return (
-    <section className="w-full max-w-6xl">
+    <section className="w-full max-w-6xl mt-2">
       <h2 className="text-xl font-bold text-purple-800 mb-3 text-center">
         {title}
       </h2>

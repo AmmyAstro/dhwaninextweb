@@ -28,7 +28,7 @@ export default function Zodhoro() {
         {zodiac ? zodiac.charAt(0).toUpperCase() + zodiac.slice(1) : "Select Zodiac"}
       </h5>      <section className="zod-days w-[90%] m-5 justify-self-center">
         <div className="zodiac-days">
-          <ul className="zodiac-days-ul px-10 flex  flex-wrap gap-5">
+          <ul className="zodiac-days-ul rounded-2xl px-10 flex  flex-wrap gap-5">
             {tabs.map((tab) => (
               <li
                 key={tab.id}

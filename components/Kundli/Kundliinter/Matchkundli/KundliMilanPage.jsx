@@ -17,9 +17,19 @@ const KundliMilanPage = () => {
         dob: '',
         birthTime: '',
         birthPlace: '',
+        lat: null,
+        lon: null,
     });
 
-    const [girlData, setGirlData] = useState({ ...boyData });
+    const [girlData, setGirlData] = useState({
+        name: '',
+        dob: '',
+        birthTime: '',
+        birthPlace: '',
+        lat: null,
+        lon: null,
+    });
+
     const [showForm, setShowForm] = useState(true);
     const [localMatchData, setLocalMatchData] = useState(null);
     const [matchObsData, setMatchObsData] = useState(null);
@@ -36,8 +46,27 @@ const KundliMilanPage = () => {
     const handleBoyChange = e => setBoyData({ ...boyData, [e.target.name]: e.target.value });
     const handleGirlChange = e => setGirlData({ ...girlData, [e.target.name]: e.target.value });
 
+    const handleBoyLocationSelect = (loc) => {
+        setBoyData((prev) => ({
+            ...prev,
+            birthPlace: loc.city,
+            lat: loc.lat,
+            lon: loc.lng,
+        }));
+    };
+
+    const handleGirlLocationSelect = (loc) => {
+        setGirlData((prev) => ({
+            ...prev,
+            birthPlace: loc.city,
+            lat: loc.lat,
+            lon: loc.lng,
+        }));
+    };
+
     const handleSubmit = async e => {
         e.preventDefault();
+
 
         const payload = {
             m_day: new Date(boyData.dob).getDate(),
@@ -45,8 +74,8 @@ const KundliMilanPage = () => {
             m_year: new Date(boyData.dob).getFullYear(),
             m_hour: +boyData.birthTime.split(':')[0],
             m_min: +boyData.birthTime.split(':')[1],
-            m_lat: 0,
-            m_lon: 0,
+            m_lat: boyData.lat,
+            m_lon: boyData.lon,
             m_tzone: 5.5,
             m_birthplace: boyData.birthPlace,
 
@@ -55,11 +84,13 @@ const KundliMilanPage = () => {
             f_year: new Date(girlData.dob).getFullYear(),
             f_hour: +girlData.birthTime.split(':')[0],
             f_min: +girlData.birthTime.split(':')[1],
-            f_lat: 0,
-            f_lon: 0,
+            f_lat: girlData.lat,
+            f_lon: girlData.lon,
             f_tzone: 5.5,
             f_birthplace: girlData.birthPlace,
         };
+console.log("payyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", payload);
+
 
         try {
             const result = await triggerMatch(payload).unwrap();
@@ -121,13 +152,13 @@ const KundliMilanPage = () => {
                 <div className="flex flex-col gap-10">
                     <form onSubmit={handleSubmit} className="w-full space-y-6 pt-4 flex flex-col justify-center">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <UserDetFD title="Boy's Details" formData={boyData} handleChange={handleBoyChange} />
-                            <UserDetFD title="Girl's Details" formData={girlData} handleChange={handleGirlChange} />
+                            <UserDetFD title="Boy's Details" formData={boyData} handleChange={handleBoyChange} handleLocationSelect={handleBoyLocationSelect}
+                            />
+                            <UserDetFD title="Girl's Details" formData={girlData} handleChange={handleGirlChange} handleLocationSelect={handleGirlLocationSelect} />
                         </div>
                         <button
                             type="submit"
-                            className="w-[40%] place-self-center mx-auto bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-full shadow-lg"
-                        >
+                            className="w-[40%] place-self-center mx-auto bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-full shadow-lg">
                             Show Match Details
                         </button>
                     </form>

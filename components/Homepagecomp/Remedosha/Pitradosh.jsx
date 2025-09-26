@@ -31,32 +31,32 @@ export default function Pitradosh() {
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
       <div className="container">
-        <h1 className="relative text-[#2f1254] text-md sm:text-2xl py-1 sm:py-5 text-center font-semibold">
-          • <strong>Pitra Dosha In Kundli</strong> •
-        </h1>
+        <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+          <span className="text-red-500">"Pitra Dosha </span> In Kundli"
+        </h5>
 
         <div className="love-product-new flex flex-wrap justify-center gap-4">
           <div className="position-relative flex flex-col mt-4 gap-4">
-            <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
+            <div className="rounded-2xl bg-purple-100  p-3">
               <div className="flex flex-col items-start gap-2">
                 <div className="text-[#000] md:text-sm text-sm">
-                  <span className="font-semibold">What is Pitra Dosh :</span>
+                  <span className="font-semibold text-base text-purple-600">What is Pitra Dosh :</span>
                   <span className="block">{pit?.what_is_pitri_dosha || "N/A"}</span>
                 </div>
                 <div className="text-[#000] md:text-sm text-sm">
-                  <span className="font-semibold">Pitra Dosha Causes :</span>
+                  <span className="font-semibold text-purple-600">Pitra Dosha Causes :</span>
                   <span className="block">{pit?.rules_matched || "N/A"}</span>
                 </div>
                 <div className="text-[#000] md:text-sm text-sm">
-                  <span className="font-semibold">Conclusion :</span>
+                  <span className="font-semibold text-purple-600">Conclusion :</span>
                   <span className="block">{pit?.conclusion || "N/A"}</span>
                 </div>
                 <div className="text-[#000] md:text-sm text-sm">
-                  <span className="font-semibold">Remedies :</span>
+                  <span className="font-semibold text-purple-600">Remedies :</span>
                   <span className="block">{pit?.remedies || "N/A"}</span>
                 </div>
                 <div className="text-[#000] md:text-sm text-sm">
-                  <span className="font-semibold">Effects :</span>
+                  <span className="font-semibold text-purple-600">Effects :</span>
                   <span className="block">{pit?.effects || "N/A"}</span>
                 </div>
               </div>

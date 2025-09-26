@@ -5,6 +5,7 @@ import Zodiac from "./Zodiac/Zodiac";
 import Zodhoro from "./Zodhoro/Zodhoro";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
+import Freereport from "@/components/Smcompo/Freereport";
 
 const horoscopezod = [
     { name: "Mesha", img: "/ds-img/ARIESn.webp", indate: "Mar 21 - Apr 19" },
@@ -52,7 +53,7 @@ export default function Horoscope() {
     return (
         <section className="horo-sec-main py-5 flex items-center justify-center">
             <div className="horoscope-main md:w-[90%] w-[95%] justify-self-center flex flex-col gap-5">
-                <div className="text-[#000] md:p-5 head-wrap bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+                <div className="text-[#000] md:p-5 head-wrap bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
                     <h5 className="text-[#2f1254] text-xl sm:text-2xl text-center font-semibold">• About <strong>Horoscope</strong> •</h5>
                     <p className="horo-p-mob text-[#000] text-sm">
                         Horoscopes can assist you in overcoming obstacles, identifying
@@ -67,7 +68,7 @@ export default function Horoscope() {
                     </p>
                 </div>
 
-                <section className="horo-icons-zod relative w-full mx-auto py-5 sm:py-5 px-4 rounded-lg overflow-hidden">
+                <section className="horo-icons-zod relative w-full mx-auto py-5 sm:py-5 px-4 rounded-2xl overflow-hidden">
                     <div className="absolute inset-0 flex items-center justify-center">
                         <div className="w-3/3 h-full bg-cover bg- bg-before bg-center"
                             style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
@@ -81,7 +82,7 @@ export default function Horoscope() {
                             </h1>
                             <div className="zodiac-cards-box grid grid-cols-3 md:grid-cols-4 xl:grid-cols-6 lg:gap-10 gap-2 sm:gap-5">
                                 {horoscopezod.map((horoim, index) => (
-                                    <div key={index} onClick={() => handleZodiacClick(horoim.name)} className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-lg shadow-lg p-2 px-2 lg:p-5 lg:px-6">
+                                    <div key={index} onClick={() => handleZodiacClick(horoim.name)} className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-2xl shadow-lg p-2 px-2 lg:p-5 lg:px-6">
                                         <div className="zodiac-card-img flex items-center justify-center">
                                             <Image className="img-ch-h md:w-25 w-20 md:h-25 h-20" src={horoim.img} alt="Aries" height={100} width={100} />
                                          </div>
@@ -120,6 +121,7 @@ export default function Horoscope() {
                         ))}
                     </div>
                 </div> */}
+                <Freereport/>
 
             </div>
         </section>

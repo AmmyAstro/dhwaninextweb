@@ -9,7 +9,7 @@ export default function Pujasugg() {
   const formData = useSelector((state) => state.daUserForm);
 
 
-const [getPujaSugg] = useGetPujaSuggMutation();
+  const [getPujaSugg] = useGetPujaSuggMutation();
 
   const { mainData: pujaData, loading, error } = useAPIFetchMHook(getPujaSugg, formData);
   if (
@@ -40,8 +40,8 @@ const [getPujaSugg] = useGetPujaSuggMutation();
 
   return (
     <div className="basic-kundli-charts flex flex-col gap-2 md:col-span-4 items-center px-4">
-      <section className="text-[#000] w-full flex flex-col gap-4 border border-purple-100 rounded-lg px-4 py-3 shadow-md">
-        <span className="text-center font-semibold text-xl text-purple-700">Puja Suggestions</span>
+      <section className="text-[#000] w-full flex flex-col gap-4 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
+        <span className="text-center font-semibold text-2xl text-purple-700">Puja Suggestions</span>
 
         <div className="text-sm text-gray-800 leading-relaxed">
           <p className="text-center">{pujaData.summary}</p>
@@ -51,7 +51,7 @@ const [getPujaSugg] = useGetPujaSuggMutation();
           {pujaData.suggestions?.map((sug, index) => (
             <div
               key={index}
-              className="flex flex-col gap-2 text-[#000] border border-purple-200 rounded-lg shadow-lg px-5 py-4 bg-purple-100"
+              className="flex flex-col gap-2 text-[#000] border border-purple-200 rounded-2xl shadow-lg px-5 py-4 bg-purple-100"
             >
               <div className="flex items-center gap-2">
                 <h5 className="text-lg font-semibold text-purple-800">{sug.title}</h5>
@@ -76,11 +76,26 @@ const [getPujaSugg] = useGetPujaSuggMutation();
                 <CustomButton
                   variant="purple"
                   className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2 transition"
-                  onClick={() => alert(`Booking ${sug.title}`)}
+                  onClick={() => {
+                    let url = null;
+
+                    if (sug.title === "Kal Sarpa Dosha Shanti Pujan") {
+                      url = "https://dhwaniastro.com/product-details/kaalsarp-dosha-nivaran-pooja";
+                    } else if (sug.title === "Pitri Dosha Shanti Pujan") {
+                      url = "https://dhwaniastro.com/product-details/pitra-dosha-nivaran";
+                    }
+
+                    if (url) {
+                      window.location.href = url;
+                    } else {
+                      alert(`Booking ${sug.title}`); 
+                    }
+                  }}
                 >
                   Book Now
                 </CustomButton>
               </div>
+
             </div>
           ))}
         </div>

@@ -3,7 +3,7 @@ import Image from "next/image";
 export default function RefundP() {
 
     return (
-        <div className="w-full">
+        <div className="w-full flex flex-col items-center">
             <section className="horo-icons-zod relative w-full mx-auto py-5 mt-[6px] h-[9rem] sm:py-5 px-4 rounded-b-xl  overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
@@ -37,7 +37,7 @@ export default function RefundP() {
                                 </h2>
 
 
-                                <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-base">
+                                <ol className="list-decimal pl-5 space-y-2 text-sm sm:text-sm">
                                     <li>
                                         Refund will not be entertained on any order for any reason whatsoever once the order has been moved to the “processing” status, which means the order has been assigned to an Astrologer. It is totally at the risk and risk of the User to place an order in haste / carelessly and once the Website is inside the processing stage of the Order, there will be no refund.                                    </li>
                                     <li>
@@ -55,7 +55,7 @@ export default function RefundP() {
                                     <li>Any refund, if permissible, shall be made after adjusting the actual bank/transaction charges imposed by the Bank and/or payment gateway, the cost of the actual shipping and/or courier (In case of sale of a product listed on the Website), customs duties if applicable and any other charges that the Website might have incurred in processing and/or delivering the service as the case may be.</li>
                                     <li>                                    <p>In case the Website or Payment gateway’s webpage, which is linked to the Website, is experiencing any server-related issues like ‘slow down’ or ‘failure’ or ‘session timeout’, the User shall, before begin the second payment, check whether his/her Bank Account has been debited or not and accordingly choose to one of the following options:</p>
 
-                                        <ol className="list-disc pl-5 space-y-2 text-sm sm:text-base">
+                                        <ol className="list-disc pl-5 space-y-2 text-sm sm:text-sm">
                                             <li>If you notice that the Bank Account has been debited, then, do not make the payment twice instead, you should contact the Website through the customer care team to check on the payment that was made.</li>
                                             <li>If the Bank Account is not debited, then the User must make another transaction for payment to be made.</li>
 
@@ -64,7 +64,7 @@ export default function RefundP() {
                                     <li>However, a refund for multiple payments, if any, even after the above precaution against the same order has to be refunded in full and the transaction charges mentioned above have to be deducted from the amount to be refunded. It states that on the Website of the Company, only the charge for a single order to be placed by the User shall be kept.</li>
                                     <li><p>In the situation that there are orders that the Website cannot accept and must cancel, the Website at its sole discretion has the authority to cancel any order placed on the Website for any reason that may be deemed appropriate by the Website. Certain circumstances that may lead to a cancellation of the order include but are not limited to the following:</p>
 
-                                        <ol className="list-disc pl-5 space-y-2 text-sm sm:text-base">
+                                        <ol className="list-disc pl-5 space-y-2 text-sm sm:text-sm">
                                             <li>Nonavailability of the service</li>
                                             <li>Inaccuracies on the website</li>
                                             <li>Errors on the prices displayed or any other issues arising from the identified ones.</li>
@@ -78,7 +78,7 @@ export default function RefundP() {
                                     <p className="py-4"><b>Note:</b> Any refunds will be made to the user’s Dhwani Astro wallet balance and recorded under the transaction’s subtab.</p>
                                     <li>
                                         <p>Refunds will only be considered in the following cases:</p>
-                                        <ol className="list-disc pl-5 space-y-2 text-sm sm:text-base">
+                                        <ol className="list-disc pl-5 space-y-2 text-sm sm:text-sm">
                                             <li>The problem selected is the problem inside a particular network that is causing interruptions in the chat/call in between or in normal video/normal call sessions the signal is weak, consultant(s) could not be heard due to background noise, etc.</li>
                                             <li>The consultant cannot answer the other party in the language mentioned in his/her profile.</li>
                                             <li>It takes the consultant extensively inordinate time to respond to the user.</li>

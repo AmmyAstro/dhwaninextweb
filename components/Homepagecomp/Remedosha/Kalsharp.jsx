@@ -63,32 +63,33 @@ const [getPujaSugg] = useGetPujaSuggMutation();
 
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
-      <div className="container">
-        <h1 className="text-[#2f1254] text-md sm:text-2xl py-1 sm:py-2 text-center font-semibold">
-          • <strong>Kalsharp Dosha In Kundli</strong> •
-        </h1>
+      <div className="flex flex-col gap-4">
+
+          <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+          <span className="text-red-500">"Kalsharp Dosha </span> In Kundli"
+        </h5>
 
         {/* ✅ Main Report */}
-        <div className="p-4 bg-purple-50 shadow-md rounded-lg border-2 border-violet-300">
-          <div className="flex flex-col items-start gap-2 text-sm text-black">
+        <div className="p-4 bg-purple-50 shadow-md rounded-2xl border-2 ">
+          <div className="flex flex-col items-start gap-2 text-base text-black">
             <div>
-              <b>Kalsharp Dosha Present:</b>{" "}
+              <b className="text-purple-700 ">Kalsharp Dosha Present:</b>{" "}
               {kalData.present ? "Yes" : "No"}
             </div>
             <div>
-              <b>Type:</b> {kalData.type}
+              <b className="text-purple-700 ">Type:</b> {kalData.type}
             </div>
             <div>
-              <b>Name:</b> {kalData.name}
+              <b className="text-purple-700 ">Name:</b> {kalData.name}
             </div>
             <div>
-              <b>House Effected:</b> {kalData.report?.house_id}
+              <b className="text-purple-700 ">House Effected:</b> {kalData.report?.house_id}
             </div>
             <div>
-              <b>Report:</b> {kalData.one_line}
+              <b className="text-purple-700 ">Report:</b> {kalData.one_line}
             </div>
             <div>
-              <b>Main Report:</b>
+              <b className="text-purple-700 ">Main Report:</b>
               <div
                 dangerouslySetInnerHTML={{
                   __html: kalData.report?.report,
@@ -105,12 +106,12 @@ const [getPujaSugg] = useGetPujaSuggMutation();
               • <strong>Kalsharp Remedies & Puja Suggestion</strong> •
             </h1>
 
-            <div className="p-4 bg-purple-50 shadow-md rounded-lg border-2 border-violet-300 text-sm text-black">
-              <h5 className="font-semibold text-xl">
+            <div className="p-4 bg-purple-50 shadow-md rounded-2xl   text-base text-black">
+              <h5 className="font-semibold text-purple-700  text-xl">
                 {kalSarpaPuja.title}
               </h5>
               <div className="flex flex-col gap-1">
-                <b>Description:</b>
+                <b >Description:</b>
                 {kalSarpaPuja.summary}
               </div>
               <div>

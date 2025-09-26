@@ -67,13 +67,13 @@ export default function Blogsection() {
 
       </div>
       <div className="slider-astrocard-home  w-full relative">
-           {/* Custom Navigation Buttons */}
-           <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
-                    <button className="swiper-button-prev-blg">‹</button>
-                </div>
-                <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
-                    <button className="swiper-button-next-blg">›</button>
-                </div>
+        {/* Custom Navigation Buttons */}
+        <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-50">
+          <button className="swiper-button-prev-blg">‹</button>
+        </div>
+        <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-50">
+          <button className="swiper-button-next-blg">›</button>
+        </div>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           spaceBetween={20}
@@ -81,7 +81,7 @@ export default function Blogsection() {
           navigation={{
             nextEl: ".swiper-button-next-blg",
             prevEl: ".swiper-button-prev-blg",
-        }} 
+          }}
           // pagination={{ clickable: true }}
           autoplay={false}
           loop={true}
@@ -117,10 +117,10 @@ export default function Blogsection() {
           {blogcardarray.map((blgsec) => (
             <SwiperSlide key={blgsec.id} style={{ width: "100%" }}>
               <Link href="#" className="head-wrap">
-                <div className="blog-bx flex flex-col w-[90%] mx-auto">
+                <div className="blog-bx rounded-2xl flex flex-col w-[90%] mx-auto">
                   <Image
                     src={blgsec.src}
-                    className="bl-im"
+                    className="bl-im rounded-2xl"
                     width={40}
                     height={40}
                     alt="blog image"
@@ -128,7 +128,7 @@ export default function Blogsection() {
                     unoptimized
                   />
 
-                  <div className="bl-con  flex flex-col  justify-between">
+                  <div className="bl-con px-4  flex flex-col  justify-between">
                     <div href="#" className="text-decoration-none">
                       <h6 className="bl-h">{blgsec.ulname}</h6>
                     </div>
@@ -143,13 +143,14 @@ export default function Blogsection() {
                         </span>
                       </span>
                     </div>
-                    <CustomButton variant={"purple"} className="text-xs w-fit px-5 rounded-full place-self-center">Read Blog</CustomButton>
-                    <div className="review_upper_image">
-                      <FaEye />
-                      <span>
-                        &nbsp;{blgsec.vw}&nbsp;
-                      </span>
-                    </div>
+                    <CustomButton variant={"purple"} className="text-xs w-fit px-5 rounded-full place-self-center hover:scale-102">Read Blog</CustomButton>
+                  </div>
+
+                  <div className="review_upper_image">
+                    <FaEye />
+                    <span>
+                      &nbsp;{blgsec.vw}&nbsp;
+                    </span>
                   </div>
                 </div>
               </Link>

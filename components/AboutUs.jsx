@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function AboutUs() {
 useScrollZoom(".head-wrap");
   return (
-    <section className="bg-gradient-to-r from-purple-900  to-purple-900  p-5 mb-[1px]">
+    <section className="bg-gradient-to-r from-purple-900  to-purple-900  p-5 mb-[1px] flex items-center justify-center">
       <div
         className="flex flex-col head-wrap items-center justify-between gap-3 about-us-da max-w-7xl lg:gap-10 sm:flex-column lg:flex-row justify-self-center ">
         <div className="image-da justify-self-center">

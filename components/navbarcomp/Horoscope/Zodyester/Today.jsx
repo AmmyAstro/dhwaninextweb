@@ -87,7 +87,7 @@ export default function Today() {
       </div>
 
       <div className="car-swn-zod-det position-relative mt-4">
-        <div className="horoscope_single_box rounded-lg border-2 border-violet-300 p-3">
+        <div className="horoscope_single_box rounded-2xl border-2 border-violet-200 p-3">
           <div className="horoscope_single_heading flex items-center gap-4">
             <div className="horoscope_single_image">
               <Image

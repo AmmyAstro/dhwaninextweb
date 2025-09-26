@@ -2,6 +2,7 @@
 
 import React from "react";
 import CustomInput from "../Custom/CustomInput";
+import { LocationSelector } from "@/app/common";
 
 const UserDetFD = ({
   title = "Your Details",
@@ -9,17 +10,8 @@ const UserDetFD = ({
   birthPlacePlaceholder = "Enter Birth Place...",
   formData,
   handleChange,
+  handleLocationSelect,
 }) => {
-
-  const handleLocationSelect = (locationObj) => {
-    console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
-    setFormData((prev) => ({
-      ...prev,
-      birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
-      lat: locationObj.lat,
-      lon: locationObj.lng,
-    }));
-  };
   return (
     <div className="w-full  p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
       <h2 className="text-base md:text-lg text-center text-black font-semibold mb-2">
@@ -39,7 +31,7 @@ const UserDetFD = ({
             className="w-full p-2 shadow-md rounded-full text-sm text-[#333] bg-white outline-none border-none"
           />
         </div>
-
+        
 
         <div className="flex flex-col md:flex-row gap-4">
           <div className="w-full md:w-1/2">
@@ -72,10 +64,10 @@ const UserDetFD = ({
         </div>
 
         <div>
-          <LocationSelector
-            placeholder="Your birth place/location"
-            onSelect={handleLocationSelect}
-          />
+           <LocationSelector
+                placeholder="Your birth place/location"
+                onSelect={handleLocationSelect}
+              />
         </div>
       </div>
     </div>

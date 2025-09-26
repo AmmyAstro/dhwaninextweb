@@ -44,19 +44,18 @@ export default function Numerohome() {
     const router = useRouter();
     const handleSubmit = (e) => {
         e.preventDefault();
-        // Convert month to number if needed
+     
         let monthNum = formData.month;
         if (isNaN(monthNum)) {
             const monthIndex = months.indexOf(formData.month);
            monthNum = monthIndex >= 0 ? monthIndex + 1 : '';
 
         }
-        // Build query string from formData, replacing month with number
         const params = new URLSearchParams({
             ...formData,
             month: monthNum
         }).toString();
-        router.push(`/inKundli/getKundlipage/numerokundli?${params}`);
+        router.push(`/inKundli/getKundlipage/numerokundli`);
     };
 
     return (

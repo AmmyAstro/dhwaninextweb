@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { RiArrowRightSLine } from "react-icons/ri";
 import { IoLocationSharp } from "react-icons/io5";
-import { IoIosMail , IoIosCall  } from "react-icons/io";
+import { IoIosMail, IoIosCall } from "react-icons/io";
+import Link from "next/link";
 
 export default function Footerlinks() {
   const footlink = [
@@ -19,24 +20,34 @@ export default function Footerlinks() {
     { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
     { id: 4, ulname: "Kundali", link: "/inKundli" },
     { id: 5, ulname: "Numerology", link: "/numerohome" },
-    { id: 6, ulname: "Match Making", link: "/mm" },
     { id: 7, ulname: "Blogs", link: "/blogComp" },
     { id: 8, ulname: "Live Session", link: "/" },
     { id: 10, ulname: "Panchang", link: "/panchangmain" },
   ];
-  const othrlinks = [
-    { id: 1, ulname: "Love Calculator", link: "/doubleform", slug: "lovecal" },
-    { id: 2, ulname: "Friendship Calculator", link: "/doubleform", slug: "friend" },
-    { id: 3, ulname: "Numerology Calculator", link: "/singleform", slug: "numero" },
-    { id: 4, ulname: "Moon Sign Calculator", link: "/singleform", slug: "moonsign" },
-    { id: 5, ulname: "Nakshatra Calculator", link: "/singleform", slug: "nakshatra" },
-    { id: 6, ulname: "Zodiac Compatibility", link: "/singleform", slug: "zodiaccal" },
-    { id: 7, ulname: "Kundali Milan", link: "/inKundli" },
-    { id: 8, ulname: "Tarot Reading", link: "/tarotmain" },
+  const problink = [
+    { id: 1, ulname: "Love", link: "/problemLove" },
+    { id: 2, ulname: "Job", link: "/jobprob" },
+    { id: 3, ulname: "Money", link: "/moneyprob" },
+    { id: 4, ulname: "Health", link: "/health" },
+    { id: 5, ulname: "Pregnancy", link: "/pregnancy" },
+    { id: 6, ulname: "Education", link: "/education" },
+    { id: 7, ulname: "Marriage", link: "/marriage" },
   ];
+ 
   return (
     <footer>
-      <section className="footer-new bg-gradient-to-r from-purple-900 to-purple-900 footer-mb">
+      <section className="footer-new bg-gradient-to-r from-purple-900 to-purple-900 footer-mb pt-3">
+        <div className="flex flex-col items-center place-self-center self-center gap-1">
+          <Image 
+          src={"/ds-img/logo.webp"}
+          unoptimized
+          width={100}
+          height={100}
+          className=""
+          alt="footer logo image"
+          />
+          <span className="font-serif italic font-semibold tracking-wide text-yellow-500">"Unlock your destiny with DhwaniAstro"</span>
+        </div>
         <div className="container footer-cont">
           <div className="flex flex-wrap items-start justify-around ds-imp-links">
 
@@ -51,12 +62,12 @@ export default function Footerlinks() {
                   {implink.map((impli) => (
                     <li key={impli.id} className="flex items-center gap-0.5">
                       <RiArrowRightSLine className="text-yellow-400 " />
-                      <a
+                      <Link
                         href={impli.link}
                         className="text-xs sm:text-sm lg:text-base"
                       >
                         {impli.ulname}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -70,13 +81,13 @@ export default function Footerlinks() {
                 </h5>
 
                 <ul className="footer_head">
-                  {othrlinks.map((otlin) => (
+                  {problink.map((otlin) => (
                     <li key={otlin.id} className="flex items-center gap-0.5">
                       <RiArrowRightSLine className="text-yellow-400 " />
-                      <a href={otlin.slug ? `${otlin.link}?slug=${otlin.slug}` : otlin.link}
+                      <Link href={otlin.slug ? `${otlin.link}?slug=${otlin.slug}` : otlin.link}
                         className="text-xs sm:text-sm lg:text-base">
-                          {otlin.ulname}
-                      </a>
+                        {otlin.ulname}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -93,12 +104,12 @@ export default function Footerlinks() {
                   {footlink.map((flink) => (
                     <li key={flink.id} className="flex items-center gap-0.5 text-sm">
                       <RiArrowRightSLine className="text-yellow-400 " />
-                      <a
+                      <Link
                         href={flink.link}
                         className="text-xs sm:text-sm lg:text-base"
                       >
                         {flink.ulname}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -112,30 +123,30 @@ export default function Footerlinks() {
                 </h5>
                 <ul className="footer_head">
                   <li className="text-xs ft_a sm:text-sm lg:text-base">
-                    <a href="#">
+                    <Link href="#">
                       <b>Astrologer</b>
-                    </a>
+                    </Link>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a
+                    <Link
                       href="{{ route('signin') }}"
                       className="text-xs sm:text-sm lg:text-base">
                       Astrologer Login
-                    </a>
+                    </Link>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="#" target="_blank" className="text-xs sm:text-sm lg:text-base">
+                    <Link href="#" target="_blank" className="text-xs sm:text-sm lg:text-base">
                       Astrologers Registration
-                    </a>
+                    </Link>
                   </li>
 
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/disclaimer" className="text-xs sm:text-sm lg:text-base">
+                    <Link href="/disclaimer" className="text-xs sm:text-sm lg:text-base">
                       Disclaimer
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -149,20 +160,20 @@ export default function Footerlinks() {
                   Contact Us
                 </h5>
                 <ul className="footer_head">
-                  <li className="flex items-start gap-1">   <IoLocationSharp className="pt-1 text-xl"/>
-                    <a href="#" className="text-xs sm:text-sm lg:text-base">
-                    908, 9th Floor, Mercantile
+                  <li className="flex items-start gap-1">   <IoLocationSharp className="pt-1 text-xl" />
+                    <span  className="text-xs sm:text-sm lg:text-base">
+                      908, 9th Floor, Mercantile
                       <br />
                       House, KG Marg, New Delhi
-                    </a>
+                    </span>
                   </li>
                   <li className="flex items-center gap-1">  <IoIosMail />
-                    <a href="mailto:support@dhwaniastro.com" className="text-xs sm:text-sm lg:text-base">
-                    support@dhwaniastro.com
-                    </a>
+                    <span href="mailto:support@dhwaniastro.com" className="text-xs sm:text-sm lg:text-base">
+                      support@dhwaniastro.com
+                    </span>
                   </li>
-                  <li  className="flex items-center gap-1"> <IoIosCall />
-                    <a href="tel:916366526901" className="text-xs sm:text-sm lg:text-base"> +91 6366526901</a>
+                  <li className="flex items-center gap-1"> <IoIosCall />
+                    <span href="tel:916366526901" className="text-xs sm:text-sm lg:text-base"> +91 6366526901</span>
                   </li>
                 </ul>
               </div>
@@ -200,10 +211,11 @@ export default function Footerlinks() {
                 <ul className="flex flex-col fot_link">
                   <li className="foot-li sm:px-[5px]">
                     <div href="#" className="flex items-center gap-1">
-                      <img className="w-5 h-5 sm:w-6 sm:h-6"
+                      <Image className="w-5 h-5 sm:w-6 sm:h-6"
                         src="/ds-img/Privacy.webp"
                         alt="logo image"
-                        loading="lazy"
+                        loading="lazy" height={120}
+              width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
                         <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
@@ -213,10 +225,11 @@ export default function Footerlinks() {
 
                   <li className="foot-li sm:px-[5px]">
                     <div href="#" className="flex items-center gap-1">
-                      <img className="w-5 h-5 sm:w-6 sm:h-5"
+                      <Image className="w-5 h-5 sm:w-6 sm:h-5"
                         src="/ds-img/verifide-icon.webp"
                         alt="logo image"
-                        loading="lazy"
+                        loading="lazy" height={120}
+              width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
                         <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
@@ -226,10 +239,11 @@ export default function Footerlinks() {
 
                   <li className="foot-li sm:px-[5px]">
                     <div href="#" className="flex items-center gap-1">
-                      <img className="w-5 h-5 sm:w-6 sm:h-6"
+                      <Image className="w-5 h-5 sm:w-6 sm:h-6"
                         src="/ds-img/foot-sure-img.webp"
                         alt="logo image"
-                        loading="lazy"
+                        loading="lazy" height={120}
+              width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
                         <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
@@ -247,7 +261,7 @@ export default function Footerlinks() {
                 </h5>
 
                 <div className="flex flex-col gap-3  items-center justify-center ">
-                  <a
+                  <Link
                     href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app"
                     target="_blank" >
                     <Image
@@ -258,9 +272,9 @@ export default function Footerlinks() {
                       height={120}
                       width={120}
                     />
-                  </a>
+                  </Link>
 
-                  <a
+                  <Link
                     href="https://apps.apple.com/in/app/dhwaniastro/id6467093479"
                     target="_blank" >
                     <Image
@@ -271,7 +285,7 @@ export default function Footerlinks() {
                       height={120}
                       width={120}
                     />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
