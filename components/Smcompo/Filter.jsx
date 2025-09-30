@@ -109,7 +109,6 @@ export default function FilterBar({
   const [selected, setSelected] = useState("popularity");
 
   const sortOptions = [
-    { id: "popularity", label: "Popularity" },
     { id: "expHigh", label: "Experience : High to Low" },
     { id: "expLow", label: "Experience : Low to High" },
     { id: "priceHigh", label: "Price : High to Low" },
@@ -166,7 +165,7 @@ export default function FilterBar({
               </button>
 
               {showPopup && (
-                <div className="bg-gradient-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-lg p-4 space-y-3 w-100">
+                <div className="bg-gradient-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-2xl p-4 space-y-3 w-100">
                   <div className="bg-white w-[100%] max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
                     <button
                       onClick={() => setShowPopup(false)}
@@ -247,7 +246,7 @@ export default function FilterBar({
                 <h5 className="text-[#000]">Sort</h5>
               </button>
               {isSortOpen && (
-                <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-lg shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
+                <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
                   {sortOptions.map((option) => (
                     <label
                       key={option.id}

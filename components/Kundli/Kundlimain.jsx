@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -8,7 +8,6 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Kundlioth from "../Smcompo/Kundlioth";
 import Bestsell from "../Smcompo/Bestsell";
-import Kunservice from "../Smcompo/Kunservice";
 import Sidebanner from "../Smcompo/Sidebanner";
 import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
@@ -16,6 +15,7 @@ import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
 import CustomInput from "../Custom/CustomInput";
 import CustomButton from "../Custom/CustomButton";
+import { AlertLoading, LocationSelector } from "@/app/common";
 
 const Kundlimain = () => {
   const dispatch = useDispatch();
@@ -23,15 +23,22 @@ const Kundlimain = () => {
   const formRedux = useSelector((state) => state.daUserForm);
   const [getBirthDetails] = useGetBirthDetailsMutation();
 
+
+
+  const [alert, setAlert] = useState(false);
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     dob: "",
     birthTime: "",
     birthplace: "",
+    lat: "",
+    lon: "",
+    tzone: 5.5,
   });
 
   const [errors, setErrors] = useState({});
-  const [loading, setLoading] = useState(false);
 
   const validateForm = () => {
     const err = {};
@@ -39,6 +46,8 @@ const Kundlimain = () => {
     if (!formData.dob) err.dob = "Date of Birth is required";
     if (!formData.birthTime) err.birthTime = "Birth Time is required";
     if (!formData.birthplace) err.birthplace = "Birth Place is required";
+    if (!formData.lat || !formData.lon)
+      err.location = "Valid location is required";
     setErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -51,12 +60,24 @@ const Kundlimain = () => {
     }));
   };
 
+
+  const handleLocationSelect = (locationObj) => {
+    console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
+    setFormData((prev) => ({
+      ...prev,
+      birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
+      lat: locationObj.lat,
+      lon: locationObj.lng,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setAlert(true);
 
     if (!validateForm()) return;
 
-    setLoading(true);
+
     try {
       const [year, month, day] = formData.dob.split("-").map(Number);
       const [hour, min] = formData.birthTime.split(":").map(Number);
@@ -68,24 +89,33 @@ const Kundlimain = () => {
         year,
         hour,
         min,
-        lat: 28.6139,
-        lon: 77.2090,
-        tzone: 5.5,
+        lat: formData.lat,
+        lon: formData.lon,
+        tzone: formData.tzone,
         birthplace: formData.birthplace,
       };
+
+      console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXX Payload:", payload);
 
       dispatch(setdaUserForm(payload));
 
       await getBirthDetails(payload).unwrap();
 
+
       router.push("/inKundli/getKundlipage");
+      setAlert(false);
+
     } catch (err) {
-      console.error("❌ Birth Details API Error:", err);
+      console.error("XXXXXXXXXXXXXXXXXXXXXXXXXXBirth Details API Error:", err);
     } finally {
-      setLoading(false);
+      setAlert(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+  // if (loading) return <div className="flex justify-center flex-col gap-4 items-center h-32">
+  //   <span className="loader-all"></span>
+  //   <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
+  // </div>
 
   return (
     <section className="kundli-main-page py-5">
@@ -112,7 +142,7 @@ const Kundlimain = () => {
       <div className="kundli-page mt-5 md:max-w-7xl grid grid-cols-7  gap-5 items-start justify-center p-2">
         <div className="flex flex-col col-span-5 gap-5 w-full">
 
-          <div className="head-wrap  grid grid-cols-6 gap-5 text-black kundloi-top   ">
+          <div className="  grid grid-cols-6 gap-5 text-black kundloi-top   ">
 
             <div className="kundli-img-txt col-span-2 flex flex-col items-center  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
               <Image
@@ -134,72 +164,67 @@ const Kundlimain = () => {
               </div>
             </div>
 
-            <div className=" w-full   col-span-4 p-4 bg-purple-200 shadow-lg rounded-2xl place-self-center">
+            <div className=" w-full relative  col-span-4 p-4 bg-purple-200 shadow-lg rounded-2xl place-self-center">
               <h2 className="text-xl mt-3 font-semibold mb-5 text-center text-purple-700">
                 Get Personalized Kundli - Enter Your Details
               </h2>
-              <form onSubmit={handleSubmit} className="max-w-md mx-auto flex flex-col gap-4 px-4">
-                <div>
-                  <CustomInput
-                    label="Name"
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border-gray-300 text-sm"
-                    required
-                  />
-                </div>
+              <form
+                onSubmit={handleSubmit}
+                className="max-w-md mx-auto flex flex-col gap-4 px-4"
+              >
+                {/* {loading && (
+                  <div className=" flex justify-center flex-col gap-4 items-center h-32">
+                    <span className="loader-all"></span>
+                    <span className="ml-3 text-purple-600 font-medium">Loading Kundli...</span>
+                  </div>
+                )} */}
 
-                <div>
-                  <CustomInput
-                    label="Date of Birth"
-                    type="date"
-                    name="dob"
-                    value={formData.dob}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border-gray-300 text-sm"
-                    required
-                  />
-                </div>
+                <CustomInput
+                  label="Name"
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                />
 
-                <div>
-                  <CustomInput
-                    label="Birth Time"
-                    type="time"
-                    name="birthTime"
-                    value={formData.birthTime}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border-gray-300 text-sm"
-                    required
-                  />
-                </div>
+                <CustomInput
+                  label="Date of Birth"
+                  type="date"
+                  name="dob"
+                  value={formData.dob}
+                  onChange={handleChange}
+                  required
+                />
 
-                <div>
-                  <CustomInput
-                    label="Birth Place"
-                    type="text"
-                    name="birthplace"
-                    value={formData.birthplace}
-                    onChange={handleChange}
-                    className="w-full px-4 py-2 border-gray-300 text-sm"
-                    required
-                  />
-                </div>
+                <CustomInput
+                  label="Birth Time"
+                  type="time"
+                  name="birthTime"
+                  value={formData.birthTime}
+                  onChange={handleChange}
+                  required
+                />
+
+                <LocationSelector
+                  placeholder="Your birth place/location"
+                  onSelect={handleLocationSelect}
+                />
+
+                {errors.location && (
+                  <p className="text-red-500 text-sm">{errors.location}</p>
+                )}
 
                 <CustomButton
                   type="submit"
-                  className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex  rounded-full shadow-lg"
+                  className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex rounded-full shadow-lg"
                   disabled={loading}
                 >
                   {loading ? "Submitting..." : "Submit"}
                 </CustomButton>
               </form>
 
-              {/* <div className="mt-6 p-4 bg-gray-100 rounded text-xs text-gray-700">
-                  <strong>Redux Form State:</strong>
-                  <pre>{JSON.stringify(formRedux, null, 2)}</pre>
-                </div> */}
+
             </div>
           </div>
 
@@ -221,6 +246,7 @@ const Kundlimain = () => {
 
 
         </div>
+        <AlertLoading show={alert} title="Kundli Generate..." />
 
       </div>
       <Freereport />
