@@ -1,39 +1,38 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { Country, State, City } from 'country-state-city';
-import CustomInput from '@/components/Custom/CustomInput';
+import React, { useEffect, useState } from "react";
+import { Country, State, City } from "country-state-city";
+import CustomInput from "@/components/Custom/CustomInput";
 
-const SearchLocation = ({ placeholder, onSelect }) => {
-  const [searchTerm, setSearchTerm] = useState('');
+const SearchLocation = ({ placeholder = "Enter city...", onSelect }) => {
+  const [searchTerm, setSearchTerm] = useState("");
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [allCities, setAllCities] = useState([]);
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    if (searchTerm.length < 2 || allCities.length > 0) return;
-    setIsLoading(true);
+    if (allCities.length > 0) return;
 
+    setIsLoading(true);
     setTimeout(() => {
       const countries = Country.getAllCountries();
+      const india = countries.find((country) => country.name === "India");
 
-      const india = countries.find((country) => country.name === 'India');
       if (india) {
         const states = State.getStatesOfCountry(india.isoCode);
         const cities = states.flatMap((state) =>
           City.getCitiesOfState(india.isoCode, state.isoCode)
         );
-
         setAllCities(cities);
       }
       setIsLoading(false);
     }, 0);
-  }, [searchTerm]);
+  }, [allCities]);
 
   const handleSearch = (e) => {
     const term = e.target.value.toLowerCase();
-    setSearchTerm(term);
+    setSearchTerm(e.target.value);
 
     if (term.length < 2) {
       setResults([]);
@@ -49,13 +48,17 @@ const SearchLocation = ({ placeholder, onSelect }) => {
     setShow(true);
   };
 
-  const SelectLocation = (data) => {
-
-    setSearchTerm(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
-    onSelect(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}, ${data.city?.latitude} , ${data.city?.longitude}`);
+  const handleSelectLocation = (city) => {
+    setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
+    onSelect({
+      city: city.name,
+      state: city.stateCode,
+      country: city.countryCode,
+      lat: city.latitude,
+      lon: city.longitude,
+    });
     setShow(false);
-  }
-// console.log("my dattaaaaaaaaaaaaaa", data);
+  };
 
   return (
     <div className="relative">
@@ -82,7 +85,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
               role="option"
               key={index}
               className="text-black mt-1 bg-gray-50 cursor-pointer hover:bg-gray-100 px-2 py-1 rounded-lg"
-              onClick={() => SelectLocation(city)}
+              onClick={() => handleSelectLocation(city)}
             >
               {city.name} ({city.stateCode}, {city.countryCode})
             </li>

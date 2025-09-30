@@ -10,39 +10,30 @@ const UserDetFD = ({
   birthPlacePlaceholder = "Enter Birth Place...",
   formData,
   handleChange,
-  handleLocationSelect,
+  handleLocationSelect, // parent will handle updating formData
 }) => {
-
-  const handleLocationSelect = (locationObj) => {
- 
-    setFormData((prev) => ({
-      ...prev,
-      birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
-      lat: locationObj.lat,
-      lon: locationObj.lng,
-    }));
-  };
   return (
-    <div className="w-full  p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
+    <div className="w-full p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
       <h2 className="text-base md:text-lg text-center text-black font-semibold mb-2">
         {title}
       </h2>
 
       <div className="flex flex-col gap-3">
+        {/* Name */}
         <div>
           <CustomInput
             label="Name"
             type="text"
             name="name"
-            value={formData.name}
+            value={formData.name || ""}
             onChange={handleChange}
             required
             placeholder={namePlaceholder}
             className="w-full p-2 shadow-md rounded-full text-sm text-[#333] bg-white outline-none border-none"
           />
         </div>
-        
 
+        {/* DOB + Birth Time */}
         <div className="flex flex-col md:flex-row gap-4">
           <div className="w-full md:w-1/2">
             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
@@ -51,7 +42,7 @@ const UserDetFD = ({
             <CustomInput
               type="date"
               name="dob"
-              value={formData.dob}
+              value={formData.dob || ""}
               onChange={handleChange}
               className="w-full p-2 shadow-md rounded-full text-sm bg-white outline-none border-none"
               required
@@ -65,7 +56,7 @@ const UserDetFD = ({
             <CustomInput
               type="time"
               name="birthTime"
-              value={formData.birthTime}
+              value={formData.birthTime || ""}
               onChange={handleChange}
               className="w-full p-2 shadow-md rounded-full text-sm bg-white outline-none border-none"
               required
@@ -73,11 +64,12 @@ const UserDetFD = ({
           </div>
         </div>
 
+        {/* Location Selector */}
         <div>
-           <LocationSelector
-                placeholder="Your birth place/location"
-                onSelect={handleLocationSelect}
-              />
+          <LocationSelector
+            placeholder={birthPlacePlaceholder}
+            onSelect={handleLocationSelect} // pass straight to parent
+          />
         </div>
       </div>
     </div>

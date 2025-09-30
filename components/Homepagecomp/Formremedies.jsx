@@ -62,7 +62,7 @@ export default function Formremedies({ slug }) {
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
       lat: locationObj.lat,
-      lon: locationObj.lng,
+      lon: locationObj.lon,
     }));
   };
 
