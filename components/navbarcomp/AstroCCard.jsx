@@ -15,70 +15,40 @@ import { IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 
 
-// import { showChatButton, hideChatButton } from './chatButtonSlice';
-
-
-
-
-
 export default function AstroCCard({ mode = "chat", data = [], loading }) {
-
-
   const socket = useContext(SocketContext);
-
   const [busyAstros, setBusyAstros] = useState([]);
   const { code } = useSelector((state) => state.chatAlert);
   const [search, setSearch] = useState("");
   const router = useRouter();
   const dispatch = useDispatch();
-
-
-
   const { id } = useSelector((state) => state.id_slice);
-
-
   useEffect(() => {
     setSameUser(parseInt(id));
   }, [id])
-
-
- 
-
   const [visibleCount, setVisibleCount] = useState(20);
   const loaderRef = useRef(null);
-
-
   const [quick, setQuick] = useState(false);
   const [auth, setAuth] = useState(true);
   const [astroId, setAstroId] = useState(0);
-
   const [busyastro, setBusyAstro] = useState(null);
-
-
   const [sameUser, setSameUser] = useState(0);
-
   useEffect(() => {
     const storedData = localStorageHelper.getItem("user");
     if (storedData) {
       setAuth(false);
     }
-
-
   }, [dispatch]);
 
   const { userData } = useSelector((state) => state.getuserDetail);
-
-
   useEffect(() => { }, [userData])
-
-
   useEffect(() => {
 
   }, [sameUser])
 
   useEffect(() => {
     if (!socket) {
-      console.log("socket not available");
+
       return;
     }
 
@@ -335,6 +305,26 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                           : astro.astro_chat_charges}
                       </span>
 
+
+
+
+
+                      {
+                        auth &&
+                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
+
+                          {mode === "chat"
+                            ? "Free"
+                            : "Free"}
+                          /min
+                        </span>
+
+                      }
+
+
+
+
+
                       {
 
                         userData?.user_status === 0 &&
@@ -373,6 +363,8 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                         </span>
 
                       }
+
+
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>
