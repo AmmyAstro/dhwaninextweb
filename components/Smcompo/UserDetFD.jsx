@@ -2,6 +2,7 @@
 
 import React from "react";
 import CustomInput from "../Custom/CustomInput";
+import { LocationSelector } from "@/app/common";
 
 const UserDetFD = ({
   title = "Your Details",
@@ -12,7 +13,7 @@ const UserDetFD = ({
 }) => {
 
   const handleLocationSelect = (locationObj) => {
-    console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
+ 
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
