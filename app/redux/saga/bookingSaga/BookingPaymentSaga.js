@@ -36,7 +36,6 @@ function* servicePayment(action) {
         yield put(setPaymentDeatil(res.data));
     } catch (error) {
 
-        console.log("sxzX0",error.message);
 
         yield put(setPaymentFail(error.message));
     }

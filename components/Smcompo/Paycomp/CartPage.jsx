@@ -51,10 +51,10 @@ const finalamount=addTwoValues(parseInt(amount),totalgst(parseInt(amount)));
   return (
     <div className="text-gray-500 lg:w-[70%] w-[100%] md:p-4 p-2 bg-white rounded-xl shadow-md flex flex-col gap-3 my-2 md:my-8">
       <h5 className="sm:text-xl text-base font-semibold bg-purple-400 text-white rounded-full px-15 py-2 place-self-center">
-        Shopping Cart Information
+       Booking Information
       </h5>
 
-      {showProDetail && <Prodetail pack={selectedPack}  amount={amount}/>}
+      {/* {showProDetail && <Prodetail pack={selectedPack}  amount={amount}/>} */}
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         
@@ -85,7 +85,7 @@ const finalamount=addTwoValues(parseInt(amount),totalgst(parseInt(amount)));
             :
 
 
-  <Booking amount={finalamount} generateid={orderid}/>
+  <Booking amount={parseInt(amount)} generateid={orderid}/>
         }
       
       

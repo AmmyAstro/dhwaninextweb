@@ -12,6 +12,16 @@ const UserDetFD = ({
   handleChange,
   handleLocationSelect,
 }) => {
+
+  const handleLocationSelect = (locationObj) => {
+ 
+    setFormData((prev) => ({
+      ...prev,
+      birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
+      lat: locationObj.lat,
+      lon: locationObj.lng,
+    }));
+  };
   return (
     <div className="w-full  p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
       <h2 className="text-base md:text-lg text-center text-black font-semibold mb-2">

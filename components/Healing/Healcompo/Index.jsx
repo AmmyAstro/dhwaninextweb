@@ -73,7 +73,7 @@ const Heal = ({ pageName }) => {
       toast.error('Please enter a valid email address.');
     } else {
       dispatch(setBookingInput({
-        name: formDat['namee'],
+        name: formDat['name'],
         dob: formDat['dob'],
         tob: formDat['tob'],
         mail: formDat['mail'],
@@ -88,7 +88,7 @@ const Heal = ({ pageName }) => {
 
   };
   useEffect(() => {
-    if (response?.status === true) {
+ if (statusCode === 200) {
       const amount = encryptData(pageContent?.secondSection?.startprice);
       const orderId = encryptData(response?.Resp?.id);
 
@@ -98,7 +98,7 @@ const Heal = ({ pageName }) => {
         `/inHealing/${pageName}/paynow?amount=${amount}&orderId=${orderId}`
       );
     }
-  }, [response]);
+  }, [statusCode]);
 
   return (
     <div className="flex w-full flex-col items-center gap-10 justify-center px-2 sm:px-4  py-5 md:py-5">
@@ -124,7 +124,7 @@ const Heal = ({ pageName }) => {
             <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />}
           {formInput &&
             <>
-              <Forminp formDat={formDat} setformDat={setformDat} onClose={handleForm } />
+              <Forminp formDat={formDat} setformDat={setformDat} onClose={handleForm } pagedata={pageContent} page_name={pageName}/>
 
            </>
           }
@@ -138,7 +138,7 @@ const Heal = ({ pageName }) => {
         </div>
       </div>
           <Freereport />
-      <AlertLoading show={loading} title="please Wait.." />
+      <AlertLoading show={loading} title="Request Processing..." />
     </div>
   );
 };

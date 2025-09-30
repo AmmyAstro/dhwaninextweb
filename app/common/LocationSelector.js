@@ -49,21 +49,13 @@ const SearchLocation = ({ placeholder, onSelect }) => {
     setShow(true);
   };
 
-  const SelectLocation = (city) => {
-    const { name, stateCode, countryCode, latitude, longitude } = city;
+  const SelectLocation = (data) => {
 
-    setSearchTerm(`${name}, ${stateCode}, ${countryCode}`);
-
-    onSelect({
-      city: name,
-      state: stateCode,
-      country: countryCode,
-      lat: parseFloat(latitude),
-      lng: parseFloat(longitude),
-    });
-
+    setSearchTerm(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
+    onSelect(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}, ${data.city?.latitude} , ${data.city?.longitude}`);
     setShow(false);
-  };
+  }
+// console.log("my dattaaaaaaaaaaaaaa", data);
 
   return (
     <div className="relative">
