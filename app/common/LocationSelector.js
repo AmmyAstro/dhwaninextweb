@@ -1,36 +1,44 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { Country, State, City } from 'country-state-city';
-import CustomInput from '@/components/Custom/CustomInput';
+import React, { useEffect, useState } from "react";
+import { Country, State, City } from "country-state-city";
+import CustomInput from "@/components/Custom/CustomInput";
 
 const SearchLocation = ({ placeholder, onSelect }) => {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [allCities, setAllCities] = useState([]);
   const [show, setShow] = useState(false);
+  const [selectedCity, setSelectedCity] = useState(null); // ✅ Track selected city
 
+  // Load cities once when search starts
   useEffect(() => {
     if (searchTerm.length < 2 || allCities.length > 0) return;
+
     setIsLoading(true);
 
-    setTimeout(() => {
+    const loadCities = () => {
       const countries = Country.getAllCountries();
+      const india = countries.find((country) => country.name === "India");
 
-      const india = countries.find((country) => country.name === 'India');
       if (india) {
         const states = State.getStatesOfCountry(india.isoCode);
         const cities = states.flatMap((state) =>
           City.getCitiesOfState(india.isoCode, state.isoCode)
         );
-
         setAllCities(cities);
       }
-      setIsLoading(false);
-    }, 0);
-  }, [searchTerm]);
 
+      setIsLoading(false);
+    };
+
+    const timeout = setTimeout(loadCities, 0);
+
+    return () => clearTimeout(timeout);
+  }, [searchTerm, allCities.length]);
+
+  // Handle input changes
   const handleSearch = (e) => {
     const term = e.target.value.toLowerCase();
     setSearchTerm(term);
@@ -49,13 +57,15 @@ const SearchLocation = ({ placeholder, onSelect }) => {
     setShow(true);
   };
 
-  const SelectLocation = (data) => {
-
-    setSearchTerm(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}`);
-    onSelect(`${data?.city?.name}, ${data.city?.stateCode}, ${data.city?.countryCode}, ${data.city?.latitude} , ${data.city?.longitude}`);
+  // Handle city selection
+  const SelectLocation = (city) => {
+    setSelectedCity(city); // ✅ Update selected city
+    setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
+    onSelect(
+      `${city.name}, ${city.stateCode}, ${city.countryCode}, ${city.latitude}, ${city.longitude}`
+    );
     setShow(false);
-  }
-// console.log("my dattaaaaaaaaaaaaaa", data);
+  };
 
   return (
     <div className="relative">
@@ -77,12 +87,28 @@ const SearchLocation = ({ placeholder, onSelect }) => {
           role="listbox"
           className="absolute z-50 w-full border border-gray-200 bg-white rounded-2xl p-2 mt-2 max-h-60 overflow-y-auto shadow-lg"
         >
-          {results.map((city, index) => (
+          {results.map((city) => (
             <li
+              key={`${city.name}-${city.stateCode}-${city.countryCode}`}
               role="option"
-              key={index}
-              className="text-black mt-1 bg-gray-50 cursor-pointer hover:bg-gray-100 px-2 py-1 rounded-lg"
+              tabIndex={0}
+              aria-selected={
+                selectedCity?.name === city.name &&
+                selectedCity?.stateCode === city.stateCode
+              }
+              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${
+                selectedCity?.name === city.name &&
+                selectedCity?.stateCode === city.stateCode
+                  ? "bg-blue-100"
+                  : "bg-gray-50 hover:bg-gray-100"
+              }`}
               onClick={() => SelectLocation(city)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  SelectLocation(city);
+                }
+              }}
             >
               {city.name} ({city.stateCode}, {city.countryCode})
             </li>

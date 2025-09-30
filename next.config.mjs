@@ -4,6 +4,9 @@ const nextConfig = {
   images: {
     domains: ['json.astrologyapi.com'],
   },
+  experimental: {
+    turbo: false, // disable Turbopack
+  },
 };
 
 export default nextConfig;

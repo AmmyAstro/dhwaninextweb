@@ -7,7 +7,7 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 export default function Gemsugg() {
 const formData = useSelector((state) => state.daUserForm);
 
-  console.log("🟣 Redux formData in Gemsugg:", formData);
+  
 
 const [getGemSugg] = useGetGemSuggMutation();
 

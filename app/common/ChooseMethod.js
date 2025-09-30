@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { callCode_Reset, sendRequestCall } from "../redux/reducer/Calling/callCompletSlice";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 import { phonecallStarted, resetPhonecode } from "../redux/reducer/Calling/phonecallSlice";
+import Image from "next/image";
 
 
 
@@ -29,47 +30,62 @@ export default function ChooseMethod({ onSelect, choose, sessionId, expert_id, a
   }, [dataphonecall])
   const { callstatus, loadingcalling } = useSelector((state) => state.callingresponse);
   useEffect(() => { }, [phonecode])
-  useEffect(() => {
-    const rawCallStatus = callstatus?.callstatus;
+ useEffect(() => {
+  const rawCallStatus = callstatus?.callstatus;
 
+  if (typeof rawCallStatus !== "string") return;
 
-    console.log("dasd", rawCallStatus);
-    if (typeof rawCallStatus === 'string') {
-      try {
-        const parsedCallStatus = JSON.parse(rawCallStatus);
-        if (parsedCallStatus?.New_Hangup_Cause === "ANSWERED") {
-          const firsttime = parsedCallStatus?.pickup_time;
-          const secounttime = parsedCallStatus?.hangup_time;
-          const is_promotional = userData?.user_status;
-          const chatstatus = 5;
-          dispatch(phonecallStarted({ sessionId, astro_amount, expert_id, is_promotional, firsttime, secounttime, chatstatus }));
-          dispatch(resetCallingState());
-          toast.success("Call Complted Successfully");
-          if (intervalRef.current) {
-            clearInterval(intervalRef.current);
-          }
-        } else if (parsedCallStatus?.New_Hangup_Cause === "AGENT_NO_ANSWER") {
-          const chatstatus = 4;
-          const firsttime = parsedCallStatus?.pickup_time;
-          const secounttime = parsedCallStatus?.hangup_time;
-          const is_promotional = userData?.user_status;
-          dispatch(phonecallStarted({ sessionId, astro_amount, expert_id, is_promotional, firsttime, secounttime, chatstatus }));
-           dispatch(resetCallingState());
-          toast.success("Call Not Answered");
-          if (intervalRef.current) {
-            clearInterval(intervalRef.current);
-          }
+  try {
+    const parsedCallStatus = JSON.parse(rawCallStatus);
+    const hangupCause = parsedCallStatus?.New_Hangup_Cause;
+    const firsttime = parsedCallStatus?.pickup_time;
+    const secounttime = parsedCallStatus?.hangup_time;
+    const is_promotional = userData?.user_status;
 
-        } else {
-        }
+    let chatstatus;
+    let message;
 
-      } catch (error) {
-
-      }
+    if (hangupCause === "ANSWERED") {
+      chatstatus = 5;
+      message = "Call Completed Successfully";
+    } else if (hangupCause === "AGENT_NO_ANSWER") {
+      chatstatus = 4;
+      message = "Call Not Answered";
     } else {
-
+      return; 
     }
-  }, [callstatus?.callstatus, close]);
+
+    dispatch(
+      phonecallStarted({
+        sessionId,
+        astro_amount,
+        expert_id,
+        is_promotional,
+        firsttime,
+        secounttime,
+        chatstatus,
+      })
+    );
+
+    dispatch(resetCallingState());
+    toast.success(message);
+
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+
+  } catch (error) {
+    console.error("Failed to parse call status:", error);
+  }
+}, [
+  callstatus?.callstatus,
+  dispatch,
+  sessionId,
+  astro_amount,
+  expert_id,
+  userData?.user_status,
+  intervalRef
+]);
 
 
 
@@ -107,21 +123,21 @@ export default function ChooseMethod({ onSelect, choose, sessionId, expert_id, a
   const [data, setData] = useState("");
   useEffect(() => {
     callingRedirect();
-  }, []);
+  }, [callingRedirect]);
   useEffect(() => {
 
     if (callingCode === 200) {
       setData(response?.message);
     }
   }, [callingCode, response]);
-  const callingRedirect = () => {
-    dispatch(
-      StartCalling({
-        agent_number: "+919675760189",
-        customer_number: "+919319490843",
-      })
-    );
-  };
+  const callingRedirect = useCallback(() => {
+  dispatch(
+    StartCalling({
+      agent_number: "+919675760189",
+      customer_number: "+919319490843",
+    })
+  );
+}, [dispatch]);
 
   return (
     <div className=" inset-0 z-50  bg-opacity-50 rounded-lg flex justify-center items-center w-full h-[55vh] mt-10 ">
@@ -136,7 +152,7 @@ export default function ChooseMethod({ onSelect, choose, sessionId, expert_id, a
 
         <div className="grid justify-around grid-cols-1.3 gap-10 px-5">
           <button className="flex flex-col items-center p-5 transition shadow-md cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl">
-            <img
+            <Image
               src="/prblm/phone-contact.gif"
               alt="Mobile Call"
               className="w-16 h-16 mb-2 rounded-lg"

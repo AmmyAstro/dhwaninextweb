@@ -5,6 +5,8 @@ import toast from "react-hot-toast";
 import Router, { useRouter } from "next/navigation";
 import UserChat from "../ChatComponent/UserChat";
 import JoinRoom from "./JoinRoom";
+import Image from "next/image";
+
 
 const CallRequestCard = ({
   room_Id,
@@ -120,7 +122,7 @@ const CallRequestCard = ({
             <div className="flex items-start space-x-4">
               <div className="relative">
                 {astrologerData.avatar ? (
-                  <img
+                  <Image
                     src={`/ds-img/${astroimage}`}
                     alt={astrologerData.name}
                     className="object-cover w-16 h-16 rounded-full"

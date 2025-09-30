@@ -1,13 +1,13 @@
 "use client";
 
-import { useState, useEffect, useRef, useContext } from "react";
+import { useState, useEffect, useRef, useContext,useCallback } from "react";
 import ChooseMethod from "./ChooseMethod";
 import AlertLoading from "./AlertLoading";
 import { useRouter } from "next/navigation";
 import SocketContext from "../context/socketContext";
 import { encryptData } from "../helper/cryptoHelper";
 import toast from "react-hot-toast";
-
+import Image from "next/image";
 
 
 
@@ -61,23 +61,34 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
       socket.off("call_start_infomation", handleCallStart);
       socket.off("call_rejected");
     };
-  }, [socket]);
+  }, [socket, room_Id, stopTimer, webcallredirect, closeModal]);
 
 
-  const webcallredirect = () => {
-    const callParams = {
-      roomId: room_Id,
-      chattime:time,
-      astroname: astro_Name,
-      astro_id,
-      astro_price,
-      is_promotional
+const webcallredirect = useCallback(() => {
+  if (!room_Id || !astro_id || !astro_Name || !astro_price || !time) {
+    console.error("Missing required parameters for webcall redirect.");
+    return;
+  }
 
-    };
-
-    const encrypted = encryptData(callParams);
-    router.push(`/webcall?data=${encrypted}`);
+  const callParams = {
+    roomId: room_Id,
+    chattime: time,
+    astroname: astro_Name,
+    astro_id,
+    astro_price,
+    is_promotional,
   };
+
+  try {
+    const encrypted = encryptData(callParams);
+    router.push(`/webcall?data=${encodeURIComponent(encrypted)}`);
+  } catch (error) {
+    console.error("Encryption or redirection failed:", error);
+    toast.error("Something went wrong while preparing the call.");
+  }
+}, [room_Id, astro_id, astro_Name, astro_price, time, is_promotional, router]);
+
+
 
   const timerRef = useRef(null);
   useEffect(() => {
@@ -96,12 +107,14 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
     return () => clearInterval(timerRef.current);
   }, []);
 
-  const stopTimer = () => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
-  };
+
+const stopTimer = useCallback(() => {
+  if (timerRef.current) {
+    clearInterval(timerRef.current);
+    timerRef.current = null;
+  }
+}, []);
+
 
   const formatTime = (seconds) => {
     const min = Math.floor(seconds / 60);
@@ -168,7 +181,7 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
                 onClick={() => handleSelect("Web Call")}
                 className="flex flex-col items-center p-5 transition shadow-xl cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
               >
-                <img
+                <Image
                   src="/prblm/video-conference.gif"
                   alt="Web Call"
                   className="w-16 h-16 mb-2 rounded-lg"
@@ -183,7 +196,7 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
                   onClick={() => handlerPhoneCall("Mobile Call")}
                   className="flex flex-col items-center p-5 transition shadow-md cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
                 >
-                  <img
+                  <Image
                     src="/prblm/phone-contact.gif"
                     alt="Mobile Call"
                     className="w-16 h-16 mb-2 rounded-lg"

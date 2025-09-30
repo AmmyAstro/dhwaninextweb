@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useEffect, useContext } from "react";
+import { useState, useRef, useEffect, useContext, useCallback } from "react";
 import Image from "next/image";
 import CustomButton from "../../components/Custom/CustomButton";
 import { useDispatch, useSelector } from "react-redux";
@@ -52,42 +52,56 @@ export default function ChatToast({
     }
   }, [astrologerData]);
 
-  useEffect(() => {
-    if (!socket || !room_Id || !astro_id) return;
-
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-    }
-
-    timerRef.current = setInterval(() => {
-      setTimeLeft((prevTime) => {
-        if (prevTime <= 1) {
-          clearInterval(timerRef.current);
-
-          autoconnect();
-          return 0;
-        }
-
-        return prevTime - 1;
-      });
-    }, 1000);
-
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
-  }, [room_Id, astro_id, socket, dispatch]);
 
 
-  const stopTimer = () => {
-    if (timerRef.current) {
-      clearInterval(timerRef.current);
-      timerRef.current = null;
-    }
+const autoconnect = useCallback(() => {
+  socket.emit(
+    "autodisconnect",
+    { room_id: room_Id, astro_id },
+    (res) => console.log("Rejected response:", res)
+  );
+}, [socket, room_Id, astro_id]);
+
+
+
+useEffect(() => {
+  if (!socket || !room_Id || !astro_id) return;
+
+  if (timerRef.current) {
+    clearInterval(timerRef.current);
+  }
+
+  timerRef.current = setInterval(() => {
+    setTimeLeft((prevTime) => {
+      if (prevTime <= 1) {
+        clearInterval(timerRef.current);
+        autoconnect();
+        return 0;
+      }
+      return prevTime - 1;
+    });
+  }, 1000);
+
+  return () => {
+    if (timerRef.current) clearInterval(timerRef.current);
   };
-  const resetTimer = () => {
-    stopTimer();
-    setTimeLeft(timeLeft);
-  };
+}, [room_Id, astro_id, socket, autoconnect]);
+
+
+
+
+const stopTimer = useCallback(() => {
+  if (timerRef.current) {
+    clearInterval(timerRef.current);
+    timerRef.current = null;
+  }
+}, []);
+
+ const resetTimer = useCallback(() => {
+  stopTimer();
+  setTimeLeft(timeLeft);
+}, [stopTimer, timeLeft]);
+
 
   const formatTime = (seconds) => {
     const min = Math.floor(seconds / 60);
@@ -162,7 +176,7 @@ export default function ChatToast({
       socket.off("user_conformation_chat", handleUserConfirmation);
       socket.off("chat_reject_auto", handleAutoChat);
     };
-  }, [socket, room_Id, astrologerData, dispatch]);
+  }, [socket, room_Id, astrologerData, dispatch,astro_id,resetTimer,stopTimer]);
 
   const handleAccept = () => {
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
@@ -179,13 +193,9 @@ export default function ChatToast({
     );
     stopTimer();
   };
-  const autoconnect = () => {
-    socket.emit(
-      "autodisconnect",
-      { room_id: room_Id, astro_id: astro_id },
-      (res) => console.log("Rejected response:", res)
-    );
-  }
+
+
+
   return (
     <>
       {code === 200 && (

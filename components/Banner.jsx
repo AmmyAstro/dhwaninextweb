@@ -34,6 +34,9 @@ export default function Banner() {
         }}
         className="mySwiper flex items-center justify-center"
       >
+             <SwiperSlide>
+          <Image className="w-full sm:h-[215px] lg:h-[450px]  h-[130px] object-cover" src="/frame-banner.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
+        </SwiperSlide>
         <SwiperSlide>
           <Image className="w-full sm:h-[215px] lg:h-[450px]  h-[130px] object-cover" src="/ds-img/banner1.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
         </SwiperSlide>
@@ -43,9 +46,7 @@ export default function Banner() {
         <SwiperSlide>
           <Image className="w-full sm:h-[215px] lg:h-[450px] h-[130px] object-cover" src="/ds-img/banner3.webp" height={450} width={1000} alt="Slide 3" onLoad={handleImageLoad} />
         </SwiperSlide>
-        <SwiperSlide>
-          <Image className="w-full sm:h-[215px] lg:h-[450px] h-[130px] object-cover" src="/ds-img/banner4.webp" height={450} width={1000} alt="Slide 4" onLoad={handleImageLoad} />
-        </SwiperSlide>
+   
       </Swiper>
     </div>
   );

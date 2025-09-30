@@ -125,30 +125,27 @@ export default function RequestForm({ params }) {
 
 
 
-  useEffect(() => {
+useEffect(() => {
+  if (chatStatusCode === 200) {
+    const roomid = chatData?.chatId;
+    setRoomId(roomid);
+    const requesttype = "call";
+    const intakedata = {
+      name,
+      gender: usergender,
+      dob,
+      btime: time,
+      occupation,
+      birth_place: place,
+      mobile: phone,
+      chatid: roomid,
+      request_type: requesttype
+    };
+    dispatch(IntakeFromRequest({ intakedata }));
+    setCallPopUp(true);
+  }
+}, [chatStatusCode, chatData, dispatch, name, usergender, dob, time, occupation, place, phone]);
 
-    if (chatStatusCode === 200) {
-      const roomid = chatData?.chatId;
-      setRoomId(chatData?.chatId);
-      const requesttype = "call";
-      const intakedata = {
-        name: name,
-        gender: usergender,
-        dob: dob,
-        btime: time,
-        occupation: occupation,
-        birth_place: place,
-        mobile: phone,
-        chatid: roomid,
-        request_type: requesttype
-      }
-      dispatch(IntakeFromRequest({
-        intakedata
-      }))
-      setCallPopUp(true);
-    }
-
-  }, [chatStatusCode])
   const gender = ["Male", "Female", "Other"];
   const occupation_list = [
     "Private Job",

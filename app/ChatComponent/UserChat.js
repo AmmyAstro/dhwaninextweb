@@ -35,6 +35,8 @@ import imageCompression from "browser-image-compression";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { hideChatButton } from "../redux/reducer/chat/chatButton";
+import Image from "next/image";
+
 
 
 
@@ -125,34 +127,30 @@ const UserChat = ({
     )}`;
   };
 
-  const startTimer = () => {
-    if (intervalRef.current) return;
+const startTimer = useCallback(() => {
+  if (intervalRef.current) return;
 
-    intervalRef.current = setInterval(() => {
-      setTimeLeft((prevTime) => {
-        if (prevTime <= 1) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-          return 0;
-        }
-        if (prevTime === 90) {
-          chatOpenPopup();
-        }
-        if (prevTime === 60) {
-          chatOpenPopup();
-        }
-        if (prevTime === 0) {
-          handleConfirmEndChat();
-        }
+  intervalRef.current = setInterval(() => {
+    setTimeLeft((prevTime) => {
+      if (prevTime <= 1) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+        handleConfirmEndChat(); // fire when time hits 0
+        return 0;
+      }
 
-        return prevTime - 1;
-      });
-    }, 1000);
-  };
+      if (prevTime === 90 || prevTime === 60) {
+        chatOpenPopup();
+      }
 
-  const chatOpenPopup = () => {
-    setLowAlert(true);
-  };
+      return prevTime - 1;
+    });
+  }, 1000);
+}, [chatOpenPopup, handleConfirmEndChat]);
+
+const chatOpenPopup = useCallback(() => {
+  setLowAlert(true);
+}, []);
 
   const lowBalance = () => {
     setLowAlert(false);
@@ -171,7 +169,7 @@ const UserChat = ({
     return () => {
       clearInterval(intervalRef.current);
     };
-  }, []);
+  }, [startTimer]);
 
   //   end
 
@@ -180,7 +178,7 @@ const UserChat = ({
     if (userData) {
       setUserData(userData);
     }
-  }, []);
+  }, [userData]);
 
   useEffect(() => {
     if (!socket) {
@@ -196,7 +194,7 @@ const UserChat = ({
       });
     } else {
       socket.on("connect", () => {
-        console.log("🟢 Connected to socket server");
+        
       });
     }
 
@@ -246,7 +244,7 @@ const UserChat = ({
       socket.off("typing");
       socket.off("complted_chat");
     };
-  }, [roomId, astro_price]);
+  }, [roomId, astro_price,astro_id,dispatch,router,socket,userChatData,userId]);
 
   useEffect(() => {
     if (chatCode === 200) {
@@ -265,7 +263,7 @@ const UserChat = ({
       toast.success("Chat End successfully!");
 
     }
-  }, [chatCode, dispatch, router]);
+  }, [chatCode, dispatch, router,astroid]);
   useEffect(() => {
     if (messageEndRef.current) {
       messageEndRef.current.scrollIntoView({
@@ -317,7 +315,7 @@ const UserChat = ({
 
       setLoading(false);
     }
-  }, [statusCode, astro_price, room_Id, astroid]);
+  }, [statusCode, astro_price, room_Id, astroid,amount,dispatch,time,timeLeft]);
 
   useEffect(() => {
     if (status_Code === 201) {
@@ -330,7 +328,10 @@ const UserChat = ({
       dispatch(StatusCodereset());
       dispatch(resetCode());
     }
-  }, [status_Code]);
+  }, [status_Code,customer_recharge_complted,startTimer,dispatch,dueTime]);
+
+
+  
 
   const closereview = () => {
     setReview(false);
@@ -425,16 +426,15 @@ const UserChat = ({
     setShowConfirmModal(true);
   };
 
-  const handleConfirmEndChat = (confirm) => {
+const handleConfirmEndChat = useCallback(
+  (confirm) => {
     if (confirm) {
       socket.emit(
         "complted_chat",
         { room_id: roomId, astroId: astro_id, userId: userId },
         (response) => {
           console.log("Leave chat response:", response);
-          if (response.status === "leave") {
-
-          } else {
+          if (response.status !== "leave") {
             alert("Failed to end the chat. Please try again.");
           }
         }
@@ -442,7 +442,10 @@ const UserChat = ({
     }
 
     setShowConfirmModal(false);
-  };
+  },
+  [socket, roomId, astro_id, userId, setShowConfirmModal]
+);
+
 
   // payment user
 
@@ -450,15 +453,26 @@ const UserChat = ({
     socket.emit("customer_recharge", { room_id: roomId }, (response) => { });
   };
 
-  const customer_recharge_complted = () => {
-    socket.emit(
-      "customer_recharge_complted",
-      { room_id: roomId, due_time: dueTime },
-      (response) => { }
-    );
-  };
+//  const customer_recharge_complted = () => {
+// socket.emit("customer_recharge_complted",{ room_id: roomId, due_time: dueTime },(response) => { });
+// };
 
-  const handleCheckout = async (amount) => {
+
+const customer_recharge_complted = useCallback(() => {
+  socket.emit(
+    "customer_recharge_complted",
+    { room_id: roomId, due_time: dueTime },
+    (response) => {}
+  );
+}, [roomId, dueTime, socket]);
+
+useEffect(() => {
+  customer_recharge_complted();
+}, [customer_recharge_complted]);
+
+
+
+  async function handleCheckout(amount) {
     try {
       setLoading(true);
       stopTime();
@@ -530,7 +544,7 @@ const UserChat = ({
       alert("Error processing payment: " + error.message);
     } finally {
     }
-  };
+  }
 
   return (
     <div className="flex items-center justify-center w-full ">
@@ -543,7 +557,7 @@ const UserChat = ({
         <div className="flex flex-col">
           <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
             <div className="flex items-center gap-2 md:gap-4">
-              <img
+              <Image
                 src={`/ds-img/${astroImage}`}
                 alt="Logo"
                 className="h-auto md:w-10 w-7"
@@ -664,7 +678,7 @@ const UserChat = ({
                   <div className="flex flex-col gap-1 msgs-det">
                     {msg.image && (
                       <Zoom>
-                        <img
+                        <Image
                           src={msg.image}
                           alt="uploaded"
                           className="object-cover w-32 h-32 rounded-lg cursor-zoom-in"
@@ -691,7 +705,7 @@ const UserChat = ({
         {/* Image Preview */}
         {imagePreview && (
           <div className="image-preview-container">
-            <img
+            <Image
               src={imagePreview}
               alt="Image preview"
               className="image-preview"

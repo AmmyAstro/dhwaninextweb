@@ -4,6 +4,7 @@ import SocketContext from "../context/socketContext";
 import toast from "react-hot-toast";
 import Router, { useRouter } from "next/navigation";
 import UserChat from "./UserChat";
+import Image from "next/image";
 
 
 
@@ -122,7 +123,7 @@ timerRef.current = setInterval(() => {
       socket.off("chat_rejected");
       socket.off("user_conformation_chat");
     };
-  }, [socket, room_Id]);
+  }, [socket, room_Id,route]);
 
 
 
@@ -171,15 +172,16 @@ timerRef.current = setInterval(() => {
         <div className="flex items-start space-x-4">
           <div className="relative">
             {astrologerData.avatar ? (
-              <img
-                src={`/ds-img/${astroimage}`}
-                alt={astrologerData.name}
-                className="object-cover w-16 h-16 rounded-full"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "";
-                }}
-              />
+            <Image
+  src={`/ds-img/${astroimage}`}
+  alt={astrologerData?.name || "Astrologer Image"}
+  width={64}
+  height={64}
+  className="object-cover rounded-full"
+  onError={(e) => {
+    e.target.src = "/default-avatar.png";
+  }}
+/>
             ) : (
               <div className="flex items-center justify-center w-16 h-16 bg-gray-200 rounded-full">
                 <FaUser className="w-8 h-8 text-gray-400" />

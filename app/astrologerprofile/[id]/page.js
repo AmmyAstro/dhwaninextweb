@@ -16,7 +16,7 @@ export default function Astroprofile() {
   const { id } = useParams();
   const dispatch = useDispatch();
 
-
+  // Hooks at top level
   const [astrofollow, setAstroFollow] = useState("");
   const [hide, setHide] = useState(true);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -26,12 +26,13 @@ export default function Astroprofile() {
   const { resposeData } = useSelector((state) => state.getfollowhistory);
 
   const astro = data?.find((item) => item.id == id);
-  if (!astro) return <div>Astrologer Not found</div>;
 
+  // ✅ Hooks must come before any return
   useEffect(() => {
-    dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
+    if (id) {
+      dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
+    }
   }, [dispatch, id]);
-
 
   useEffect(() => {
     if (resposeData?.follow_status !== undefined) {
@@ -72,6 +73,9 @@ export default function Astroprofile() {
     }
   };
 
+  // ✅ Safe conditional rendering after hooks
+  if (!astro) return <div>Astrologer Not found</div>;
+
   return (
     <div className="w-full p-3 pt-5 md:p-6 md:pt-10">
       <div className="max-w-6xl p-3 mx-auto rounded-lg shadow-md bg-gradient-to-r from-yellow-100 via-yellow-50 to-yellow-100 md:p-6">
@@ -80,7 +84,6 @@ export default function Astroprofile() {
         </div>
 
         <div className="flex flex-col gap-5 sm:flex-row md:gap-10">
-       
           <div className="flex flex-col items-center gap-2">
             <Image
               src={`/ds-img/${astro.profile_image}`}
@@ -110,7 +113,6 @@ export default function Astroprofile() {
             )}
           </div>
 
-          {/* Astro Info */}
           <div className="flex flex-col gap-5 sm:flex-row md:items-start sm:gap-5 lg:gap-20">
             <div className="flex flex-col gap-2 py-2 text-sm md:text-base">
               <h2 className="flex items-center gap-1 text-xl text-gray-800 sm:text-xl sm:font-bold lg:text-3xl lg:font-semibold">
@@ -135,7 +137,6 @@ export default function Astroprofile() {
               </span>
             </div>
 
-            {/* Button Section */}
             <div className="sm:w-[15rem] lg:w-[30rem] w-full flex flex-col text-black">
               <div className="space-y-2 text-sm sm:text-sm lg:text-base">
                 <div className="grid grid-cols-2 gap-5 as-ex-grid">
@@ -173,7 +174,6 @@ export default function Astroprofile() {
           </div>
         </div>
 
-        {/* About Section */}
         <div className="p-3 mt-4 border border-purple-100 rounded-lg shadow">
           <h3 className="mb-1 text-lg font-bold text-gray-800">About me</h3>
           <p className="text-sm text-gray-700">
@@ -182,7 +182,6 @@ export default function Astroprofile() {
         </div>
       </div>
 
-      {/* Confirm Modal */}
       {showConfirmModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
           <div className="p-6 bg-white rounded-lg shadow-lg">
@@ -207,7 +206,6 @@ export default function Astroprofile() {
         </div>
       )}
 
-      {/* Loading Alert */}
       <AlertLoading show={loading} title="Please Wait.." />
     </div>
   );
