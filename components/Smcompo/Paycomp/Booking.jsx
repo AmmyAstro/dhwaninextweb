@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import { ResetCode, setPaymentInput } from "@/app/redux/reducer/Booking/PaymentSlice";
 import { decryptData } from "@/app/helper/cryptoHelper";
+import { bookingResetCode } from "@/app/redux/reducer/Booking/BookingReducer";
 
 
 
@@ -45,6 +46,7 @@ export default function Booking({ amount, generateid }) {
             const timeout = setTimeout(() => {
                 router.push("/chatAstro");
                 dispatch(ResetCode());
+                dispatch(bookingResetCode());
             }, 4000);
 
 
@@ -74,7 +76,7 @@ export default function Booking({ amount, generateid }) {
                 amount: order.amount,
                 currency: order.currency,
                 name: "Dhwani Astro LLp",
-                description: "Recharge Payment",
+                description: "Booking Service Payment",
                 order_id: order.id,
                 handler: async function (response) {
                     setLoading(true);

@@ -5,21 +5,89 @@ import { useRouter } from 'next/navigation';
 import { usePathname } from 'next/navigation';
 import { IoMdCloseCircle } from "react-icons/io";
 
-export default function Forminp({ formDat, setformDat, onClose }) {
+import { useDispatch, useSelector } from 'react-redux';
+import { setBookingInput } from '@/app/redux/reducer/Booking/BookingReducer';
+import { useEffect } from 'react';
+import toast from 'react-hot-toast';
+import { validateEmail, validatePhone } from '@/app/helper/validation';
+import { encryptData } from '@/app/helper/cryptoHelper';
+
+
+
+
+
+
+export default function Forminp({ formDat, setformDat, onClose ,pagedata,page_name }) {
     const router = useRouter();
     const pathname = usePathname();
+
+
+
+const pageContent=pagedata || null;
+
+
+
+const dispatch= useDispatch();
+  
+
+      const { loading, statusCode, response } = useSelector((state) => state.bookingserver);
+
+      console.log("xsaxas",statusCode);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
         setformDat((prev) => ({ ...prev, [name]: value }));
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        console.log("🚀 Form data:", formDat);
+  
 
-        router.push(`/payment?name=${formDat.name}&dob=${formDat.dob}`);
-    };
+      const handleSubmit = (e) => {
+         e.preventDefault();
+
+
+
+
+    if (
+      formDat['name'] === '' ||
+      formDat['dob'] === '' ||
+      formDat['tob'] === ''
+    ) {
+      toast.error('Please fill out Name, Date of Birth, and Time of Birth.');
+    } else if (!validatePhone(formDat['num'])) {
+      toast.error('Please enter a valid phone number.');
+    } else if (!validateEmail(formDat['mail'])) {
+
+      toast.error('Please enter a valid email address.');
+    } else {
+      dispatch(setBookingInput({
+        name: formDat['name'],
+        dob: formDat['dob'],
+        tob: formDat['tob'],
+        mail: formDat['mail'],
+        number: formDat['num'],
+        gender: formDat['gender'],
+        txt: formDat['txt'],
+        bookingid: 0,
+        service_name: page_name,
+        service_price:parseInt(pageContent?.secondSection?.startprice),
+      }));
+
+    }
+
+
+  };
+  useEffect(() => {
+    if (statusCode === 200) {
+      const amount = encryptData(pageContent?.secondSection?.startprice);
+      const orderId = encryptData(response?.Resp?.id);
+
+    
+
+      router.push(
+        `/inHealing/${page_name}/paynow?amount=${amount}&orderId=${orderId}`
+      );
+    }
+  }, [statusCode]);
 
     return (
         <div className={`flex flex-col w-[100%] border border-gray-100 bg-white max-w-5xl shadow-lg rounded-2xl px-4 py-5
@@ -45,7 +113,7 @@ export default function Forminp({ formDat, setformDat, onClose }) {
                             value={formDat.name}
                             onChange={handleChange}
                             bgredcolor="white"
-                            required
+                            
                             className="w-[100%] md:w-[80%] "
                         />
                     </div>

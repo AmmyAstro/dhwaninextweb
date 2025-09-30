@@ -22,11 +22,16 @@ const BookingReducer = createSlice({
         BookingFail: (state, action) => {
             state.loading = false;
 
+        },
+
+        bookingResetCode: (state)=>{
+            state.statusCode=null; 
         }
+
     }
 
 });
-export const { setBookingInput, BookingDataAdd, BookingFail } = BookingReducer.actions;
+export const { setBookingInput, BookingDataAdd, BookingFail,bookingResetCode } = BookingReducer.actions;
 export default BookingReducer.reducer;
 
 
