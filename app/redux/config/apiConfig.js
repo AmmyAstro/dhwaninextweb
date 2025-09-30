@@ -11,7 +11,7 @@ export const customer_url ="http://localhost:3000/dashboard";
 
 
 const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
-// const JANAM_KUNDLI_API_URL = "https://json.astrologyapi.com/";
+
 
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
