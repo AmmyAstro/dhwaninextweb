@@ -46,8 +46,6 @@ const Kundlimain = () => {
     if (!formData.dob) err.dob = "Date of Birth is required";
     if (!formData.birthTime) err.birthTime = "Birth Time is required";
     if (!formData.birthplace) err.birthplace = "Birth Place is required";
-    if (!formData.lat || !formData.lon)
-      err.location = "Valid location is required";
     setErrors(err);
     return Object.keys(err).length === 0;
   };
@@ -66,8 +64,8 @@ const Kundlimain = () => {
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
-      lat: locationObj.lat,
-      lon: locationObj.lon,
+          lat: Number(locationObj.latitude),
+      lon: Number(locationObj.longitude),
     }));
   };
 

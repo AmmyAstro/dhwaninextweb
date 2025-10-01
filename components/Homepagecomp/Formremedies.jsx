@@ -61,8 +61,8 @@ export default function Formremedies({ slug }) {
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
-      lat: locationObj.lat,
-      lon: locationObj.lon,
+      lat: Number(locationObj.latitude),
+      lon: Number(locationObj.longitude),
     }));
   };
 
@@ -77,9 +77,9 @@ export default function Formremedies({ slug }) {
       year: formData.year,
       hour: formData.hour,
       min: formData.min,
-      lat: formData.lat,
-      lon: formData.lon,
-      tzone: formData.tzone,
+      lat: Number(formData.lat),
+      lon: Number(formData.lon),
+      tzone: Number(formData.tzone),
       birthplace: formData.birthplace,
     };
 

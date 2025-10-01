@@ -1,6 +1,6 @@
-/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
-import { useMemo, useState, useEffect } from "react";
+
+import { useMemo, useState, useEffect, useRef } from "react";
 
 export const useAPIFetchMHook = (
   mainTrigger,
@@ -8,15 +8,15 @@ export const useAPIFetchMHook = (
   dependentTrigger = null,
   dependentCondition = true,
   dependentFilterId = "",
-  extraTriggers = []
+  extraTriggersMap = {}
 ) => {
   const [mainData, setMainData] = useState(null);
   const [dependentData, setDependentData] = useState([]);
-  const [extraData, setExtraData] = useState([]);
+  const [extraData, setExtraData] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Validate payload
+  // ✅ Validate payload
   const isValidPayload = (payload) => {
     if (!payload) return false;
     const keys = ["day", "month", "year", "hour", "min", "lat", "lon", "tzone"];
@@ -28,67 +28,90 @@ export const useAPIFetchMHook = (
     );
   };
 
-  // Memoized payload
+  // ✅ Memoized payload
   const payload = useMemo(() => {
     if (!daUserForm) return null;
+
+    const safeNumber = (val, fallback = 0) => {
+      const num = Number(val);
+      return isNaN(num) ? fallback : num;
+    };
+
     return {
-      day: Number(daUserForm.day),
-      month: Number(daUserForm.month),
-      year: Number(daUserForm.year),
-      hour: Number(daUserForm.hour),
-      min: Number(daUserForm.min),
-      lat: Number(daUserForm.lat || 0),
-      lon: Number(daUserForm.lon || 0),
-      tzone: Number(daUserForm.tzone || 5.5),
+      day: safeNumber(daUserForm.day),
+      month: safeNumber(daUserForm.month),
+      year: safeNumber(daUserForm.year),
+      hour: safeNumber(daUserForm.hour),
+      min: safeNumber(daUserForm.min),
+      lat: safeNumber(daUserForm.lat, 0),
+      lon: safeNumber(daUserForm.lon, 0),
+      tzone: safeNumber(daUserForm.tzone, 5.5),
     };
   }, [daUserForm]);
 
-  const stableExtraTriggers = useMemo(() => extraTriggers, [extraTriggers]);
+  // ✅ Store API triggers in refs (avoid infinite re-render)
+  const mainTriggerRef = useRef(mainTrigger);
+  const dependentTriggerRef = useRef(dependentTrigger);
+  const extraTriggersRef = useRef(extraTriggersMap);
 
   useEffect(() => {
-    if (!isValidPayload(payload)) {
-      setMainData(null);
-      setDependentData([]);
-      setExtraData([]);
-      setLoading(false);
-      return;
-    }
-
     const fetchData = async () => {
+      if (!isValidPayload(payload)) {
+        setMainData(null);
+        setDependentData([]);
+        setExtraData({});
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
       setError(null);
 
       try {
         let res = null;
 
-        // Main API call
-        if (mainTrigger) {
-          res = await mainTrigger(payload).unwrap();
+        // 🔹 Main API call
+        if (mainTriggerRef.current) {
+          res = await mainTriggerRef.current(payload).unwrap();
           setMainData(res);
         }
 
-        // Dependent API call
-        if (dependentTrigger && dependentCondition && res?.present) {
-          const depRes = await dependentTrigger(payload).unwrap();
-          const filtered = depRes?.suggestions?.filter(
-            (s) => s.puja_id === dependentFilterId
-          ) || [];
+        // 🔹 Dependent API call
+        if (dependentTriggerRef.current && dependentCondition && res?.present) {
+          const depRes = await dependentTriggerRef.current(payload).unwrap();
+          const filtered =
+            depRes?.suggestions?.filter(
+              (s) => s.puja_id === dependentFilterId
+            ) || [];
           setDependentData(filtered);
+        } else {
+          setDependentData([]);
         }
 
-        // Extra API calls
-        if (stableExtraTriggers.length > 0) {
-          const responses = await Promise.all(
-            stableExtraTriggers.map(async (fn) => {
+        // 🔹 Extra API calls
+        const extraResponses = {};
+        const extraKeys = Object.keys(extraTriggersRef.current);
+
+        if (extraKeys.length > 0) {
+          const results = await Promise.all(
+            extraKeys.map(async (key) => {
               try {
-                const r = await fn(payload).unwrap();
-                return r;
-              } catch {
-                return null;
+                const r = await extraTriggersRef.current[key](payload).unwrap();
+                return { key, data: r };
+              } catch (err) {
+                console.error(`❌ API Fetch Error for ${key}:`, err);
+                return { key, data: null };
               }
             })
           );
-          setExtraData(responses.filter(Boolean));
+
+          results.forEach(({ key, data }) => {
+            if (data !== null) extraResponses[key] = data;
+          });
+
+          setExtraData(extraResponses);
+        } else {
+          setExtraData({});
         }
       } catch (err) {
         console.error("❌ API Fetch Error:", err);
@@ -99,7 +122,7 @@ export const useAPIFetchMHook = (
     };
 
     fetchData();
-  }, [mainTrigger, dependentTrigger, dependentCondition, dependentFilterId, payload, stableExtraTriggers]);
+  }, [payload, dependentCondition, dependentFilterId]);
 
   useEffect(() => {
     if (payload) console.log("📤 API Payload:", payload);

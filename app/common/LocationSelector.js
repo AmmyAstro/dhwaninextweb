@@ -10,7 +10,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [allCities, setAllCities] = useState([]);
   const [show, setShow] = useState(false);
-  const [selectedCity, setSelectedCity] = useState(null); // ✅ Track selected city
+  const [selectedCity, setSelectedCity] = useState(null); 
 
   // Load cities once when search starts
   useEffect(() => {
@@ -59,11 +59,9 @@ const SearchLocation = ({ placeholder, onSelect }) => {
 
   // Handle city selection
   const SelectLocation = (city) => {
-    setSelectedCity(city); // ✅ Update selected city
+    setSelectedCity(city); 
     setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
-    onSelect(
-      `${city.name}, ${city.stateCode}, ${city.countryCode}, ${city.latitude}, ${city.longitude}`
-    );
+  onSelect({  city: city.name,   state: city.stateCode,   country: city.countryCode,   latitude: city.latitude,   longitude: city.longitude, });
     setShow(false);
   };
 

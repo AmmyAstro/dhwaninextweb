@@ -38,7 +38,7 @@ export default function Formdcalc({ slug }) {
           ...matchData.boyData,
           birthplace: loc.label,   
           lat: loc.lat,
-          lon: loc.lng,
+          lon: loc.lon,
         },
         girlData: matchData.girlData,
       })
@@ -54,7 +54,7 @@ export default function Formdcalc({ slug }) {
           ...matchData.girlData,
           birthplace: loc.label,
           lat: loc.lat,
-          lon: loc.lng,
+          lon: loc.lon,
         },
       })
     );

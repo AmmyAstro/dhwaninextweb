@@ -7,9 +7,9 @@ const initialState = {
   year: '',
   hour: '',
   min: '',
-  lat: '',
-  lon: '',
-  tzone: '',
+  lat: 0,
+  lon: 0,
+  tzone: 0,
   birthplace: '',
 
 
