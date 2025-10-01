@@ -33,15 +33,17 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
   const [astroId, setAstroId] = useState(0);
   const [busyastro, setBusyAstro] = useState(null);
   const [sameUser, setSameUser] = useState(0);
-  useEffect(() => {
-    const storedData = localStorageHelper.getItem("user");
-    if (storedData) {
-      setAuth(false);
-    }
-  }, [dispatch]);
+
 
   const { userData } = useSelector((state) => state.getuserDetail);
-  useEffect(() => { }, [userData])
+
+  
+  useEffect(() => { 
+
+if(userData?.user_status){
+  setAuth(false);
+}
+  }, [userData])
   useEffect(() => {
 
   }, [sameUser])

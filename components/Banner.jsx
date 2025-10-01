@@ -38,7 +38,7 @@ export default function Banner() {
           <Image className="w-full sm:h-[215px] lg:h-[450px]  h-[130px] object-cover" src="/frame-banner.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
         </SwiperSlide>
         <SwiperSlide>
-          <Image className="w-full sm:h-[215px] lg:h-[450px]  h-[130px] object-cover" src="/ds-img/banner1.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
+          <Image className="w-full sm:h-[215px] lg:h-[450px]  h-[130px] object-cover" src="/dhwaniastro.webp" height={450} width={1000} alt="Slide 1" onLoad={handleImageLoad} />
         </SwiperSlide>
         <SwiperSlide>
           <Image className="w-full sm:h-[215px] lg:h-[450px] h-[130px] object-cover" src="/ds-img/banner2.webp" height={450} width={1000} alt="Slide 2" onLoad={handleImageLoad} />
