@@ -10,6 +10,7 @@ import {
     useGetMatchAstroMutation, useGetMatchManglikMutation,
     useGetMatchMrepoMutation
 } from '@/app/redux/services/astrologyAPI';
+import Callchatsec from '@/components/Smcompo/Callchatsec';
 
 const KundliMilanPage = () => {
     const [boyData, setBoyData] = useState({
@@ -195,7 +196,7 @@ const handleGirlLocationSelect = (locationObj) => {
                                 <p>The online gun milan software on Astrotalk has been prepared by the top astrologers...</p>
                             </span>
                         </div>
-                        <Personal />
+                        <Callchatsec />
                     </div>
                 </div>
             ) : (
