@@ -59,7 +59,7 @@ export default function RequestForm({ params }) {
 
     dispatch(fetchIntakeRequest());
  
-  }, []);
+  }, [dispatch]);
 
   const { userData } = useSelector((state) => state.getuserDetail);
 
@@ -175,87 +175,96 @@ export default function RequestForm({ params }) {
     }
   };
   // 
+
+
   useEffect(() => {
-    if (chatStatusCode === 200) {
-      const roomid = chatData?.chatId;
-      const requesttype = "chat";
-      const intakedata = {
-        name: name,
-        gender: usergender,
-        dob: dob,
-        btime: time,
-        occupation: occupation,
-        birth_place: place,
-        mobile: phone,
-        chatid: roomid,
-        request_type: requesttype
-      }
-      dispatch(IntakeFromRequest({
-        intakedata
-      }))
+  if (chatStatusCode === 200) {
+    const roomid = chatData.chatId;
+    const requesttype = "chat";
 
-      setAlert(true);
-      setRoomId(chatData?.chatId);
+    const intakedata = {
+      name,
+      gender: usergender,
+      dob,
+      btime: time,
+      occupation,
+      birth_place: place,
+      mobile: phone,
+      chatid: roomid,
+      request_type: requesttype,
+    };
 
- const chattimeInMin = chatData?.chatTime / 60;
-      const messageData = {
-        message: " sent a chat request!",
-        userName: name || "Unknown",
-        gender: usergender || "",
-        dateOfBirth: dob || "",
-        timeOfBirth: time || "",
-        occupation: occupation || "Unknown",
-        location: place || "",
-        phoneNumber: "***********",
-        room_id: chatData?.chatId || "",
-        astro_id: astro_id || "",
-        user_id: user?.id || "",
-        is_promotional: true,
-        astro_name: astrologer?.full_name || "",
-        maximum_time: chattimeInMin || 0,
-      };
+    dispatch(IntakeFromRequest({ intakedata }));
+
+    setAlert(true);
+    setRoomId(roomid);
+
+    const chattimeInMin = chatData.chatTime / 60;
+
+    const messageData = {
+      message: " sent a chat request!",
+      userName: name || "Unknown",
+      gender: usergender || "",
+      dateOfBirth: dob || "",
+      timeOfBirth: time || "",
+      occupation: occupation || "Unknown",
+      location: place || "",
+      phoneNumber: "***********",
+      room_id: roomid,
+      astro_id: astro_id || "",
+      user_id: user?.id || "",
+      is_promotional: true,
+      astro_name: astrologer?.full_name || "",
+      maximum_time: chattimeInMin || 0,
+    };
+
+    socket.emit("chat_request", messageData);
+
+    const astrlogerdata = {
+      astro_id,
+      status: 2,
+    };
+
+    socket.emit("astrologer_request", astrlogerdata);
+
+    setTimeout(() => {
+      dispatch(resetCode());
+      dispatch(
+        setChatAlertLoading({
+          data: {
+            astro_id,
+            room_Id: roomid,
+            user_id: user?.id || "",
+            astro_name: astrologer?.full_name || "",
+            astro_image: astrologer?.profile_image || "",
+            chat_time: chatData.chatTime,
+            experts_price: astrologer?.disc_chat_charge,
+          },
+        })
+      );
+      router.push("/chatAstro");
+      setAlert(false);
+    }, 500);
+  }
+}, [
+  chatStatusCode,
+  chatData,
+  dispatch,
+  name,
+  usergender,
+  dob,
+  time,
+  occupation,
+  place,
+  phone,
+  astro_id,
+  astrologer,
+  user,
+  router,
+  socket,
+]);
 
 
-      
-      socket.emit("chat_request", messageData);
-      const astrlogerdata = {
-        astro_id:  astro_id,
-        status:2,
-      }
-      socket.emit("astrologer_request", astrlogerdata);
-      setTimeout(() => {
-        dispatch(resetCode());
-        dispatch(
-          setChatAlertLoading({
-            data: {
-              astro_id: astro_id,
-              room_Id: chatData?.chatId || "",
-              user_id: user?.id || "",
-              astro_name: astrologer?.full_name || "",
-              astro_image: astrologer?.profile_image || "",
-              chat_time: chatData?.chatTime,
-              experts_price: astrologer?.disc_chat_charge,
-            },
-          })
-        );
-
-        router.push("/chatAstro");
-        setAlert(false);
-        // setRequest(true);
-      }, 500);
-    }
-  }, [
-    chatData,
-    chatStatusCode,
-    name,
-    dob,
-    time,
-    occupation,
-    phone,
-    astro_id,
-    astrologer,
-    user,
-  ]);
 
   const gender = ["Male", "Female", "Other"];
   const occupation_list = [

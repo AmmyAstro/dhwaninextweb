@@ -21,12 +21,13 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
     const dispatch = useDispatch();
     const { statusCode } = useSelector((state) => state.recharge_payment);
     const [user, setUserData] = useState("");
-    const userData = localStorageHelper.getItem("user_detail");
-    useEffect(() => {
-        if (userData) {
-            setUserData(userData);
-        }
-    }, []);
+   
+useEffect(() => {
+    const data = localStorageHelper.getItem("user_detail");
+    if (data) {
+        setUserData(data); // ✅ runs only once on mount
+    }
+}, []); // empty array = run once
 
     const router = useRouter();
 
@@ -44,7 +45,7 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
             dispatch(resetStatusCode());
 
         }
-    }, [statusCode]);
+    }, [statusCode,astro_id,dispatch,reqmode,router]);
     const handleCheckout = async (amount) => {
 
 

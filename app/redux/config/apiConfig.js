@@ -1,17 +1,14 @@
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
-
-const API_BASE_URL = "https://astrologermicro.onrender.com/api/";
-const API_AUTH_URL = "http://localhost:5003/api/";
-const PAYMENT_MICRO = "http://localhost:5005/api/";
-const CHAT_MICRO = "http://localhost:8001/api/";
-
-
-
-export const customer_url ="http://localhost:3000/dashboard";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://astrologermicro.onrender.com/api/";
+const API_AUTH_URL = process.env.NEXT_PUBLIC_API_AUTH_URL || "http://localhost:5003/api/";
+const PAYMENT_MICRO = process.env.NEXT_PUBLIC_PAYMENT_MICRO || "http://localhost:5005/api/";
+const CHAT_MICRO = process.env.NEXT_PUBLIC_CHAT_MICRO || "http://localhost:8001/api/";
+const ASTROLOGY_API_BASE_URL = process.env.NEXT_PUBLIC_ASTROLOGY_API_BASE_URL || "https://json.astrologyapi.com/";
+export const customer_url =  process.env.customer_url || "http://localhost:3000/dashboard";
 
 
-const ASTROLOGY_API_BASE_URL = "https://json.astrologyapi.com/";
-// const JANAM_KUNDLI_API_URL = "https://json.astrologyapi.com/";
+
+
 
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
@@ -21,32 +18,27 @@ export const API_ENDPOINTS = {
   ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
   CUSTOMER_INTAKE_DATA: `${API_AUTH_URL}user/intake_data`,
   RECHARGE_PACKAGE: `${PAYMENT_MICRO}recharge/pack`,
-  PAYMENT_DETAIL:`${PAYMENT_MICRO}payment/detail`,
-  OTP_VERIFY:`${API_AUTH_URL}auth/verifyotp`,
-  GET_USER:`${API_AUTH_URL}user/getDetail`,
-  CHAT_TEMP_ORDER:`${CHAT_MICRO}chat/temp`,
-  NEW_CHAT_REQUEST:`${CHAT_MICRO}chat/request`,
-   COMPLETED_CHAT:`${CHAT_MICRO}chat/completed`,
-  LAL_KITAB:`${ASTROLOGY_API_BASE_URL}lalkitab`,
-  Calling_Astrologer:`${API_BASE_URL}astrologer/calling`,
-   Calling_Response:`${API_BASE_URL}astrologer/calling_detail`,
-   SERVICE_BOOKING:`${PAYMENT_MICRO}service/booking`,
-    SERVICE_BOOKING_PAYMENT:`${PAYMENT_MICRO}service/payment`,
-    INTAKE_FROM_SAVE:`${API_AUTH_URL}user/intakefrom`,
-    AstrologerFollow:`${API_BASE_URL}astrologer_follow`,
-    AstrologerFollowHistory:`${API_BASE_URL}get_follow_history`,
-     COMPLETED_CALL:`${CHAT_MICRO}call_complted`,
-      COMPLETED_PHONECALL:`${CHAT_MICRO}phonecall_complted`,
-
-//   LAL_KITAB: `${ASTROLOGY_API_BASE_URL}v1/lalkitab_horoscope`,
-// JANAM_KUNDLI: `${ASTROLOGY_API_BASE_URL}v1/birth_details`,
-
+  PAYMENT_DETAIL: `${PAYMENT_MICRO}payment/detail`,
+  OTP_VERIFY: `${API_AUTH_URL}auth/verifyotp`,
+  GET_USER: `${API_AUTH_URL}user/getDetail`,
+  CHAT_TEMP_ORDER: `${CHAT_MICRO}chat/temp`,
+  NEW_CHAT_REQUEST: `${CHAT_MICRO}chat/request`,
+  COMPLETED_CHAT: `${CHAT_MICRO}chat/completed`,
+  LAL_KITAB: `${ASTROLOGY_API_BASE_URL}lalkitab`,
+  Calling_Astrologer: `${API_BASE_URL}astrologer/calling`,
+  Calling_Response: `${API_BASE_URL}astrologer/calling_detail`,
+  SERVICE_BOOKING: `${PAYMENT_MICRO}service/booking`,
+  SERVICE_BOOKING_PAYMENT: `${PAYMENT_MICRO}service/payment`,
+  INTAKE_FROM_SAVE: `${API_AUTH_URL}user/intakefrom`,
+  AstrologerFollow: `${API_BASE_URL}astrologer_follow`,
+  AstrologerFollowHistory: `${API_BASE_URL}get_follow_history`,
+  COMPLETED_CALL: `${CHAT_MICRO}call_complted`,
+  COMPLETED_PHONECALL: `${CHAT_MICRO}phonecall_complted`,
 };
 
 
 export const getAuthHeaders = () => {
   const token = localStorageHelper.getItem("access_token");
-  return token;
+  return token ? { Authorization: `Bearer ${token}` } : {};
 };
 
-export default { API_ENDPOINTS, getAuthHeaders };

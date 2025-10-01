@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
-import { useMemo, useState, useEffect, useRef } from "react";
+import { useMemo, useState, useEffect } from "react";
 
 export const useAPIFetchMHook = (
   mainTrigger,
@@ -7,11 +8,11 @@ export const useAPIFetchMHook = (
   dependentTrigger = null,
   dependentCondition = true,
   dependentFilterId = "",
-  extraTriggersMap = {}
+  extraTriggers = []
 ) => {
   const [mainData, setMainData] = useState(null);
   const [dependentData, setDependentData] = useState([]);
-  const [extraData, setExtraData] = useState({});
+  const [extraData, setExtraData] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -42,16 +43,13 @@ export const useAPIFetchMHook = (
     };
   }, [daUserForm]);
 
-  // Use refs to prevent infinite loop
-  const mainTriggerRef = useRef(mainTrigger);
-  const dependentTriggerRef = useRef(dependentTrigger);
-  const extraTriggersRef = useRef(extraTriggersMap);
+  const stableExtraTriggers = useMemo(() => extraTriggers, [extraTriggers]);
 
   useEffect(() => {
     if (!isValidPayload(payload)) {
       setMainData(null);
       setDependentData([]);
-      setExtraData({});
+      setExtraData([]);
       setLoading(false);
       return;
     }
@@ -64,45 +62,33 @@ export const useAPIFetchMHook = (
         let res = null;
 
         // Main API call
-        if (mainTriggerRef.current) {
-          res = await mainTriggerRef.current(payload).unwrap();
+        if (mainTrigger) {
+          res = await mainTrigger(payload).unwrap();
           setMainData(res);
         }
 
         // Dependent API call
-        if (dependentTriggerRef.current && dependentCondition && res?.present) {
-          const depRes = await dependentTriggerRef.current(payload).unwrap();
-          const filtered =
-            depRes?.suggestions?.filter(
-              (s) => s.puja_id === dependentFilterId
-            ) || [];
+        if (dependentTrigger && dependentCondition && res?.present) {
+          const depRes = await dependentTrigger(payload).unwrap();
+          const filtered = depRes?.suggestions?.filter(
+            (s) => s.puja_id === dependentFilterId
+          ) || [];
           setDependentData(filtered);
         }
 
         // Extra API calls
-        const extraResponses = {};
-        const extraKeys = Object.keys(extraTriggersRef.current);
-
-        if (extraKeys.length > 0) {
-          const results = await Promise.all(
-            extraKeys.map(async (key) => {
+        if (stableExtraTriggers.length > 0) {
+          const responses = await Promise.all(
+            stableExtraTriggers.map(async (fn) => {
               try {
-                const r = await extraTriggersRef.current[key](payload).unwrap();
-                return { key, data: r };
-              } catch (err) {
-                console.error(`❌ API Fetch Error for ${key}:`, err);
-                return { key, data: null };
+                const r = await fn(payload).unwrap();
+                return r;
+              } catch {
+                return null;
               }
             })
           );
-
-          results.forEach(({ key, data }) => {
-            if (data !== null) extraResponses[key] = data;
-          });
-
-          setExtraData(extraResponses);
-        } else {
-          setExtraData({});
+          setExtraData(responses.filter(Boolean));
         }
       } catch (err) {
         console.error("❌ API Fetch Error:", err);
@@ -113,7 +99,7 @@ export const useAPIFetchMHook = (
     };
 
     fetchData();
-  }, [payload, dependentCondition, dependentFilterId]);
+  }, [mainTrigger, dependentTrigger, dependentCondition, dependentFilterId, payload, stableExtraTriggers]);
 
   useEffect(() => {
     if (payload) console.log("📤 API Payload:", payload);

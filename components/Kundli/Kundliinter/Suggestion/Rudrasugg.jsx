@@ -9,7 +9,7 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 export default function Rudrasugg() {
   const formData = useSelector((state) => state.daUserForm);
 
-  console.log("🟤 Redux formData in Rudrasugg:", formData);
+
 
   const [getRudraSugg] = useGetRudraSuggMutation();
   const { mainData: rudraData, loading, error } = useAPIFetchMHook(getRudraSugg, formData);
