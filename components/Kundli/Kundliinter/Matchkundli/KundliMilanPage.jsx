@@ -47,21 +47,21 @@ const KundliMilanPage = () => {
     const handleBoyChange = e => setBoyData({ ...boyData, [e.target.name]: e.target.value });
     const handleGirlChange = e => setGirlData({ ...girlData, [e.target.name]: e.target.value });
 
-const handleBoyLocationSelect = (loc) => {
+const handleBoyLocationSelect = (locationObj) => {
   setBoyData((prev) => ({
     ...prev,
-    birthPlace: loc.city,
-    lat: Number(loc.lat),
-    lon: Number(loc.lon),
+    birthPlace: locationObj.city,
+         lat: Number(locationObj.latitude),
+      lon: Number(locationObj.longitude),
   }));
 };
 
-const handleGirlLocationSelect = (loc) => {
+const handleGirlLocationSelect = (locationObj) => {
   setGirlData((prev) => ({
     ...prev,
-    birthPlace: loc.city,
-    lat: Number(loc.lat),
-    lon: Number(loc.lon),
+    birthPlace: locationObj.city,
+        lat: Number(locationObj.latitude),
+      lon: Number(locationObj.longitude),
   }));
 };
 
