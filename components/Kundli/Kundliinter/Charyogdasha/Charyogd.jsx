@@ -30,12 +30,12 @@ export default function Charyogd() {
                     according to your Kundli"
                 </h5>      
                   <div className="basic-list">
-                    <div className="basic-li flex bg-purple-50 rounded-lg border border-purple-100 py-5 items-center gap-5 justify-center">
+                    <div className="basic-li flex bg-purple-400 rounded-2xl border border-purple-100 py-5 items-center gap-5 justify-center">
                         {charyog.map((chyo) => (
                             <div
                                 key={chyo.id}
                                 onClick={() => setDashaTab(chyo.id)}
-                                className={`cursor-pointer flex flex-col items-center font-semibold justify-center lg:px-5 text-sm px-2 py-1 md:text-base lg:py-1 rounded-lg ${dashaTab === chyo.id ? "bg-purple-300 text-black" : "text-black"
+                                className={`cursor-pointer flex flex-col items-center font-semibold justify-center lg:px-5 text-sm px-2 py-1 md:text-base lg:py-1 rounded-full ${dashaTab === chyo.id ? "bg-white text-black" : "text-black"
                                     }`}
                             >
                                 {chyo.label}

@@ -1,11 +1,13 @@
 "use client";
+
+import React from "react";
+import { useSelector } from "react-redux";
 import {
   useGetKPplanetsMutation,
   useGetKPhouseMutation,
   useGetKPplanetSigMutation,
 } from "@/app/redux/services/astrologyAPI";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
-import { useSelector } from "react-redux";
 
 function roundUp(num, decimalPlaces) {
   const factor = Math.pow(10, decimalPlaces);
@@ -13,11 +15,17 @@ function roundUp(num, decimalPlaces) {
 }
 
 export default function Kpcard() {
-
   const formData = useSelector((state) => state.daUserForm);
+
   const [getKpPlanets] = useGetKPplanetsMutation();
   const [getKpHouse] = useGetKPhouseMutation();
   const [getKpPlanetSign] = useGetKPplanetSigMutation();
+
+  // ✅ Extra triggers as an object (like Lal Kitab)
+  const extraTriggersMap = {
+    house: getKpHouse,
+    planetSig: getKpPlanetSign,
+  };
 
   const { mainData: kp, extraData, loading, error } = useAPIFetchMHook(
     getKpPlanets,
@@ -25,16 +33,20 @@ export default function Kpcard() {
     null,
     false,
     "",
-    [getKpHouse, getKpPlanetSign]
+    extraTriggersMap
   );
 
-  const [houseData, planetSigData] = extraData || [];
+  // ✅ Access extraData via keys
+  const houseData = extraData?.house || [];
+  const planetSigData = extraData?.planetSig || [];
 
   if (error) {
-    console.error('KP API Error:', error);
+    console.error("KP API Error:", error);
     return (
       <div className="flex flex-col items-center justify-center h-40 gap-2">
-        <span className="text-red-500 font-medium">Failed to load KP Card: {error.message || 'Unknown error'}</span>
+        <span className="text-red-500 font-medium">
+          Failed to load KP Card: {error.message || "Unknown error"}
+        </span>
       </div>
     );
   }
@@ -43,15 +55,12 @@ export default function Kpcard() {
     return (
       <div className="flex flex-col items-center justify-center h-40 gap-2">
         <span className="loader-all"></span>
-        <span className="text-purple-600 font-medium">
-          Loading KP Card...
-        </span>
+        <span className="text-purple-600 font-medium">Loading KP Card...</span>
       </div>
     );
   }
 
-  if (!kp || !houseData || !planetSigData) {
-    console.warn('KP Card missing data:', { kp, houseData, planetSigData });
+  if (!kp || !houseData.length || !planetSigData.length) {
     return (
       <div className="flex flex-col items-center justify-center h-40 gap-2">
         <span className="text-red-500 font-medium">KP Card data not available.</span>
@@ -62,7 +71,6 @@ export default function Kpcard() {
   return (
     <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-4 p-2">
       <div className="result-compat text-[#000] flex flex-col gap-4 mt-2 w-full max-w-6xl">
-
         <h5 className="text-sm md:text-2xl text-[#000] place-self-center font-semibold">
           <span className="text-red-500">"Krishnamurti </span> Paddhati (KP)"
         </h5>
@@ -85,7 +93,9 @@ export default function Kpcard() {
                   "Charan",
                   "Sub Lord",
                 ].map((head, i) => (
-                  <span key={i} className="text-xs md:text-sm">{head}</span>
+                  <span key={i} className="text-xs md:text-sm">
+                    {head}
+                  </span>
                 ))}
               </div>
 
@@ -124,9 +134,7 @@ export default function Kpcard() {
                 </h3>
                 <p className="text-gray-700 text-sm">
                   Significators:{" "}
-                  <span className="font-medium">
-                    {house.significators.join(", ")}
-                  </span>
+                  <span className="font-medium">{house.significators.join(", ")}</span>
                 </p>
               </div>
             ))}
@@ -141,15 +149,12 @@ export default function Kpcard() {
                 key={planet.planet_id}
                 className="border border-purple-300 p-4 rounded-lg shadow bg-purple-50"
               >
-                <h3 className="text-lg font-bold text-purple-700 mb-2">
-                  {planet.planet_name}
-                </h3>
+                <h3 className="text-lg font-bold text-purple-700 mb-2">{planet.planet_name}</h3>
                 <p className="text-gray-700 text-sm mb-1">
                   <strong>Planet ID:</strong> {planet.planet_id}
                 </p>
                 <p className="text-gray-700 text-sm">
-                  <strong>Significators:</strong>{" "}
-                  {planet.significators.join(", ")}
+                  <strong>Significators:</strong> {planet.significators.join(", ")}
                 </p>
               </div>
             ))}
@@ -163,9 +168,7 @@ export default function Kpcard() {
 function Section({ title, children }) {
   return (
     <section className="w-full mt-2">
-      <h2 className="text-xl font-bold text-purple-800 mb-4 text-center">
-        {title}
-      </h2>
+      <h2 className="text-xl font-bold text-purple-800 mb-4 text-center">{title}</h2>
       {children}
     </section>
   );

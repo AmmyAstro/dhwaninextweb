@@ -1,6 +1,5 @@
 "use client";
-
-import { useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 
 export const useAPIFetchMHook = (
   mainTrigger,
@@ -8,11 +7,11 @@ export const useAPIFetchMHook = (
   dependentTrigger = null,
   dependentCondition = true,
   dependentFilterId = "",
-  extraTriggers = []
+  extraTriggersMap = {}
 ) => {
   const [mainData, setMainData] = useState(null);
   const [dependentData, setDependentData] = useState([]);
-  const [extraData, setExtraData] = useState([]);
+  const [extraData, setExtraData] = useState({});
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -28,26 +27,31 @@ export const useAPIFetchMHook = (
     );
   };
 
-  // Build payload only if form exists
-  const payload = daUserForm
-    ? {
-        day: Number(daUserForm.day),
-        month: Number(daUserForm.month),
-        year: Number(daUserForm.year),
-        hour: Number(daUserForm.hour),
-        min: Number(daUserForm.min),
-        lat: Number(daUserForm.lat || 0),
-        lon: Number(daUserForm.lon || 0),
-        tzone: Number(daUserForm.tzone || 5.5),
-      }
-    : null;
+  // Memoized payload
+  const payload = useMemo(() => {
+    if (!daUserForm) return null;
+    return {
+      day: Number(daUserForm.day),
+      month: Number(daUserForm.month),
+      year: Number(daUserForm.year),
+      hour: Number(daUserForm.hour),
+      min: Number(daUserForm.min),
+      lat: Number(daUserForm.lat || 0),
+      lon: Number(daUserForm.lon || 0),
+      tzone: Number(daUserForm.tzone || 5.5),
+    };
+  }, [daUserForm]);
+
+  // Use refs to prevent infinite loop
+  const mainTriggerRef = useRef(mainTrigger);
+  const dependentTriggerRef = useRef(dependentTrigger);
+  const extraTriggersRef = useRef(extraTriggersMap);
 
   useEffect(() => {
-    // If payload is invalid, reset state & skip API
     if (!isValidPayload(payload)) {
       setMainData(null);
       setDependentData([]);
-      setExtraData([]);
+      setExtraData({});
       setLoading(false);
       return;
     }
@@ -60,14 +64,14 @@ export const useAPIFetchMHook = (
         let res = null;
 
         // Main API call
-        if (mainTrigger) {
-          res = await mainTrigger(payload).unwrap();
+        if (mainTriggerRef.current) {
+          res = await mainTriggerRef.current(payload).unwrap();
           setMainData(res);
         }
 
         // Dependent API call
-        if (dependentTrigger && dependentCondition && res?.present) {
-          const depRes = await dependentTrigger(payload).unwrap();
+        if (dependentTriggerRef.current && dependentCondition && res?.present) {
+          const depRes = await dependentTriggerRef.current(payload).unwrap();
           const filtered =
             depRes?.suggestions?.filter(
               (s) => s.puja_id === dependentFilterId
@@ -76,13 +80,29 @@ export const useAPIFetchMHook = (
         }
 
         // Extra API calls
-        if (extraTriggers.length > 0) {
-          const responses = await Promise.all(
-            extraTriggers.map((fn) =>
-              fn(payload).unwrap().catch(() => null)
-            )
+        const extraResponses = {};
+        const extraKeys = Object.keys(extraTriggersRef.current);
+
+        if (extraKeys.length > 0) {
+          const results = await Promise.all(
+            extraKeys.map(async (key) => {
+              try {
+                const r = await extraTriggersRef.current[key](payload).unwrap();
+                return { key, data: r };
+              } catch (err) {
+                console.error(`❌ API Fetch Error for ${key}:`, err);
+                return { key, data: null };
+              }
+            })
           );
-          setExtraData(responses.filter(Boolean));
+
+          results.forEach(({ key, data }) => {
+            if (data !== null) extraResponses[key] = data;
+          });
+
+          setExtraData(extraResponses);
+        } else {
+          setExtraData({});
         }
       } catch (err) {
         console.error("❌ API Fetch Error:", err);
@@ -93,14 +113,11 @@ export const useAPIFetchMHook = (
     };
 
     fetchData();
-  }, [
-    mainTrigger,
-    dependentTrigger,
-    dependentCondition,
-    dependentFilterId,
-    JSON.stringify(payload), 
-  ]);
+  }, [payload, dependentCondition, dependentFilterId]);
 
-  console.log("📤 API Payload:", payload);
+  useEffect(() => {
+    if (payload) console.log("📤 API Payload:", payload);
+  }, [payload]);
+
   return { mainData, dependentData, extraData, loading, error };
 };

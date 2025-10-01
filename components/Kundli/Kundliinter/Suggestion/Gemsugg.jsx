@@ -1,19 +1,23 @@
 "use client";
+
 import { useSelector } from "react-redux";
-import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI"; 
-import CustomButton from "@/components/Custom/CustomButton";
+import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI";
+import CustomButton from "@/components/Custom/CustomButton"; // Assuming this is used elsewhere or will be re-enabled
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
+// No need for useMemo here as we are not using extraTriggersMap
 
 export default function Gemsugg() {
-const formData = useSelector((state) => state.daUserForm);
+  const formData = useSelector((state) => state.daUserForm); // Hook 1
 
   console.log("🟣 Redux formData in Gemsugg:", formData);
 
-const [getGemSugg] = useGetGemSuggMutation();
+  const [getGemSugg] = useGetGemSuggMutation(); // Hook 2
 
+  // Call useAPIFetchMHook unconditionally
   const { mainData: gemData, loading, error } = useAPIFetchMHook(getGemSugg, formData);
 
-  if (
+  // --- Conditional Renders MUST come AFTER all hooks have been called ---
+  const isFormEmpty = (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -22,23 +26,28 @@ const [getGemSugg] = useGetGemSuggMutation();
     !formData?.lat ||
     !formData?.lon ||
     !formData?.tzone
-  ) {
+  );
+
+  if (isFormEmpty) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
-if (loading) {
+
+  if (loading) {
     return (
       <div className="flex justify-center flex-col gap-4 items-center h-32">
         <span className="loader-all"></span>
-        <span className="ml-3 text-purple-600 font-medium">Loading Puja Suggestions...</span>
+        <span className="ml-3 text-purple-600 font-medium">Loading Gemstone Suggestions...</span>
       </div>
     );
   }
 
-  if (error) {
+  if (error) { // Check for error first
     return <p className="text-center text-red-500">{error}</p>;
   }
 
-  if (!gemData) return null;
+  // Check if gemData is actually received and not null
+  if (!gemData) return <p className="text-center text-red-500">No gemstone data available.</p>;
+
 
   return (
     <div className="text-[#000] w-full flex flex-col gap-5 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
@@ -48,7 +57,8 @@ if (loading) {
       <p className="text-center text-sm">Gemstones hold unique energies that can influence your life, health, and destiny. Based on your astrological chart, the following gemstones are suggested to enhance positivity, balance your energies, and attract success, prosperity, and well-being. Each gem comes with guidance on the right metal, finger, and day to wear for maximum benefit.</p>
 
       <section className="basic-details-main w-full flex flex-col gap-5">
-        {Object.entries(gemData).map(([type, details], index) => (
+        {/* Ensure gemData is an object before calling Object.entries */}
+        {gemData && Object.entries(gemData).map(([type, details], index) => (
           <div
             key={index}
             className="border border-purple-200 bg-purple-100 rounded-2xl shadow-md p-4 text-gray-800"

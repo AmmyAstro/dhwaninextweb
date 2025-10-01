@@ -6,6 +6,7 @@ import {
   useGetVimAllMutation,
 } from "@/app/redux/services/astrologyAPI";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
+import { useMemo } from "react";
 
 export default function Planets() {
   const formData = useSelector((state) => state.daUserForm);
@@ -13,17 +14,22 @@ export default function Planets() {
   const [getPlanets] = useGetPlanetsMutation();
   const [getVimAll] = useGetVimAllMutation();
 
-  // Custom hook: pehla API mainData ke liye, baki extraData me
+  // ✅ Extra triggers as an object
+  const extraTriggersMap = useMemo(() => ({
+    vim: getVimAll,
+  }), [getVimAll]);
+
+  // Custom hook: mainData for planets, extraData for vimshottari
   const {
     mainData: planetsData,
-    extraData = [],
+    extraData = {},
     loading,
     error,
-  } = useAPIFetchMHook(getPlanets, formData, null, false, "", [getVimAll]);
+  } = useAPIFetchMHook(getPlanets, formData, null, false, "", extraTriggersMap);
 
-  const [vimData] = extraData || [];
+  const vimData = extraData?.vim;
 
-  if (
+  const isFormEmpty = (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -32,10 +38,10 @@ export default function Planets() {
     !formData?.lat ||
     !formData?.lon ||
     !formData?.tzone
-  ) {
-    return (
-      <p className="text-center text-gray-400">Waiting for user data...</p>
-    );
+  );
+
+  if (isFormEmpty) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
   if (loading) {
@@ -50,9 +56,7 @@ export default function Planets() {
   }
 
   if (error) return <Message text={`Error: ${error}`} color="red" />;
-  if (!planetsData || !vimData) {
-    return <Message text="No data received." color="red" />;
-  }
+  if (!planetsData || !vimData) return <Message text="No data received." color="red" />;
 
   const roundUp = (num, decimalPlaces) => {
     if (typeof num !== "number") return "—";
@@ -82,9 +86,7 @@ export default function Planets() {
                 "Awastha",
                 "House",
               ].map((head, i) => (
-                <h5 key={i} className="text-sm font-semibold">
-                  {head}
-                </h5>
+                <h5 key={i} className="text-sm font-semibold">{head}</h5>
               ))}
             </div>
 
@@ -109,15 +111,11 @@ export default function Planets() {
 
         {/* Vimshottari Dasha */}
         <div className="vimh-det mt-6 w-full">
-          <h5 className="p-5 text-center text-2xl text-[#000]">
-            Vimshottari Dasha
-          </h5>
+          <h5 className="p-5 text-center text-2xl text-[#000]">Vimshottari Dasha</h5>
           <div className="basic-box flex flex-col gap-3 text-[#000]">
             <div className="pl-ul grid grid-cols-4 bg-purple-400 rounded-lg px-5 py-2">
               {["Planet", "Start Date", "End Date", "Next"].map((head, i) => (
-                <h5 key={i} className="md:text-sm text-xs font-semibold">
-                  {head}
-                </h5>
+                <h5 key={i} className="md:text-sm text-xs font-semibold">{head}</h5>
               ))}
             </div>
 

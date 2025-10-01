@@ -8,26 +8,37 @@ import {
   useGetLalHousesMutation,
   useGetLalPlanetMutation,
 } from "@/app/redux/services/astrologyAPI";
-import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
+import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook"; 
+import { useMemo } from "react"; 
 
 export default function Lalkitab() {
   const formData = useSelector(
     (state) => state.daUserForm ?? state.form ?? state.formInput ?? null
   );
 
-
   const [getLalKitab] = useGetLalKitabMutation();
   const [getLalDebt] = useGetLalDebtMutation();
   const [getLalHouses] = useGetLalHousesMutation();
   const [getLalPlanet] = useGetLalPlanetMutation();
 
+  const extraTriggersMap = useMemo(() => ({
+    debt: getLalDebt,
+    houses: getLalHouses,
+    planet: getLalPlanet,
+  }), [getLalDebt, getLalHouses, getLalPlanet]);
 
-  const { mainData: kitabData, extraData = [], loading, error, } =
-    useAPIFetchMHook(getLalKitab, formData, null, false, "", [getLalDebt, getLalHouses, getLalPlanet,]); 
 
-  const [debtData, houseData, planetData] = extraData || [];
 
-  if (
+  const { mainData: kitabData, extraData, loading, error } =
+    useAPIFetchMHook(getLalKitab, formData, null, false, "", extraTriggersMap);
+
+
+  const debtData = extraData.debt;
+  const houseData = extraData.houses;
+  const planetData = extraData.planet;
+
+
+  const isFormEmpty = (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -36,7 +47,9 @@ export default function Lalkitab() {
     !formData?.lat ||
     !formData?.lon ||
     !formData?.tzone
-  ) {
+  );
+
+  if (isFormEmpty) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 
@@ -50,7 +63,8 @@ export default function Lalkitab() {
   if (loading) return Loader;
   if (error) return <p className="text-center text-red-500">Error: {error}</p>;
 
-  if (!kitabData || !debtData || !houseData || !planetData) return Loader;
+
+  if (!kitabData || !extraData.debt || !extraData.houses || !extraData.planet) return Loader;
 
   return (
     <div className="px-4 pb-10  flex flex-col items-center gap-3">
@@ -88,6 +102,7 @@ export default function Lalkitab() {
 
       <Section title="Lal Kitab Debts" >
         <div className="grid md:grid-cols-1 gap-4">
+          {/* Use debtData directly */}
           {debtData?.map((debt, idx) => (
             <div
               key={idx}
@@ -107,6 +122,7 @@ export default function Lalkitab() {
 
       <Section title="Lal Kitab Houses">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Use houseData directly */}
           {houseData?.map((house, idx) => (
             <div
               key={idx}
@@ -128,6 +144,7 @@ export default function Lalkitab() {
 
       <Section title="Lal Kitab Planets">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {/* Use planetData directly */}
           {planetData?.map((planet, idx) => (
             <div
               key={idx}

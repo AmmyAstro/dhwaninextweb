@@ -7,6 +7,7 @@ import {
   useGetBasicPanchangMutation,
 } from "@/app/redux/services/astrologyAPI";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
+import { useMemo } from "react";
 
 export default function Basic() {
   const formData = useSelector((state) => state.daUserForm);
@@ -15,19 +16,24 @@ export default function Basic() {
   const [getAstroDetails] = useGetAstroDetailsMutation();
   const [getBasicPanchang] = useGetBasicPanchangMutation();
 
-  // custom hook se sab API fire karenge
+  // ✅ Extra triggers as an object
+  const extraTriggersMap = useMemo(() => ({
+    astro: getAstroDetails,
+    panchang: getBasicPanchang,
+  }), [getAstroDetails, getBasicPanchang]);
+
   const {
     mainData: birthData,
-    extraData = [],
+    extraData = {},
     loading,
     error,
-  } = useAPIFetchMHook(getBirthDetails, formData, null, false, "", [
-    getAstroDetails,
-    getBasicPanchang,
-  ]);
+  } = useAPIFetchMHook(getBirthDetails, formData, null, false, "", extraTriggersMap);
 
-  const [astroData, bpData] = extraData || [];
-  if (
+  // ✅ Access extraData via keys
+  const astroData = extraData?.astro;
+  const bpData = extraData?.panchang;
+
+  const isFormEmpty = (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -36,7 +42,9 @@ export default function Basic() {
     !formData?.lat ||
     !formData?.lon ||
     !formData?.tzone
-  ) {
+  );
+
+  if (isFormEmpty) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 

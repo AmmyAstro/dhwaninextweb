@@ -126,18 +126,32 @@ export default function Astroprofile() {
                             <div className="flex items-center gap-2 text-sm sm:text-sm lg:text-base"><span className="w-3 h-3 bg-green-600 rounded-full"></span><span className="text-base font-semibold text-green-600">Available</span></div>
                             <div className="flex items-center gap-4 text-sm sm:text-sm lg:text-base"><span className="font-semibold text-black">{astro?.rating}/5</span>  <StarRating className="text-yellow-500" onRate={(val) => console.log('Rated:', val)} /> </div>
                             <span className="text-sm font-semibold text-black sm:text-sm lg:text-base">{astro?.id}+ Satisfied Consultations</span>
-                            <div className="flex mt-0 text-sm text-gray-700 sm:gap-1 sm:text-sm lg:text-base lg:gap-4">
-                                {/* <span className="font-bold ">₹ 24/min</span>
-                                <span className="font-bold "><FiMessageCircle className="inline w-4 h-4 mr-1" />116 mins</span>
-                                <span className="font-bold "><FaPhoneAlt className="inline w-4 h-4 mr-1" />1K mins</span> */}
+                            <div className="flex flex-col mt-0 text-sm text-gray-700 sm:gap-1 sm:text-sm lg:text-base lg:gap-1">
+                                <span className="font-semibold">Call/Chat Charges:</span>
+                                <span className="font-bold charge-price flex items-center gap-2">
+                                    {astro?.disc_chat_charge ? (
+                                        <>
+                                            <span className="text-lg text-green-600 font-extrabold">
+                                                ₹{astro.disc_chat_charge}/min
+                                            </span>
+                                            <span className="line-through text-gray-500 text-sm">
+                                                ₹{astro.astro_chat_charges}/min
+                                            </span>
+                                        </>
+                                    ) : (
+                                        <span className="text-lg">₹{astro.astro_chat_charges}/min</span>
+                                    )}
+                                </span>
                             </div>
+
+
                         </div>
 
                         <div className="sm:w-[15rem] lg:w-[30rem] w-full flex flex-col text-black">
                             <div className="space-y-2 text-sm sm:text-sm lg:text-base">
                                 <div className="grid grid-cols-2 gap-5 as-ex-grid">
                                     <span className="font-semibold ">Experience</span>
-                                    <span>{astro.experience}Years</span>
+                                    <span>{astro.experience} Years</span>
                                 </div>
                                 <div className="grid grid-cols-2 gap-5 as-ex-grid">
                                     <span className="font-semibold ">Language</span>

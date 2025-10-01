@@ -17,8 +17,8 @@ const KundliMilanPage = () => {
         dob: '',
         birthTime: '',
         birthPlace: '',
-        lat: null,
-        lon: null,
+        lat: '',
+        lon: '',
     });
 
     const [girlData, setGirlData] = useState({
@@ -26,8 +26,8 @@ const KundliMilanPage = () => {
         dob: '',
         birthTime: '',
         birthPlace: '',
-        lat: null,
-        lon: null,
+        lat: '',
+        lon: '',
     });
 
     const [showForm, setShowForm] = useState(true);
@@ -36,6 +36,7 @@ const KundliMilanPage = () => {
     const [astroData, setAstroData] = useState(null);
     const [manglikData, setManglikData] = useState(null);
     const [matchReport, setMatchReport] = useState(null);
+    const [formError, setFormError] = useState("");
 
     const [triggerMatch, { isLoading, isError, error }] = useGetMatchAsktPMutation();
     const [triggerMatchObs] = useGetMatchObstMutation();
@@ -46,27 +47,46 @@ const KundliMilanPage = () => {
     const handleBoyChange = e => setBoyData({ ...boyData, [e.target.name]: e.target.value });
     const handleGirlChange = e => setGirlData({ ...girlData, [e.target.name]: e.target.value });
 
-    const handleBoyLocationSelect = (loc) => {
-        setBoyData((prev) => ({
-            ...prev,
-            birthPlace: loc.city,
-            lat: loc.lat,
-            lon: loc.lng,
-        }));
-    };
+const handleBoyLocationSelect = (loc) => {
+  setBoyData((prev) => ({
+    ...prev,
+    birthPlace: loc.city,
+    lat: Number(loc.lat),
+    lon: Number(loc.lon),
+  }));
+};
 
-    const handleGirlLocationSelect = (loc) => {
-        setGirlData((prev) => ({
-            ...prev,
-            birthPlace: loc.city,
-            lat: loc.lat,
-            lon: loc.lng,
-        }));
-    };
+const handleGirlLocationSelect = (loc) => {
+  setGirlData((prev) => ({
+    ...prev,
+    birthPlace: loc.city,
+    lat: Number(loc.lat),
+    lon: Number(loc.lon),
+  }));
+};
+
 
     const handleSubmit = async e => {
         e.preventDefault();
+        setFormError("");
 
+        // Validation for both boy and girl
+        const requiredFields = ["name", "dob", "birthTime", "birthPlace", "lat", "lon"];
+        for (const field of requiredFields) {
+            if (!boyData[field] || !girlData[field]) {
+                setFormError("Please fill all required fields for both Boy and Girl, including location.");
+                return;
+            }
+        }
+        // Validate date and time
+        if (isNaN(new Date(boyData.dob)) || isNaN(new Date(girlData.dob))) {
+            setFormError("Please enter valid dates for both Boy and Girl.");
+            return;
+        }
+        if (!/^\d{2}:\d{2}$/.test(boyData.birthTime) || !/^\d{2}:\d{2}$/.test(girlData.birthTime)) {
+            setFormError("Please enter valid birth times in HH:MM format for both Boy and Girl.");
+            return;
+        }
 
         const payload = {
             m_day: new Date(boyData.dob).getDate(),
@@ -89,8 +109,6 @@ const KundliMilanPage = () => {
             f_tzone: 5.5,
             f_birthplace: girlData.birthPlace,
         };
-console.log("payyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", payload);
-
 
         try {
             const result = await triggerMatch(payload).unwrap();
@@ -108,6 +126,7 @@ console.log("payyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", payload);
 
             setShowForm(false);
         } catch (err) {
+            setFormError('API error: ' + (err?.data || err?.message || 'Unknown error'));
             console.error('API error:', err);
         }
     };
@@ -156,6 +175,9 @@ console.log("payyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy", payload);
                             />
                             <UserDetFD title="Girl's Details" formData={girlData} handleChange={handleGirlChange} handleLocationSelect={handleGirlLocationSelect} />
                         </div>
+                        {formError && (
+                            <div className="text-center text-red-500 font-semibold text-sm py-2">{formError}</div>
+                        )}
                         <button
                             type="submit"
                             className="w-[40%] place-self-center mx-auto bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-full shadow-lg">

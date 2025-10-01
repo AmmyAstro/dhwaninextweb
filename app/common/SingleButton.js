@@ -89,7 +89,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
             {
                 availability === 2 &&
 
-                <button className="flex items-center gap-3 px-4 py-1 text-white bg-yellow-500 rounded-lg shadow md:py-3" onClick={astrologerbusy}>
+                <button className="flex items-center gap-3 px-8y py-1 text-white bg-yellow-500 rounded-full shadow md:py-3" onClick={astrologerbusy}>
                     <div className="flex flex-col gap-1">
 
                         <div className="flex items-center gap-3">
@@ -98,7 +98,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
                         </div>
 
 
-                        <div className="flex items-center gap-3">
+                        <div className=" hidden items-center gap-3">
                             <span className="text-sm font-semibold line-through">₹
                                 {astro_charge_chat} /min
                             </span> <span className="font-semibold as-btn-free">{chat_price()}</span>
@@ -114,7 +114,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
             {
                 availability == 1 &&
 
-                <button className="flex items-center gap-3 px-4 py-1 text-white bg-green-600 rounded-lg shadow md:py-3"
+                <button className="flex items-center gap-3 px-8 py-1 text-white bg-green-600 rounded-full shadow md:py-3"
                     onClick={() => chatredirect()}>
                     <div className="flex flex-col gap-1">
 
@@ -123,7 +123,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
                             <span className="font-semibold"> Start Chat</span>
                         </div>
 
-                        <div className="flex items-center gap-3">
+                        <div className="hidden items-center gap-3">
                             <span className="text-sm font-semibold line-through">₹
                                 {astro_charge_chat} /min
                             </span> <span className="font-semibold as-btn-free">{chat_price()}</span>
@@ -139,7 +139,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
             {
                 availability == 0 &&
 
-                <button className="flex items-center gap-3 px-4 py-1 text-white bg-red-600 rounded-lg shadow md:py-3" onClick={astrologeroffline}>
+                <button className="flex items-center gap-3 px-8 py-1 text-white bg-red-600 rounded-full shadow md:py-3" onClick={astrologeroffline}>
                     <div className="flex flex-col gap-1">
 
                         <div className="flex items-center gap-3">
@@ -148,7 +148,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
                         </div>
 
 
-                        <div className="flex items-center gap-3">
+                        <div className="hidden items-center gap-3">
                             <span className="text-sm font-semibold line-through">₹
                                 {astro_charge_chat} / min
                             </span> <span className="font-semibold as-btn-free">{chat_price()}</span>
@@ -170,10 +170,10 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
             {
                 availability == 1 &&
 
-                <button className="flex items-center gap-3 px-4 py-1 text-white bg-green-600 rounded-lg shadow md:py-3" onClick={callredirect}>
+                <button className="flex items-center gap-3 px-8 py-1 text-white bg-green-600 rounded-full shadow md:py-3" onClick={callredirect}>
                     <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">
                         <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Start Call</span></div>
-                        <div className="flex items-center gap-3"> <span className="text-sm font-semibold line-through">₹
+                        <div className="hidden items-center gap-3"> <span className="text-sm font-semibold line-through">₹
                             {astro_charge_call} /
                             min</span> <span className="font-semibold as-btn-free">{call_price()}</span></div></div>
                 </button>
@@ -187,10 +187,10 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
                 availability == 0 &&
 
 
-                <button className="flex items-center gap-3 px-4 py-1 text-white bg-red-600 rounded-lg shadow md:py-3" onClick={astrologeroffline}>
+                <button className="flex items-center gap-3 px-8 py-1 text-white bg-red-600 rounded-full shadow md:py-3" onClick={astrologeroffline}>
                     <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">
                         <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Offline</span></div>
-                        <div className="flex items-center gap-3">
+                        <div className="hidden items-center gap-3">
                             <span className="text-sm font-semibold line-through">₹
                                 {astro_charge_call} /
                                 min</span> <span className="font-semibold as-btn-free">{call_price()}</span></div></div>
@@ -202,10 +202,10 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
                 availability == 2 &&
 
 
-                <button className="flex items-center gap-3 px-4 py-1 text-white bg-yellow-500 rounded-lg shadow md:py-3" onClick={astrologerbusy}>
+                <button className="flex items-center gap-3 px-8 py-1 text-white bg-yellow-500 rounded-full shadow md:py-3" onClick={astrologerbusy}>
                     <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">
                         <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Busy</span></div>
-                        <div className="flex items-center gap-3">
+                        <div className="hidden items-center gap-3">
                             <span className="text-sm font-semibold line-through">₹
                                 {astro_charge_call} /
                                 min</span> <span className="font-semibold as-btn-free">{call_price()}</span></div></div>
