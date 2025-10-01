@@ -51,7 +51,7 @@ export default function HoraPage() {
             const json = await res.json();
             setSuggestions(json);
         } catch (error) {
-            console.error("Error fetching location suggestions:", error);
+            // console.error("Error fetching location suggestions:", error);
             setSuggestions([]);
         }
     };
@@ -160,7 +160,7 @@ export default function HoraPage() {
     };
     useEffect(() => {
         if (horaData?.hora) {
-            console.log("Hora Data: ", horaData.hora);
+            // console.log("Hora Data: ", horaData.hora);
         }
     }, [horaData]);
 

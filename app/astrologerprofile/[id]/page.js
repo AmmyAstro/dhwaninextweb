@@ -128,7 +128,9 @@ export default function Astroprofile() {
                 <span className="font-semibold text-black">{astro?.rating}/5</span>
                 <StarRating
                   className="text-yellow-500"
-                  onRate={(val) => console.log("Rated:", val)}
+                  onRate={(val) =>
+                     console.log("Rated:", val)
+                    }
                 />
               </div>
 

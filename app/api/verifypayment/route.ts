@@ -54,7 +54,7 @@ export async function POST(request: Request) {
       });
     }
   } catch (error) {
-    console.error('Payment verification error:', error);
+    // console.error('Payment verification error:', error);
     return new Response(JSON.stringify({ error: error }), { status: 500 });
   }
 }

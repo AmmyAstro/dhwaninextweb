@@ -68,7 +68,7 @@ import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
 export default function ServicePage() {
     const params = useParams();
     const path = Array.isArray(params.main) ? params.main : [params.main];
-    console.log(path);
+    // console.log(path);
 
     const navmainComponent = {
         chatAstro: <Chatastro />,

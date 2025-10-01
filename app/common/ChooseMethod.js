@@ -75,7 +75,7 @@ export default function ChooseMethod({ onSelect, choose, sessionId, expert_id, a
     }
 
   } catch (error) {
-    console.error("Failed to parse call status:", error);
+    // console.error("Failed to parse call status:", error);
   }
 }, [
   callstatus?.callstatus,

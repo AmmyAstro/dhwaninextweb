@@ -28,7 +28,7 @@ function* handleSendOtp(action) {
       yield put(sendOtpFailure("OTP sending failed"));
     }
   } catch (error) {
-    console.error("OTP sending error:", error);
+    // console.error("OTP sending error:", error);
     yield put(
       sendOtpFailure(error?.response?.data?.message || "Failed to send OTP")
     );

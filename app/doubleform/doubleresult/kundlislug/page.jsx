@@ -69,7 +69,7 @@ const KundliMilan = () => {
                 const reportResult = await triggerMatchReport(payload).unwrap();
                 setMatchReport(reportResult);
             } catch (err) {
-                console.error('API error:', err);
+                // console.error('API error:', err);
             }
         };
 

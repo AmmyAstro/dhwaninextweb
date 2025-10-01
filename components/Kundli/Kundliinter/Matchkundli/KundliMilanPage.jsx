@@ -127,7 +127,7 @@ const handleGirlLocationSelect = (loc) => {
             setShowForm(false);
         } catch (err) {
             setFormError('API error: ' + (err?.data || err?.message || 'Unknown error'));
-            console.error('API error:', err);
+            // console.error('API error:', err);
         }
     };
 

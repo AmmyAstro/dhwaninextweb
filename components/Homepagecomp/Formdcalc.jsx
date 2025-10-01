@@ -77,7 +77,7 @@ export default function Formdcalc({ slug }) {
       boyData: matchData.boyData,
       girlData: matchData.girlData,
     };
-    console.log("✅ Payload for APIxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", payload);
+    // console.log("✅ Payload for APIxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", payload);
 
     router.push(`/doubleform/doubleresult/${slug}`);
   };

@@ -11,9 +11,9 @@ export default function Manglik() {
 
 
 useEffect(() => {
-  console.log("Manglik.jsx: Form Data:", formData);
+  // console.log("Manglik.jsx: Form Data:", formData);
   if (!formData) {
-    console.warn("Manglik.jsx: formData is missing");
+    // console.warn("Manglik.jsx: formData is missing");
     return;
   }
   // Construct dob and tob from available fields
@@ -29,12 +29,12 @@ useEffect(() => {
     tob,
   };
   if (!dob || !tob || !formData.lat || !formData.lon) {
-    console.warn("Manglik.jsx: Missing required fields for API", {
-      dob,
-      tob,
-      lat: formData.lat,
-      lon: formData.lon,
-    });
+    // console.warn("Manglik.jsx: Missing required fields for API", {
+    //   dob,
+    //   tob,
+    //   lat: formData.lat,
+    //   lon: formData.lon,
+    // });
     return;
   }
   fetchManglik(payload);
@@ -53,7 +53,7 @@ useEffect(() => {
   }
 
   if (!manglik) {
-    console.warn("Manglik.jsx: No manglik data returned from API", { manglik });
+    // console.warn("Manglik.jsx: No manglik data returned from API", { manglik });
     return (
       <div className="flex flex-col items-center justify-center h-40 gap-2">
         <span className="text-red-500 font-medium">No Manglik Dosha data available.</span>

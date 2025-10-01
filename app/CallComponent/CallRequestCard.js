@@ -66,7 +66,7 @@ const CallRequestCard = ({
     if (!socket) return;
     socket.on("chat_started_user", (data) => {
       if (data.roomid === room_Id) {
-        console.log("Chat started by astrologer");
+        // console.log("Chat started by astrologer");
         setIsChatStarted(true);
         setTimeLeft(60);
       }
@@ -83,7 +83,7 @@ const CallRequestCard = ({
 
   const handleAccept = () => {
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
-      console.log("Chat accepted response:", response);
+      // console.log("Chat accepted response:", response);
     });
   };
 
@@ -91,7 +91,8 @@ const CallRequestCard = ({
     socket.emit(
       "chat_rejected_user",
       { room_id: room_Id, astroid: astro_id },
-      (res) => console.log("Rejected response:", res)
+      (res) =>
+         console.log("Rejected response:", res)
     );
   };
 

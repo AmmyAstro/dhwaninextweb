@@ -49,7 +49,7 @@ export default function Formscalc({ slug }) {
         return { lat: +data[0].lat, lon: +data[0].lon };
       }
     } catch (err) {
-      console.error("Geocoding error:", err);
+      // console.error("Geocoding error:", err);
     }
     return { lat: 0, lon: 0 };
   };

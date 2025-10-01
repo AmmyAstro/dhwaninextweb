@@ -10,7 +10,7 @@ export const encryptData = (data) => {
     ).toString();
     return encodeURIComponent(encrypted);
   } catch (error) {
-    console.error('Encryption failed:', error);
+    // console.error('Encryption failed:', error);
     return null;
   }
 };
@@ -24,7 +24,7 @@ export const decryptData = (encryptedData) => {
     const decrypted = bytes.toString(CryptoJS.enc.Utf8);
     return JSON.parse(decrypted);
   } catch (error) {
-    console.error('Decryption failed:', error);
+    // console.error('Decryption failed:', error);
     return null;
   }
 };

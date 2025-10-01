@@ -112,7 +112,7 @@ export default function Kuninter() {
     );
 
     if (missingFields.length > 0) {
-      console.warn('Missing Fields:', missingFields);
+      // console.warn('Missing Fields:', missingFields);
       alert('Please fill all required form inputs in Kundalimain form first!');
       return;
     }

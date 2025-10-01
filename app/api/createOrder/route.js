@@ -28,7 +28,7 @@ export async function POST(request) {
     return new Response(JSON.stringify(order), { status: 200 });
 
   } catch (error) {
-    console.error('Error in POST handler:', error);
+    // console.error('Error in POST handler:', error);
 
     return new Response(
       JSON.stringify({ error: error?.message || 'Internal Server Error' }),

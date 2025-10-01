@@ -182,7 +182,7 @@ const chatOpenPopup = useCallback(() => {
 
   useEffect(() => {
     if (!socket) {
-      console.log("socket discount");
+      // console.log("socket discount");
       return;
     }
 
@@ -418,7 +418,7 @@ const chatOpenPopup = useCallback(() => {
       reader.readAsDataURL(resizedImageBlob);
       setImageFile(resizedImageBlob);
     } catch (error) {
-      console.error("Error resizing image:", error);
+      // console.error("Error resizing image:", error);
     }
   };
 
@@ -433,7 +433,7 @@ const handleConfirmEndChat = useCallback(
         "complted_chat",
         { room_id: roomId, astroId: astro_id, userId: userId },
         (response) => {
-          console.log("Leave chat response:", response);
+          // console.log("Leave chat response:", response);
           if (response.status !== "leave") {
             alert("Failed to end the chat. Please try again.");
           }

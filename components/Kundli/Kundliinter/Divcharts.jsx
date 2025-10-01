@@ -114,7 +114,7 @@ export default function Charts() {
 
               return { type, svg: res?.svg ? beautifyKundliSvg(res.svg) : null };
             } catch (err) {
-              console.error(`❌ Error fetching ${type}:`, err);
+              // console.error(`❌ Error fetching ${type}:`, err);
               return { type, svg: null };
             }
           })

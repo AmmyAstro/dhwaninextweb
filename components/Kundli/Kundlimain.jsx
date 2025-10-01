@@ -60,7 +60,7 @@ const Kundlimain = () => {
 
 
   const handleLocationSelect = (locationObj) => {
-    console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
+    // console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
@@ -93,7 +93,7 @@ const Kundlimain = () => {
         birthplace: formData.birthplace,
       };
 
-      console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXX Payload:", payload);
+      // console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXX Payload:", payload);
 
       dispatch(setdaUserForm(payload));
 
@@ -104,7 +104,7 @@ const Kundlimain = () => {
       setAlert(false);
 
     } catch (err) {
-      console.error("XXXXXXXXXXXXXXXXXXXXXXXXXXBirth Details API Error:", err);
+      // console.error("XXXXXXXXXXXXXXXXXXXXXXXXXXBirth Details API Error:", err);
     } finally {
       setAlert(false);
       window.scrollTo({ top: 0, behavior: "smooth" });

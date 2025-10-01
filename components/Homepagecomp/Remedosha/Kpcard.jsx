@@ -41,7 +41,7 @@ export default function Kpcard() {
   const planetSigData = extraData?.planetSig || [];
 
   if (error) {
-    console.error("KP API Error:", error);
+    // console.error("KP API Error:", error);
     return (
       <div className="flex flex-col items-center justify-center h-40 gap-2">
         <span className="text-red-500 font-medium">

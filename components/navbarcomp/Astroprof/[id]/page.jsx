@@ -19,7 +19,7 @@ export default function Astroprofile() {
 const { main } = useParams();
   const astro_id = main?.[2]; // "3"
 
-  console.log(astro_id)
+  // console.log(astro_id)
 const dispatch = useDispatch();
 const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
@@ -65,7 +65,7 @@ const astro = data?.find((item) => item.id ==  astro_id);
                 {astro?.full_name} <BiSolidBadgeCheck className="w-5 h-5 text-green-500" />
               </h2>
               <div className="flex items-center gap-2 text-sm sm:text-sm lg:text-base"><span className="w-3 h-3 bg-green-600 rounded-full"></span><span className="text-base font-semibold text-green-600">Available</span></div>
-              <div className="flex items-center gap-4 text-sm sm:text-sm lg:text-base"><span className="font-semibold text-black">{astro?.rating}/5</span>  <StarRating className="text-yellow-500" onRate={(val) => console.log('Rated:', val)} /> </div>
+              <div className="flex items-center gap-4 text-sm sm:text-sm lg:text-base"><span className="font-semibold text-black">{astro?.rating}/5</span>  <StarRating className="text-yellow-500"  /> </div>
               <span className="text-sm font-semibold text-black sm:text-sm lg:text-base">775+ Satisfied Consultations</span>
               <div className="flex mt-0 text-sm text-gray-700 sm:gap-1 sm:text-sm lg:text-base lg:gap-4">
                 <span className="font-bold ">₹ 24/min</span>

@@ -32,7 +32,7 @@ const dispatch= useDispatch();
 
       const { loading, statusCode, response } = useSelector((state) => state.bookingserver);
 
-      console.log("xsaxas",statusCode);
+    //   console.log("xsaxas",statusCode);
 
     const handleChange = (e) => {
         const { name, value } = e.target;

@@ -57,7 +57,7 @@ export default function Formremedies({ slug }) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleLocationSelect = (locationObj) => {
-    console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
+    // console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,

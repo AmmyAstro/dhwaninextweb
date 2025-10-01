@@ -99,7 +99,7 @@ export const useAPIFetchMHook = (
                 const r = await extraTriggersRef.current[key](payload).unwrap();
                 return { key, data: r };
               } catch (err) {
-                console.error(`❌ API Fetch Error for ${key}:`, err);
+                // console.error(`❌ API Fetch Error for ${key}:`, err);
                 return { key, data: null };
               }
             })
@@ -114,7 +114,7 @@ export const useAPIFetchMHook = (
           setExtraData({});
         }
       } catch (err) {
-        console.error("❌ API Fetch Error:", err);
+        // console.error("❌ API Fetch Error:", err);
         setError("Failed to fetch data");
       } finally {
         setLoading(false);
@@ -125,7 +125,7 @@ export const useAPIFetchMHook = (
   }, [payload, dependentCondition, dependentFilterId]);
 
   useEffect(() => {
-    if (payload) console.log("📤 API Payload:", payload);
+    // if (payload) console.log("📤 API Payload:", payload);
   }, [payload]);
 
   return { mainData, dependentData, extraData, loading, error };

@@ -66,7 +66,7 @@ export default function CallOptionModal({ closeModal, onSelect, onSelectMethod, 
 
 const webcallredirect = useCallback(() => {
   if (!room_Id || !astro_id || !astro_Name || !astro_price || !time) {
-    console.error("Missing required parameters for webcall redirect.");
+    // console.error("Missing required parameters for webcall redirect.");
     return;
   }
 
@@ -83,7 +83,7 @@ const webcallredirect = useCallback(() => {
     const encrypted = encryptData(callParams);
     router.push(`/webcall?data=${encodeURIComponent(encrypted)}`);
   } catch (error) {
-    console.error("Encryption or redirection failed:", error);
+    // console.error("Encryption or redirection failed:", error);
     toast.error("Something went wrong while preparing the call.");
   }
 }, [room_Id, astro_id, astro_Name, astro_price, time, is_promotional, router]);

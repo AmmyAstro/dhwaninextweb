@@ -60,7 +60,7 @@ export default function Yoginidasha() {
         setMajorYogData(majorRes || []);
         setCurrentYogData(currentRes || null);
       } catch (err) {
-        console.error('❌ Yogini Dasha Fetch Error:', err);
+        // console.error('❌ Yogini Dasha Fetch Error:', err);
         setError('Failed to load Yogini Dasha data.');
         setMajorYogData(null);
         setCurrentYogData(null);

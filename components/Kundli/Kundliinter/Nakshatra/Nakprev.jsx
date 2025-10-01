@@ -10,7 +10,7 @@ export default function Nakprev() {
 
   const formData = useSelector((state) => state.daUserForm);
 
-  console.log("🟣 Redux formData in Nakprev:", formData);
+  // console.log("🟣 Redux formData in Nakprev:", formData);
 
   const [getNakPrev] = useGetNakPrevMutation();
 

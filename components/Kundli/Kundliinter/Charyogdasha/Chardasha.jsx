@@ -50,7 +50,7 @@ useEffect(() => {
           lon: formData.lon,
           tzone: formData.tzone,
         }).unwrap().catch((err) => {
-          console.error("CharDasha failed", err);
+          // console.error("CharDasha failed", err);
           return null;
         }),
         getCurrent({
@@ -63,7 +63,7 @@ useEffect(() => {
           lon: formData.lon,
           tzone: formData.tzone,
         }).unwrap().catch((err) => {
-          console.error("CurrentDasha failed", err);
+          // console.error("CurrentDasha failed", err);
           return null;
         }),
       ]);
@@ -76,7 +76,7 @@ useEffect(() => {
       setMajorData(charRes || []);
       setCurrentData(currentRes || null);
     } catch (err) {
-      console.error("❌ Chardasha API error:", err);
+      // console.error("❌ Chardasha API error:", err);
       setError("Something went wrong while fetching data.");
     } finally {
       setLoading(false);

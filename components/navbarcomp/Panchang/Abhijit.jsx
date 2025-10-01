@@ -59,7 +59,7 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
             const json = await res.json();
             setSuggestions(json);
         } catch (error) {
-            console.error("Error fetching location suggestions:", error);
+            // console.error("Error fetching location suggestions:", error);
             setSuggestions([]);
         }
     };

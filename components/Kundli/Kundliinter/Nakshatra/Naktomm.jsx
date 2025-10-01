@@ -42,7 +42,7 @@ export default function Naktomm() {
   if (!next?.prediction) {
     return <p className="text-center text-red-500">Failed to fetch prediction.</p>;
   }
-  console.log('daUserForm:', formData);
+  // console.log('daUserForm:', formData);
 
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4">

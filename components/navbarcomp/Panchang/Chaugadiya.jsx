@@ -57,7 +57,7 @@ export default function Chaugadiya() {
             const json = await res.json();
             setSuggestions(json);
         } catch (error) {
-            console.error("Error fetching location suggestions:", error);
+            // console.error("Error fetching location suggestions:", error);
             setSuggestions([]);
         }
     };

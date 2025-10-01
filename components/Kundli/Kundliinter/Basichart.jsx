@@ -79,7 +79,7 @@ export default function Basichart() {
 
         setChartData(merged);
       } catch (err) {
-        console.error("Chart API error:", err);
+        // console.error("Chart API error:", err);
         setError(err);
       } finally {
         setLoading(false);

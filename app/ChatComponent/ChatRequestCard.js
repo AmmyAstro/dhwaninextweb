@@ -64,7 +64,7 @@ timerRef.current = setInterval(() => {
     if (!socket) return;
     socket.on("chat_started_user", (data) => {
       if (data.roomid === room_Id) {
-        console.log("Chat started by astrologer");
+        // console.log("Chat started by astrologer");
         setIsChatStarted(true);
         setTimeLeft(60);
       }
@@ -103,7 +103,7 @@ timerRef.current = setInterval(() => {
 
     socket.on("user_conformation_chat", (data) => {
       if (data.roomid === room_Id) {
-        console.log("Chat started received:", data);
+        // console.log("Chat started received:", data);
          stopTimer();
 
          setTimeout(() => {
@@ -130,7 +130,7 @@ timerRef.current = setInterval(() => {
 
   const handleAccept = () => {
     socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
-      console.log("Chat accepted response:", response);
+      // console.log("Chat accepted response:", response);
     });
   };
 

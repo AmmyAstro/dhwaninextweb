@@ -3,7 +3,7 @@ export const localStorageHelper = {
     try {
       localStorage.setItem(key, JSON.stringify(value));
     } catch (error) {
-      console.error("Error setting localStorage", error);
+      // console.error("Error setting localStorage", error);
     }
   },
 
@@ -13,7 +13,7 @@ export const localStorageHelper = {
       const value = localStorage.getItem(key);
       return value ? JSON.parse(value) : null;
     } catch (error) {
-      console.error("Error getting localStorage", error);
+      // console.error("Error getting localStorage", error);
       return null;
     }
   },
@@ -23,7 +23,7 @@ export const localStorageHelper = {
     try {
       localStorage.removeItem(key);
     } catch (error) {
-      console.error("Error removing localStorage", error);
+      // console.error("Error removing localStorage", error);
     }
   },
 
@@ -32,7 +32,7 @@ export const localStorageHelper = {
     try {
       localStorage.clear();
     } catch (error) {
-      console.error("Error clearing localStorage", error);
+      // console.error("Error clearing localStorage", error);
     }
   },
 

@@ -6,7 +6,7 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 export default function General() {
   const formData = useSelector((state) => state.daUserForm);
 
-  console.log("🟣 Redux formData in General:", formData);
+  // console.log("🟣 Redux formData in General:", formData);
   const [getGenPred] = useGetGenPredMutation();
   const { mainData: gendata, loading: genload, error: generr } = useAPIFetchMHook(getGenPred, formData);
    
