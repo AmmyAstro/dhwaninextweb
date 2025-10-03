@@ -39,6 +39,6 @@ export const API_ENDPOINTS = {
 
 export const getAuthHeaders = () => {
   const token = localStorageHelper.getItem("access_token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  return `Bearer ${token}`;
 };
 

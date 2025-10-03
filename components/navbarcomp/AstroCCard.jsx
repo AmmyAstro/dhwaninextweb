@@ -37,12 +37,16 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
   const { userData } = useSelector((state) => state.getuserDetail);
 
-  
-  useEffect(() => { 
 
-if(userData?.user_status){
-  setAuth(false);
-}
+
+
+
+  useEffect(() => {
+console.log("SA",userData);
+
+    if (userData?.user_status) {
+      setAuth(false);
+    }
   }, [userData])
   useEffect(() => {
 
