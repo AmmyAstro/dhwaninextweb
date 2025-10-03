@@ -15,7 +15,7 @@ const headers = {
     };
 
 
-    console.log("XZX",headers);
+ 
   return await axios.get(API_ENDPOINTS.GET_USER, {headers});
 };
 
@@ -25,7 +25,7 @@ function* getDetail_User() {
 
 yield put(getUserSuccess(response?.data?.user));
   } catch (error) {
-    console.log("XAZXx",error.message);
+  
     yield put(getUserFail(error));
   }
 }

@@ -16,22 +16,31 @@ import toast from 'react-hot-toast';
 
 
 
+
+
+
 export default function IntentRechage({ showrecharge = false, astro_id, reqmode }) {
+
     const offers = [50, 100, 200, 500];
     const dispatch = useDispatch();
     const { statusCode } = useSelector((state) => state.recharge_payment);
     const [user, setUserData] = useState("");
-   
-useEffect(() => {
-    const data = localStorageHelper.getItem("user_detail");
-    if (data) {
-        setUserData(data); // ✅ runs only once on mount
-    }
-}, []); // empty array = run once
+
+    
+      const { userData } = useSelector((state) => state.getuserDetail);
+
+    useEffect(() => {
+
+        if (userData) {
+            setUserData(userData);
+        }
+    }, [userData]);
 
     const router = useRouter();
 
     const [loading, setLoading] = useState(false);
+
+
 
     useEffect(() => {
         if (statusCode === 200) {
@@ -45,7 +54,7 @@ useEffect(() => {
             dispatch(resetStatusCode());
 
         }
-    }, [statusCode,astro_id,dispatch,reqmode,router]);
+    }, [statusCode, astro_id, dispatch, reqmode, router]);
     const handleCheckout = async (amount) => {
 
 
@@ -68,7 +77,7 @@ useEffect(() => {
                 return;
             }
             const options = {
-                key: process.env.RAZORPAY_KEY_ID,
+                key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
                 amount: order.amount,
                 currency: order.currency,
                 name: "Dhwani Astro LLp",

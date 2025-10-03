@@ -1,19 +1,24 @@
 import { call, put, takeEvery } from "redux-saga/effects";
-import { API_ENDPOINTS } from "../../config/apiConfig";
+import { API_ENDPOINTS, getAuthHeaders } from "../../config/apiConfig";
 import axios from "axios";
 import {
   sendPaymentDetail,
   PaymentAddSuccess,
   PaymentDetailFail,
 } from "../../reducer/payment/rechargeSlice";
-import { localStorageHelper } from "../../../../src/helpers/localStorageHelper";
+
 
 
 const sendPayment_Detail = async (payload) => {
-  const token = localStorageHelper.getItem("access_token");
+  const token = getAuthHeaders();
 const headers = {
    Authorization: `${token}`
   };
+
+
+
+
+
 return await axios.post(API_ENDPOINTS.PAYMENT_DETAIL, payload, { headers });
 };
 function* paymentDetails(action) {
@@ -36,7 +41,7 @@ function* paymentDetails(action) {
       yield put(PaymentDetailFail({ response }));
     }
   } catch (error) {
-    console.error("Payment Details Error:", error);
+    console.error("Payment Details Error:", error.message);
     yield put(PaymentDetailFail(error));
   }
 }
