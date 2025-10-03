@@ -65,19 +65,31 @@ const userDetailPersistConfig = {
   storage,
 }
 
+const userINTAKEPersistConfig = {
+  key: "intake",
+  storage,
+}
+
+const rechagepackage = {
+  key: "packrecharge",
+  storage,
+}
+
 
 
 const persistedDaUserFormReducer = persistReducer(daUserFormPersistConfig, daUserFormReducer);
 // const persistedAstrologerReducer = persistReducer(astrologerPersistConfig, astrologerSlice);
+const persisteduseriNATKE = persistReducer(userINTAKEPersistConfig, intakeSlice);
 const persistedUserReducer = persistReducer(userDetailPersistConfig, userSlice);
+const persisterechagepackage = persistReducer(rechagepackage, packSlice);
 
 
 
 const rootReducer = combineReducers({
   auth: authSlice,
  astrologerReducer: astrologerSlice,
-  intake: intakeSlice,
-  packrecharge: packSlice,
+  intake: persisteduseriNATKE,
+  packrecharge: persisterechagepackage,
   recharge_payment: rechargeSlice,
   getuserDetail: persistedUserReducer,
   temp_chat: TempChat,

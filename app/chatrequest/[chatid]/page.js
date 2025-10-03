@@ -5,7 +5,7 @@ import CustomInput from "@/components/Custom/CustomInput";
 import CustomSelect from "@/components/Custom/CustomSelect";
 import { useDispatch, useSelector } from "react-redux";
 
-import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
+
 import { CustomerRequest, AlertLoading, LocationSelector } from "@/app/common";
 import toast from "react-hot-toast";
 import { ChatRequestCard } from "@/app/ChatComponent";
@@ -14,13 +14,13 @@ import SocketContext from "@/app/context/socketContext";
 
 import { useParams } from "next/navigation";
 
-import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
+
 
 import {
   resetCode,
   sendChatRequest,
 } from "../../redux/reducer/chat/sendRequestSlice";
-import { getUserFetch } from "../../redux/reducer/auth/userSlice";
+
 
 import { resetChatAlertData, setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
@@ -51,22 +51,17 @@ export default function RequestForm({ params }) {
   const [usergender, setGender] = useState("Male");
 
   const dispatch = useDispatch();
-  useEffect(() => {
-    const storedData = localStorageHelper.getItem("user_detail");
-    if (storedData) {
-      setUser(storedData);
-    }
 
-    dispatch(fetchIntakeRequest());
- 
-  }, [dispatch]);
 
   const { userData } = useSelector((state) => state.getuserDetail);
-
+  useEffect(() => {
+  }, [userData]);
   useEffect(() => {
     if (userData) {
+      setUser(userData);
     }
-  }, [userData]);
+
+  }, [userData, dispatch]);
 
   useEffect(() => {
     if (!socket) return;
@@ -95,31 +90,31 @@ export default function RequestForm({ params }) {
   useEffect(() => {
     const intakesingledata = data?.intakedata?.[0] || null;
 
-    setName(intakesingledata?.name || "");
-    setPhone(intakesingledata?.mobile || "");
+    setName(intakesingledata?.name || userData?.name);
+    setPhone(intakesingledata?.mobile || userData?.phonenumber);
     setDob(intakesingledata?.dob || "");
     setTime(intakesingledata?.btime || "");
     setOccupation(intakesingledata?.occupation || "");
-  }, [data]);
+  }, [data, userData]);
 
   const sendRequest = () => {
-      if (
+    if (
       name == "" ||
       phone == "" ||
       dob == "" ||
       time == "" ||
       occupation == "" || place == ""
-      ) {
+    ) {
       toast.error("Please enter a valid Input");
     } else {
-     setAlert(true);
+      setAlert(true);
       const expert_id = parseInt(astro_id);
       const user_name = name || "";
       const request_type = "chat";
       const astro_charge = astrologer?.disc_chat_charge || 0;
       const user_amount = userData?.balance_amount || 0;
-      const is_promotional=userData?.user_status;
-        dispatch(
+      const is_promotional = userData?.user_status;
+      dispatch(
         sendChatRequest({
           expert_id,
           user_name,
@@ -139,28 +134,28 @@ export default function RequestForm({ params }) {
 
 
 
-   const sendRequestcard = () => {
+  const sendRequestcard = () => {
 
     if (
       name == "" ||
       phone == "" ||
       dob == "" ||
       time == "" ||
-      occupation == "" 
-     
+      occupation == ""
+
     ) {
       toast.error("Please enter a valid Input");
     } else {
 
-       setDisabled(true);
+      setDisabled(true);
       setAlert(true);
       const expert_id = parseInt(astro_id);
       const user_name = name || "";
       const request_type = "chat";
       const astro_charge = astrologer?.disc_chat_charge || 0;
       const user_amount = userData?.balance_amount || 0;
-      const is_promotional=userData?.user_status;
-        dispatch(
+      const is_promotional = userData?.user_status;
+      dispatch(
         sendChatRequest({
           expert_id,
           user_name,
@@ -171,98 +166,98 @@ export default function RequestForm({ params }) {
         })
       );
       dispatch(resetChatAlertData());
-     
+
     }
   };
   // 
 
 
   useEffect(() => {
-  if (chatStatusCode === 200) {
-    const roomid = chatData.chatId;
-    const requesttype = "chat";
+    if (chatStatusCode === 200) {
+      const roomid = chatData.chatId;
+      const requesttype = "chat";
 
-    const intakedata = {
-      name,
-      gender: usergender,
-      dob,
-      btime: time,
-      occupation,
-      birth_place: place,
-      mobile: phone,
-      chatid: roomid,
-      request_type: requesttype,
-    };
+      const intakedata = {
+        name,
+        gender: usergender,
+        dob,
+        btime: time,
+        occupation,
+        birth_place: place,
+        mobile: phone,
+        chatid: roomid,
+        request_type: requesttype,
+      };
 
-    dispatch(IntakeFromRequest({ intakedata }));
+      dispatch(IntakeFromRequest({ intakedata }));
 
-    setAlert(true);
-    setRoomId(roomid);
+      setAlert(true);
+      setRoomId(roomid);
 
-    const chattimeInMin = chatData.chatTime / 60;
+      const chattimeInMin = chatData.chatTime / 60;
 
-    const messageData = {
-      message: " sent a chat request!",
-      userName: name || "Unknown",
-      gender: usergender || "",
-      dateOfBirth: dob || "",
-      timeOfBirth: time || "",
-      occupation: occupation || "Unknown",
-      location: place || "",
-      phoneNumber: "***********",
-      room_id: roomid,
-      astro_id: astro_id || "",
-      user_id: user?.id || "",
-      is_promotional: true,
-      astro_name: astrologer?.full_name || "",
-      maximum_time: chattimeInMin || 0,
-    };
+      const messageData = {
+        message: " sent a chat request!",
+        userName: name || "Unknown",
+        gender: usergender || "",
+        dateOfBirth: dob || "",
+        timeOfBirth: time || "",
+        occupation: occupation || "Unknown",
+        location: place || "",
+        phoneNumber: "***********",
+        room_id: roomid,
+        astro_id: astro_id || "",
+        user_id: user?.id || "",
+        is_promotional: true,
+        astro_name: astrologer?.full_name || "",
+        maximum_time: chattimeInMin || 0,
+      };
 
-    socket.emit("chat_request", messageData);
+      socket.emit("chat_request", messageData);
 
-    const astrlogerdata = {
-      astro_id,
-      status: 2,
-    };
+      const astrlogerdata = {
+        astro_id,
+        status: 2,
+      };
 
-    socket.emit("astrologer_request", astrlogerdata);
+      socket.emit("astrologer_request", astrlogerdata);
 
-    setTimeout(() => {
-      dispatch(resetCode());
-      dispatch(
-        setChatAlertLoading({
-          data: {
-            astro_id,
-            room_Id: roomid,
-            user_id: user?.id || "",
-            astro_name: astrologer?.full_name || "",
-            astro_image: astrologer?.profile_image || "",
-            chat_time: chatData.chatTime,
-            experts_price: astrologer?.disc_chat_charge,
-          },
-        })
-      );
-      router.push("/chatAstro");
-      setAlert(false);
-    }, 500);
-  }
-}, [
-  chatStatusCode,
-  chatData,
-  dispatch,
-  name,
-  usergender,
-  dob,
-  time,
-  occupation,
-  place,
-  phone,
-  astro_id,
-  astrologer,
-  user,
-  router,
-  socket,
-]);
+      setTimeout(() => {
+        dispatch(resetCode());
+        dispatch(
+          setChatAlertLoading({
+            data: {
+              astro_id,
+              room_Id: roomid,
+              user_id: user?.id || "",
+              astro_name: astrologer?.full_name || "",
+              astro_image: astrologer?.profile_image || "",
+              chat_time: chatData.chatTime,
+              experts_price: astrologer?.disc_chat_charge,
+            },
+          })
+        );
+        router.push("/chatAstro");
+        setAlert(false);
+      }, 500);
+    }
+  }, [
+    chatStatusCode,
+    chatData,
+    dispatch,
+    name,
+    usergender,
+    dob,
+    time,
+    occupation,
+    place,
+    phone,
+    astro_id,
+    astrologer,
+    user,
+    router,
+    socket,
+  ]);
 
 
 
@@ -275,10 +270,12 @@ export default function RequestForm({ params }) {
     "None of the Above",
   ];
 
-   const handleLocationSelect = (location) => {
-   setPlace(location || "");
- 
-   
+  const handleLocationSelect = (locationObj) => {
+
+
+    setPlace(`${locationObj.city}, ${locationObj.state}, ${locationObj.country}` || "");
+
+
   };
 
   return (
@@ -296,7 +293,7 @@ export default function RequestForm({ params }) {
               <div className="flex flex-col">
                 <CustomInput
                   label="Name"
-                  placeholder="amrendra"
+                  placeholder="Enter Full Name"
                   className="w-full text-black border border-gray-500 focus:border-none"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -313,7 +310,7 @@ export default function RequestForm({ params }) {
                   </span>
                   <CustomInput
                     type="tel"
-                    placeholder="9319490836"
+                    placeholder="Enter Phone Number"
                     className="w-full text-black border-b border-gray-500 focus:border-none"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -378,8 +375,8 @@ export default function RequestForm({ params }) {
               <div className="flex flex-col md:col-span-3">
 
 
-                <LocationSelector placeholder="Your birth place/location" 
-                onSelect={handleLocationSelect}/>
+                <LocationSelector placeholder="Your birth place/location"
+                  onSelect={handleLocationSelect} />
               </div>
 
               <div className="mt-4 text-center md:col-span-3">
@@ -409,7 +406,7 @@ export default function RequestForm({ params }) {
                     time={item?.btime}
                     index={index}
                     onClick={sendRequestcard}
-                     disabled={disabled} 
+                    disabled={disabled}
                   />
                 );
               })}
@@ -430,7 +427,7 @@ export default function RequestForm({ params }) {
         </div>
       )}
 
-      <AlertLoading show={dataloading} title="Please Wait" />
+      <AlertLoading show={dataloading} title="Please Wait..." />
     </div>
   );
 }

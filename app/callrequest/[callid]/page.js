@@ -327,7 +327,7 @@ useEffect(() => {
         </div>
       )}
 
-      <AlertLoading show={dataloading} title="Please Wait" />
+      <AlertLoading show={dataloading} title="Chat Request..." />
 
 
       {callPopUp && (

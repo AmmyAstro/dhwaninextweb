@@ -7,100 +7,93 @@ import { useDispatch, useSelector } from "react-redux";
 import SocketContext from "../context/socketContext";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import { resetChatAlertData, setOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
+import {
+  resetChatAlertData,
+  setOpenCode,
+} from "../redux/reducer/chat/ChatAlertSlice";
 import UserChat from "../ChatComponent/UserChat";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { showChatButton, hideChatButton } from "../redux/reducer/chat/chatButton";
-
 
 export default function ChatToast({
   name = "Astro Name",
   imgSrc = "/ds-img/a.jpg",
   onAccept,
-  onReject }) {
+  onReject,
+}) {
   const dispatch = useDispatch();
-  const { code, astrologerData, openCode } = useSelector((state) => state.chatAlert);
-
-  const socket = useContext(SocketContext);
   const router = useRouter();
+  const socket = useContext(SocketContext);
 
+  const { code, astrologerData, openCode } = useSelector(
+    (state) => state.chatAlert
+  );
   const { isVisible } = useSelector((state) => state.chatbutton);
 
-  const [timeLeft, setTimeLeft] = useState(60);
-  const [showChat, setShowChat] = useState(false);
+  const INITIAL_TIME = 60;
+  const [timeLeft, setTimeLeft] = useState(INITIAL_TIME);
   const [room_Id, setRoom_Id] = useState("");
   const [astro_id, setAstro_Id] = useState("");
-  const [isChatStarted, setIsChatStarted] = useState(false);
 
   const timerRef = useRef(null);
 
+
   useEffect(() => {
-
     if (astrologerData?.data) {
-      const {
-        room_Id,
-        astro_id,
-        user_id,
-        astro_name,
-        astro_image,
-        chat_time,
-        experts_price,
-      } = astrologerData?.data;
-
+      const { room_Id, astro_id } = astrologerData.data;
       setRoom_Id(room_Id);
       setAstro_Id(astro_id);
     }
   }, [astrologerData]);
 
+  
+  const stopTimer = useCallback(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+  }, []);
 
 
-const autoconnect = useCallback(() => {
-  socket.emit(
-    "autodisconnect",
-    { room_id: room_Id, astro_id },
-    (res) => console.log("Rejected response:", res)
-  );
-}, [socket, room_Id, astro_id]);
+  const resetTimer = useCallback(() => {
+    stopTimer();
+    setTimeLeft(INITIAL_TIME);
+  }, [stopTimer]);
+
+ 
+  const autoconnect = useCallback(() => {
+    if (!room_Id || !astro_id) return;
+    socket.emit(
+      "autodisconnect",
+      { room_id: room_Id, astro_id },
+      (res) => console.log("Auto disconnect response:", res)
+    );
+    dispatch(hideChatButton());
+    dispatch(setIdRequest(astro_id));
+ 
+    resetTimer();
+    dispatch(resetChatAlertData());
+  }, [socket, room_Id, astro_id, dispatch, resetTimer]);
 
 
+  useEffect(() => {
+    if (!socket || !room_Id || !astro_id) return;
 
-useEffect(() => {
-  if (!socket || !room_Id || !astro_id) return;
+    stopTimer(); 
 
-  if (timerRef.current) {
-    clearInterval(timerRef.current);
-  }
+    timerRef.current = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(timerRef.current);
+          autoconnect();
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
 
-  timerRef.current = setInterval(() => {
-    setTimeLeft((prevTime) => {
-      if (prevTime <= 1) {
-        clearInterval(timerRef.current);
-        autoconnect();
-        return 0;
-      }
-      return prevTime - 1;
-    });
-  }, 1000);
-
-  return () => {
-    if (timerRef.current) clearInterval(timerRef.current);
-  };
-}, [room_Id, astro_id, socket, autoconnect]);
-
-
-
-
-const stopTimer = useCallback(() => {
-  if (timerRef.current) {
-    clearInterval(timerRef.current);
-    timerRef.current = null;
-  }
-}, []);
-
- const resetTimer = useCallback(() => {
-  stopTimer();
-  setTimeLeft(timeLeft);
-}, [stopTimer, timeLeft]);
+    return () => stopTimer();
+  }, [socket, room_Id, astro_id, autoconnect, stopTimer]);
 
 
   const formatTime = (seconds) => {
@@ -109,25 +102,21 @@ const stopTimer = useCallback(() => {
     return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
   };
 
-
+  
   useEffect(() => {
-    if (!socket) return;
+    if (!socket || !room_Id) return;
 
     const handleChatStarted = (data) => {
-
-
       if (data.roomid === room_Id) {
-
         dispatch(showChatButton());
-        setTimeLeft(60);
+        setTimeLeft(INITIAL_TIME);
       }
     };
 
     const handleAstroReject = (data) => {
       if (data.roomid === room_Id) {
         stopTimer();
-        toast.error("Your chat request was rejected");
-
+        toast.error("Your chat request was rejected by astrologer");
         dispatch(setIdRequest(astro_id));
         dispatch(resetChatAlertData());
         dispatch(hideChatButton());
@@ -138,7 +127,7 @@ const stopTimer = useCallback(() => {
     const handleChatRejected = (data) => {
       if (data.roomid === room_Id) {
         stopTimer();
-        toast.error("The astrologer has rejected your chat request.");
+        toast.error("The astrologer has rejected your chat request");
         dispatch(resetChatAlertData());
         resetTimer();
       }
@@ -151,17 +140,17 @@ const stopTimer = useCallback(() => {
       }
     };
 
-
     const handleAutoChat = (data) => {
       if (data.roomId === room_Id) {
         stopTimer();
-        toast.error("Your chat request was rejected");
+        toast.error("Your chat request was automatically rejected");
         dispatch(resetChatAlertData());
         resetTimer();
         dispatch(hideChatButton());
         dispatch(setIdRequest(astro_id));
       }
-    }
+    };
+
     socket.on("chat_started_user", handleChatStarted);
     socket.on("chat_rejected_astrologer", handleAstroReject);
     socket.on("chat_rejected", handleChatRejected);
@@ -176,15 +165,17 @@ const stopTimer = useCallback(() => {
       socket.off("user_conformation_chat", handleUserConfirmation);
       socket.off("chat_reject_auto", handleAutoChat);
     };
-  }, [socket, room_Id, astrologerData, dispatch,astro_id,resetTimer,stopTimer]);
+  }, [socket, room_Id, astro_id, dispatch, stopTimer, resetTimer]);
+
 
   const handleAccept = () => {
-    socket.emit("chat_accepted_user", { room_id: room_Id }, (response) => {
-
-    });
+    socket.emit("chat_accepted_user", { room_id: room_Id });
     dispatch(setOpenCode());
     dispatch(resetChatAlertData());
+    stopTimer();
   };
+
+
   const handleReject = () => {
     socket.emit(
       "chat_rejected_user",
@@ -194,12 +185,11 @@ const stopTimer = useCallback(() => {
     stopTimer();
   };
 
-
-
   return (
     <>
+  
       {code === 200 && (
-        <div className="fixed inset-0 flex items-center justify-center bg-[#0000] bg-opacity-40 z-50 bottom-2">
+        <div className="fixed inset-0 flex items-center justify-center z-50 bottom-2">
           <div className="bg-white absolute bottom-0 rounded-full shadow-lg px-8 py-1 flex gap-8 items-center min-w-[340px]">
             <Image
               src={`/ds-img/${astrologerData?.data?.astro_image || "a.jpg"}`}
@@ -221,36 +211,30 @@ const stopTimer = useCallback(() => {
               </span>
             </div>
 
-            {isVisible ? (
+            {isVisible && (
               <div className="flex flex-col gap-1 mt-2">
                 <CustomButton
-                  variant={"green"}
+                  variant="green"
                   onClick={handleAccept}
                   className="w-20 px-4 py-2 text-sm font-medium text-white bg-green-500 rounded-full shadow hover:bg-green-700"
                 >
                   Accept
                 </CustomButton>
                 <CustomButton
-                  variant={"redo"}
+                  variant="redo"
                   onClick={handleReject}
                   className="w-20 px-5 py-2 text-sm font-medium text-white bg-red-500 rounded-full shadow hover:bg-red-700"
                 >
                   Reject
                 </CustomButton>
               </div>
-            ) : (
-              <></>
             )}
           </div>
         </div>
       )}
 
 
-
-
-      {
-        openCode === 201 &&
-
+      {openCode === 201 && (
         <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#00000053] backdrop-blur-md">
           <div className="bg-white absolute bottom-0 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[600px]">
             <UserChat
@@ -261,11 +245,10 @@ const stopTimer = useCallback(() => {
               user_Id={astrologerData?.data?.user_id}
               astroid={astrologerData?.data?.astro_id}
               astro_price={astrologerData?.data?.experts_price}
-
             />
           </div>
         </div>
-      }
+      )}
     </>
   );
 }
