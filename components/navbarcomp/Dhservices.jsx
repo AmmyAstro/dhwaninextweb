@@ -24,12 +24,12 @@ export default function Dhservices() {
     {
       name: "Face Reading",
       img: "/ds-img/ser3.webp",
-      href: "/Inhealing",
+      href: "/inHealing/faceread",
     },
     {
       name: "Past Life Regression",
       img: "/ds-img/ser4.webp",
-      href: "/Inhealing",
+      href: "/inHealing/pastlife",
     },
     {
       name: "Spells",
@@ -39,12 +39,12 @@ export default function Dhservices() {
     {
       name: "Birth Time Rectification",
       img: "/ds-img/ser6.webp",
-      href: "/Inhealing",
+      href: "/inHealing/birth",
     },
     {
       name: "Pendulum Dowsing",
       img: "/ds-img/ser7.webp",
-      href: "/Inhealing",
+      href: "/inHealing/pendulum",
     },
   ];
 

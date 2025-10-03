@@ -16,11 +16,6 @@ import Searchtop from '@/components/Smcompo/Searchtop';
 
 
 
-
-
-
-
-
 const Heal = ({ pageName }) => {
   const router = useRouter();
   const dispatch = useDispatch();

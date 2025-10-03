@@ -72,8 +72,7 @@ export default function Sadesati() {
   return (
     <div className="px-4 py-6 max-w-7xl mx-auto">
       <h5 className="text-xl md:text-2xl text-[#000] font-semibold  text-center mb-4">
-        <span className="text-red-500">"Sadhesati {" "} </span> Report
-      </h5>
+        <span className="text-red-500">"Sadhesati {" "} </span> Report "</h5>
 
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-2xl bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">

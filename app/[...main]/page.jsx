@@ -135,6 +135,10 @@ export default function ServicePage() {
         numerokundli: <Numerokundli />,
         nakhome: <Nakshatra />,
 
+        birth: <Heal pageName="birth" />,
+        faceread: <Heal pageName="faceread" />,
+        pastlife: <Heal pageName="pastlife" />,
+        pendulum: <Heal pageName="pendulum" />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -144,6 +148,7 @@ export default function ServicePage() {
         medical: <Heal pageName="medical" />,
         angel: <Heal pageName="angel" />,
         reiki: <Heal pageName="reiki" />,
+        chakra: <Heal pageName="chakra" />,
         relation: <Heal pageName="relation" />,
         feng: <Heal pageName="feng" />,
         crystal: <Heal pageName="crystal" />,

@@ -22,6 +22,7 @@ import ScrollToTop from "../Hooks/ScrollTop";
 
 
 
+
 // import {Providers} from "./redux/provider";
 
 
@@ -55,7 +56,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
-          <ScrollToTop/>
+          <ScrollToTop />
           <ZodiacProvider>
             <SocketProvider>
               <div className="fixed top-0 left-0 head_nav_top_all z-333">
@@ -74,9 +75,9 @@ export default function RootLayout({ children }) {
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
           </ZodiacProvider>
-        </Providers>
-      </body>
-    </html>
+      </Providers>
+    </body>
+    </html >
   );
 }
 

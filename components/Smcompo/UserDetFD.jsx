@@ -3,14 +3,14 @@
 import React from "react";
 import CustomInput from "../Custom/CustomInput";
 import { LocationSelector } from "@/app/common";
-
+import { FaClock } from "react-icons/fa6";
 const UserDetFD = ({
   title = "Your Details",
   namePlaceholder = "Enter your name...",
   birthPlacePlaceholder = "Enter Birth Place...",
   formData,
   handleChange,
-  handleLocationSelect, // parent will handle updating formData
+  handleLocationSelect, 
 }) => {
   return (
     <div className="w-full p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
@@ -49,19 +49,26 @@ const UserDetFD = ({
             />
           </div>
 
-          <div className="w-full md:w-1/2">
-            <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-              Birth Time
-            </label>
-            <CustomInput
-              type="time"
-              name="birthTime"
-              value={formData.birthTime || ""}
-              onChange={handleChange}
-              className="w-full p-2 shadow-md rounded-full text-sm bg-white outline-none border-none"
-              required
-            />
-          </div>
+     <div className="w-full md:w-1/2 relative">
+  <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
+    Birth Time
+  </label>
+  <div className="relative">
+    <CustomInput
+      type="time"
+      name="birthTime"
+      value={formData.birthTime || ""}
+      onChange={handleChange}
+      className="w-full p-2 pl-10 shadow-md rounded-full text-sm bg-white outline-none border-none"
+      required
+    />
+    {/* Clock icon */}
+    <span className="absolute left-45 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
+<FaClock />
+    </span>
+  </div>
+</div>
+
         </div>
 
         {/* Location Selector */}
