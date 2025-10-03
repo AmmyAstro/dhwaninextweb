@@ -4,15 +4,16 @@ import Image from "next/image";
 import { useState, useEffect, useRef, useContext } from "react";
 import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
-import FilterBar from "../Smcompo/Filter";
+
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
-import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+
 import SignInModal from "../Homepagecomp/Signin/Signin";
 import toast from "react-hot-toast";
 import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
-import { IntentRechage } from "@/app/common";
+import { AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
+
 
 
 export default function AstroCCard({ mode = "chat", data = [], loading }) {
@@ -37,17 +38,6 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
   const { userData } = useSelector((state) => state.getuserDetail);
 
-
-
-
-
-  useEffect(() => {
-console.log("SA",userData);
-
-    if (userData?.user_status) {
-      setAuth(false);
-    }
-  }, [userData])
   useEffect(() => {
 
   }, [sameUser])
@@ -298,77 +288,11 @@ console.log("SA",userData);
                     <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
 
 
+<AstrologerPrice mode={mode} astro={astro}/>
 
 
 
 
-
-
-                      <span className="text-base font-semibold text-red-500 line-through">
-                        ₹
-                        {mode === "call"
-                          ? astro.astro_call_charges
-                          : astro.astro_chat_charges}
-                      </span>
-
-
-
-
-
-                      {
-                        auth &&
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-
-                          {mode === "chat"
-                            ? "Free"
-                            : "Free"}
-                          /min
-                        </span>
-
-                      }
-
-
-
-
-
-                      {
-
-                        userData?.user_status === 0 &&
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-
-                          {mode === "chat"
-                            ? "Free"
-                            : "Free"}
-                          /min
-                        </span>
-
-                      }
-
-                      {
-
-                        userData?.user_status === 1 &&
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                          ₹
-                          {mode === "chat"
-                            ? 5
-                            : 5}
-                          /min
-                        </span>
-
-                      }
-
-                      {
-
-                        userData?.user_status === 2 &&
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                          ₹
-                          {mode === "chat"
-                            ? astro.disc_chat_charge
-                            : astro.disc_call_charge}
-                          /min
-                        </span>
-
-                      }
 
 
                     </div>
