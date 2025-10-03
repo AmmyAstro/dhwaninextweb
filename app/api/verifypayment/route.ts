@@ -5,7 +5,7 @@ export async function POST(request: Request) {
 
     const body = await request.json();
 
-    const key_id = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+    const key_id = process.env.RAZORPAY_KEY_ID;
     const key_secret = process.env.RAZORPAY_SECRET;
 
     const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = body;
