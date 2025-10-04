@@ -28,9 +28,13 @@ export default function ChatToast({
   const { code, astrologerData, openCode } = useSelector(
     (state) => state.chatAlert
   );
+
+
+
+ 
   const { isVisible } = useSelector((state) => state.chatbutton);
 
-  const INITIAL_TIME = 60;
+  const INITIAL_TIME = 20;
   const [timeLeft, setTimeLeft] = useState(INITIAL_TIME);
   const [room_Id, setRoom_Id] = useState("");
   const [astro_id, setAstro_Id] = useState("");
@@ -76,24 +80,27 @@ export default function ChatToast({
   }, [socket, room_Id, astro_id, dispatch, resetTimer]);
 
 
-  useEffect(() => {
-    if (!socket || !room_Id || !astro_id) return;
+ useEffect(() => {
+  if (!socket || !room_Id || !astro_id) return;
 
-    stopTimer(); 
+  stopTimer();
 
-    timerRef.current = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timerRef.current);
+  timerRef.current = setInterval(() => {
+    setTimeLeft((prev) => {
+      if (prev <= 1) {
+        clearInterval(timerRef.current);
+        setTimeout(() => {
           autoconnect();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
+        }, 0);
+        return 0;
+      }
+      return prev - 1;
+    });
+  }, 1000);
 
-    return () => stopTimer();
-  }, [socket, room_Id, astro_id, autoconnect, stopTimer]);
+  return () => stopTimer();
+}, [socket, room_Id, astro_id, autoconnect, stopTimer]);
+
 
 
   const formatTime = (seconds) => {
@@ -245,6 +252,7 @@ export default function ChatToast({
               user_Id={astrologerData?.data?.user_id}
               astroid={astrologerData?.data?.astro_id}
               astro_price={astrologerData?.data?.experts_price}
+              userIntakeId={astrologerData?.data?.intakeId}
             />
           </div>
         </div>

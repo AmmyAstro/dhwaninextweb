@@ -16,6 +16,8 @@ function* RechargePack() {
     try {
         const response = yield call(packData);
 
+        console.log("Axax",response);
+
         yield put(fetchPackSucess(response.data))
 
     } catch (error) {
@@ -28,7 +30,7 @@ function* RechargePack() {
 
 
 export default function* packSaga() {
-    yield takeLatest(fetchPack.type,RechargePack);
+    yield takeLatest(fetchPack.type, RechargePack);
 }
 
 

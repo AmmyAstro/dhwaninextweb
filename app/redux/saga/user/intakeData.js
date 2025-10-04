@@ -13,17 +13,22 @@ const intakeData = (payload) => {
     Authorization: `${token}`,
   };
 
+      console.log(":Xa",headers)
+
   return axios.get(API_ENDPOINTS.CUSTOMER_INTAKE_DATA, { headers });
 };
 
 function* fetchCustomerIntakeDataWorker(action) {
+
+  console.log("aSas");
   try {
     const response = yield call(intakeData, action.payload);
 
-
-
-    yield put(fetchIntakeSuccess(response.data));
+    console.log(":Xa",response);
+   yield put(fetchIntakeSuccess(response.data));
   } catch (error) {
+
+    console.log("Xx",error);
     yield put(
       fetchIntakeFailure(error.message || "Failed to fetch intake data")
     );

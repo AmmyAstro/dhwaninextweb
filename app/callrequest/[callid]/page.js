@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
 import { CustomerRequest, AlertLoading, LocationSelector } from "@/app/common";
 import toast from "react-hot-toast";
-import { ChatRequestCard } from "@/app/ChatComponent";
+
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams, useRouter } from "next/navigation";
@@ -15,8 +15,8 @@ import {
   resetCode,
   sendChatRequest,
 } from "../../redux/reducer/chat/sendRequestSlice";
-import { getUserFetch } from "../../redux/reducer/auth/userSlice";
-import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
+
+
 import CallRequestCard from "../../CallComponent/CallRequestCard";
 import JoinRoom from "../../CallComponent/JoinRoom";
 import { CallOptionModal } from "../../common";
@@ -52,25 +52,40 @@ export default function RequestForm({ params }) {
   const [callPopUp, setCallPopUp] = useState(false);
 
   const { userData } = useSelector((state) => state.getuserDetail);
+  const [isClient, setIsClient] = useState(false);
 
-  // useEffect(() => {
-  //   if (userData) {
-  //   }
-  // }, [userData]);
   useEffect(() => {
 
     if (userData) {
       setUser(userData);
     }
     dispatch(fetchAstrologers());
-    dispatch(fetchIntakeRequest());
+}, [dispatch,userData]);
 
 
-  }, [dispatch,userData]);
 
 
-  const { data = [], loading } = useSelector((state) => state.intake);
+ const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
+
+useEffect(() => {
+  setIsClient(true);
+}, []);
+
+
+  useEffect(() => {
+  if (!socket) return;
+
+  if (!intake_data || intake_data.length === 0) {
+    dispatch(fetchIntakeRequest());
+  }
+}, [socket, intake_data, dispatch]);
+  
+
+ 
+
+
+
 
   const { data: astrologerRawData = [] } = useSelector(
     (state) => state.astrologerReducer
@@ -296,7 +311,7 @@ useEffect(() => {
             </form>
           </div>
 
-          {intake_data && (
+          {isClient &&  intake_data && (
             <div className="flex flex-col text-black recent-container">
               <h2 className="recent-heading">Continue With Recent Profiles</h2>
               {intake_data.map((item, index) => (

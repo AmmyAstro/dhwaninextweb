@@ -35,9 +35,11 @@ const RePack = ({ setShowProDetail }) => {
     }
   }, []);
 
-  useEffect(() => {
+useEffect(() => {
+  if (!packData || packData.length === 0) {
     dispatch(fetchPack());
-  }, []);
+  }
+}, [dispatch, packData]);
 
   return (
     <div className="p-6 w-7xl">

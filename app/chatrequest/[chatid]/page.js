@@ -25,6 +25,8 @@ import {
 import { resetChatAlertData, setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
+import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
+
 
 
 
@@ -50,7 +52,11 @@ export default function RequestForm({ params }) {
   const [user, setUser] = useState("");
   const [usergender, setGender] = useState("Male");
 
+  const [isClient, setIsClient] = useState(false);
+
   const dispatch = useDispatch();
+
+  const [intake_Id, setInatkeId] = useState(null);
 
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -62,12 +68,23 @@ export default function RequestForm({ params }) {
 
   }, [userData, dispatch]);
 
-  useEffect(() => {
-    if (!socket) return;
-  }, [socket]);
+
 
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+
+  useEffect(() => {
+    if (!socket) return;
+
+    if (!intake_data || intake_data.length === 0) {
+      dispatch(fetchIntakeRequest());
+    }
+  }, [socket, intake_data, dispatch]);
 
   const { data: astrologerRawData = [] } = useSelector(
     (state) => state.astrologerReducer
@@ -94,6 +111,7 @@ export default function RequestForm({ params }) {
     setDob(intakesingledata?.dob || "");
     setTime(intakesingledata?.btime || "");
     setOccupation(intakesingledata?.occupation || "");
+    setInatkeId(intakesingledata?.id);
   }, [data, userData]);
 
   const sendRequest = () => {
@@ -133,7 +151,7 @@ export default function RequestForm({ params }) {
 
 
 
-  const sendRequestcard = () => {
+  const sendRequestcard = (intakeid) => {
 
     if (
       name == "" ||
@@ -148,6 +166,8 @@ export default function RequestForm({ params }) {
 
 
 
+
+      setInatkeId(intakeid);
 
 
       setDisabled(true);
@@ -237,12 +257,13 @@ export default function RequestForm({ params }) {
               astro_image: astrologer?.profile_image || "",
               chat_time: chatData.chatTime,
               experts_price: astrologer?.disc_chat_charge,
+              intakeId: intake_Id
             },
           })
         );
         router.push("/chatAstro");
         setAlert(false);
-      }, 500);
+      }, 100);
     }
   }, [
     chatStatusCode,
@@ -260,6 +281,7 @@ export default function RequestForm({ params }) {
     user,
     router,
     socket,
+    intake_Id
   ]);
 
 
@@ -392,29 +414,27 @@ export default function RequestForm({ params }) {
                   Send chat Request to Astrologer {astrologer?.full_name || ""}
                 </button>
 
-                
+
               </div>
             </form>
           </div>
 
-          {intake_data && (
+          {isClient && intake_data && (
             <div className="flex flex-col text-black recent-container">
               <h2 className="recent-heading">Continue With Recent Profiles</h2>
 
-              {intake_data?.map((item, index) => {
-                return (
-                  <CustomerRequest
-                    key={item.id}
-                    name={item?.name}
-                    location={item?.birth_place}
-                    dob={item?.dob}
-                    time={item?.btime}
-                    index={index}
-                    onClick={sendRequestcard}
-                    disabled={disabled}
-                  />
-                );
-              })}
+              {intake_data.map((item, index) => (
+                <CustomerRequest
+                  key={item.id}
+                  name={item?.name}
+                  location={item?.birth_place}
+                  dob={item?.dob}
+                  time={item?.btime}
+                  index={index}
+                  onClick={() => sendRequestcard(item.id)}
+                  disabled={disabled}
+                />
+              ))}
             </div>
           )}
         </div>
@@ -428,6 +448,7 @@ export default function RequestForm({ params }) {
             astro_id={astrologer?.id || ""}
             chat_time={chatData?.chatTime}
             experts_price={astrologer?.disc_chat_charge}
+
           />
         </div>
       )}

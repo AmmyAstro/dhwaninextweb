@@ -65,10 +65,10 @@ const userDetailPersistConfig = {
   storage,
 }
 
-const userINTAKEPersistConfig = {
+const userIntakePersistConfig = {
   key: "intake",
   storage,
-}
+};
 
 const rechagepackage = {
   key: "packrecharge",
@@ -79,16 +79,19 @@ const rechagepackage = {
 
 const persistedDaUserFormReducer = persistReducer(daUserFormPersistConfig, daUserFormReducer);
 // const persistedAstrologerReducer = persistReducer(astrologerPersistConfig, astrologerSlice);
-const persisteduseriNATKE = persistReducer(userINTAKEPersistConfig, intakeSlice);
+
 const persistedUserReducer = persistReducer(userDetailPersistConfig, userSlice);
 const persisterechagepackage = persistReducer(rechagepackage, packSlice);
+
+const persistedUserIntake = persistReducer(userIntakePersistConfig, intakeSlice);
+
 
 
 
 const rootReducer = combineReducers({
   auth: authSlice,
  astrologerReducer: astrologerSlice,
-  intake: persisteduseriNATKE,
+  intake: persistedUserIntake,
   packrecharge: persisterechagepackage,
   recharge_payment: rechargeSlice,
   getuserDetail: persistedUserReducer,

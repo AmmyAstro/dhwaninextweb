@@ -42,6 +42,10 @@ import Image from "next/image";
 
 
 
+
+
+
+
 const UserChat = ({
   room_Id,
   astro_Name,
@@ -50,12 +54,13 @@ const UserChat = ({
   user_Id,
   astroid,
   astro_price,
+  userIntakeId
 }) => {
   const router = useRouter();
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
 
-  const { responseData, chatCode } = useSelector(
+  const { responseData, chatCode,loading:chatloading } = useSelector(
     (state) => state.chat_completed
   );
 
@@ -63,14 +68,16 @@ const UserChat = ({
 
 
   const { userData: userChatData } = useSelector((state) => state.getuserDetail);
+const { data = [] } = useSelector((state) => state.intake);
+const intake_data = data?.intakedata;
+ const intakerecord = intake_data.find(item => item.id === userIntakeId);
 
+    useEffect(()=>{
 
+      console.log("sASZ",intakerecord);
 
-  useEffect(() => {
-
-  }, [userChatData])
-
-  const socket = useContext(SocketContext);
+    },[intakerecord])
+const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([
     {
@@ -127,62 +134,27 @@ const UserChat = ({
     )}`;
   };
 
-const startTimer = useCallback(() => {
-  if (intervalRef.current) return;
-
-  intervalRef.current = setInterval(() => {
-    setTimeLeft((prevTime) => {
-      if (prevTime <= 1) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-        handleConfirmEndChat(); // fire when time hits 0
-        return 0;
-      }
-
-      if (prevTime === 90 || prevTime === 60) {
-        chatOpenPopup();
-      }
-
-      return prevTime - 1;
-    });
-  }, 1000);
-}, [chatOpenPopup, handleConfirmEndChat]);
-
-const chatOpenPopup = useCallback(() => {
+  const chatOpenPopup = useCallback(() => {
   setLowAlert(true);
 }, []);
 
-  const lowBalance = () => {
-    setLowAlert(false);
-    startTimer();
-  };
 
-  const stopTime = () => {
-    clearInterval(intervalRef.current);
 
-    intervalRef.current = null;
-  };
 
-  useEffect(() => {
-    startTimer();
 
-    return () => {
-      clearInterval(intervalRef.current);
-    };
-  }, [startTimer]);
 
   //   end
 
-  const userData = localStorageHelper.getItem("user_detail");
+
   useEffect(() => {
-    if (userData) {
-      setUserData(userData);
+    if (userChatData) {
+      setUserData(userChatData);
     }
-  }, [userData]);
+  }, [userChatData]);
 
   useEffect(() => {
     if (!socket) {
-      // console.log("socket discount");
+  
       return;
     }
 
@@ -317,6 +289,87 @@ const chatOpenPopup = useCallback(() => {
     }
   }, [statusCode, astro_price, room_Id, astroid,amount,dispatch,time,timeLeft]);
 
+    const endChat = () => {
+    setShowConfirmModal(true);
+  };
+
+const handleConfirmEndChat = useCallback(
+  (confirm) => {
+    if (confirm) {
+      socket.emit(
+        "complted_chat",
+        { room_id: roomId, astroId: astro_id, userId: userId },
+        (response) => {
+          // console.log("Leave chat response:", response);
+          if (response.status !== "leave") {
+            alert("Failed to end the chat. Please try again.");
+          }
+        }
+      );
+    }
+
+    setShowConfirmModal(false);
+  },
+  [socket, roomId, astro_id, userId, setShowConfirmModal]
+
+  
+);
+
+const customer_recharge_complted = useCallback(() => {
+  socket.emit(
+    "customer_recharge_complted",
+    { room_id: roomId, due_time: dueTime },
+    (response) => {}
+  );
+}, [roomId, dueTime, socket]);
+
+useEffect(() => {
+  customer_recharge_complted();
+}, [customer_recharge_complted]);
+
+
+  const startTimer = useCallback(() => {
+  if (intervalRef.current) return;
+
+  intervalRef.current = setInterval(() => {
+    setTimeLeft((prevTime) => {
+      if (prevTime <= 1) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+        handleConfirmEndChat();
+        return 0;
+      }
+
+      if (prevTime === 90 || prevTime === 60) {
+        chatOpenPopup();
+      }
+
+      return prevTime - 1;
+    });
+  }, 1000);
+}, [chatOpenPopup, handleConfirmEndChat]);
+
+
+
+  const lowBalance = () => {
+    setLowAlert(false);
+    startTimer();
+  };
+
+  const stopTime = () => {
+    clearInterval(intervalRef.current);
+
+    intervalRef.current = null;
+  };
+
+  useEffect(() => {
+    startTimer();
+
+    return () => {
+      clearInterval(intervalRef.current);
+    };
+  }, [startTimer]);
+
   useEffect(() => {
     if (status_Code === 201) {
       startTimer();
@@ -422,29 +475,7 @@ const chatOpenPopup = useCallback(() => {
     }
   };
 
-  const endChat = () => {
-    setShowConfirmModal(true);
-  };
 
-const handleConfirmEndChat = useCallback(
-  (confirm) => {
-    if (confirm) {
-      socket.emit(
-        "complted_chat",
-        { room_id: roomId, astroId: astro_id, userId: userId },
-        (response) => {
-          // console.log("Leave chat response:", response);
-          if (response.status !== "leave") {
-            alert("Failed to end the chat. Please try again.");
-          }
-        }
-      );
-    }
-
-    setShowConfirmModal(false);
-  },
-  [socket, roomId, astro_id, userId, setShowConfirmModal]
-);
 
 
   // payment user
@@ -453,22 +484,9 @@ const handleConfirmEndChat = useCallback(
     socket.emit("customer_recharge", { room_id: roomId }, (response) => { });
   };
 
-//  const customer_recharge_complted = () => {
-// socket.emit("customer_recharge_complted",{ room_id: roomId, due_time: dueTime },(response) => { });
-// };
 
 
-const customer_recharge_complted = useCallback(() => {
-  socket.emit(
-    "customer_recharge_complted",
-    { room_id: roomId, due_time: dueTime },
-    (response) => {}
-  );
-}, [roomId, dueTime, socket]);
 
-useEffect(() => {
-  customer_recharge_complted();
-}, [customer_recharge_complted]);
 
 
 
@@ -561,6 +579,8 @@ useEffect(() => {
                 src={`/ds-img/${astroImage}`}
                 alt="Logo"
                 className="h-auto md:w-10 w-7"
+                width={50} 
+                height={50}
               />
               <div className="flex flex-col text-sm text-white">
                 <span className="md:text-[14px] text-[12px] font-semibold">
@@ -654,12 +674,31 @@ useEffect(() => {
                 <div className="flex flex-col gap-1 msgs-det">
                   <span className="flex items-center gap-2">
                     <span>Name :</span>
-                    <span>{astroName || ""}</span>
+                    <span>{intakerecord?.name || ""}</span>
                   </span>
 
                   <span className="flex items-center gap-2">
-                    <span>Price :</span>
-                    <span>{astro_price || 0}</span>
+                    <span>Gender :</span>
+                    <span>{intakerecord?.gender || ""}</span>
+                  </span>
+
+                   <span className="flex items-center gap-2">
+                    <span>B-time :</span>
+                    <span>{intakerecord?.btime || ""}</span>
+                  </span>
+                   <span className="flex items-center gap-2">
+                    <span>Place :</span>
+                    <span>{intakerecord?.birth_place || ""}</span>
+                  </span>
+
+                   <span className="flex items-center gap-2">
+                    <span>Dob :</span>
+                    <span>{intakerecord?.dob || ""}</span>
+                  </span>
+
+                    <span className="flex items-center gap-2">
+                    <span>Occupation :</span>
+                    <span>{intakerecord?.occupation || ""}</span>
                   </span>
                 </div>
               </div>
@@ -718,7 +757,7 @@ useEffect(() => {
               className="remove-image-preview"
             >
               <i className="fa-solid fa-times"></i>{" "}
-              {/* Icon for removing the preview */}
+            
             </button>
           </div>
         )}
@@ -885,7 +924,7 @@ useEffect(() => {
         )}
       </div>
 
-      <AlertLoading show={loading} title="Please Waiting..." />
+      <AlertLoading show={chatloading} title="Please Waiting..." />
     </div>
   );
 };

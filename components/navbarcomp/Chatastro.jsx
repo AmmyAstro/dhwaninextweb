@@ -30,11 +30,11 @@ export default function Chatastro() {
 
 
 
-
-  useEffect(() => {
+useEffect(() => {
+  if (!data || data.length === 0) {
     dispatch(fetchAstrologers());
-  }, [dispatch]);
-
+  }
+}, [dispatch, data]);
   return (
     <section className="relative flex flex-col items-center self-center w-full p-2 sm:p-5">
       <FilterBar

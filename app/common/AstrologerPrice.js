@@ -4,27 +4,20 @@ import { useSelector, useDispatch } from "react-redux";
 
 
 export default function AstrologerPrice({ mode, astro }) {
+
+
+
     const dispatch = useDispatch();
-    const { loading, userData } = useSelector((state) => state.getuserDetail);
+const { loading, userData } = useSelector((state) => state.getuserDetail);
 
-    const [auth, setAuth] = useState(false);
+const [auth, setAuth] = useState(false);
 
-    useEffect(() => {
+useEffect(() => {
 
-    }, [userData]);
+  setAuth((prevAuth) => (prevAuth !== loading ? loading : prevAuth));
+}, [loading]);
 
-    useEffect(() => {
-        if (loading) {
-            setAuth(true);
-        } else {
-            setAuth(false);
-        }
-    }, [loading]);
-
-    useEffect(() => {
-
-    }, [auth])
-
+   
 
 
     return (
