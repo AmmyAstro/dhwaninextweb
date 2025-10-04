@@ -54,8 +54,7 @@ export default function RequestForm({ params }) {
 
 
   const { userData } = useSelector((state) => state.getuserDetail);
-  useEffect(() => {
-  }, [userData]);
+
   useEffect(() => {
     if (userData) {
       setUser(userData);
@@ -146,6 +145,10 @@ export default function RequestForm({ params }) {
     ) {
       toast.error("Please enter a valid Input");
     } else {
+
+
+
+
 
       setDisabled(true);
       setAlert(true);
@@ -388,6 +391,8 @@ export default function RequestForm({ params }) {
                 >
                   Send chat Request to Astrologer {astrologer?.full_name || ""}
                 </button>
+
+                
               </div>
             </form>
           </div>

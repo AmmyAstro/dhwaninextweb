@@ -40,10 +40,10 @@ export default function CustomButton({
 
 
 
-  // const loginpopup = () => {
+  const loginpopup = () => {
     
-  //   toast.error("Your Are Offline Please Connect to Login");
-  // };
+    toast.error("Your Are Offline Please Connect to Login");
+  };
 
   return isMounted ? (
     <button
@@ -56,7 +56,7 @@ export default function CustomButton({
   ) : (
     <button
       type={type} {...props}
-      onClick={onClick}
+      onClick={loginpopup}
       className={`cursor-pointer shadow ${variantClasses[variant]} ${className}`}
     >
       {children}

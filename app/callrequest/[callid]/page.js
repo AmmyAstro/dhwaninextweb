@@ -53,20 +53,20 @@ export default function RequestForm({ params }) {
 
   const { userData } = useSelector((state) => state.getuserDetail);
 
+  // useEffect(() => {
+  //   if (userData) {
+  //   }
+  // }, [userData]);
   useEffect(() => {
+
     if (userData) {
-    }
-  }, [userData]);
-  useEffect(() => {
-    const storedData = localStorageHelper.getItem("user_detail");
-    if (storedData) {
-      setUser(storedData);
+      setUser(userData);
     }
     dispatch(fetchAstrologers());
     dispatch(fetchIntakeRequest());
 
 
-  }, [dispatch]);
+  }, [dispatch,userData]);
 
 
   const { data = [], loading } = useSelector((state) => state.intake);
