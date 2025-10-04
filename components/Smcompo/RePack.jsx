@@ -56,7 +56,7 @@ const RePack = ({ setShowProDetail }) => {
                   </span>
                 </div>
 
-                {
+                {/* {
                   packLoading ? 
 
 <div className="flex flex-col items-center px-4 py-2 font-medium text-black transition bg-yellow-400 rounded-full shadow-xl hover:bg-yellow-500">
@@ -69,7 +69,7 @@ const RePack = ({ setShowProDetail }) => {
 
 <></>
 
-                }
+                } */}
                 
               </div>
             </div>
