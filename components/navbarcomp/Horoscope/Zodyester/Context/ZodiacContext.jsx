@@ -1,7 +1,6 @@
 'use client';
 import React, { createContext, useContext, useState } from "react";
 
-// Vedic to Western mapping
 const vedicToWesternZodiacMap = {
   Mesha: "aries",
   Vrishabha: "taurus",

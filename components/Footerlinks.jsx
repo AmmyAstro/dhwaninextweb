@@ -9,10 +9,9 @@ import Link from "next/link";
 export default function Footerlinks() {
   const footlink = [
     { id: 1, ulname: "Horoscope 2025", link: "/inHoroscope" },
-    { id: 2, ulname: "Today's Horoscope", link: "/todaylink" },
-    { id: 4, ulname: "Yesterday's Horoscope", link: "/yesterlink" },
-    { id: 5, ulname: "Tomorrow's Horoscope", link: "/tomrolink" },
-    { id: 7, ulname: "Monthly Horoscope", link: "/monthlylink" },
+    { id: 2, ulname: "Find Your Zodiac", link: "/inHoroscope#zodiac" },
+    { id: 3, ulname: "Find Your Rashi", link: "/inHoroscope#zodiac" },
+
   ];
   const implink = [
     { id: 1, ulname: "Chat with Astrologer", link: "/chatAstro" },
@@ -20,9 +19,9 @@ export default function Footerlinks() {
     { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
     { id: 4, ulname: "Kundali", link: "/inKundli" },
     { id: 5, ulname: "Numerology", link: "/numerohome" },
-    { id: 7, ulname: "Blogs", link: "/blogComp" },
-    { id: 8, ulname: "Live Session", link: "/" },
-    { id: 10, ulname: "Panchang", link: "/panchangmain" },
+    { id: 6, ulname: "Blogs", link: "/blogComp" },
+    { id: 7, ulname: "Live Session", link: "/" },
+    { id: 8, ulname: "Panchang", link: "/panchangmain" },
   ];
   const problink = [
     { id: 1, ulname: "Love", link: "/problemLove" },

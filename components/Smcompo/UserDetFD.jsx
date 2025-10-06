@@ -10,7 +10,7 @@ const UserDetFD = ({
   birthPlacePlaceholder = "Enter Birth Place...",
   formData,
   handleChange,
-  handleLocationSelect, 
+  handleLocationSelect,
 }) => {
   return (
     <div className="w-full p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
@@ -19,7 +19,7 @@ const UserDetFD = ({
       </h2>
 
       <div className="flex flex-col gap-3">
-        {/* Name */}
+    
         <div>
           <CustomInput
             label="Name"
@@ -33,7 +33,7 @@ const UserDetFD = ({
           />
         </div>
 
-        {/* DOB + Birth Time */}
+
         <div className="flex flex-col md:flex-row gap-4">
           <div className="w-full md:w-1/2">
             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
@@ -49,33 +49,33 @@ const UserDetFD = ({
             />
           </div>
 
-     <div className="w-full md:w-1/2 relative">
-  <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-    Birth Time
-  </label>
-  <div className="relative">
-    <CustomInput
-      type="time"
-      name="birthTime"
-      value={formData.birthTime || ""}
-      onChange={handleChange}
-      className="w-full p-2 pl-10 shadow-md rounded-full text-sm bg-white outline-none border-none"
-      required
-    />
-    {/* Clock icon */}
-    <span className="absolute left-45 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
-<FaClock />
-    </span>
-  </div>
-</div>
+          <div className="w-full md:w-1/2 relative">
+            <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
+              Birth Time
+            </label>
+            <div className="relative">
+              <CustomInput
+                type="time"
+                name="birthTime"
+                value={formData.birthTime || ""}
+                onChange={handleChange}
+                className="w-full p-2 pl-10 shadow-md rounded-full text-sm bg-white outline-none border-none"
+                required
+              />
+         
+              <span className="absolute left-45 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
+                <FaClock />
+              </span>
+            </div>
+          </div>
 
         </div>
 
-        {/* Location Selector */}
+      
         <div>
           <LocationSelector
             placeholder={birthPlacePlaceholder}
-            onSelect={handleLocationSelect} // pass straight to parent
+            onSelect={handleLocationSelect} 
           />
         </div>
       </div>

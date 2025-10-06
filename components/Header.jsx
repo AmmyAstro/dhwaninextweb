@@ -94,7 +94,7 @@ export default function Header({ openSignInModal }) {
           aria-label="language"
           name="lang"
           id="lang"
-          className="p-1.5 text-[13.5px] sm:text-xs font-medium text-[#000] rounded-md bg-[#ffd70a]"
+          className="p-1.5 text-[13.5px] sm:text-xs cursor-pointer font-medium text-[#000] rounded-md bg-[#ffd70a]"
           defaultValue="Eng (EN)"
         >
           <option value="Eng (EN)" className="text-[#000] sm:text-xs">
@@ -108,7 +108,7 @@ export default function Header({ openSignInModal }) {
         {!value && (
           <button
             onClick={openSignInModal}
-            className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
+            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
           >
             Sign In
           </button>
@@ -116,7 +116,7 @@ export default function Header({ openSignInModal }) {
         {value && (
           <button
             onClick={LogOut}
-            className="p-1.5 text-[13.5px] sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
+            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
           >
             SignOut
           </button>
@@ -127,21 +127,21 @@ export default function Header({ openSignInModal }) {
         <div className="relative inline-block user-container">
 
           {
-            
-  value && 
-  
-   <div className="user-drop relative cursor-pointer" onClick={() => setIsUserOpen(prev => !prev)}>
-            <Image
-              src="/ds-img/user2.webp"
-              width={35}
-              height={35}
-              alt="User Image"
-              className="user-image"
-              loading="lazy"
-            />
-          </div>
+
+            value &&
+
+            <div className="user-drop relative cursor-pointer" onClick={() => setIsUserOpen(prev => !prev)}>
+              <Image
+                src="/ds-img/user2.webp"
+                width={35}
+                height={35}
+                alt="User Image"
+                className="user-image"
+                loading="lazy"
+              />
+            </div>
           }
-         
+
           {isUserOpen && (
             // bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900
             <div className="absolute left-[-9rem] z-30 w-50 p-3 mt-2 space-y-3 bg-[#000000ae] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-lg shadow-lg   top-full">
@@ -191,13 +191,13 @@ export default function Header({ openSignInModal }) {
       <div className="flex items-center justify-end gap-2 sm:hidden sm:pr-5 ">
         <Link
           href={"/blogComp"}
-          className="p-1 text-[10px] rounded-sm text-[#000] bg-[#f5f5a8]"
+          className="p-1 text-[10px] cursor-pointer rounded-sm text-[#000] bg-[#f5f5a8]"
         >
           Blogs
         </Link>
         <Link
           href="#"
-          className="p-1 text-[10px] w-13 font-medium rounded-sm bg-[#dc3545] text-[#ffd70a]"
+          className="p-1 text-[10px] cursor-pointer w-13 font-medium rounded-sm bg-[#dc3545] text-[#ffd70a]"
         >
           Sign In
         </Link>
@@ -206,7 +206,7 @@ export default function Header({ openSignInModal }) {
         </Link>
 
 
-  <div className="relative inline-block user-container">
+        <div className="relative inline-block user-container">
           <Link href="#">
             <Image
               src="/ds-img/user2.webp"
@@ -220,7 +220,7 @@ export default function Header({ openSignInModal }) {
         </div>
 
 
-      
+
       </div>
     </header>
   );

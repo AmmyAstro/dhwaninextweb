@@ -509,10 +509,6 @@ body {
   top: 0.2rem;
 }
 
-.pro-card-top {
-  gap: 10px;
-  flex-direction: column;
-}
 
 /* Blog Section  */
 .blog-bx {

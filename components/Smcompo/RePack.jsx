@@ -7,14 +7,15 @@ import { fetchPack } from "../../app/redux/reducer/payment/packSlice";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 
-
 const RePack = ({ setShowProDetail }) => {
   const dispatch = useDispatch();
   const [cart, setCart] = useState(false);
   const [pack, setPack] = useState("");
 
   const { packData = [], loading } = useSelector((state) => state.packrecharge);
-  const { loading: packLoading , userData } = useSelector((state) => state.getuserDetail);
+  const { loading: packLoading, userData } = useSelector(
+    (state) => state.getuserDetail
+  );
 
   const handleSelect = (id) => {
     const singldata = packData?.find((item) => item.id === id);
@@ -26,10 +27,8 @@ const RePack = ({ setShowProDetail }) => {
     const token = localStorageHelper.getItem("access_token");
 
     if (token) {
-    dispatch(getUserFetch());
-    
+      dispatch(getUserFetch());
     } else {
-    
     }
   }, []);
 
@@ -56,21 +55,16 @@ const RePack = ({ setShowProDetail }) => {
                   </span>
                 </div>
 
-                {
-                  packLoading ? 
-
-<div className="flex flex-col items-center px-4 py-2 font-medium text-black transition bg-yellow-400 rounded-full shadow-xl hover:bg-yellow-500">
-                  <span>
-                    Available balance <b>:</b>
-                  </span>
-                  <span> ₹ {userData?.balance_amount}.00</span>
-                </div>
-                  :
-
-<></>
-
-                }
-                
+                {packLoading ? (
+                  <div className="flex flex-col items-center px-4 py-2 font-medium text-black transition bg-yellow-400 rounded-full shadow-xl hover:bg-yellow-500">
+                    <span>
+                      Available balance <b>:</b>
+                    </span>
+                    <span> ₹ {userData?.balance_amount}.00</span>
+                  </div>
+                ) : (
+                  <></>
+                )}
               </div>
             </div>
           </div>
@@ -94,8 +88,8 @@ const RePack = ({ setShowProDetail }) => {
                 </div>
                 <button
                   onClick={() => handleSelect(pack?.id)}
-                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
-                >
+                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors
+                   rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700">
                   Select Pack
                 </button>
               </div>

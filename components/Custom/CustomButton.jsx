@@ -27,21 +27,21 @@ export default function CustomButton({
 }) {
   const [isMounted, setIsMounted] = useState(false);
 
-  
+
 
   useEffect(() => {
-  const interval = setInterval(() => {
-    const token = localStorageHelper.getItem("access_token");
-    setIsMounted(!!token);
-  }, 1000); 
+    const interval = setInterval(() => {
+      const token = localStorageHelper.getItem("access_token");
+      setIsMounted(!!token);
+    }, 1000);
 
-  return () => clearInterval(interval);
-}, []);
+    return () => clearInterval(interval);
+  }, []);
 
 
 
   // const loginpopup = () => {
-    
+
   //   toast.error("Your Are Offline Please Connect to Login");
   // };
 

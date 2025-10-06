@@ -20,7 +20,7 @@ useScrollZoom(".head-wrap");
             astrology and related counseling services. Promoted by Mrs. Dhwani Jain with blessing and mentorship of
             Pandit Gajanand Jee. We have expanded our focus on young people who need help with their mental health
             issues. In the meantime, our teams are working on different modalities in Reiki Healing, Vedic Practices,
-            Meditation.</p>
+            Meditation & etc.</p>
         </div>
 
         <div className="flex flex-col items-center gap-1 subsc-mail sm:gap-2 ">

@@ -18,15 +18,6 @@ import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Cont
 import ScrollToTop from "../Hooks/ScrollTop";
 
 
-
-
-
-
-
-// import {Providers} from "./redux/provider";
-
-
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -75,8 +66,8 @@ export default function RootLayout({ children }) {
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
           </ZodiacProvider>
-      </Providers>
-    </body>
+        </Providers>
+      </body>
     </html >
   );
 }

@@ -153,7 +153,7 @@ useEffect(() => {
             <span className="text-red-500">"Current Char Dasha </span> Report"
           </h5>
 
-          <div className="flex flex-col md:flex-row text-sm items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row text-sm p-3 items-center justify-between gap-4">
             <div>
               <h2 className="text-lg font-semibold">
                 Major Dasha: {currentData?.major_dasha?.sign_name}

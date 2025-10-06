@@ -8,7 +8,7 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [pathname]); // jab bhi route change hoga, ye chalega
+  }, [pathname]); 
 
   return null;
 }
