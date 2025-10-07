@@ -16,7 +16,7 @@ function* RechargePack() {
     try {
         const response = yield call(packData);
 
-        console.log("Axax",response);
+
 
         yield put(fetchPackSucess(response.data))
 

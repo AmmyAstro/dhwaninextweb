@@ -37,15 +37,6 @@ import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { hideChatButton } from "../redux/reducer/chat/chatButton";
 import Image from "next/image";
 
-
-
-
-
-
-
-
-
-
 const UserChat = ({
   room_Id,
   astro_Name,
@@ -60,7 +51,7 @@ const UserChat = ({
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
 
-  const { responseData, chatCode,loading:chatloading } = useSelector(
+  const { responseData, chatCode, loading: chatloading } = useSelector(
     (state) => state.chat_completed
   );
 
@@ -68,16 +59,13 @@ const UserChat = ({
 
 
   const { userData: userChatData } = useSelector((state) => state.getuserDetail);
-const { data = [] } = useSelector((state) => state.intake);
-const intake_data = data?.intakedata;
- const intakerecord = intake_data.find(item => item.id === userIntakeId);
+  const { data = [] } = useSelector((state) => state.intake);
+  const intake_data = data?.intakedata;
+  const intakerecord = intake_data.find(item => item.id === userIntakeId);
 
-    useEffect(()=>{
-
-      console.log("sASZ",intakerecord);
-
-    },[intakerecord])
-const socket = useContext(SocketContext);
+useEffect(() => {
+}, [intakerecord])
+  const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([
     {
@@ -135,8 +123,8 @@ const socket = useContext(SocketContext);
   };
 
   const chatOpenPopup = useCallback(() => {
-  setLowAlert(true);
-}, []);
+    setLowAlert(true);
+  }, []);
 
 
 
@@ -154,7 +142,7 @@ const socket = useContext(SocketContext);
 
   useEffect(() => {
     if (!socket) {
-  
+
       return;
     }
 
@@ -166,7 +154,7 @@ const socket = useContext(SocketContext);
       });
     } else {
       socket.on("connect", () => {
-        
+
       });
     }
 
@@ -188,8 +176,8 @@ const socket = useContext(SocketContext);
         const astro_amount = astro_price;
         const is_promotional = parseInt(userChatData?.user_status);
         dispatch(sendRequestChat({ sessionId, astro_amount, expert_id, is_promotional }));
-       
-        
+
+
       }
     });
 
@@ -205,7 +193,6 @@ const socket = useContext(SocketContext);
         },
       ]);
     });
-
     socket.on("typing", (data) => {
       setTypingStatus(data.typing ? `${data.user_name} is typing...` : "");
     });
@@ -216,26 +203,26 @@ const socket = useContext(SocketContext);
       socket.off("typing");
       socket.off("complted_chat");
     };
-  }, [roomId, astro_price,astro_id,dispatch,router,socket,userChatData,userId]);
+  }, [roomId, astro_price, astro_id, dispatch, router, socket, userChatData, userId]);
 
   useEffect(() => {
     if (chatCode === 200) {
 
- 
+
       setReview(true);
       setHide(true);
-       dispatch(chatCode_Reset());
+      dispatch(chatCode_Reset());
       dispatch(resetOpenCode());
       setCompletedChat(false);
       dispatch(resetStatusCode());
       dispatch(getUserFetch());
-       dispatch(resetChatAlertData());
-     dispatch(setIdRequest(astroid));
-     dispatch(hideChatButton());
+      dispatch(resetChatAlertData());
+      dispatch(setIdRequest(astroid));
+      dispatch(hideChatButton());
       toast.success("Chat End successfully!");
 
     }
-  }, [chatCode, dispatch, router,astroid]);
+  }, [chatCode, dispatch, router, astroid]);
   useEffect(() => {
     if (messageEndRef.current) {
       messageEndRef.current.scrollIntoView({
@@ -287,67 +274,67 @@ const socket = useContext(SocketContext);
 
       setLoading(false);
     }
-  }, [statusCode, astro_price, room_Id, astroid,amount,dispatch,time,timeLeft]);
+  }, [statusCode, astro_price, room_Id, astroid, amount, dispatch, time, timeLeft]);
 
-    const endChat = () => {
+  const endChat = () => {
     setShowConfirmModal(true);
   };
 
-const handleConfirmEndChat = useCallback(
-  (confirm) => {
-    if (confirm) {
-      socket.emit(
-        "complted_chat",
-        { room_id: roomId, astroId: astro_id, userId: userId },
-        (response) => {
-          // console.log("Leave chat response:", response);
-          if (response.status !== "leave") {
-            alert("Failed to end the chat. Please try again.");
+  const handleConfirmEndChat = useCallback(
+    (confirm) => {
+      if (confirm) {
+        socket.emit(
+          "complted_chat",
+          { room_id: roomId, astroId: astro_id, userId: userId },
+          (response) => {
+            // console.log("Leave chat response:", response);
+            if (response.status !== "leave") {
+              alert("Failed to end the chat. Please try again.");
+            }
           }
-        }
-      );
-    }
+        );
+      }
 
-    setShowConfirmModal(false);
-  },
-  [socket, roomId, astro_id, userId, setShowConfirmModal]
+      setShowConfirmModal(false);
+    },
+    [socket, roomId, astro_id, userId, setShowConfirmModal]
 
-  
-);
 
-const customer_recharge_complted = useCallback(() => {
-  socket.emit(
-    "customer_recharge_complted",
-    { room_id: roomId, due_time: dueTime },
-    (response) => {}
   );
-}, [roomId, dueTime, socket]);
 
-useEffect(() => {
-  customer_recharge_complted();
-}, [customer_recharge_complted]);
+  const customer_recharge_complted = useCallback(() => {
+    socket.emit(
+      "customer_recharge_complted",
+      { room_id: roomId, due_time: dueTime },
+      (response) => { }
+    );
+  }, [roomId, dueTime, socket]);
+
+  useEffect(() => {
+    customer_recharge_complted();
+  }, [customer_recharge_complted]);
 
 
   const startTimer = useCallback(() => {
-  if (intervalRef.current) return;
+    if (intervalRef.current) return;
 
-  intervalRef.current = setInterval(() => {
-    setTimeLeft((prevTime) => {
-      if (prevTime <= 1) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-        handleConfirmEndChat();
-        return 0;
-      }
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          handleConfirmEndChat();
+          return 0;
+        }
 
-      if (prevTime === 90 || prevTime === 60) {
-        chatOpenPopup();
-      }
+        if (prevTime === 90 || prevTime === 60) {
+          chatOpenPopup();
+        }
 
-      return prevTime - 1;
-    });
-  }, 1000);
-}, [chatOpenPopup, handleConfirmEndChat]);
+        return prevTime - 1;
+      });
+    }, 1000);
+  }, [chatOpenPopup, handleConfirmEndChat]);
 
 
 
@@ -381,10 +368,10 @@ useEffect(() => {
       dispatch(StatusCodereset());
       dispatch(resetCode());
     }
-  }, [status_Code,customer_recharge_complted,startTimer,dispatch,dueTime]);
+  }, [status_Code, customer_recharge_complted, startTimer, dispatch, dueTime]);
 
 
-  
+
 
   const closereview = () => {
     setReview(false);
@@ -512,7 +499,7 @@ useEffect(() => {
       }
       const options = {
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-          amount: order.amount,
+        amount: order.amount,
         currency: order.currency,
         name: "Dhwani Astro LLp",
         description: "Recharge Payment",
@@ -579,7 +566,7 @@ useEffect(() => {
                 src={`/ds-img/${astroImage}`}
                 alt="Logo"
                 className="h-auto md:w-10 w-7"
-                width={50} 
+                width={50}
                 height={50}
               />
               <div className="flex flex-col text-sm text-white">
@@ -682,21 +669,21 @@ useEffect(() => {
                     <span>{intakerecord?.gender || ""}</span>
                   </span>
 
-                   <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     <span>B-time :</span>
                     <span>{intakerecord?.btime || ""}</span>
                   </span>
-                   <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     <span>Place :</span>
                     <span>{intakerecord?.birth_place || ""}</span>
                   </span>
 
-                   <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     <span>Dob :</span>
                     <span>{intakerecord?.dob || ""}</span>
                   </span>
 
-                    <span className="flex items-center gap-2">
+                  <span className="flex items-center gap-2">
                     <span>Occupation :</span>
                     <span>{intakerecord?.occupation || ""}</span>
                   </span>
@@ -757,7 +744,7 @@ useEffect(() => {
               className="remove-image-preview"
             >
               <i className="fa-solid fa-times"></i>{" "}
-            
+
             </button>
           </div>
         )}

@@ -16,7 +16,7 @@ function* fetchAstrologersWorker() {
   try {
     const response = yield call(asteologerdata);
 
-console.log("axAx",response);
+
 
 
     yield put(fetchAstrologersSuccess(response.data));

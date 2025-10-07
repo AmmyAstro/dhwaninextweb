@@ -164,12 +164,7 @@ export default function RequestForm({ params }) {
       toast.error("Please enter a valid Input");
     } else {
 
-
-
-
       setInatkeId(intakeid);
-
-
       setDisabled(true);
       setAlert(true);
       const expert_id = parseInt(astro_id);
@@ -217,16 +212,19 @@ export default function RequestForm({ params }) {
       setAlert(true);
       setRoomId(roomid);
 
-      const chattimeInMin = chatData.chatTime / 60;
+      const chattimeInMin = chatData.chatTime;
 
+
+
+      const intakeId = intake_data?.find((item) => item.id === intake_Id);
       const messageData = {
         message: " sent a chat request!",
-        userName: name || "Unknown",
+        userName: intakeId?.name || "Unknown",
         gender: usergender || "",
-        dateOfBirth: dob || "",
-        timeOfBirth: time || "",
-        occupation: occupation || "Unknown",
-        location: place || "",
+        dateOfBirth: intakeId?.birth_place || "",
+        timeOfBirth: intakeId?.btime || "",
+        occupation: intakeId?.occupation || "",
+        location: intakeId?.birth_place || "",
         phoneNumber: "***********",
         room_id: roomid,
         astro_id: astro_id || "",
@@ -235,6 +233,9 @@ export default function RequestForm({ params }) {
         astro_name: astrologer?.full_name || "",
         maximum_time: chattimeInMin || 0,
       };
+
+
+
 
       socket.emit("chat_request", messageData);
 
@@ -281,7 +282,8 @@ export default function RequestForm({ params }) {
     user,
     router,
     socket,
-    intake_Id
+    intake_Id,
+    intake_data
   ]);
 
 
