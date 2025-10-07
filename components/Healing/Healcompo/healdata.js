@@ -194,8 +194,78 @@ export const healdata = {
             link: "/inHealing/reiki",
         }
     },
-
-
+    birth: {
+        firstSection: {
+            srcc: "/ds-img/ser6.webp",
+        },
+        secondSection: {
+            hnm: "Birth Healing",
+            hdes: "Birth Healing is a gentle, hands-on energy healing technique that channels universal life force energy to promote physical, emotional, and spiritual well-being. It helps to reduce stress, alleviate pain, and accelerate the body’s natural healing process.",
+            hul: " Perks of Birth Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            startprice: "999"
+        },
+        link: {
+            link: "/inHealing/birth",
+        }
+    },
+    faceread: {
+        firstSection: {
+            srcc: "/ds-img/ser3.webp",
+        },
+        secondSection: {
+            hnm: "Face Reading",
+            hdes: "Face Reading is an ancient practice that interprets facial features and expressions to gain insights into a person's personality, emotions, and life experiences. It helps individuals understand themselves better and enhances their interpersonal relationships.",
+            hul: " Perks of Face Reading Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            startprice: "999"
+        },
+        link: {
+            link: "/inHealing/faceread",
+        }
+    },
+    pastlife: {
+        firstSection: {
+            srcc: "/ds-img/ser4.webp",
+        },
+        secondSection: {
+            hnm: "Past Life Regression",
+            hdes: "Past Life Regression is a therapeutic technique that uses guided imagery and hypnosis to help individuals access memories from their past lives. It aims to uncover unresolved issues and promote healing by understanding the root causes of present-life challenges.",
+            hul: " Perks of Past Life Regression Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            startprice: "999"
+        },
+        link: {
+            link: "/inHealing/pastlife",
+        }
+    },
+       pendulum: {
+        firstSection: {
+            srcc: "/ds-img/ser7.webp",
+        },
+        secondSection: {
+            hnm: "Pendulum Healing",
+            hdes: "Pendulum Healing is a holistic therapy that uses a pendulum to detect and balance energy imbalances in the body. It helps to clear blockages, reduce stress, and promote overall well-being.",
+            hul: " Perks of Pendulum Healing Session",
+            hli1: "Promotes deep relaxation and stress relief",
+            hli2: "Supports natural healing of physical and emotional issues",
+            hli3: "Balances energy flow throughout the body",
+            hli4: "Enhances mental clarity and emotional calmness",
+            startprice: "999"
+        },
+        link: {
+            link: "/inHealing/pendulum",
+        }
+    },
     // feng: {
     //     firstSection: {
     //         srcc: "/ds-img/healnw10.jpg",

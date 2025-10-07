@@ -6,7 +6,8 @@ import Zodhoro from "./Zodhoro/Zodhoro";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 import Freereport from "@/components/Smcompo/Freereport";
-
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 const horoscopezod = [
     { name: "Mesha", img: "/ds-img/ARIESn.webp", indate: "Mar 21 - Apr 19" },
     { name: "Varishabha", img: "/ds-img/Taurusn.webp", indate: "Apr 20 - May 20" },
@@ -40,6 +41,8 @@ const horoscopezod = [
 export default function Horoscope() {
     const { setVedicZodiac } = useZodiac();
     const zodhoroRef = React.useRef(null);
+        const zodiacRef = React.useRef(null);
+
     useScrollZoom(".head-wrap")
     const handleZodiacClick = (vedicName) => {
         setVedicZodiac(vedicName);
@@ -49,6 +52,14 @@ export default function Horoscope() {
             }
         }, 100);
     };
+
+    useEffect(() => {
+        if (window.location.hash === "#zodiac" && zodiacRef.current) {
+            setTimeout(() => {
+                zodiacRef.current.scrollIntoView({ behavior: "smooth" });
+            }, 300);
+        }
+    }, []);
 
     return (
         <section className="horo-sec-main py-5 flex items-center justify-center">
@@ -85,7 +96,7 @@ export default function Horoscope() {
                                     <div key={index} onClick={() => handleZodiacClick(horoim.name)} className="head-wrap zod-card-bx cursor-pointer flex flex-col items-center justify-center bg-[#2a2626c6] rounded-2xl shadow-lg p-2 px-2 lg:p-5 lg:px-6">
                                         <div className="zodiac-card-img flex items-center justify-center">
                                             <Image className="img-ch-h md:w-25 w-20 md:h-25 h-20" src={horoim.img} alt="Aries" height={100} width={100} />
-                                         </div>
+                                        </div>
                                         <div className="zod-det mt-1 flex flex-col justify-center items-center">
                                             <p className="zod-h-nm text-xs md:text-sm">{horoim.name}</p>
                                             <p className="zod-h-dt md:text-xs text-[10px]">{horoim.indate}</p>
@@ -97,7 +108,10 @@ export default function Horoscope() {
                     </div>
                 </section>
 
-                <Zodiac />
+                <div id="zodiac" ref={zodiacRef}>
+                    <Zodiac />
+                </div>
+
 
                 <div ref={zodhoroRef}>
                     <Zodhoro />
@@ -121,7 +135,7 @@ export default function Horoscope() {
                         ))}
                     </div>
                 </div> */}
-                <Freereport/>
+                <Freereport />
 
             </div>
         </section>

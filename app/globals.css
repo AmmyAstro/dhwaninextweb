@@ -509,10 +509,6 @@ body {
   top: 0.2rem;
 }
 
-.pro-card-top {
-  gap: 10px;
-  flex-direction: column;
-}
 
 /* Blog Section  */
 .blog-bx {
@@ -1274,6 +1270,20 @@ body {
   transform: scale(1);
 }
 
+
+
+/* Datepicker  */
+.datepicker-dropdown {
+  @apply bg-white text-black rounded-xl shadow-lg p-2;
+}
+
+.datepicker-dropdown .datepicker-cell.selected {
+  @apply bg-purple-600 text-white rounded-full;
+}
+
+.datepicker-dropdown .datepicker-cell:hover {
+  @apply bg-purple-200;
+}
 
 
 

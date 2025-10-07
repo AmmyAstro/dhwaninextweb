@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import Prodetail from "../Smcompo/Paycomp/Prodetail";
 import PriceGST from "../Smcompo/Paycomp/PriceGST";
 import PayOPT from "../Smcompo/Paycomp/PayOPT";
-import RePack from "../Smcompo/RePack";
+// import RePack from "../Smcompo/RePack";
 import { gst, totalAmount } from "../../app/helper/helper";
 
 

@@ -169,7 +169,7 @@ const handleGirlLocationSelect = (locationObj) => {
             </h1>
 
             {showForm ? (
-                <div className="flex flex-col gap-10">
+                <div className="flex flex-col w-full gap-10">
                     <form onSubmit={handleSubmit} className="w-full space-y-6 pt-4 flex flex-col justify-center">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <UserDetFD title="Boy's Details" formData={boyData} handleChange={handleBoyChange} handleLocationSelect={handleBoyLocationSelect}
@@ -196,8 +196,9 @@ const handleGirlLocationSelect = (locationObj) => {
                                 <p>The online gun milan software on Astrotalk has been prepared by the top astrologers...</p>
                             </span>
                         </div>
-                        <Callchatsec />
+                        
                     </div>
+                    <Callchatsec/>
                 </div>
             ) : (
                 <div className="w-full max-w-4xl mx-auto mt-1 flex flex-col gap-10">

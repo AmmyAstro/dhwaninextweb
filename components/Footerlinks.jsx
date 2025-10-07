@@ -9,10 +9,9 @@ import Link from "next/link";
 export default function Footerlinks() {
   const footlink = [
     { id: 1, ulname: "Horoscope 2025", link: "/inHoroscope" },
-    { id: 2, ulname: "Today's Horoscope", link: "/todaylink" },
-    { id: 4, ulname: "Yesterday's Horoscope", link: "/yesterlink" },
-    { id: 5, ulname: "Tomorrow's Horoscope", link: "/tomrolink" },
-    { id: 7, ulname: "Monthly Horoscope", link: "/monthlylink" },
+    { id: 2, ulname: "Find Your Zodiac", link: "/inHoroscope#zodiac" },
+    { id: 3, ulname: "Find Your Rashi", link: "/inHoroscope#zodiac" },
+
   ];
   const implink = [
     { id: 1, ulname: "Chat with Astrologer", link: "/chatAstro" },
@@ -20,9 +19,9 @@ export default function Footerlinks() {
     { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
     { id: 4, ulname: "Kundali", link: "/inKundli" },
     { id: 5, ulname: "Numerology", link: "/numerohome" },
-    { id: 7, ulname: "Blogs", link: "/blogComp" },
-    { id: 8, ulname: "Live Session", link: "/" },
-    { id: 10, ulname: "Panchang", link: "/panchangmain" },
+    { id: 6, ulname: "Blogs", link: "/blogComp" },
+    { id: 7, ulname: "Live Session", link: "/" },
+    { id: 8, ulname: "Panchang", link: "/panchangmain" },
   ];
   const problink = [
     { id: 1, ulname: "Love", link: "/problemLove" },
@@ -33,26 +32,26 @@ export default function Footerlinks() {
     { id: 6, ulname: "Education", link: "/education" },
     { id: 7, ulname: "Marriage", link: "/marriage" },
   ];
- 
+
   return (
     <footer>
-      <section className="footer-new bg-gradient-to-r from-purple-900 to-purple-900 footer-mb pt-3">
+      <section className="footer-new flex flex-col items-center bg-gradient-to-r from-purple-900 to-purple-900 footer-mb pt-3">
         <div className="flex flex-col items-center place-self-center self-center gap-1">
-          <Image 
-          src={"/ds-img/logo.webp"}
-          unoptimized
-          width={100}
-          height={100}
-          className=""
-          alt="footer logo image"
+          <Image
+            src={"/ds-img/logo.webp"}
+            unoptimized
+            width={100}
+            height={100}
+            className=""
+            alt="footer logo image"
           />
           <span className="font-serif italic font-semibold tracking-wide text-yellow-500">"Unlock your destiny with DhwaniAstro"</span>
         </div>
-        <div className="container footer-cont">
+        <div className="w-[90%] flex flex-col place-self-center self-center justify-center footer-cont gap-4">
           <div className="flex flex-wrap items-start justify-around ds-imp-links">
 
 
-            <div className="flex flex-col items-center w-1/2 imp-links sm:w-1/4">
+            <div className="flex flex-col items-start w-1/2 imp-links sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Important Links
@@ -74,7 +73,7 @@ export default function Footerlinks() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center w-1/2 imp-links sm:w-1/4">
+            <div className="flex flex-col items-start w-1/2 imp-links sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Other Links
@@ -94,7 +93,7 @@ export default function Footerlinks() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center w-1/2 horo-links my-2 sm:my-0 sm:w-1/4">
+            <div className="flex flex-col items-start w-1/2 horo-links my-2 sm:my-0 sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Horoscope Links
@@ -116,7 +115,7 @@ export default function Footerlinks() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center w-1/2 imp-links my-2 sm:my-0  sm:w-1/4">
+            <div className="flex flex-col items-start w-1/2 imp-links my-2 sm:my-0  sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Dhwani Astro Links
@@ -154,14 +153,14 @@ export default function Footerlinks() {
           </div>
 
           <div className="flex flex-wrap items-start justify-around px-2 foot-con-trst">
-            <div className="flex flex-col items-center w-1/2 contact_list sm:w-1/4">
+            <div className="flex flex-col items-start w-1/2 contact_list sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Contact Us
                 </h5>
                 <ul className="footer_head">
                   <li className="flex items-start gap-1">   <IoLocationSharp className="pt-1 text-xl" />
-                    <span  className="text-xs sm:text-sm lg:text-base">
+                    <span className="text-xs sm:text-sm lg:text-base">
                       908, 9th Floor, Mercantile
                       <br />
                       House, KG Marg, New Delhi
@@ -179,7 +178,7 @@ export default function Footerlinks() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center content-start w-1/2 ab-pr-po sm:w-1/4 text-end">
+            <div className="flex flex-col items-start content-start w-1/2 ab-pr-po sm:w-1/4 text-end">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Business Information
@@ -202,7 +201,7 @@ export default function Footerlinks() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center w-1/2 my-2 sm:my-0 footer-trust sm:w-1/4">
+            <div className="flex flex-col items-start w-1/2 my-2 sm:my-0 footer-trust sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Why We’re Trusted
@@ -215,7 +214,7 @@ export default function Footerlinks() {
                         src="/ds-img/Privacy.webp"
                         alt="logo image"
                         loading="lazy" height={120}
-              width={120}
+                        width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
                         <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
@@ -229,7 +228,7 @@ export default function Footerlinks() {
                         src="/ds-img/verifide-icon.webp"
                         alt="logo image"
                         loading="lazy" height={120}
-              width={120}
+                        width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
                         <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
@@ -243,7 +242,7 @@ export default function Footerlinks() {
                         src="/ds-img/foot-sure-img.webp"
                         alt="logo image"
                         loading="lazy" height={120}
-              width={120}
+                        width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
                         <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
@@ -254,7 +253,7 @@ export default function Footerlinks() {
               </div>
             </div>
 
-            <div className="flex flex-col items-center justify-start w-1/2 my-2 sm:my-0 gap-2 app-down sm:w-1/4">
+            <div className="flex flex-col items-start justify-start w-1/2 my-2 sm:my-0 gap-2 app-down sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   Get It On Your Device

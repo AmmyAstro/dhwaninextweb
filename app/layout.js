@@ -23,14 +23,6 @@ import { persistor } from "./redux/store";
 // persistor 
 
 
-
-
-
-
-// import {Providers} from "./redux/provider";
-
-
-
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -83,7 +75,7 @@ export default function RootLayout({ children }) {
           </PersistGate>
         </Providers>
       </body>
-    </html>
+    </html >
   );
 }
 

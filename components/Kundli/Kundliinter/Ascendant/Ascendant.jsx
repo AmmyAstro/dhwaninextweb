@@ -60,14 +60,13 @@ export default function AscendantReport() {
     );
   }
 
-  // Check for mainData and the specific extraData property
-  if (error || !ascData || !nakData) { // Use nakData directly
+  if (error || !ascData || !nakData) { 
     return <p className="text-center text-red-500">{error || 'Failed to load report data.'}</p>;
   }
 
 
   return (
-    <section className="w-full px-4 py-6 text-black">
+    <section className="w-full px-4 py-3 text-black">
       <h5 className="text-sm mb-3 text-center md:text-xl text-[#000] font-semibold head-wrap">
         <span className="text-red-500">"General Ascendant: </span> Report"
       </h5>

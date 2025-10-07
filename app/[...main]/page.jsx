@@ -52,11 +52,7 @@ import PrivacyP from "@/components/Homepagecomp/FootPages/PrivacyP";
 import RefundP from "@/components/Homepagecomp/FootPages/RefundP";
 import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";
 import Userchatscr from "@/components/Smcompo/Userchatscr";
-import Yesterlink from "../Horofootlinks/Yesterlink/page";
-import Tomrolink from "../Horofootlinks/Tomorrow/page";
 import RequestForm from "../chatrequest/[chatid]/page";
-import Todaylink from "../Horofootlinks/Today/page";
-import Monthlylink from "../Horofootlinks/Monthly/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
@@ -114,10 +110,6 @@ export default function ServicePage() {
         refundp: <RefundP />,
         disclaimer: <Disclaimer />,
         userchat: <Userchatscr />,
-        yesterlink: <Yesterlink />,
-        tomrolink: <Tomrolink />,
-        todaylink: <Todaylink />,
-        monthlylink: <Monthlylink />,
         lalkitab: <Lalkitab />,
         webmob: <CallOptionModal />,
         // kundlislug: <KundliMilanPage />,
@@ -135,6 +127,10 @@ export default function ServicePage() {
         numerokundli: <Numerokundli />,
         nakhome: <Nakshatra />,
 
+        birth: <Heal pageName="birth" />,
+        faceread: <Heal pageName="faceread" />,
+        pastlife: <Heal pageName="pastlife" />,
+        pendulum: <Heal pageName="pendulum" />,
 
         pranic: <Heal pageName="pranic" />,
         child: <Heal pageName="child" />,
@@ -144,6 +140,7 @@ export default function ServicePage() {
         medical: <Heal pageName="medical" />,
         angel: <Heal pageName="angel" />,
         reiki: <Heal pageName="reiki" />,
+        chakra: <Heal pageName="chakra" />,
         relation: <Heal pageName="relation" />,
         feng: <Heal pageName="feng" />,
         crystal: <Heal pageName="crystal" />,

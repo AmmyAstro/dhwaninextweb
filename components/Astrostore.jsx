@@ -20,7 +20,7 @@ export default function Astrostore() {
     <section className="products_service_new  mt-2 self-center sm:max-w-7xl w-full  p-4 ">
       <div className="container">
         <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
-          • Get the Best Picks & Trending Products at <strong>Dhwani Store</strong> •
+          • Get the Best Picks & Trending Products at <strong>Dhwani Shop</strong> •
         </h1>
 
         <div className="main-product-store-home ">

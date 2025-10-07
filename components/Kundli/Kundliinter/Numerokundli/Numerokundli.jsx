@@ -105,7 +105,7 @@ export default function Numerokundli() {
         <div className="head-wrap flex flex-col gap-10">
           <div className="p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
             <h3 className="text-lg text-center font-bold text-black mb-2">
-              Today's Prediction - {daily?.prediction_date}
+              Today's Prediction : {daily?.prediction_date}
             </h3>
             <p className="text-sm mb-2 leading-relaxed">{daily?.prediction}</p>
             <div className="flex flex-col justify-center md:flex-row gap-2 text-sm font-semibold">
@@ -121,8 +121,8 @@ export default function Numerokundli() {
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-4 text-[#000]">
             {gridItems.map(({ label, value }, i) => (
               <div key={i} className="flex flex-col items-center justify-center p-4 shadow-lg rounded-lg gap-2 bg-gradient-to-r from-[#c54e5a8a] to-[#7042ac8c]">
-                <span className="md:text-xl font-semibold">{value}</span>
-                <span className="bg-white font-semibold rounded-full px-2 md:px-4 py-1 text-xs md:text-[13px]">{label}</span>
+                <span className="md:text-xl text-center font-semibold">{value}</span>
+                <span className="bg-white font-semibold rounded-full px-2 md:px-4 py-1 text-xs md:text-[13px]  ">{label}</span>
               </div>
             ))}
           </div>
@@ -130,7 +130,7 @@ export default function Numerokundli() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             {favItems.map(({ label, value }, i) => (
               <div key={i} className="flex flex-col md:flex-row items-center justify-between shadow-lg rounded-lg px-4 py-3">
-                <span className="text-[#000] font-semibold">{label}</span>
+                <span className="text-[#000]  font-semibold">{label}</span>
                 <span className="text-orange-500 font-semibold">{value}</span>
               </div>
             ))}
