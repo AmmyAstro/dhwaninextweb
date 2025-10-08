@@ -15,7 +15,7 @@ import {
   sendPaymentDetail,
   resetStatusCode,
 } from "../redux/reducer/payment/rechargeSlice";
-import { localStorageHelper } from "../../src/helpers/localStorageHelper";
+
 import toast from "react-hot-toast";
 import CustomButton from "../../components/Custom/CustomButton";
 import Zoom from "react-medium-image-zoom";
@@ -55,16 +55,25 @@ const UserChat = ({
     (state) => state.chat_completed
   );
 
-  const { status_Code, dueTime } = useSelector((state) => state.temp_chat);
+  const { status_Code, dueTime,loading:tempLoading } = useSelector((state) => state.temp_chat);
 
 
+
+const hasToasted = useRef(false);
   const { userData: userChatData } = useSelector((state) => state.getuserDetail);
   const { data = [] } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
   const intakerecord = intake_data.find(item => item.id === userIntakeId);
 
-useEffect(() => {
-}, [intakerecord])
+    const {data:getintake}=useSelector((state)=>state.getintakedata);
+
+  useEffect(() => {
+ 
+  }, [intakerecord])
+    useEffect(() => {
+   
+  }, [getintake])
+
   const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
   const [messages, setMessages] = useState([
@@ -93,6 +102,8 @@ useEffect(() => {
   const typingTimeoutRef = useRef(null);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
+
+
 
   const roomId = room_Id;
   const astroName = astro_Name;
@@ -207,8 +218,6 @@ useEffect(() => {
 
   useEffect(() => {
     if (chatCode === 200) {
-
-
       setReview(true);
       setHide(true);
       dispatch(chatCode_Reset());
@@ -220,6 +229,7 @@ useEffect(() => {
       dispatch(setIdRequest(astroid));
       dispatch(hideChatButton());
       toast.success("Chat End successfully!");
+      router.push("/chatAstro");
 
     }
   }, [chatCode, dispatch, router, astroid]);
@@ -272,6 +282,8 @@ useEffect(() => {
         })
       );
 
+   
+
       setLoading(false);
     }
   }, [statusCode, astro_price, room_Id, astroid, amount, dispatch, time, timeLeft]);
@@ -287,7 +299,7 @@ useEffect(() => {
           "complted_chat",
           { room_id: roomId, astroId: astro_id, userId: userId },
           (response) => {
-            // console.log("Leave chat response:", response);
+      
             if (response.status !== "leave") {
               alert("Failed to end the chat. Please try again.");
             }
@@ -302,39 +314,61 @@ useEffect(() => {
 
   );
 
-  const customer_recharge_complted = useCallback(() => {
-    socket.emit(
-      "customer_recharge_complted",
-      { room_id: roomId, due_time: dueTime },
-      (response) => { }
-    );
-  }, [roomId, dueTime, socket]);
-
-  useEffect(() => {
-    customer_recharge_complted();
-  }, [customer_recharge_complted]);
 
 
-  const startTimer = useCallback(() => {
-    if (intervalRef.current) return;
+const userChatDataRef = useRef(userChatData);
+useEffect(() => {
+  userChatDataRef.current = userChatData;
+}, [userChatData]);
 
-    intervalRef.current = setInterval(() => {
-      setTimeLeft((prevTime) => {
-        if (prevTime <= 1) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-          handleConfirmEndChat();
-          return 0;
-        }
 
-        if (prevTime === 90 || prevTime === 60) {
-          chatOpenPopup();
-        }
+const startTimer = useCallback(() => {
+  if (intervalRef.current) return;
 
-        return prevTime - 1;
-      });
-    }, 1000);
-  }, [chatOpenPopup, handleConfirmEndChat]);
+  intervalRef.current = setInterval(() => {
+    setTimeLeft((prevTime) => {
+      if (prevTime <= 1) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+
+        socket.emit(
+          "complted_chat",
+          { room_id: roomId, astroId: astro_id, userId: userId },
+          (response) => {
+            if (response.status !== "leave") {
+              alert("Failed to end the chat. Please try again.");
+            }
+          }
+        );
+
+        return 0;
+      }
+
+      const userStatus = userChatDataRef.current?.user_status;
+
+      switch (userStatus) {
+        case 0:
+          if (prevTime === 10) chatOpenPopup();
+          break;
+        case 1:
+        case 2:
+          if (prevTime === 90 || prevTime === 60) chatOpenPopup();
+          break;
+        default:
+          break;
+      }
+
+      return prevTime - 1;
+    });
+  }, 1000);
+}, [chatOpenPopup, roomId, astro_id, userId, socket]);
+
+useEffect(() => {
+  return () => clearInterval(intervalRef.current);
+}, []);
+
+
+
 
 
 
@@ -357,18 +391,44 @@ useEffect(() => {
     };
   }, [startTimer]);
 
-  useEffect(() => {
-    if (status_Code === 201) {
-      startTimer();
-      setLoading(false);
-      setTimeLeft(dueTime);
-      toast.success("Payment Add successfully! Enjoy Chat ");
-      customer_recharge_complted();
-      dispatch(resetStatusCode());
-      dispatch(StatusCodereset());
-      dispatch(resetCode());
-    }
-  }, [status_Code, customer_recharge_complted, startTimer, dispatch, dueTime]);
+   const customer_recharge_complted = useCallback(() => {
+  socket.emit(
+    "customer_recharge_complted",
+    { room_id: roomId, due_time: dueTime },
+    (response) => {}
+  );
+}, [roomId, dueTime, socket]);
+
+
+
+
+
+
+
+useEffect(() => {
+ 
+  if (status_Code === 201 && !hasToasted.current) {
+    startTimer();
+    setLoading(false);
+    setTimeLeft(dueTime);
+
+    customer_recharge_complted();
+
+    dispatch(resetStatusCode());
+    dispatch(StatusCodereset());
+    dispatch(resetCode());
+
+    toast.success("Payment Add successfully! Enjoy Chat ");
+    hasToasted.current = true;
+   
+  }
+}, [status_Code, customer_recharge_complted, startTimer, dispatch, dueTime]);
+
+useEffect(() => {
+  if (status_Code !== 201) {
+    hasToasted.current = false;
+  }
+}, [status_Code]);
 
 
 
@@ -422,26 +482,25 @@ useEffect(() => {
     }
   };
 
+
+
+
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
-
-    if (!file || !file.type.startsWith("image/")) {
-      alert("Please select an image only!");
+    if (!file || !file.type.startsWith('image/')) {
+      alert('Please select an image only!');
       return;
     }
 
     const maxAllowedSizeMB = 1;
     const maxAllowedSizeBytes = maxAllowedSizeMB * 1024 * 1024;
-
     if (file.size > maxAllowedSizeBytes) {
-      alert(
-        `Image size exceeds ${maxAllowedSizeMB} MB. Please choose a smaller image.`
-      );
+      alert(`Image size exceeds ${maxAllowedSizeMB} MB. Please choose a smaller image.`);
       return;
     }
 
     const options = {
-      maxSizeMB: maxAllowedSizeMB,
+      maxSizeMB: 1,
       maxWidthOrHeight: 1080,
       useWebWorker: true,
     };
@@ -458,7 +517,7 @@ useEffect(() => {
       reader.readAsDataURL(resizedImageBlob);
       setImageFile(resizedImageBlob);
     } catch (error) {
-      // console.error("Error resizing image:", error);
+      console.error('Error resizing image:', error);
     }
   };
 
@@ -470,7 +529,6 @@ useEffect(() => {
   const customer_recharge = () => {
     socket.emit("customer_recharge", { room_id: roomId }, (response) => { });
   };
-
 
 
 
@@ -551,14 +609,15 @@ useEffect(() => {
     }
   }
 
+
+
   return (
-    <div className="flex items-center justify-center w-full ">
+  <div className="flex items-center justify-center h-full w-full ">
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
-        strategy="afterInteractive"
-      />
+        strategy="afterInteractive" />
 
-      <div className=" w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col md:h-[80vh] h-[100vh]">
+      <div className=" w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col  h-[100%]">
         <div className="flex flex-col">
           <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
             <div className="flex items-center gap-2 md:gap-4">
@@ -567,8 +626,7 @@ useEffect(() => {
                 alt="Logo"
                 className="h-auto md:w-10 w-7"
                 width={50}
-                height={50}
-              />
+                height={50} />
               <div className="flex flex-col text-sm text-white">
                 <span className="md:text-[14px] text-[12px] font-semibold">
                   {astroName}
@@ -604,314 +662,317 @@ useEffect(() => {
             </div>
           </div>
 
-          <div className="flex items-center text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
-            <div className="flex flex-col gap">
-              <span className="text-[12px] text-red-500 font-semibold ">
-                Your balance is running low (under 5 mins). Recharge quickly?
-              </span>
-              <span className="text-[11px] text-black font-light ">
-                <b>Note:</b> Majority of users recharge with at least 10
-                minutes.
-              </span>
-            </div>
-            <div className="flex justify-center gap-3 items-cener">
-              <CustomButton variant={"redc"} onClick={() => handleCheckout(50)}>
-                ₹ 50
-              </CustomButton>
-              <CustomButton
-                variant={"redc"}
-                onClick={() => handleCheckout(100)}
-              >
-                ₹ 100
-              </CustomButton>
-              <CustomButton
-                variant={"redc"}
-                className=""
-                onClick={() => handleCheckout(200)}
-              >
-                {" "}
-                ₹ 200
-              </CustomButton>
-              <CustomButton
-                variant={"redc"}
-                className=""
-                onClick={() => handleCheckout(500)}
-              >
-                {" "}
-                ₹ 500
-              </CustomButton>
-            </div>
-          </div>
+{(userChatData?.user_status === 1 || userChatData?.user_status === 2) && (
+  <div className="flex items-center text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
+    <div className="flex flex-col gap">
+      <span className="text-[12px] text-red-500 font-semibold">
+        Your balance is running low (under 5 mins). Recharge quickly?
+      </span>
+      <span className="text-[11px] text-black font-light">
+        <b>Note:</b> Majority of users recharge with at least 10 minutes.
+      </span>
+    </div>
+    <div className="flex justify-center gap-3 items-center">
+      <CustomButton variant="redc" onClick={() => handleCheckout(50)}>₹ 50</CustomButton>
+      <CustomButton variant="redc" onClick={() => handleCheckout(100)}>₹ 100</CustomButton>
+      <CustomButton variant="redc" onClick={() => handleCheckout(200)}>₹ 200</CustomButton>
+      <CustomButton variant="redc" onClick={() => handleCheckout(500)}>₹ 500</CustomButton>
+    </div>
+  </div>
+)}
+
+
+
+
+
+      </div>
+
+      {/* Header */}
+
+      {/* Chat Messages */}
+      <div className="relative flex-grow">
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div
+            className="w-full h-full bg-center bg-cover opacity-50"
+            style={{ backgroundImage: "url('../bg-dsw.webp')" }}
+          ></div>
         </div>
 
-        {/* Header */}
+        <div className="relative p-2 space-y-2 overflow-y-scroll h-[60vh]">
+          <div className="flex flex-col gap-2 msgs-boxs">
+             {getintake && Object.keys(getintake).length > 0 && (
+            <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-1">
+              <div className="flex flex-col gap-1 msgs-det">
+                <span className="flex items-center gap-2">
+                  <span>Name :</span>
+                  <span>{getintake?.name || ""}</span>
+                </span>
 
-        {/* Chat Messages */}
-        <div className="relative flex-grow">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div
-              className="w-full h-full bg-center bg-cover opacity-50"
-              style={{ backgroundImage: "url('../bg-dsw.webp')" }}
-            ></div>
-          </div>
+                <span className="flex items-center gap-2">
+                  <span>Gender :</span>
+                  <span>{getintake?.gender || ""}</span>
+                </span>
 
-          <div className="relative p-2 space-y-2 overflow-y-scroll h-[50vh]">
-            <div className="flex flex-col gap-2 msgs-boxs">
-              <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-1">
+                <span className="flex items-center gap-2">
+                  <span>B-time :</span>
+                  <span>{getintake?.btime || ""}</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <span>Place :</span>
+                  <span>{getintake?.birth_place || ""}</span>
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <span>Dob :</span>
+                  <span>{getintake?.dob || ""}</span>
+                </span>
+
+                <span className="flex items-center gap-2">
+                  <span>Occupation :</span>
+                  <span>{getintake?.occupation || ""}</span>
+                </span>
+              </div>
+            </div>
+              )}
+
+            {messages.map((msg, index) => (
+              <div
+                key={index}
+                className={`flex flex-col ${msg.sender === "user"
+                  ? "self-end bg-purple-200"
+                  : "self-start bg-yellow-100"} rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1`}
+              >
                 <div className="flex flex-col gap-1 msgs-det">
-                  <span className="flex items-center gap-2">
-                    <span>Name :</span>
-                    <span>{intakerecord?.name || ""}</span>
+                  <span>{msg.message} </span>
+                </div>
+                <div className="flex flex-col gap-1 msgs-det">
+                  {msg.image && (
+                    <Zoom>
+                      <Image
+                        width={100}
+                        height={100}
+                        unoptimized
+                        src={msg.image}
+                        alt="uploaded"
+                        className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
+                    </Zoom>
+                  )}
+                </div>
+                <div className="flex items-center self-end gap-1 time-check">
+                  <span className="text-gray-500 text-[10px]">
+                    {msg.time}
                   </span>
-
-                  <span className="flex items-center gap-2">
-                    <span>Gender :</span>
-                    <span>{intakerecord?.gender || ""}</span>
-                  </span>
-
-                  <span className="flex items-center gap-2">
-                    <span>B-time :</span>
-                    <span>{intakerecord?.btime || ""}</span>
-                  </span>
-                  <span className="flex items-center gap-2">
-                    <span>Place :</span>
-                    <span>{intakerecord?.birth_place || ""}</span>
-                  </span>
-
-                  <span className="flex items-center gap-2">
-                    <span>Dob :</span>
-                    <span>{intakerecord?.dob || ""}</span>
-                  </span>
-
-                  <span className="flex items-center gap-2">
-                    <span>Occupation :</span>
-                    <span>{intakerecord?.occupation || ""}</span>
+                  <span className="text-gray-500 text-[10px]">
+                    <i className="text-blue-400 fa-solid fa-check-double"></i>
+                    <FaCheckDouble size={8} style={{ color: "#32CD32" }} />
                   </span>
                 </div>
               </div>
-
-              {messages.map((msg, index) => (
-                <div
-                  key={index}
-                  className={`flex flex-col ${msg.sender === "user"
-                    ? "self-end bg-purple-200"
-                    : "self-start bg-yellow-100"
-                    } rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1`}
-                >
-                  <div className="flex flex-col gap-1 msgs-det">
-                    <span>{msg.message} </span>
-                  </div>
-                  <div className="flex flex-col gap-1 msgs-det">
-                    {msg.image && (
-                      <Zoom>
-                        <Image
-                          src={msg.image}
-                          alt="uploaded"
-                          className="object-cover w-32 h-32 rounded-lg cursor-zoom-in"
-                        />
-                      </Zoom>
-                    )}
-                  </div>
-                  <div className="flex items-center self-end gap-1 time-check">
-                    <span className="text-gray-500 text-[10px]">
-                      {msg.time}
-                    </span>
-                    <span className="text-gray-500 text-[10px]">
-                      <i className="text-blue-400 fa-solid fa-check-double"></i>
-                      <FaCheckDouble size={8} style={{ color: "#32CD32" }} />
-                    </span>
-                  </div>
-                </div>
-              ))}
-              <div ref={messageEndRef} />
-            </div>
+            ))}
+            <div ref={messageEndRef} />
           </div>
         </div>
+      </div>
 
-        {/* Image Preview */}
-        {imagePreview && (
-          <div className="image-preview-container">
-            <Image
-              src={imagePreview}
-              alt="Image preview"
-              className="image-preview"
-            />
-            <button
-              onClick={() => {
-                setImagePreview(null);
-                setImageFile(null);
-              }}
-              className="remove-image-preview"
-            >
-              <i className="fa-solid fa-times"></i>{" "}
+      {/* Image Preview */}
+      {imagePreview && (
+        <div className="image-preview-container absolute bottom-40 left-0 ">
+          <Image
+            width={100}
+            height={100}
+            unoptimized
+            src={imagePreview}
+            alt="Image preview"
+            className="image-preview" />
 
-            </button>
-          </div>
-        )}
-
-        {/* Message Input */}
-        <div className="flex gap-2 p-2 border-t">
-          <div className="flex items-center w-full gap-2 border rounded-full inp-attach ps-2 pe-3">
-            <input
-              type="text"
-              ref={messageInputRef}
-              value={message}
-              onChange={handleMessageChange}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  sendMessage();
-                }
-              }}
-              placeholder="Type your message..."
-              className="flex-grow px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-2 "
-            />
-            <input
-              type="file"
-              onChange={handleImageChange}
-              accept="image/*"
-              className="hidden"
-              id="image-upload"
-            />
-            <label htmlFor="image-upload" className="cursor-pointer">
-              <FaUpload size={18} style={{ color: "#2f1254" }} />
-            </label>
-          </div>
 
           <button
-            onClick={sendMessage}
-            className="px-6 py-0 text-xs text-white bg-pink-500 rounded-full bold-full"
+            onClick={() => {
+              setImagePreview(null);
+              setImageFile(null);
+            } }
+            className="remove-image-preview"
           >
-            Send
+            ✖
+
           </button>
         </div>
+      )}
 
-        {lowalert && (
-          <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
-            <div className="p-6 bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">
-                Your wallet balance is low.
-              </h2>
-              <p className="mt-2 text-gray-600">
-                Please recharge your wallet to continue chatting with the
-                astrologer.
-              </p>
+      {/* Message Input */}
+      <div className="flex gap-2 p-2 border-t">
+        <div className="flex items-center w-full gap-2 border rounded-full inp-attach ps-2 pe-3">
+          <input
+            type="text"
+            ref={messageInputRef}
+            value={message}
+            onChange={handleMessageChange}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                sendMessage();
+              }
+            } }
+            placeholder="Type your message..."
+            className="flex-grow px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-2 " />
+          <input
+            type="file"
+            onChange={handleImageChange}
+            accept="image/*"
+            className="hidden"
+            id="image-upload" />
+          <label htmlFor="image-upload" className="cursor-pointer">
+            <FaUpload size={18} style={{ color: "#2f1254" }} />
+          </label>
+        </div>
 
-              <div className="flex justify-center gap-4 mt-4">
-                <button
-                  className="px-4 py-2 text-white bg-green-500 rounded-md"
-                  onClick={lowBalance}
-                >
+        <button
+          onClick={sendMessage}
+          className="px-6 py-0 text-xs text-white bg-pink-500 rounded-full bold-full"
+        >
+          Send
+        </button>
+      </div>
+
+      {lowalert && (
+        <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
+          <div className="p-6 bg-white rounded-lg shadow-lg">
+            <h2 className="text-xl font-semibold text-red-500">
+              Your wallet balance is low.
+            </h2>
+            <p className="mt-2 text-gray-600">
+              Please recharge your wallet to continue chatting with the
+              astrologer.
+            </p>
+
+            {
+              userChatData?.user_status === 0 && 
+              <div className="flex justify-center gap-3 items-center mt-4">
+                <button className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={lowBalance}>
                   Ok
                 </button>
               </div>
-            </div>
-          </div>
-        )}
+            }
 
-        {/* End Chat Confirmation Modal */}
-        {showConfirmModal && (
-          <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
-            <div className="p-6 bg-white rounded-lg shadow-lg">
-              <p className="text-sm text-center text-black">
-                Are you sure you want to end the chat?
-              </p>
-              <div className="flex justify-center gap-4 mt-4">
-                <button
-                  className="px-4 py-2 text-white bg-green-500 rounded-md"
-                  onClick={() => handleConfirmEndChat(true)}
-                >
-                  Yes
-                </button>
-                <button
-                  className="px-4 py-2 text-white bg-red-500 rounded-md"
-                  onClick={() => handleConfirmEndChat(false)}
-                >
-                  No
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Popup for leave_chat */}
-
-        {completedChat && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-            <div className="p-6 text-center bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">
-                Chat Completed!{" "}
-              </h2>
-              <p className="mt-2 text-gray-600">
-                Your session ended. Please recharge your wallet to reconnect,
-                Thank you!
-              </p>
-            </div>
-          </div>
-        )}
-
-        {reviewmsg && (
-          <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
-            <div className="p-6 text-center bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">
-                Chat Review!{" "}
-              </h2>
-              <p className="mt-2 text-gray-600">
-                Your FeedBack Has Been Submitted! Thank you!
-              </p>
-            </div>
-          </div>
-        )}
-
-        {review && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
-            <div className="relative w-full max-w-md p-6 text-center bg-white rounded-lg shadow-lg">
-              {/* Close Button */}
+            {
+              (userChatData?.user_status === 1 || userChatData?.user_status === 2) &&
+               <div className="flex justify-center gap-4 mt-4">
               <button
-                onClick={closereview}
-                className="absolute text-xl font-bold text-gray-500 top-2 right-2 hover:text-red-500"
-                aria-label="Close"
+                className="px-4 py-2 text-white bg-green-500 rounded-md"
+                onClick={lowBalance}
               >
-                &times;
+                Ok
               </button>
+            </div>
+            }
 
-              <h2 className="mb-4 text-2xl font-bold text-red-500">
-                {astroName} Review
-              </h2>
+           
 
-              {/* Star Rating */}
-              <div className="flex justify-center mb-4">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <span
-                    key={star}
-                    className={`text-2xl cursor-pointer ${star <= rating ? "text-yellow-400" : "text-gray-300"
-                      }`}
-                    onClick={() => setRating(star)}
-                  >
-                    ★
-                  </span>
-                ))}
-              </div>
 
-              <textarea
-                className="w-full p-2 mb-4 text-gray-800 border border-gray-300 rounded-md resize-none placeholder:text-gray-600 focus:outline-none focus:ring-2 "
-                rows="3"
-                placeholder="Write your review here..."
-                value={reviewText}
-                onChange={(e) => setReviewText(e.target.value)}
-              />
+          </div>
+        </div>
+      )}
 
-              <div className="flex flex-col gap-3 mt-4">
-                <button className="px-4 py-2 font-semibold text-white bg-green-500 rounded hover:bg-green-600">
-                  Submit Review
-                </button>
-              </div>
+      {/* End Chat Confirmation Modal */}
+      {showConfirmModal && (
+        <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
+          <div className="p-6 bg-white rounded-lg shadow-lg">
+            <p className="text-sm text-center text-black">
+              Are you sure you want to end the chat?
+            </p>
+            <div className="flex justify-center gap-4 mt-4">
+              <button
+                className="px-4 py-2 text-white bg-green-500 rounded-md"
+                onClick={() => handleConfirmEndChat(true)}
+              >
+                Yes
+              </button>
+              <button
+                className="px-4 py-2 text-white bg-red-500 rounded-md"
+                onClick={() => handleConfirmEndChat(false)}
+              >
+                No
+              </button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
-      <AlertLoading show={chatloading} title="Please Waiting..." />
+      {/* Popup for leave_chat */}
+
+      {completedChat && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="p-6 text-center bg-white rounded-lg shadow-lg">
+            <h2 className="text-xl font-semibold text-red-500">
+              Chat Completed!{" "}
+            </h2>
+            <p className="mt-2 text-gray-600">
+              Your session ended. Please recharge your wallet to reconnect,
+              Thank you!
+            </p>
+          </div>
+        </div>
+      )}
+
+      {reviewmsg && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="p-6 text-center bg-white rounded-lg shadow-lg">
+            <h2 className="text-xl font-semibold text-red-500">
+              Chat Review!{" "}
+            </h2>
+            <p className="mt-2 text-gray-600">
+              Your FeedBack Has Been Submitted! Thank you!
+            </p>
+          </div>
+        </div>
+      )}
+
+      {review && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="relative w-full max-w-md p-6 text-center bg-white rounded-lg shadow-lg">
+            {/* Close Button */}
+            <button
+              onClick={closereview}
+              className="absolute text-xl font-bold text-gray-500 top-2 right-2 hover:text-red-500"
+              aria-label="Close"
+            >
+              &times;
+            </button>
+
+            <h2 className="mb-4 text-2xl font-bold text-red-500">
+              {astroName} Review
+            </h2>
+
+            {/* Star Rating */}
+            <div className="flex justify-center mb-4">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <span
+                  key={star}
+                  className={`text-2xl cursor-pointer ${star <= rating ? "text-yellow-400" : "text-gray-300"}`}
+                  onClick={() => setRating(star)}
+                >
+                  ★
+                </span>
+              ))}
+            </div>
+
+            <textarea
+              className="w-full p-2 mb-4 text-gray-800 border border-gray-300 rounded-md resize-none placeholder:text-gray-600 focus:outline-none focus:ring-2 "
+              rows="3"
+              placeholder="Write your review here..."
+              value={reviewText}
+              onChange={(e) => setReviewText(e.target.value)} />
+
+            <div className="flex flex-col gap-3 mt-4">
+              <button className="px-4 py-2 font-semibold text-white bg-green-500 rounded hover:bg-green-600">
+                Submit Review
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div><AlertLoading show={chatloading} title="Please Waiting..." />
+    <AlertLoading show={tempLoading} title="Please Waiting..." />
     </div>
   );
 };

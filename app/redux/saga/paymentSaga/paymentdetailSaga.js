@@ -1,4 +1,4 @@
-import { call, put, takeEvery } from "redux-saga/effects";
+import { call, put, takeEvery, takeLatest } from "redux-saga/effects";
 import { API_ENDPOINTS, getAuthHeaders } from "../../config/apiConfig";
 import axios from "axios";
 import {
@@ -12,8 +12,9 @@ import {
 const sendPayment_Detail = async (payload) => {
   const token = getAuthHeaders();
 const headers = {
-   Authorization: `${token}`
-  };
+    Authorization: token, 
+    "Content-Type": "application/json",
+  }
 
 
 
@@ -25,6 +26,8 @@ function* paymentDetails(action) {
   try {
     const response = yield call(sendPayment_Detail, action.payload);
 
+
+
  
     if (response?.data?.success) {
       yield put(
@@ -32,12 +35,14 @@ function* paymentDetails(action) {
           response: {
             data: response.data,
             status: response.status,
-            headers: { ...response.headers },
-            status: response?.data?.success,
+            success: response?.data?.success,
+           
           },
         })
       );
     } else {
+
+      console.error("Payment Details Failed:", response);
       yield put(PaymentDetailFail({ response }));
     }
   } catch (error) {
@@ -47,5 +52,5 @@ function* paymentDetails(action) {
 }
 
 export default function* paymentdetailSaga() {
-  yield takeEvery(sendPaymentDetail.type, paymentDetails);
+  yield takeLatest(sendPaymentDetail.type, paymentDetails);
 }

@@ -26,6 +26,8 @@ import { resetChatAlertData, setChatAlertLoading } from "../../redux/reducer/cha
 import { useRouter } from "next/navigation";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
+import { getIntakeDataRequest } from "@/app/redux/reducer/intake/getIntakeData";
+
 
 
 
@@ -57,6 +59,7 @@ export default function RequestForm({ params }) {
   const dispatch = useDispatch();
 
   const [intake_Id, setInatkeId] = useState(null);
+const [chatsend,setChatSend]=useState("");
 
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -78,13 +81,16 @@ export default function RequestForm({ params }) {
   }, []);
 
 
-  useEffect(() => {
-    if (!socket) return;
 
-    if (!intake_data || intake_data.length === 0) {
-      dispatch(fetchIntakeRequest());
-    }
-  }, [socket, intake_data, dispatch]);
+
+  useEffect(() => {
+      if (!socket) return;
+  dispatch(fetchIntakeRequest()); 
+ 
+  }, [dispatch,socket]);
+
+
+
 
   const { data: astrologerRawData = [] } = useSelector(
     (state) => state.astrologerReducer
@@ -141,6 +147,11 @@ export default function RequestForm({ params }) {
           is_promotional
         })
       );
+
+      setChatSend(1);
+
+      
+    
       dispatch(resetChatAlertData());
       setDisabled(true);
     }
@@ -207,39 +218,58 @@ export default function RequestForm({ params }) {
         request_type: requesttype,
       };
 
+
+
+
       dispatch(IntakeFromRequest({ intakedata }));
+
+      
 
       setAlert(true);
       setRoomId(roomid);
+  const chattimeInMin = chatData.chatTime;
+const intakeId = intake_data?.find((item) => item.id === intake_Id);
 
-      const chattimeInMin = chatData.chatTime;
+ let messageData = {
+      message: " sent a chat request!",
+      phoneNumber: "***********",
+      room_id: roomid,
+      astro_id: astro_id || "",
+      user_id: user?.id || "",
+      is_promotional: true,
+      astro_name: astrologer?.full_name || "",
+      maximum_time: chattimeInMin || 0,
+    };
 
+    
 
+   if (chatsend === 1) {
 
-      const intakeId = intake_data?.find((item) => item.id === intake_Id);
-      const messageData = {
-        message: " sent a chat request!",
-        userName: intakeId?.name || "Unknown",
+      dispatch(getIntakeDataRequest(intakedata));
+      messageData = {
+        ...messageData,
+        userName: name || "Unknown",
         gender: usergender || "",
-        dateOfBirth: intakeId?.birth_place || "",
-        timeOfBirth: intakeId?.btime || "",
-        occupation: intakeId?.occupation || "",
-        location: intakeId?.birth_place || "",
-        phoneNumber: "***********",
-        room_id: roomid,
-        astro_id: astro_id || "",
-        user_id: user?.id || "",
-        is_promotional: true,
-        astro_name: astrologer?.full_name || "",
-        maximum_time: chattimeInMin || 0,
+        dateOfBirth: dob || "",
+        timeOfBirth: time || "",
+        occupation: occupation || "",
+        location: place || "",
       };
+    } else {
+          dispatch(getIntakeDataRequest(intakeId));
+      messageData = {
+        ...messageData,
+        userName: intakeId?.name || name || "Unknown",
+        gender: intakeId?.gender || usergender || "",
+        dateOfBirth: intakeId?.dob || dob || "",
+        timeOfBirth: intakeId?.btime || time || "",
+        occupation: intakeId?.occupation || occupation || "",
+        location: intakeId?.birth_place || place || "",
+      };
+    }
 
-
-
-
-      socket.emit("chat_request", messageData);
-
-      const astrlogerdata = {
+ socket.emit("chat_request", messageData);
+const astrlogerdata = {
         astro_id,
         status: 2,
       };
@@ -283,7 +313,8 @@ export default function RequestForm({ params }) {
     router,
     socket,
     intake_Id,
-    intake_data
+    intake_data,
+    chatsend
   ]);
 
 

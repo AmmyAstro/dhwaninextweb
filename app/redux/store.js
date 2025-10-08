@@ -33,6 +33,7 @@ import daUserFormReducer from "./services/daUserFormSlice";
 import idSlice from "./reducer/chat/idSlice.js";
 
 import chatButton from "./reducer/chat/chatButton.js";
+import getIntakeData from "./reducer/intake/getIntakeData.js";
 
 
 
@@ -115,6 +116,7 @@ const rootReducer = combineReducers({
   // Amrender Slice 
  daUserForm: persistedDaUserFormReducer, 
  chatbutton:chatButton,
+ getintakedata:getIntakeData,
 
   [astrologyApi.reducerPath]: astrologyApi.reducer
 });

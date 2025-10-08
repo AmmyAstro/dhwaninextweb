@@ -135,7 +135,7 @@ export default function Kuninter() {
         ))}
       </div>
       {/* <Personal /> */}
-      <Callchatsec/>
+      {/* <Callchatsec/> */}
     </section>
   );
 }

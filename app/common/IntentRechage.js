@@ -26,6 +26,7 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
     const { statusCode } = useSelector((state) => state.recharge_payment);
     const [user, setUserData] = useState("");
 
+   
     
       const { userData } = useSelector((state) => state.getuserDetail);
 

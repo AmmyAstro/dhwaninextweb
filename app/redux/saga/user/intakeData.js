@@ -24,7 +24,7 @@ function* fetchCustomerIntakeDataWorker(action) {
   try {
     const response = yield call(intakeData, action.payload);
 
-    console.log(":Xa",response);
+
    yield put(fetchIntakeSuccess(response.data));
   } catch (error) {
 

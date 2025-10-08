@@ -11,10 +11,19 @@ import { RxDashboard } from "react-icons/rx";
 import { BiSupport } from "react-icons/bi";
 import { customer_url } from "@/app/redux/config/apiConfig";
 
+// import { persistStore } from "redux-persist";
+
+// import { persistor } from '../store' // your redux persistor
+
+import { persistor } from "../app/redux/store";
+import { useRouter } from "next/navigation";
+
 
 export default function Header({ openSignInModal }) {
   //  user profile
   const [isUserOpen, setIsUserOpen] = useState(false);
+
+  const router = useRouter();
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -40,11 +49,19 @@ export default function Header({ openSignInModal }) {
     }
   });
 
+
+
+
+
+
   const LogOut = () => {
     localStorageHelper.removeItem("access_token");
     toast.success("Logout successfully", {
       position: "top-center",
     });
+    persistor.purge()
+
+    router.push("/");
 
     dispatch(resetPaymentStatus());
     setValue(false);

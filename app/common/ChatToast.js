@@ -242,8 +242,8 @@ export default function ChatToast({
 
 
       {openCode === 201 && (
-        <div className="fixed inset-0 z-30 flex items-center justify-center bg-[#00000053] backdrop-blur-md">
-          <div className="bg-white absolute bottom-0 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[600px]">
+        <div className="fixed inset-0 z-99999 rounded-xl flex items-center justify-center bg-[#00000053] backdrop-blur-sm">
+          <div className="bg-white absolute z-999  rounded-xl h-[90vh] bottom-7 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[800px]">
             <UserChat
               room_Id={room_Id}
               astro_Name={astrologerData?.data?.astro_name}
