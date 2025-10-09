@@ -71,12 +71,18 @@ export default function Astronewcard() {
   const [astroId, setAstroId] = useState(0);
   const [busyAstros, setBusyAstros] = useState([]);
 
-  const astrologerlist = Array.isArray(data)
-    ? data.filter((item) => item.availability === 1)
+  const astrologerlist = Array.isArray(data?.sortedAstrologers)
+    ? data?.sortedAstrologers.filter((item) => item.availability === 1)
     : Array.isArray(data?.astrologers)
       ? data.astrologers.filter((item) => item.availability === 1)
       : [];
 
+
+
+
+
+
+ 
   const chatredirect = (astroid) => {
     setAlert(true);
     setTimeout(() => {
@@ -94,7 +100,7 @@ export default function Astronewcard() {
   };
 
   useEffect(() => {
-    dispatch(fetchAstrologers());
+     dispatch(fetchAstrologers({ page:1, limit: 6 }));
   }, [dispatch]);
 
   useEffect(() => {

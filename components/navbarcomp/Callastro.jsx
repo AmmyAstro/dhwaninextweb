@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState,useCallback,useRef } from "react";
 import FilterBar from "../Smcompo/Filter";
 import AstroCCard from "./AstroCCard";
 import AstrowaitPop from "../Smcompo/AstrowaitPop";
@@ -10,17 +10,65 @@ import { useDispatch, useSelector } from "react-redux";
 
 
 export default function Callastro() {
+  const router = useRouter();
   const dispatch = useDispatch();
+
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const limit = 12;
 
-  const [showAstrowaitPop, setShowAstrowaitPop] = useState(false);
-  const { data = [], loading } = useSelector(
-    (state) => state.astrologerReducer
-  );
-  const filteredData = data.filter((item) =>
-    item.full_name.toLowerCase().includes(search.toLowerCase())
+    const [showAstrowaitPop, setShowAstrowaitPop] = useState(false);
+
+  const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
+
+  const allAstrologers = Array.isArray(data.sortedAstrologers) ? data.sortedAstrologers : [];
+
+  const filteredAstrologers = allAstrologers.filter((item) =>
+    item.full_name?.toLowerCase().includes(search.toLowerCase())
   );
 
+  const loadAstrologers = useCallback(() => {
+    dispatch(fetchAstrologers({ page, limit }));
+  }, [dispatch, page]);
+
+  useEffect(() => {
+    loadAstrologers();
+  }, [loadAstrologers]);
+
+  useEffect(() => {
+    setPage(1);
+  }, [search]);
+
+
+  const debounceTimeout = useRef(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (debounceTimeout.current) return;
+
+      debounceTimeout.current = setTimeout(() => {
+        debounceTimeout.current = null;
+
+        const nearBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight;
+
+        const hasMore = allAstrologers.length < (data.total || 0);
+
+        if (nearBottom && !loading && hasMore) {
+          setPage((prevPage) => prevPage + 1);
+        }
+      }, 200); 
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      if (debounceTimeout.current) {
+        clearTimeout(debounceTimeout.current);
+      }
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, [allAstrologers.length, data.total, loading]);
 
 
   useEffect(() => {
@@ -40,7 +88,7 @@ export default function Callastro() {
         onFilter={() => { }}
         onSort={() => { }}
         searchValue={search}
-        onSearchChange={e => setSearch(e.target.value)}
+      onSearchChange={(e) => setSearch(e.target.value)}
         mode="call"
        
       />
@@ -50,7 +98,7 @@ export default function Callastro() {
       )}
 
 
-      <AstroCCard mode="call" data={filteredData} loading={loading}  />
+      <AstroCCard mode="call" data={filteredAstrologers} loading={loading}  />
 
     </section>
   );

@@ -29,11 +29,14 @@ export default function Recastro() {
      const { data = [], loading } = useSelector(
     (state) => state.astrologerReducer
   );
-const astrologerlist = data?.filter((item) => item.availability === 1);
+const astrologerlist = data?.sortedAstrologers?.filter((item) => item.availability === 1);
 useEffect(()=>{
 },[astrologerlist])
 
 
+
+
+ 
 
 
 const chatredirect = (astroid) => {
