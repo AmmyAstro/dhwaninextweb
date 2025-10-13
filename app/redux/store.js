@@ -35,6 +35,8 @@ import idSlice from "./reducer/chat/idSlice.js";
 import chatButton from "./reducer/chat/chatButton.js";
 import getIntakeData from "./reducer/intake/getIntakeData.js";
 
+import AstrologerDetail from "./reducer/astrologer/AstrologerDetail.js";
+
 
 
 const daUserFormPersistConfig = {
@@ -117,6 +119,7 @@ const rootReducer = combineReducers({
  daUserForm: persistedDaUserFormReducer, 
  chatbutton:chatButton,
  getintakedata:getIntakeData,
+ astrologerdetail:AstrologerDetail,
 
   [astrologyApi.reducerPath]: astrologyApi.reducer
 });

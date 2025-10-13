@@ -27,9 +27,7 @@ import { useRouter } from "next/navigation";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
 import { getIntakeDataRequest } from "@/app/redux/reducer/intake/getIntakeData";
-
-
-
+import { RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
 
 
 export default function RequestForm({ params }) {
@@ -92,16 +90,18 @@ const [chatsend,setChatSend]=useState("");
 
 
 
-  const { data: astrologerRawData = [] } = useSelector(
-    (state) => state.astrologerReducer
-  );
 
-  const astrologerData = astrologerRawData?.find((item) => item.id == astro_id);
+  const {astrologerloading,astrologerdata:astro}= useSelector((state)=>state.astrologerdetail);
+useEffect(() => {
+ dispatch(RequestAstrologerDetail({astro_id: parseInt(astro_id)}))
+ }, [dispatch,astro_id]);
+
+
   useEffect(() => {
-    if (astrologerData) {
-      setAstrologer(astrologerData);
+    if (astro) {
+      setAstrologer(astro);
     }
-  }, [astrologerData]);
+  }, [astro]);
 
   const {
     loading: dataloading,
@@ -487,6 +487,7 @@ const astrlogerdata = {
       )}
 
       <AlertLoading show={dataloading} title="Please Wait..." />
+     <AlertLoading show={astrologerloading} title="Fetch Astrologer..." />
     </div>
   );
 }

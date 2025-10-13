@@ -20,7 +20,7 @@ const intakeData = (payload) => {
 
 function* fetchCustomerIntakeDataWorker(action) {
 
-  console.log("aSas");
+
   try {
     const response = yield call(intakeData, action.payload);
 

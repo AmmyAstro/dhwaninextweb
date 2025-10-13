@@ -21,6 +21,8 @@ import CallRequestCard from "../../CallComponent/CallRequestCard";
 import JoinRoom from "../../CallComponent/JoinRoom";
 import { CallOptionModal } from "../../common";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
+import { RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
+
 
 
 
@@ -87,16 +89,15 @@ useEffect(() => {
 
 
 
-  const { data: astrologerRawData = [] } = useSelector(
-    (state) => state.astrologerReducer
-  );
-  const astrologerData = astrologerRawData?.find((item) => item.id == astro_id);
-
-  useEffect(() => {
-    if (astrologerData) {
-      setAstrologer(astrologerData);
+  const {astrologerloading,astrologerdata:astro}= useSelector((state)=>state.astrologerdetail);
+useEffect(() => {
+ dispatch(RequestAstrologerDetail({astro_id: parseInt(astro_id)}))
+ }, [dispatch,astro_id]);
+ useEffect(() => {
+    if (astro) {
+      setAstrologer(astro);
     }
-  }, [astrologerData]);
+  }, [astro]);
 
   const {
     loading: dataloading,
@@ -343,6 +344,7 @@ useEffect(() => {
       )}
 
       <AlertLoading show={dataloading} title="Chat Request..." />
+       <AlertLoading show={astrologerloading} title="Fetch Astrologer..." />
 
 
       {callPopUp && (

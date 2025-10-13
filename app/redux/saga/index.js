@@ -21,11 +21,7 @@ import GetHistory from './follow/GetHistory';
 import completedcallSaga from './callingSaga/completedcallSaga';
 import phonecallSaga from './callingSaga/phonecallSaga';
 import idSaga from './chatSaga/idSaga';
-
-
-
-
-
+import AstrologerDetailSaga from './astrology-api-saga/AstrologerDetailSaga.js';
 
 export default function* rootSaga() {
   yield all([authSaga(),
@@ -48,7 +44,8 @@ export default function* rootSaga() {
   GetHistory(),
   completedcallSaga(),
   phonecallSaga(),
-  idSaga()
+  idSaga(),
+  AstrologerDetailSaga()
   ]);
 }
-// ...existing code...
+

@@ -10,6 +10,10 @@ import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { fetchUsersRequest } from "@/app/redux/reducer/astrologer/UserFollowSlice";
 import { getHistoryRequest } from "@/app/redux/reducer/astrologer/getFollowHistory";
+import { RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
+
+
+
 
 export default function Astroprofile() {
   const router = useRouter();
@@ -21,16 +25,19 @@ export default function Astroprofile() {
   const [hide, setHide] = useState(true);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-  const { data = [] } = useSelector((state) => state.astrologerReducer);
+
   const { loading } = useSelector((state) => state.followastrologer);
   const { resposeData } = useSelector((state) => state.getfollowhistory);
 
-  const astro = data?.find((item) => item.id == id);
+const {astrologerloading,astrologerdata:astro}= useSelector((state)=>state.astrologerdetail);
 
-  // ✅ Hooks must come before any return
-  useEffect(() => {
+useEffect(()=>{
+
+},[astro])
+useEffect(() => {
     if (id) {
       dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
+      dispatch(RequestAstrologerDetail({astro_id: parseInt(id)}))
     }
   }, [dispatch, id]);
 
@@ -73,10 +80,10 @@ export default function Astroprofile() {
     }
   };
 
-  // ✅ Safe conditional rendering after hooks
-  if (!astro) return <div>Astrologer Not found</div>;
+
 
   return (
+
     <div className="w-full p-3 pt-5 md:p-6 md:pt-10">
       <div className="max-w-6xl p-3 mx-auto rounded-lg shadow-md bg-gradient-to-r from-yellow-100 via-yellow-50 to-yellow-100 md:p-6">
         <div className="flex items-center justify-end">
@@ -85,14 +92,14 @@ export default function Astroprofile() {
 
         <div className="flex flex-col gap-5 sm:flex-row md:gap-10">
           <div className="flex flex-col items-center gap-2">
-            <Image
-              src={`/ds-img/${astro.profile_image}`}
-              alt={astro.full_name}
-              width={100}
-              height={100}
-              objectFit="cover"
-              className="overflow-hidden border-4 border-yellow-400 rounded-full lg:w-50 lg:h-50 w-30 h-30"
-            />
+        <Image
+  src={`/ds-img/${astro?.profile_image}`}
+alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'}
+  width={100}
+  height={100}
+  objectFit="cover"
+  className="overflow-hidden border-4 border-yellow-400 rounded-full lg:w-50 lg:h-50 w-30 h-30"
+/>
 
             {astrofollow === 1 && (
               <button
@@ -209,6 +216,7 @@ export default function Astroprofile() {
       )}
 
       <AlertLoading show={loading} title="Please Wait.." />
+      <AlertLoading show={astrologerloading} title="Please Wait" />
     </div>
   );
 }

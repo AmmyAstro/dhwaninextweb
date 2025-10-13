@@ -21,8 +21,7 @@ function* userFollow(action) {
 
     try {
         const res = yield call(apidata, action.payload);
-
-        yield put(followUserRequest(res?.data));
+       yield put(followUserRequest(res?.data));
     } catch (error) {
         yield put(userActionFailure(error.message));
 
