@@ -12,7 +12,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
   const [show, setShow] = useState(false);
   const [selectedCity, setSelectedCity] = useState(null); 
 
-  // Load cities once when search starts
+ 
   useEffect(() => {
     if (searchTerm.length < 2 || allCities.length > 0) return;
 

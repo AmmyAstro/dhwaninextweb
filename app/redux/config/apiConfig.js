@@ -1,5 +1,5 @@
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "https://astrologermicro.onrender.com/api/";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5002/api/";
 const API_AUTH_URL = process.env.NEXT_PUBLIC_API_AUTH_URL || "http://localhost:5003/api/";
 const PAYMENT_MICRO = process.env.NEXT_PUBLIC_PAYMENT_MICRO || "http://localhost:5005/api/";
 const CHAT_MICRO = process.env.NEXT_PUBLIC_CHAT_MICRO || "http://localhost:8001/api/";
@@ -34,11 +34,12 @@ export const API_ENDPOINTS = {
   AstrologerFollowHistory: `${API_BASE_URL}get_follow_history`,
   COMPLETED_CALL: `${CHAT_MICRO}call_complted`,
   COMPLETED_PHONECALL: `${CHAT_MICRO}phonecall_complted`,
+  ASTROLOGER_DETAIL:`${API_BASE_URL}get_astrologer_profile`,
 };
 
 
 export const getAuthHeaders = () => {
   const token = localStorageHelper.getItem("access_token");
-  return token ? { Authorization: `Bearer ${token}` } : {};
+  return `Bearer ${token}`;
 };
 

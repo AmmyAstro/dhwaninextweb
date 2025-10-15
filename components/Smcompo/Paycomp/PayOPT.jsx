@@ -24,13 +24,14 @@ export default function PayOPT({ amount,oriamount }) {
 
   const dispatch = useDispatch();
   const { statusCode } = useSelector((state) => state.recharge_payment);
+     const { userData } = useSelector((state) => state.getuserDetail);
   const [user, setUserData] = useState("");
-  const userData = localStorageHelper.getItem("user_detail");
+
   useEffect(() => {
     if (userData) {
       setUserData(userData);
     }
-  }, []);
+  }, [userData]);
 
       useEffect(() => {
 }, [oriamount]);

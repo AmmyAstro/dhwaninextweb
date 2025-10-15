@@ -44,7 +44,7 @@ export default function Matching() {
         setShowSumoutPage(false);
     };
 
-
+//  work for api code 
     return (
         <div className="relative w-full">
             {showPopup && (
@@ -138,7 +138,7 @@ export default function Matching() {
                                             Match Making to see if their stars suit them.
                                         </p>
                                     </div>
-
+{/*  */}
                                     <div className="mb-4 flex flex-col items-center justify-between">
                                         <label className="block  text-sm md:text-base text-gray-700 font-semibold mb-2">
                                             Select Your Required Yearly Prediction

@@ -17,6 +17,11 @@ import { ChatToast } from "./common";
 import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 import ScrollToTop from "../Hooks/ScrollTop";
 
+import { PersistGate } from "redux-persist/integration/react";
+import { persistor } from "./redux/store";
+// import { persistReducer } from "redux-persist";
+// persistor 
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -47,7 +52,8 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <Providers>
-          <ScrollToTop />
+            <PersistGate loading={null} persistor={persistor}>
+          <ScrollToTop/>
           <ZodiacProvider>
             <SocketProvider>
               <div className="fixed top-0 left-0 head_nav_top_all z-333">
@@ -66,6 +72,7 @@ export default function RootLayout({ children }) {
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
           </ZodiacProvider>
+          </PersistGate>
         </Providers>
       </body>
     </html >

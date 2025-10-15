@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchIntakeRequest } from "@/app/redux/reducer/auth/intakeSlice";
 import { CustomerRequest, AlertLoading, LocationSelector } from "@/app/common";
 import toast from "react-hot-toast";
-import { ChatRequestCard } from "@/app/ChatComponent";
+
 import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams, useRouter } from "next/navigation";
@@ -15,12 +15,14 @@ import {
   resetCode,
   sendChatRequest,
 } from "../../redux/reducer/chat/sendRequestSlice";
-import { getUserFetch } from "../../redux/reducer/auth/userSlice";
-import { setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
+
+
 import CallRequestCard from "../../CallComponent/CallRequestCard";
 import JoinRoom from "../../CallComponent/JoinRoom";
 import { CallOptionModal } from "../../common";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";
+import { RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
+
 
 
 
@@ -52,36 +54,50 @@ export default function RequestForm({ params }) {
   const [callPopUp, setCallPopUp] = useState(false);
 
   const { userData } = useSelector((state) => state.getuserDetail);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+
     if (userData) {
-    }
-  }, [userData]);
-  useEffect(() => {
-    const storedData = localStorageHelper.getItem("user_detail");
-    if (storedData) {
-      setUser(storedData);
+      setUser(userData);
     }
     dispatch(fetchAstrologers());
-    dispatch(fetchIntakeRequest());
+}, [dispatch,userData]);
 
 
-  }, [dispatch]);
 
 
-  const { data = [], loading } = useSelector((state) => state.intake);
+ const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
 
-  const { data: astrologerRawData = [] } = useSelector(
-    (state) => state.astrologerReducer
-  );
-  const astrologerData = astrologerRawData?.find((item) => item.id == astro_id);
+useEffect(() => {
+  setIsClient(true);
+}, []);
+
 
   useEffect(() => {
-    if (astrologerData) {
-      setAstrologer(astrologerData);
+  if (!socket) return;
+
+  if (!intake_data || intake_data.length === 0) {
+    dispatch(fetchIntakeRequest());
+  }
+}, [socket, intake_data, dispatch]);
+  
+
+ 
+
+
+
+
+  const {astrologerloading,astrologerdata:astro}= useSelector((state)=>state.astrologerdetail);
+useEffect(() => {
+ dispatch(RequestAstrologerDetail({astro_id: parseInt(astro_id)}))
+ }, [dispatch,astro_id]);
+ useEffect(() => {
+    if (astro) {
+      setAstrologer(astro);
     }
-  }, [astrologerData]);
+  }, [astro]);
 
   const {
     loading: dataloading,
@@ -296,7 +312,7 @@ useEffect(() => {
             </form>
           </div>
 
-          {intake_data && (
+          {isClient &&  intake_data && (
             <div className="flex flex-col text-black recent-container">
               <h2 className="recent-heading">Continue With Recent Profiles</h2>
               {intake_data.map((item, index) => (
@@ -327,7 +343,8 @@ useEffect(() => {
         </div>
       )}
 
-      <AlertLoading show={dataloading} title="Please Wait" />
+      <AlertLoading show={dataloading} title="Chat Request..." />
+       <AlertLoading show={astrologerloading} title="Fetch Astrologer..." />
 
 
       {callPopUp && (

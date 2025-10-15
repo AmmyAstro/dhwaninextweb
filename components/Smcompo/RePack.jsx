@@ -6,6 +6,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchPack } from "../../app/redux/reducer/payment/packSlice";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
+import CustomButton from "../Custom/CustomButton";
+
 
 const RePack = ({ setShowProDetail }) => {
   const dispatch = useDispatch();
@@ -32,9 +34,13 @@ const RePack = ({ setShowProDetail }) => {
     }
   }, []);
 
-  useEffect(() => {
+useEffect(() => {
+
+  console.log("packData", packData);
+  if (!packData || packData.length === 0) {
     dispatch(fetchPack());
-  }, []);
+  }
+}, [dispatch, packData]);
 
   return (
     <div className="p-6 w-7xl">
@@ -55,16 +61,8 @@ const RePack = ({ setShowProDetail }) => {
                   </span>
                 </div>
 
-                {packLoading ? (
-                  <div className="flex flex-col items-center px-4 py-2 font-medium text-black transition bg-yellow-400 rounded-full shadow-xl hover:bg-yellow-500">
-                    <span>
-                      Available balance <b>:</b>
-                    </span>
-                    <span> ₹ {userData?.balance_amount}.00</span>
-                  </div>
-                ) : (
-                  <></>
-                )}
+           
+                
               </div>
             </div>
           </div>
@@ -86,12 +84,20 @@ const RePack = ({ setShowProDetail }) => {
                     ₹ {pack.package_amount}
                   </p>
                 </div>
-                <button
-                  onClick={() => handleSelect(pack?.id)}
-                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors
-                   rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700">
-                  Select Pack
-                </button>
+              
+
+                  <CustomButton
+                                                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                                                  variant="green"
+                                                  onClick={() => handleSelect(pack?.id)}
+                                                  
+                                                >
+              
+                <h5 className="text-[#fff]"> Select Pack</h5>
+              
+                                                </CustomButton>
+
+
               </div>
             ))}
           </div>

@@ -28,7 +28,7 @@ import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice
 import { useEffect, useState, useContext } from "react";
 
 import useScrollZoom from "@/app/Hooks/scrollZoom";
-import { AlertLoading } from "@/app/common";
+import { AlertLoading, AstrologerPrice } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 
 export default function Astronewcard() {
@@ -71,12 +71,18 @@ export default function Astronewcard() {
   const [astroId, setAstroId] = useState(0);
   const [busyAstros, setBusyAstros] = useState([]);
 
-  const astrologerlist = Array.isArray(data)
-    ? data.filter((item) => item.availability === 1)
+  const astrologerlist = Array.isArray(data?.sortedAstrologers)
+    ? data?.sortedAstrologers.filter((item) => item.availability === 1)
     : Array.isArray(data?.astrologers)
       ? data.astrologers.filter((item) => item.availability === 1)
       : [];
 
+
+
+
+
+
+ 
   const chatredirect = (astroid) => {
     setAlert(true);
     setTimeout(() => {
@@ -94,7 +100,7 @@ export default function Astronewcard() {
   };
 
   useEffect(() => {
-    dispatch(fetchAstrologers());
+     dispatch(fetchAstrologers({ page:1, limit: 6 }));
   }, [dispatch]);
 
   useEffect(() => {
@@ -276,17 +282,19 @@ export default function Astronewcard() {
                             {/* <span className="text-[10px] md:text-xs text-yellow-300 flex gap-1 bg-[#00000880] p-1 rounded-lg">
                                                             {ascard.ordr} <h6>Orders</h6>
                                                         </span> */}
+                                                  
                           </span>
                         </div>
 
                         <div className="flex items-center justify-center w-full pb-2 astrologer-price-box">
                           <p className="mt-2 text-[10px] sm:text-xs  font-semibold flex gap-1 items-center justify-center">
-                            <span className="text-black">
+                            {/* <span className="text-black">
                               Price : ₹ {astro?.disc_chat_charge}/min
                             </span>
                             <span className="text-red-400 text-[10px]  sm:text-xs line-through">
                               ₹ {astro?.astro_chat_charges}/min
-                            </span>
+                            </span> */}
+                                  <AstrologerPrice mode="chat" astro={astro} />
                           </p>
                         </div>
                       </div>

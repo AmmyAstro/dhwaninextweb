@@ -156,13 +156,13 @@ export default function FilterBar({
         <div className="flex items-center justify-between gap-5 filter-sort-search">
           <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3  md:bg-transparent flex items-center justify-center sm:gap-3">
             <div className="relative filter-btn">
-              <button
+              {/* <button
                 className="text-xs cursor-pointer sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setShowPopup(true)}
               >
                 <IoFilterOutline className="text-[#000]" />
                 <h5 className="text-[#000]">Filter</h5>
-              </button>
+              </button> */}
 
               {showPopup && (
                 <div className="bg-gradient-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-2xl p-4 space-y-3 w-100">

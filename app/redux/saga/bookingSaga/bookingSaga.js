@@ -9,9 +9,10 @@ import { setBookingInput, BookingDataAdd, BookingFail } from "../../reducer/Book
 
 const apiData = async (payload) => {
     const token = getAuthHeaders();
-    const headers = {
-        Authorization: `${token}`,
-    };
+  const headers = {
+    Authorization: token, 
+    "Content-Type": "application/json",
+  };
 
 
     return await axios.post(API_ENDPOINTS.SERVICE_BOOKING, payload, { headers });

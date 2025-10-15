@@ -40,7 +40,7 @@ export default function Remecalc() {
 
       <div className="remedies-and-query max-w-7xl w-[85%] flex flex-col  items-start justify-between sm:gap-5 lg:gap-8">
 
-        <div className="grid grid-cols-2 items-start justify-center sm:gap-5 lg:gap-8 w-full">
+        <div className="grid grid-cols-1 items-start justify-center sm:gap-5 lg:gap-8 w-full">
 
           <div className="heading-astro-remed relative flex flex-col w-full gap-2">
             <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
@@ -48,7 +48,7 @@ export default function Remecalc() {
             </h1>
 
             <div className="flex  items-center gap-2 justify-start w-full">
-              <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
+              <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 z-10">
                 {remedbox.map((rembx) => (
                   <Link href={{
                     pathname: rembx.link,
@@ -73,7 +73,7 @@ export default function Remecalc() {
             </h1>
 
             <div className="flex  items-center gap-2 justify-start w-full">
-              <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6 z-10">
+              <div className="relative py-3 grid w-full  items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 z-10">
                 {remdosha.map((remd) => (
                   <Link href={{
                     pathname: remd.link,

@@ -17,6 +17,7 @@
     "country-state-city": "^3.2.1",
     "crypto-js": "^4.2.0",
     "dayjs": "^1.11.18",
+    "dotenv": "^17.2.3",
     "flowbite": "^3.1.2",
     "flowbite-datepicker": "^1.3.2",
     "flowbite-react": "^0.12.9",

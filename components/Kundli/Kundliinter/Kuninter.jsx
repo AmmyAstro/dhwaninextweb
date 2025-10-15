@@ -5,6 +5,7 @@ import { useSelector, shallowEqual } from 'react-redux';
 import Image from 'next/image';
 import Personal from '@/components/Smcompo/Personal';
 import useScrollZoom from '@/app/Hooks/scrollZoom';
+import Callchatsec from '@/components/Smcompo/Callchatsec';
 
 export default function Kuninter() {
   useScrollZoom(".head-wrap");
@@ -133,7 +134,8 @@ export default function Kuninter() {
           </button>
         ))}
       </div>
-      <Personal />
+      {/* <Personal /> */}
+      {/* <Callchatsec/> */}
     </section>
   );
 }

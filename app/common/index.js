@@ -7,10 +7,13 @@ import CustomerRequest from "./CustomerRequest";
 import IntentRechage from "./IntentRechage";
 import LocationSelector from "./LocationSelector";
 import SingleButton from "./SingleButton";
+import AstrologerPrice from "./AstrologerPrice";
 
 
 
 
 
-
-export { CustomerRequest, AlertLoading, ChatToast, CallOptionModal,ChooseMethod,LocationSelector,SingleButton,IntentRechage };
+export { CustomerRequest, AlertLoading, 
+    ChatToast, CallOptionModal,
+    ChooseMethod,LocationSelector,
+    SingleButton,IntentRechage,AstrologerPrice };

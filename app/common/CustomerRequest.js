@@ -1,5 +1,7 @@
 "use client";
+import CustomButton from "@/components/Custom/CustomButton";
 import React from "react";
+
 
 function CustomerRequest({ name, dob, location, index,onClick,disabled  }) {
  const bgColors = [
@@ -34,10 +36,17 @@ function CustomerRequest({ name, dob, location, index,onClick,disabled  }) {
             </span>
           </div>
 
-          <button className="px-4 py-2 text-white transition bg-blue-500 rounded selct-btn hover:bg-blue-600"  onClick={onClick}   disabled={disabled}>
-         
-            Select
-          </button>
+
+                                <CustomButton
+                                    className="  text-white transition bg-blue-500 rounded selct-btn hover:bg-blue-600"
+                                    variant="green"
+                                    onClick={onClick}
+                                     disabled={disabled}
+                                  >
+
+  <h5 className="text-[#fff]">Select</h5>
+
+                                  </CustomButton>
         </div>
       </div>
     </div>

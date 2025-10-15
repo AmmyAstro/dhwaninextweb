@@ -2,8 +2,8 @@ import { GstAmount } from '@/app/helper/helper';
 import Razorpay from 'razorpay';
 
 const razorpay = new Razorpay({
-  key_id:"rzp_test_ebBR45yhSsuP7K", 
-  key_secret: "nkdPt8OpyM5qj33oBqEPi4qo",
+  key_id:process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, 
+  key_secret: process.env.NEXT_PUBLIC_RAZORPAY_SECRET,
 });
 
 export async function POST(request) {

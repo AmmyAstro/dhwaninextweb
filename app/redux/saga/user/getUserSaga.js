@@ -13,6 +13,9 @@ const token=getAuthHeaders();
 const headers = {
      Authorization: `${token}`
     };
+
+
+ 
   return await axios.get(API_ENDPOINTS.GET_USER, {headers});
 };
 
@@ -22,6 +25,7 @@ function* getDetail_User() {
 
 yield put(getUserSuccess(response?.data?.user));
   } catch (error) {
+  
     yield put(getUserFail(error));
   }
 }

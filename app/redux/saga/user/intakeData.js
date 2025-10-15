@@ -8,22 +8,27 @@ import {
 } from "../../reducer/auth/intakeSlice";
 
 const intakeData = (payload) => {
-  const token = getAuthHeaders();
+  const token = getAuthHeaders(); 
   const headers = {
     Authorization: `${token}`,
   };
+
+
 
   return axios.get(API_ENDPOINTS.CUSTOMER_INTAKE_DATA, { headers });
 };
 
 function* fetchCustomerIntakeDataWorker(action) {
+
+
   try {
     const response = yield call(intakeData, action.payload);
 
 
-
-    yield put(fetchIntakeSuccess(response.data));
+   yield put(fetchIntakeSuccess(response.data));
   } catch (error) {
+
+    console.log("Xx",error);
     yield put(
       fetchIntakeFailure(error.message || "Failed to fetch intake data")
     );
