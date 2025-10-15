@@ -3,24 +3,24 @@
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
-
+import { useLanguage } from "../app/context/LangContext";
 export default function Astrostore() {
   useScrollZoom(".head-wrap");
+  const { messages: t } = useLanguage();
   const astrostorepro = [
-    { name: "499 Store", img: "/ds-img/st1.webp", href: "https://shop.dhwaniastro.com/collections/499-store", },
-    { name: "Rose Quartz", img: "/ds-img/st2.webp", href: "https://shop.dhwaniastro.com/collections/rose-quartz" },
-    { name: "God Idols", img: "/prblm/godidol.jpg", href: "https://shop.dhwaniastro.com/collections/god-idols" },
-    { name: "Buy 1 Get 1", img: "/ds-img/st4.webp", href: "https://shop.dhwaniastro.com/collections/buy-1-get-1-free" },
-    { name: "Protective Kavach", img: "/ds-img/st5.webp", href: "https://shop.dhwaniastro.com/collections/kavach" },
-    { name: "Divine Malas", img: "/ds-img/st6.webp", href: "https://shop.dhwaniastro.com/collections/mala" },
-    { name: "Pendants & Charms", img: "/prblm/penchar.jpg", href: "https://shop.dhwaniastro.com/collections/pendants" },
-    { name: "Crystal Tree", img: "/ds-img/st8.webp", href: "https://shop.dhwaniastro.com/collections/crystal-tree" },
+    { name: `${t?.store?.store1 || "499 Store"}`, img: "/ds-img/st1.webp", href: "https://shop.dhwaniastro.com/collections/499-store", },
+    { name: `${t?.store?.store2 || "Rose Quartz"}`, img: "/ds-img/st2.webp", href: "https://shop.dhwaniastro.com/collections/rose-quartz" },
+    { name: `${t?.store?.store3 || "God Idols"}`, img: "/prblm/godidol.jpg", href: "https://shop.dhwaniastro.com/collections/god-idols" },
+    { name: `${t?.store?.store4 || "Buy 1 Get 1"}`, img: "/ds-img/st4.webp", href: "https://shop.dhwaniastro.com/collections/buy-1-get-1-free" },
+    { name: `${t?.store?.store5 || "Protective Kavach"}`, img: "/ds-img/st5.webp", href: "https://shop.dhwaniastro.com/collections/kavach" },
+    { name: `${t?.store?.store6 || "Divine Malas"}`, img: "/ds-img/st6.webp", href: "https://shop.dhwaniastro.com/collections/mala" },
+    { name: `${t?.store?.store7 || "Pendants & Charms"}`, img: "/prblm/penchar.jpg", href: "https://shop.dhwaniastro.com/collections/pendants" },
+    { name: `${t?.store?.store8 || "Crystal Tree"}`, img: "/ds-img/st8.webp", href: "https://shop.dhwaniastro.com/collections/crystal-tree" },
   ];
   return (
     <section className="products_service_new  mt-2 self-center sm:max-w-7xl w-full  p-4 ">
       <div className="container">
-        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
-          • Get the Best Picks & Trending Products at <strong>Dhwani Shop</strong> •
+        <h1 dangerouslySetInnerHTML={{__html:t?.store?.heading || "About Dhwani Shop"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1  sm:py-5 text-center font-semibold">
         </h1>
 
         <div className="main-product-store-home ">

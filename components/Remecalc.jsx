@@ -3,32 +3,32 @@
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
+import { useLanguage } from "../app/context/LangContext";
 
-const remedbox = [
-  { id: 1, ulname: "Gemstones", src: "/ds-img/diamond.png", link: "/formpage", slug: "gemfol" },
-  { id: 2, ulname: "Puja & Anusthan", src: "/ds-img/onpooja.webp", link: "/formpage", slug: "pujafol" },
-  { id: 3, ulname: "Rudraksha", src: "/ds-img/cultural-celebration.png", link: "/formpage", slug: "rudrafol" },
-  { id: 4, ulname: "Lal Kitab", src: "/ds-img/booklal.png", link: "/formpage", slug: "lalkitab" },
-  { id: 5, ulname: "Krishnamurti Paddhati", src: "/ds-img/scroll.png", link: "/formpage", slug: "kp" },
-  // { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/formpage", slug: "chinese" },
-
-];
-const remdosha = [
-  { id: 1, ulname: "Sadhesati", src: "/ds-img/saturn.png", link: "/formpage", slug: "sadesati" },
-  { id: 2, ulname: "Kalsharp", src: "/ds-img/king.png", link: "/formpage", slug: "kalsharp" },
-  { id: 3, ulname: "Manglik Dosha", src: "/ds-img/heterosexual.png", link: "/formpage", slug: "manglik" },
-  { id: 4, ulname: "Pitra Dosha", src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
-];
-const calbox = [
-  { id: 3, ulname: " Numerology Calculator", src: "/ds-img/number-blocks.webp", link: "/formpage", slug: "numeroform" },
-  { id: 5, ulname: "Nakshatra Calculator", src: "/ds-img/astrology.webp", link: "/formpage", slug: "nakform" },
-  { id: 9, ulname: "Kundli Milan ", src: "/ds-img/not-compatible.png", link: "/doubleform", slug: "kundlislug" },
-
-  { id: 9, ulname: "Moon Biorhythm ", src: "/ds-img/esoteric.png", link: "/formpage", slug: "moonbio" },
-];
 export default function Remecalc() {
   useScrollZoom(".head-wrap");
+  const { messages: t } = useLanguage();
+  const remedbox = [
+    { id: 1, ulname: `${t.remedies.rem1 || 'Gemstones'}`, src: "/ds-img/diamond.png", link: "/formpage", slug: "gemfol" },
+    { id: 2, ulname: `${t.remedies.rem2 || 'Puja & Anusthan'}`, src: "/ds-img/onpooja.webp", link: "/formpage", slug: "pujafol" },
+    { id: 3, ulname: `${t.remedies.rem3 || 'Rudraksha'}`, src: "/ds-img/cultural-celebration.png", link: "/formpage", slug: "rudrafol" },
+    { id: 4, ulname: `${t.remedies.rem4 || 'Lal Kitab'}`, src: "/ds-img/booklal.png", link: "/formpage", slug: "lalkitab" },
+    { id: 5, ulname: `${t.remedies.rem5 || 'Krishnamurti Paddhati'}`, src: "/ds-img/scroll.png", link: "/formpage", slug: "kp" },
+    // { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/formpage", slug: "chinese" },
 
+  ];
+  const remdosha = [
+    { id: 1, ulname: `${t.doshas.dosha1 || 'Mangal Dosha'}`, src: "/ds-img/saturn.png", link: "/formpage", slug: "sadesati" },
+    { id: 2, ulname: `${t.doshas.dosha2 || 'Kaal Sarp Dosha'}`, src: "/ds-img/king.png", link: "/formpage", slug: "kalsharp" },
+    { id: 3, ulname: `${t.doshas.dosha3 || 'Pitra Dosha'}`, src: "/ds-img/heterosexual.png", link: "/formpage", slug: "manglik" },
+    { id: 4, ulname: `${t.doshas.dosha4 || 'Sadhe Sati Dosha'}`, src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
+  ];
+  const calbox = [
+    { id: 3, ulname: `${t.calculator.calc1 || 'Numerology Calculator'}`, src: "/ds-img/number-blocks.webp", link: "/formpage", slug: "numeroform" },
+    { id: 5, ulname: `${t.calculator.calc2 || 'Nakshatra Calculator'}`, src: "/ds-img/astrology.webp", link: "/formpage", slug: "nakform" },
+    { id: 9, ulname: `${t.calculator.calc3 || 'Kundli Milan'}`, src: "/ds-img/not-compatible.png", link: "/doubleform", slug: "kundlislug" },
+    { id: 9, ulname: `${t.calculator.calc4 || 'Moon Biorhythm'}`, src: "/ds-img/esoteric.png", link: "/formpage", slug: "moonbio" },
+  ];
   return (
     <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-5 px-3 md:px-6">
 
@@ -43,8 +43,8 @@ export default function Remecalc() {
         <div className="grid grid-cols-1 items-start justify-center sm:gap-5 lg:gap-8 w-full">
 
           <div className="heading-astro-remed relative flex flex-col w-full gap-2">
-            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
-              • Astrology Remedies & <strong>Reports</strong> •
+            <h1 dangerouslySetInnerHTML={{ __html: t?.remedies?.heading || "About Heading" }} className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
+
             </h1>
 
             <div className="flex  items-center gap-2 justify-start w-full">
@@ -68,8 +68,8 @@ export default function Remecalc() {
           </div>
 
           <div className="heading-astro-remed relative flex flex-col w-full gap-2">
-            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
-              • Astrology  <strong>Doshas</strong> •
+            <h1 dangerouslySetInnerHTML={{__html:t?.doshas?.heading || "About Dosha"}} className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
+            
             </h1>
 
             <div className="flex  items-center gap-2 justify-start w-full">
@@ -95,8 +95,8 @@ export default function Remecalc() {
         </div>
 
         <div className="astro-free-calculator w-full  flex flex-col gap-4 items-center justify-center">
-          <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0  text-center font-semibold">
-            • Free <strong>Calculators & Compatibility</strong> •
+          <h1 dangerouslySetInnerHTML={{__html:t?.calculator?.heading} || "About Calcculator"} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0  text-center font-semibold">
+       
           </h1>
           <div className="relative py-3 grid  max-w-7xl w-full items-center justify-center grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 z-10">
             {calbox.map((calcu, index) => (

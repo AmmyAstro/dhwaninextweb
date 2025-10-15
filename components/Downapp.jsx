@@ -1,11 +1,12 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client"; 
 
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
-
+import { useLanguage } from "../app/context/LangContext";
 export default function Downapp() {
   useScrollZoom(".head-wrap");
+  const { messages: t } = useLanguage();
   return (
     <section className=" m-2  rounded-2xl relative">
 
@@ -14,8 +15,10 @@ export default function Downapp() {
         </div>
       </div>
       <div className="mobile-app flex flex-col items-center justify-center">
-        <h1 className="text-[#2f1254] head-wrap text-md sm:text-xl lg:text-2xl text-center font-semibold"> • Download our mobile app to access
-          exclusive features anytime, anywhere •</h1>
+        <h1
+          className="text-[#2f1254] head-wrap text-md sm:text-xl lg:text-2xl text-center font-semibold"
+          dangerouslySetInnerHTML={{ __html: t?.download?.heading || "Download Dhwani App" }}
+        />
 
 
         <div className="app-img-content  flex  flex-col sm:flex-row items-center  justify-around ">
@@ -27,10 +30,9 @@ export default function Downapp() {
             </div>
 
           </div>
-                                
+
           <div className="down-app-scan   rounded-lg p-1 md:p-5  flex flex-col gap-1 items-center justify-between">
-            <h1 className="text-[#000] head-wrap text-[20px] align-center"> <span className="text-xl sm:text-3xl font-bold">Scan</span><span
-              className="text-[#2f1254] text-2xl sm:text-4xl  font-bold"> QR</span>  To Get the App</h1>
+            <h1 dangerouslySetInnerHTML={{ __html: t?.download?.tagline || "about download" }} className="text-[#000] head-wrap text-[20px] align-center"/> 
 
             <div className="grid grid-cols-2 gap-10 z-10">
               <div className="flex flex-col items-center justify-center">

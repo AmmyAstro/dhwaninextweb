@@ -3,46 +3,46 @@
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
-// import styles from "./NavBar.module.css"
-
+import { useLanguage } from "../app/context/LangContext";
 export default function Credent() {
   useScrollZoom(".head-wrap");
+  const { messages: t } = useLanguage();
   const creden = [
     {
       id: 1,
-      ulname: "Spiritual Connection",
+      ulname: ` ${t?.promise?.tag1 || "Spiritual Connection"}`,
       src: "/ds-img/heal2.webp",
       clr: "#e9d4ff"
     },
     {
       id: 2,
-      ulname: " 100%  Transparency",
+      ulname: ` ${t?.promise?.tag2 || "Trusted by Millions"}`,
       src: "/ds-img/transparency.webp",
       clr: "#ddd6ff"
     },
     {
       id: 3,
-      ulname: " Free Shipping",
+      ulname: ` ${t?.promise?.tag3 || "Certified Products"}`,
       src: "/ds-img/free-shipping.webp",
       clr: "#f6cfff"
     },
     {
       id: 4,
-      ulname: "Certified Products",
+      ulname: ` ${t?.promise?.tag4 || "Accurate Predictions"}`,
       src: "/ds-img/contract.webp",
       clr: "#e9d4ff"
     },
 
     {
       id: 5,
-      ulname: " Abhimantarit Items",
+      ulname: ` ${t?.promise?.tag5 || "Abhimantrit Items"}`,
       src: "/ds-img/chdwa-rem.webp",
       clr: "#ddd6ff"
     },
 
     {
       id: 6,
-      ulname: "Handcrafted ",
+      ulname: ` ${t?.promise?.tag6 || "Free Shipping"}`,
       src: "/ds-img/hand-made.png",
       clr: "#f6cfff"
     },
@@ -51,19 +51,19 @@ export default function Credent() {
   ];
 
   const glances = [
-    { id: 1, ulname: " Licensed  Guide", src: "/ds-img/contract.webp", },
-    { id: 2, ulname: " Astrologers", exp: "2K", src: "/ds-img/teamwork.webp", },
-    { id: 3, ulname: "Customer Base", exp: "50 Lakh", src: "/ds-img/global-user.webp", },
-    { id: 4, ulname: "Kundali Served", exp: "200K+", src: "/ds-img/kundli.webp", },
-    { id: 5, ulname: "Consultaions", exp: "100K+", src: "/ds-img/talk.webp", },
-    { id: 6, ulname: "   Authentic  Products ", src: "/ds-img/transparency.webp", },
+    { id: 1, ulname: `${t?.promise?.tag7 || "Licensed Guide"}`, src: "/ds-img/contract.webp", },
+    { id: 2, ulname: `${t?.promise?.tag8 || "Astrologers"}`, src: "/ds-img/teamwork.webp", },
+    { id: 3, ulname: `${t?.promise?.tag9 || "Customer Base"}`, src: "/ds-img/global-user.webp", },
+    { id: 4, ulname: `${t?.promise?.tag10 || "Kundali Served"}`, src: "/ds-img/kundli.webp", },
+    { id: 5, ulname: `${t?.promise?.tag11 || "Consultaions"}`, src: "/ds-img/talk.webp", },
+    { id: 6, ulname: `${t?.promise?.tag12 || "Authentic  Products "}`, src: "/ds-img/transparency.webp", },
   ];
   return (
     <section>
       <div className="discuss-expert px-3">
         <div className="astro-paid-consultation flex flex-col gap-4 items-center justify-center">
-          <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-            • Dhwani Astro <strong>Promises & Credentials At a glance</strong> •
+          <h1 dangerouslySetInnerHTML={{__html:t?.promise?.heading}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+         
           </h1>
           <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3  sm:gap-3 lg:gap-6 gap-4 z-10">
             {creden.map((cred) => (

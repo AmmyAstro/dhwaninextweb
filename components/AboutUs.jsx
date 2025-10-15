@@ -2,8 +2,9 @@
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
-
+import { useLanguage } from "../app/context/LangContext";
 export default function AboutUs() {
+  const { messages: t } = useLanguage();
 useScrollZoom(".head-wrap");
   return (
     <section className="bg-gradient-to-r from-purple-900  to-purple-900  p-5 mb-[1px] flex items-center justify-center">
@@ -14,21 +15,16 @@ useScrollZoom(".head-wrap");
             width={200} height={200} />
         </div>
         <div className="about-con flex flex-col sm:w-[60%] w-full ">
-          <h5 className="text-[#ffd70a] text-xl font-semibold">About Us</h5>
-          <p className="text-[#fff] text-xs sm:text-sm lg:text-base">Dhwani Astro is India's most renowned astrology consultancy
-            company. We're an online marketplace for  
-            astrology and related counseling services. Promoted by Mrs. Dhwani Jain with blessing and mentorship of
-            Pandit Gajanand Jee. We have expanded our focus on young people who need help with their mental health
-            issues. In the meantime, our teams are working on different modalities in Reiki Healing, Vedic Practices,
-            Meditation & etc.</p>
+          <h5 className="text-[#ffd70a] text-xl font-semibold">{t?.us?.head || "About us"}</h5>
+          <p className="text-[#fff] text-xs sm:text-sm lg:text-base">{t?.us?.para || "Dhwani Astro is India's most renowned astrology consultancy"}</p>
         </div>
 
         <div className="flex flex-col items-center gap-1 subsc-mail sm:gap-2 ">
-          <h5 className="text-[#fff] text-sm sm:text-base font-bold">SUBSCRIBE TO OUR NEWSLETTER</h5>
-          <p className="text-[#fff]  text-sm sm:text-base">Get Astrology Updates delivered to your doorstep.</p>
+          <h5 className="text-[#fff] text-sm sm:text-base font-bold">{t?.us?.subs || "SUBSCRIBE TO OUR NEWSLETTER"}</h5>
+          <p className="text-[#fff]  text-sm sm:text-base">{t?.us?.tag || "Get Astrology Updates delivered to your doorstep."}</p>
           <div className="flex items-center w-full input-search">
             <input className="input-email bg-[#fff] py-2 px-5 w-2/3" type="mail" placeholder="Enter E-mail ID" /> <button
-              className="submit-email bg-[#ffd70a] text-[#000] py-2 px-5 w-1/3" type="submit">SUBMIT</button>
+              className="submit-email bg-[#ffd70a] text-xs h-full text-[#000] py-2 px-5 w-1/3" type="submit">{t?.us?.subbtn || "SUBMIT"}</button>
           </div>
         </div>
       </div>

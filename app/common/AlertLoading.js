@@ -1,4 +1,5 @@
 // components/LoadingPopup.js
+"use client";
 export default function AlertLoading({ show = false, title }) {
   if (!show) return null;
 

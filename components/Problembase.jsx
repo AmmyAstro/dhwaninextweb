@@ -9,81 +9,82 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 // import { Navigation, Pagination, Autoplay } from "swiper/modules";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function Problembase() {
-   useScrollZoom(".head-wrap, .prob-wrap");
+  useScrollZoom(".head-wrap, .prob-wrap");
+  const { messages: t } = useLanguage();
 
   const chathorobox = [
     {
       id: 1,
       src: "/ds-img/love1.png",
-      alt: "Talk",
-      ulname: "Love",
+      alt: "Love",
+      ulname: `${t.problem.prob1 || 'Love'}`,
       href: "/problemLove",
     },
     {
       id: 2,
       src: "/ds-img/jobb.png",
-      alt: "Chat",
-      ulname: "Job ",
+      alt: "Job",
+      ulname: `${t.problem.prob2 || 'Job'}`,
       href: "/jobprob",
 
     },
     {
       id: 3,
       src: "/prblm/moneyy.jpeg",
-      alt: "Match",
-      ulname: "Money & Fame",
+      alt: "Money & Fame",
+      ulname: `${t.problem.prob3 || 'Money & Fame'}`,
       href: "/moneyprob",
 
     },
     {
       id: 4,
       src: "/prblm/healthpr.jpeg",
-      alt: "Live",
-      ulname: "Health",
+      alt: "Health",
+      ulname: `${t.problem.prob4 || 'Health'}`,
       href: "/health",
 
     },
     {
       id: 5,
       src: "/prblm/pregg.jpeg",
-      alt: "Store",
-      ulname: "Pregnancy",
+      alt: "Pregnancy",
+      ulname: `${t.problem.prob5 || 'Pregnancy'}`,
       href: "/pregnancy",
 
     },
     {
       id: 6,
       src: "/prblm/educat.jpeg",
-      alt: "Store",
-      ulname: "Education",
+      alt: "Education",
+      ulname: `${t.problem.prob6 || 'Education'}`,
       href: "/education",
 
     },
     {
       id: 7,
       src: "/prblm/marriage.jpeg",
-      alt: "Store",
-      ulname: "Marriage",
+      alt: "Marriage",
+      ulname: `${t.problem.prob7 || 'Marriage'}`,
       href: "/marriage",
 
     },
   ];
-  const horoscopes = [
-    { name: "Aries", img: "/ds-img/ARIESn.webp" },
-    { name: "Taurus", img: "/ds-img/Taurusn.webp" },
-    { name: "Cancer", img: "/ds-img/cancern.webp" },
-    { name: "Leo", img: "/ds-img/LEO.webp" },
-    { name: "Virgo", img: "/ds-img/virgon.webp" },
-    { name: "Libra", img: "/ds-img/LIBRAn.webp" },
-    { name: "Scorpio", img: "/ds-img/Scorpio.webp" },
-    { name: "Sagittarius", img: "/ds-img/SAGITTARIUSn.webp" },
-    { name: "Capricorn", img: "/ds-img/CAPRICORNn.webp" },
-    { name: "Aquarius", img: "/ds-img/Aquariusn.webp" },
-    { name: "Gemini", img: "/ds-img/GEMINIn.webp" },
-    { name: "Pisces", img: "/ds-img/PISCESn.webp" },
-  ];
+  // const horoscopes = [
+  //   { name: "Aries", img: "/ds-img/ARIESn.webp" },
+  //   { name: "Taurus", img: "/ds-img/Taurusn.webp" },
+  //   { name: "Cancer", img: "/ds-img/cancern.webp" },
+  //   { name: "Leo", img: "/ds-img/LEO.webp" },
+  //   { name: "Virgo", img: "/ds-img/virgon.webp" },
+  //   { name: "Libra", img: "/ds-img/LIBRAn.webp" },
+  //   { name: "Scorpio", img: "/ds-img/Scorpio.webp" },
+  //   { name: "Sagittarius", img: "/ds-img/SAGITTARIUSn.webp" },
+  //   { name: "Capricorn", img: "/ds-img/CAPRICORNn.webp" },
+  //   { name: "Aquarius", img: "/ds-img/Aquariusn.webp" },
+  //   { name: "Gemini", img: "/ds-img/GEMINIn.webp" },
+  //   { name: "Pisces", img: "/ds-img/PISCESn.webp" },
+  // ];
   return (
     <section>
       <section className="relative w-full mx-auto py-5 sm:py-10 px-4">
@@ -96,13 +97,12 @@ export default function Problembase() {
 
         <div className="service-horocope flex flex-col items-center justify-center">
           <div className="healing_service_new mt-0 self-center sm:max-w-7xl w-full  p-1 ">
-          <div className="head-wrap">
-              <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl py-4 text-center font-semibold">
-              • Get expert astrological guidance to overcome  <strong>your problems & challenges</strong> •
-            </h1>
-          </div>
-       
-             <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
+            <div className="head-wrap">
+              <h1 dangerouslySetInnerHTML={{ __html: t?.problem?.heading || "Get expert astrological guidance to overcome  your problems & challenges" }} className="text-[#2f1254] text-md sm:text-xl lg:text-2xl py-4 text-center font-semibold">
+              </h1>
+            </div>
+
+            <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
               {chathorobox.map((chatbox) => (
                 <Link href={chatbox.href}
                   key={chatbox.id}
@@ -117,11 +117,11 @@ export default function Problembase() {
                     unoptimized
                     loading="lazy"
                   />
-                <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
-                    {chatbox.ulname}
-                  </h3>
-                </div>
+                  <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
+                    <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
+                      {chatbox.ulname}
+                    </h3>
+                  </div>
                 </Link>
               ))}
             </div>

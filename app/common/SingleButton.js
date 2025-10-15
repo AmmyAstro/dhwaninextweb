@@ -1,3 +1,4 @@
+"use client";
 import React, { useState } from 'react'
 import { FiMessageCircle } from "react-icons/fi";
 

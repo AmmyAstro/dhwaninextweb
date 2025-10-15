@@ -5,32 +5,34 @@ import { RiArrowRightSLine } from "react-icons/ri";
 import { IoLocationSharp } from "react-icons/io5";
 import { IoIosMail, IoIosCall } from "react-icons/io";
 import Link from "next/link";
+import { useLanguage } from "../app/context/LangContext";
 
 export default function Footerlinks() {
+  const { messages: t } = useLanguage();
   const footlink = [
-    { id: 1, ulname: "Horoscope 2025", link: "/inHoroscope" },
-    { id: 2, ulname: "Find Your Zodiac", link: "/inHoroscope#zodiac" },
-    { id: 3, ulname: "Find Your Rashi", link: "/inHoroscope#zodiac" },
+    { id: 1, ulname: `${t.footer.horo1}`, link: "/inHoroscope" },
+    { id: 2, ulname: `${t.footer.horo2}`, link: "/inHoroscope#zodiac" },
+    { id: 3, ulname: `${t.footer.horo3}`, link: "/inHoroscope#zodiac" },
 
   ];
   const implink = [
-    { id: 1, ulname: "Chat with Astrologer", link: "/chatAstro" },
-    { id: 2, ulname: "Talk To Astrologer", link: "/callAstro" },
-    { id: 3, ulname: "Dhwani Shop", link: "https://shop.dhwaniastro.com/" },
-    { id: 4, ulname: "Kundali", link: "/inKundli" },
-    { id: 5, ulname: "Numerology", link: "/numerohome" },
-    { id: 6, ulname: "Blogs", link: "/blogComp" },
-    { id: 7, ulname: "Live Session", link: "/" },
-    { id: 8, ulname: "Panchang", link: "/panchangmain" },
+    { id: 1, ulname: `${t.footer.li1}`, link: "/chatAstro" },
+    { id: 2, ulname: `${t.footer.li2}`, link: "/callAstro" },
+    { id: 3, ulname: `${t.footer.li3}`, link: "https://shop.dhwaniastro.com/" },
+    { id: 4, ulname: `${t.footer.li4}`, link: "/inKundli" },
+    { id: 5, ulname: `${t.footer.li5}`, link: "/numerohome" },
+    { id: 6, ulname: `${t.footer.li6}`, link: "/blogComp" },
+    { id: 7, ulname: `${t.footer.li7}`, link: "/" },
+    { id: 8, ulname: `${t.footer.li8}`, link: "/panchangmain" },
   ];
   const problink = [
-    { id: 1, ulname: "Love", link: "/problemLove" },
-    { id: 2, ulname: "Job", link: "/jobprob" },
-    { id: 3, ulname: "Money", link: "/moneyprob" },
-    { id: 4, ulname: "Health", link: "/health" },
-    { id: 5, ulname: "Pregnancy", link: "/pregnancy" },
-    { id: 6, ulname: "Education", link: "/education" },
-    { id: 7, ulname: "Marriage", link: "/marriage" },
+    { id: 1, ulname: `${t.footer.p1}`, link: "/problemLove" },
+    { id: 2, ulname: `${t.footer.p2}`, link: "/jobprob" },
+    { id: 3, ulname: `${t.footer.p3}`, link: "/moneyprob" },
+    { id: 4, ulname: `${t.footer.p4}`, link: "/health" },
+    { id: 5, ulname: `${t.footer.p5}`, link: "/pregnancy" },
+    { id: 6, ulname: `${t.footer.p6}`, link: "/education" },
+    { id: 7, ulname: `${t.footer.p7}`, link: "/marriage" },
   ];
 
   return (
@@ -45,7 +47,7 @@ export default function Footerlinks() {
             className=""
             alt="footer logo image"
           />
-          <span className="font-serif italic font-semibold tracking-wide text-yellow-500">"Unlock your destiny with DhwaniAstro"</span>
+          <span dangerouslySetInnerHTML={{__html:t?.footer?.main || "Unlock your destiny with Dhwani Astro"}} className="font-serif italic font-semibold tracking-wide text-yellow-500"></span>
         </div>
         <div className="w-[90%] flex flex-col place-self-center self-center justify-center footer-cont gap-4">
           <div className="flex flex-wrap items-start justify-around ds-imp-links">
@@ -54,7 +56,7 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 imp-links sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Important Links
+                  {t?.footer?.section1 || "Important Links"}
                 </h5>
 
                 <ul className="footer_head">
@@ -76,7 +78,7 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 imp-links sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Other Links
+                  {t?.footer?.link2 || "Problem Links"}
                 </h5>
 
                 <ul className="footer_head">
@@ -96,7 +98,7 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 horo-links my-2 sm:my-0 sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Horoscope Links
+                  {t?.footer?.link3 || "Horoscope Links"}
                 </h5>
 
                 <ul className="text-sm foot-horo-link ">
@@ -118,12 +120,12 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 imp-links my-2 sm:my-0  sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Dhwani Astro Links
+                  {t?.footer?.link4 || "Dhwani Astro Links"}
                 </h5>
                 <ul className="footer_head">
                   <li className="text-xs ft_a sm:text-sm lg:text-base">
                     <Link href="#">
-                      <b>Astrologer</b>
+                      <b>{t?.footer?.astro1 || "Astrologer"}</b>
                     </Link>
                   </li>
                   <li className="flex items-center gap-0.5">
@@ -131,20 +133,20 @@ export default function Footerlinks() {
                     <Link
                       href="{{ route('signin') }}"
                       className="text-xs sm:text-sm lg:text-base">
-                      Astrologer Login
+                      {t?.footer?.astro2 || "Astrologer Login"}
                     </Link>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <Link href="#" target="_blank" className="text-xs sm:text-sm lg:text-base">
-                      Astrologers Registration
+                      {t?.footer?.astro3 || "Astrologer Registration"}
                     </Link>
                   </li>
 
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <Link href="/disclaimer" className="text-xs sm:text-sm lg:text-base">
-                      Disclaimer
+                      {t?.footer?.astro4 || "Disclaimer"}
                     </Link>
                   </li>
                 </ul>
@@ -156,14 +158,12 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 contact_list sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Contact Us
+                  {t?.footer?.contact || "Contact Us"}
                 </h5>
                 <ul className="footer_head">
                   <li className="flex items-start gap-1">   <IoLocationSharp className="pt-1 text-xl" />
-                    <span className="text-xs sm:text-sm lg:text-base">
-                      908, 9th Floor, Mercantile
-                      <br />
-                      House, KG Marg, New Delhi
+                    <span dangerouslySetInnerHTML={{__html:t?.footer?.add || "908, 9th Floor, Mercantile <br /> House, KG Marg, New Delhi"}} className="text-xs sm:text-sm lg:text-base">
+                    
                     </span>
                   </li>
                   <li className="flex items-center gap-1">  <IoIosMail />
@@ -181,21 +181,21 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start content-start w-1/2 ab-pr-po sm:w-1/4 text-end">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Business Information
+                 {t?.footer?.business || "About & Policies"}
                 </h5>
 
                 <ul className="flex flex-col items-start footer_head">
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/aboutp" className="text-xs sm:text-sm lg:text-base">About Us </a>
+                    <a href="/aboutp" className="text-xs sm:text-sm lg:text-base">{t?.footer?.about || "About Us"}</a>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/privacyp" className="text-xs sm:text-sm lg:text-base">Privacy Policy </a>
+                    <a href="/privacyp" className="text-xs sm:text-sm lg:text-base">{t?.footer?.privacy || "Privacy Policy"}</a>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/refundp" className="text-xs sm:text-sm lg:text-base">Refund Policy </a>
+                    <a href="/refundp" className="text-xs sm:text-sm lg:text-base">{t?.footer?.refund || "Refund Policy"}</a>
                   </li>
                 </ul>
               </div>
@@ -204,7 +204,7 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 my-2 sm:my-0 footer-trust sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Why We’re Trusted
+                  {t?.footer?.why || "Trust & Safety"}
                 </h5>
 
                 <ul className="flex flex-col fot_link">
@@ -217,7 +217,7 @@ export default function Footerlinks() {
                         width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
-                        <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Private & <strong>Confidential</strong></h5>
+                        <h5 dangerouslySetInnerHTML={{__html:t?.footer?.w1 || "100%"}} className="text-xs foot-h-sp sm:text-xs lg:text-sm"/>
                       </span>
                     </div>
                   </li>
@@ -231,7 +231,7 @@ export default function Footerlinks() {
                         width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
-                        <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">Verified Expert <strong>Astrologer</strong></h5>
+                        <h5 dangerouslySetInnerHTML={{__html:t?.footer?.w2 || "100%"}} className="text-xs foot-h-sp sm:text-xs lg:text-sm"/>
                       </span>
                     </div>
                   </li>
@@ -245,7 +245,7 @@ export default function Footerlinks() {
                         width={120}
                       />
                       <span className="flex items-center foot-trst-spn">
-                        <h5 className="text-xs foot-h-sp sm:text-xs lg:text-sm">100% Secure <strong>Payments</strong></h5>
+                        <h5 dangerouslySetInnerHTML={{__html:t?.footer?.w3 || "100%"}} className="text-xs foot-h-sp sm:text-xs lg:text-sm"/>
                       </span>
                     </div>
                   </li>
@@ -255,8 +255,8 @@ export default function Footerlinks() {
 
             <div className="flex flex-col items-start justify-start w-1/2 my-2 sm:my-0 gap-2 app-down sm:w-1/4">
               <div className="flex flex-col items-start">
-                <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  Get It On Your Device
+                <h5  className="text-sm sm:text-base underline ab-po-h underline-offset-4">
+                {t?.footer?.dwn || "Download App"}
                 </h5>
 
                 <div className="flex flex-col gap-3  items-center justify-center ">

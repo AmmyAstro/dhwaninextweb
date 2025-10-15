@@ -1,0 +1,156 @@
+{
+  "header": {
+    "blogs": "Blogs",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "lang": {
+      "en": "Eng (EN)",
+      "hi": "Hin (HI)"
+    }
+  },
+  "navbar": {
+    "n1": "Chat with Astrologer",
+    "n2": "Talk To Astrologer",
+    "n3": "Today's Panchang",
+    "n4": "Protective Kavach",
+    "n5": "Healing",
+    "n6": "Dhwani Services",
+    "n7": "Bracelets",
+    "n8": "Pendants",
+    "n9": "Rings",
+    "n10": "Vastu Products",
+    "n11": "Divine Malas",
+    "n12": "Horoscope",
+    "n13": "Numerology",
+    "n14": "Kundli",
+    "n15": "Match Making",
+    "n16": "Panchang",
+    "n17": "Choghadiya Muhurat",
+    "n18": "Dhwani Shop",
+    "n19": "Free Services",
+    "n20": "Visit Shopify"
+  },
+  "consult": {
+    "heading": "  • Consult with our <strong>Top Premium Astrologers</strong> •",
+    "tag1": " Sign Up with <br /> <strong>Dhwani Astro</strong>",
+    "tag2": "Put Money in <br /> <strong>Dhwani Astro Wallet</strong>",
+    "tag3": "Click on <br /> <strong>Call and Chat</strong>",
+    "tag4": "Rate & Review <br /> <strong>after consultation</strong>"
+  },
+  "problem": {
+    "heading": "   • Get expert astrological guidance to overcome  <strong>your problems & challenges</strong> •",
+    "prob1": "Love",
+    "prob2": "Job",
+    "prob3": "Money & Fame",
+    "prob4": "Health",
+    "prob5": "Pregnancy",
+    "prob6": "Education",
+    "prob7": "Marriage"
+  },
+  "remedies": {
+    "heading": "• Discover effective <strong>astrological Remedies and Reports</strong> to enhance your life •",
+    "rem1": "Gemstones",
+    "rem2": "Puja & Anusthan",
+    "rem3": "Rudraksha",
+    "rem4": "Lal Kitab",
+    "rem5": "Krishnamurti Paddhati"
+  },
+  "doshas": {
+    "heading": "• Find out if you have any <strong>Doshas</strong> in your Kundali and how to fix them •",
+    "dosha1": "Mangal Dosha",
+    "dosha2": "Kaal Sarp Dosha",
+    "dosha3": "Pitra Dosha",
+    "dosha4": "Sadhe Sati Dosha"
+  },
+  "calculator": {
+    "heading": "• Free <strong>Astrology Calculators</strong> to explore your Kundali and future •",
+    "calc1": "Numerology Calculator",
+    "calc2": "Nakshatra Calculator",
+    "calc3": "Kundali Milan Calculator",
+    "calc4": "Moon Biorhythm"
+  },
+  "store": {
+    "heading": "• Get the Best Picks & Trending Products at <strong>Dhwani Shop</strong> •",
+    "store1": "499 Store",
+    "store2": "Rose Quartz",
+    "store3": "God Idols",
+    "store4": "Buy 1 Get 1",
+    "store5": "Protective Kavach",
+    "store6": "Divine Malas",
+    "store7": "Pendants & Charms",
+    "store8": "Crystal Tree"
+  },
+  "download": {
+    "heading": "• Download the <strong>Dhwani Astro App</strong> for Free on Android & iOS •",
+    "tagline": "<span className=\"text-xl sm:text-3xl font-bold\">Scan</span><span className=\"text-[#2f1254] text-2xl sm:text-4xl  font-bold\"> QR</span>  To Get the App"
+  },
+  "about": {
+    "heading": "• Know More About Dhwani Astro & Astrology <strong>Direct from the Director & Founder</strong> •",
+    "tagline": "Unlock Your Destiny With Dhwani Astro",
+    "paragraph": "At Dhwani Astro, we believe astrology is more than just a practice—it’s a guiding force that empowers lives. Our mission is to bring ancient wisdom into the modern world, offering clarity, solutions, and transformation. With passion and dedication, we continue to illuminate paths, helping you align with the cosmic energies that shape destiny. Together, we embrace the power of the stars. 🌟 — <strong>Niraj Jain</strong>",
+    "legacyTitle": "20+ Years Of Legacy",
+    "legacySubtitle": "With Horoscope, Kundali, And Predictions"
+  },
+  "promise": {
+    "heading": "• Dhwani Astro <strong> Promises & Credentials </strong> At a glance •",
+    "tag1": "Spiritual Connection",
+    "tag2": "Trusted by Millions",
+    "tag3": "Certified Products",
+    "tag4": "Accurate Predictions",
+    "tag5": "Abhimantarit Items",
+    "tag6": "Free Shipping",
+    "tag7": "Licensed Guide",
+    "tag8": " <strong>2K</strong>  <br> Astrologers",
+    "tag9": " <strong>50 Lakh</strong>  <br> Customer Base",
+    "tag10": " <strong>200K</strong>  <br> Kundali Served",
+    "tag11": "<strong>100K</strong>  <br> Consultaions",
+    "tag12": "Authentic  Products"
+  },
+  "us": {
+    "head": "About Us",
+    "para": "Dhwani Astro is India's most renowned astrology consultancy company. We're an online marketplace for astrology and related counseling services. Promoted by Mrs. Dhwani Jain with blessing and mentorship of Pandit Gajanand Jee. We have expanded our focus on young people who need help with their mental health issues. In the meantime, our teams are working on different modalities in Reiki Healing, Vedic Practices, Meditation & etc.",
+    "subs": "SUBSCRIBE TO OUR NEWSLETTER",
+    "tag": "Get Astrology Updates delivered to your doorstep",
+    "subbtn": "Subscribe"
+  },
+  "footer": {
+    "main": "Unlock your destiny with DhwaniAstro",
+    "link1": "Important Links",
+    "link2": "Other Links",
+    "link3": " Horoscope Links",
+    "link4": " Dhwani Astro Links",
+    "li1": "Chat with Astrologer",
+    "li2": "Call Astrologer",
+    "li3": "Dhwani Shop",
+    "li4": "Kundali",
+    "li5": "Numerology",
+    "li6": "Blogs",
+    "li7": "Live Session",
+    "li8": "Panchang",
+    "p1": "Love",
+    "p2": "Job",
+    "p3": "Money & Fame",
+    "p4": "Health",
+    "p5": "Pregnancy",
+    "p6": "Education",
+    "p7": "Marriage",
+    "horo1": "Horoscope 2025",
+    "horo2": "Find Your Zodiac",
+    "horo3": "Find Your Rashi",
+    "astro1": "Astrologer",
+    "astro2": "Astrologer Login",
+    "astro3": "  Astrologers Registration",
+    "astro4": "Disclaimer",
+    "contact": "Contact Us",
+    "add": "  908, 9th Floor, Mercantile <br /> House, KG Marg, New Delhi",
+    "business": " Business Information",
+    "about": "About Us",
+    "privacy": "Privacy Policy",
+    "refund": "Refund Policy",
+    "why": "  Why We’re Trusted",
+    "w1": "Private & <strong>Confidential</strong>",
+    "w2": "Verified Expert <strong>Astrologer</strong>",
+    "w3": "100% Secure <strong>Payments</strong>",
+    "dwn": "  Get It On Your Device"
+  }
+}

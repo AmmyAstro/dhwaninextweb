@@ -24,6 +24,7 @@
     "framer-motion": "^12.23.12",
     "lodash": "^4.17.21",
     "next": "^15.3.3",
+    "next-intl": "^4.3.12",
     "razorpay": "^2.9.6",
     "react": "^19.0.0",
     "react-datepicker": "^8.7.0",

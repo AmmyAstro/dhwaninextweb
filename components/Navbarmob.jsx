@@ -7,30 +7,30 @@ import { FaArrowRightLong, FaClock } from "react-icons/fa6";
 import { HiMiniBars3BottomLeft } from "react-icons/hi2";
 import { FaTimes, FaChevronDown } from "react-icons/fa";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
-
+import { useLanguage } from "../app/context/LangContext";
 export default function Navbarmob() {
   useScrollZoom(".head-wrap")
-
+const { messages: t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isDhwaniOpen, setIsDhwaniOpen] = useState(false);
   const [isFreeOpen, setIsFreeOpen] = useState(false);
 
   const navbaritems = [
-    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: "Chat With Astrologer", href: "/chatAstro" },
-    { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: "Talk To Astrologer", href: "/callAstro" },
-    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: "Today's Panchang", href: "/panchangmain" },
-    { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: "Protective Kavach", href: "https://shop.dhwaniastro.com/collections/kavach" },
-    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: "Healing", href: "/inHealing" },
+    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: `${t.navbar.n1}`, href: "/chatAstro" },
+    { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: `${t.navbar.n2}`, href: "/callAstro" },
+    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchangmain" },
+    { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: `${t.navbar.n4}`, href: "https://shop.dhwaniastro.com/collections/kavach" },
+    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/inHealing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
-    { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: "Dhwani Services", href: "/dhServices" },
+    { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: `${t.navbar.n6}`, href: "/dhServices" },
   ];
 
   const dhwaniStoreItems = [
-    { id: 1, name: "Bracelets", src: "/ds-img/bracelet.png", href: "https://shop.dhwaniastro.com/collections/bracelets" },
-    { id: 2, name: "Pendants", src: "/ds-img/pendant.png", href: "https://shop.dhwaniastro.com/collections/pendants" },
-    { id: 3, name: "Rings", src: "/ds-img/marriage.png", href: "https://shop.dhwaniastro.com/collections/crystal-rings" },
-    { id: 4, name: "Vastu Products", src: "/ds-img/compass.png", href: "https://shop.dhwaniastro.com/collections/vastu-1" },
-    { id: 5, name: "Divine Malas", src: "/ds-img/mala.png", href: "https://shop.dhwaniastro.com/collections/mala" },
+    { id: 1, name: `${t.navbar.n7}`, src: "/ds-img/bracelet.png", href: "https://shop.dhwaniastro.com/collections/bracelets" },
+    { id: 2, name: `${t.navbar.n8}`, src: "/ds-img/pendant.png", href: "https://shop.dhwaniastro.com/collections/pendants" },
+    { id: 3, name: `${t.navbar.n9}`, src: "/ds-img/marriage.png", href: "https://shop.dhwaniastro.com/collections/crystal-rings" },
+    { id: 4, name: `${t.navbar.n10}`, src: "/ds-img/compass.png", href: "https://shop.dhwaniastro.com/collections/vastu-1" },
+    { id: 5, name: `${t.navbar.n11}`, src: "/ds-img/mala.png", href: "https://shop.dhwaniastro.com/collections/mala" },
   ];
 
   const freeServicesItems = [
@@ -41,12 +41,12 @@ export default function Navbarmob() {
     { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
   ];
   const serdrop = [
-    { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope", slug: "" },
-    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
-    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
-    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
-    { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain", slug: "" },
-    { id: 6, name: "Choghadiya Muhurat", src: "/ds-img/panchang.webp", href: "/chaughadiyamuhurat", slug: "" },
+    { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/inHoroscope", slug: "" },
+    { id: 2, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
+    { id: 3, name: `${t.navbar.n14}`, src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
+    { id: 4, name: `${t.navbar.n15}`, src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
+    { id: 5, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchangmain", slug: "" },
+    { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiyamuhurat", slug: "" },
 
   ];
 
@@ -160,7 +160,7 @@ export default function Navbarmob() {
                 loading="lazy"
                 alt="navbar-image"
               />
-              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Dhwani Products</span>
+              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n18}</span>
             </Link>
             <ul className="free-service-drop-n">
               <li>
@@ -172,7 +172,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs"> Bracelets</p>
+                  <p className="free-ser-spn text-[#000] text-xs"> {t.navbar.n7}</p>
                 </Link>
               </li>
               <li>
@@ -184,7 +184,7 @@ export default function Navbarmob() {
                     height="35"
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs"> Pendants</p>
+                  <p className="free-ser-spn text-[#000] text-xs"> {t.navbar.n8}</p>
                 </Link>
               </li>
               <li>
@@ -196,7 +196,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs">Rings</p>
+                  <p className="free-ser-spn text-[#000] text-xs">{t.navbar.n9}</p>
                 </Link>
               </li>
               <li>
@@ -208,7 +208,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs">Vastu Products</p>
+                  <p className="free-ser-spn text-[#000] text-xs">{t.navbar.n10}</p>
                 </Link>
               </li>
               <li>
@@ -220,7 +220,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs">Divine Malas</p>
+                  <p className="free-ser-spn text-[#000] text-xs">{t.navbar.n11}</p>
                 </Link>
               </li>
               <li>
@@ -228,7 +228,7 @@ export default function Navbarmob() {
                   href="https://shop.dhwaniastro.com/" target="_"
                   className="free-drp-a a-wh flex items-center px-4 text-[#000] text-[14px] justify-center">
                   <FaArrowRightLong />
-                  <span className="text-[#000] text-xs">Visit Shopify</span>
+                  <span className="text-[#000] text-xs">{t.navbar.n20}</span>
                 </Link>
               </li>
             </ul>
@@ -246,7 +246,7 @@ export default function Navbarmob() {
                 loading="lazy"
                 alt="navbar-image"
               />
-              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">Free Services</span>
+              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n19}</span>
             </Link>
             <ul className="free-service-drop-n ">
               {serdrop.map((sdrp) => (
