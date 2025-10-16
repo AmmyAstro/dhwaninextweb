@@ -258,7 +258,7 @@ export default function Astronewcard() {
 
                       <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill md:p-2 bg-gradient-to-r from-violet-200 to-purple-200">
                         <div className="flex flex-col items-center gap-1 astro-name-exp">
-                          <h2 className="text-sm font-bold text-black sm:mt-1 sm:text-base">
+                          <h2 className="text-sm font-bold text-black  sm:text-base">
                             {astro?.full_name}
                           </h2>
 
@@ -287,7 +287,7 @@ export default function Astronewcard() {
                           </span>
                         </div>
 
-                        <div className="flex items-center justify-center w-full pb-2 astrologer-price-box">
+                        <div className="flex items-center justify-center w-full  astrologer-price-box">
                           <p className="mt-2 text-[10px] sm:text-xs  font-semibold flex gap-1 items-center justify-center">
                             {/* <span className="text-black">
                               Price : ₹ {astro?.disc_chat_charge}/min
@@ -300,7 +300,7 @@ export default function Astronewcard() {
                         </div>
                       </div>
                     </div>
-                    <div className="flex justify-around w-full mt-1 space-x-4 md:mt-3">
+                    <div className="flex justify-around w-full mt-1 space-x-4 md:mt-1">
                       {busyAstros.includes(astro?.id) ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
                           <h5 className="text-[#fff]">Busy</h5>

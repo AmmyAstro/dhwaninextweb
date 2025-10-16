@@ -47,7 +47,7 @@ export default function Footerlinks() {
             className=""
             alt="footer logo image"
           />
-          <span dangerouslySetInnerHTML={{__html:t?.footer?.main || "Unlock your destiny with Dhwani Astro"}} className="font-serif italic font-semibold tracking-wide text-yellow-500"></span>
+          <span className="font-serif italic font-semibold tracking-wide text-yellow-500">"{t?.footer?.main || "unlock"}"</span>
         </div>
         <div className="w-[90%] flex flex-col place-self-center self-center justify-center footer-cont gap-4">
           <div className="flex flex-wrap items-start justify-around ds-imp-links">

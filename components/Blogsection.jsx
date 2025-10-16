@@ -10,13 +10,14 @@ import "swiper/css/pagination";
 import {
   FaCalendarAlt, FaEye,
 } from "react-icons/fa";
-
+import { useLanguage } from "@/app/context/LangContext";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "./Custom/CustomButton";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Blogsection() {
+  const { messages : t} = useLanguage();
   useScrollZoom(".head-wrap");
   const blogcardarray = [
     {
@@ -59,11 +60,10 @@ export default function Blogsection() {
   return (
     <section className="flex flex-col gap-4 w-full items-center self-center sm:max-w-7xl my-4 p-3 ">
       <div className="py-3 flex flex-col gap-2">
-        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-          • Latest<strong> Blogs</strong> •
-        </h1>
-        <span className="relative head-wrap text-[#2f1254] text-xs sm:text-sm text-center  ">Read and enlighten yourself with precise knowledge
-          of Astrology and Vastu shaastra blogs written by our experts.</span>
+        <h1 dangerouslySetInnerHTML={{__html: t?.hblog?.head || "Latest Blogs"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"/>
+          
+ 
+        <span className="relative head-wrap text-[#2f1254] text-xs sm:text-sm text-center  ">{t?.hblog?.tag || "Tag line"}</span>
 
       </div>
       <div className="slider-astrocard-home  w-full relative">

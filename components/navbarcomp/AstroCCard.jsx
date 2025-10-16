@@ -13,10 +13,11 @@ import toast from "react-hot-toast";
 import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
 import { AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
-
+import { useLanguage } from "../../app/context/LangContext";
 
 
 export default function AstroCCard({ mode = "chat", data = [], loading }) {
+  const { messages: t } = useLanguage();
   const socket = useContext(SocketContext);
   const [busyAstros, setBusyAstros] = useState([]);
   const { code } = useSelector((state) => state.chatAlert);
@@ -169,7 +170,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
-  const buttonLabel = mode === "call" ? "Call" : "Chat";
+  const buttonLabel = mode === "call" ? `${t?.astrocard?.call}` : `${t?.astrocard?.chat}`
 
   const astroData = mode === "call";
 
@@ -183,7 +184,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
               <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
                 <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
                   <span className="bg-[#ffd70a] p-1 text-[9px] text-[#000] w-30 inline-block text-center  px-8">
-                    Top Ranking
+                    {t?.astrocard?.top || "Top ranking"}
                   </span>
                 </div>
 
@@ -204,9 +205,6 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
-
-
-
                       {sameUser === astro?.id ? (
                         <CustomButton
                           variant="green"
@@ -216,11 +214,11 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                         </CustomButton>
                       ) : busyAstros.includes(astro?.id) ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">Busy</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.busy || "fvrv"}</h5>
                         </CustomButton>
                       ) : astro?.availability === 0 ? (
                         <CustomButton variant="redo" onClick={astrologeroffline}>
-                          <h5 className="text-[#fff]">Offline</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.off || "jijj"}</h5>
                         </CustomButton>
                       ) : astro?.availability === 1 ? (
                         <CustomButton
@@ -231,13 +229,9 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                         </CustomButton>
                       ) : astro?.availability === 2 ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">Busy</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.busy}</h5>
                         </CustomButton>
                       ) : null}
-
-
-
-
                     </div>
 
 
@@ -286,14 +280,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                     </div>
 
                     <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
-
-
-<AstrologerPrice mode={mode} astro={astro}/>
-
-
-
-
-
+                      <AstrologerPrice mode={mode} astro={astro} />
 
                     </div>
 

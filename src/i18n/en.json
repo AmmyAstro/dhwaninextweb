@@ -95,16 +95,20 @@
     "heading": "• Dhwani Astro <strong> Promises & Credentials </strong> At a glance •",
     "tag1": "Spiritual Connection",
     "tag2": "Trusted by Millions",
-    "tag3": "Certified Products",
-    "tag4": "Accurate Predictions",
+    "tag3": "Free Shipping",
+    "tag4": "Certified Products ",
     "tag5": "Abhimantarit Items",
-    "tag6": "Free Shipping",
+    "tag6": "Accurate Predictions ",
     "tag7": "Licensed Guide",
-    "tag8": " <strong>2K</strong>  <br> Astrologers",
-    "tag9": " <strong>50 Lakh</strong>  <br> Customer Base",
-    "tag10": " <strong>200K</strong>  <br> Kundali Served",
-    "tag11": "<strong>100K</strong>  <br> Consultaions",
-    "tag12": "Authentic  Products"
+    "tag8": " Astrologers",
+    "tag9": "  Customer Base",
+    "tag10": "Kundali Served",
+    "tag11": "Consultaions",
+    "tag12": "Authentic  Products",
+    "c1": "2K",
+    "c2": "50 Lakh",
+    "c3": "200 K",
+    "c4": "100 K"
   },
   "us": {
     "head": "About Us",
@@ -152,5 +156,44 @@
     "w2": "Verified Expert <strong>Astrologer</strong>",
     "w3": "100% Secure <strong>Payments</strong>",
     "dwn": "  Get It On Your Device"
+  },
+  "astrocard": {
+    "top": "Top Ranking",
+    "chat": "Chat",
+    "free": "Free",
+    "busy": "Busy",
+    "off": "Offline",
+    "call": "Call"
+  },
+  "hblog": {
+    "head": "• Latest<strong> Blogs</strong> •",
+    "tag": "Read and enlighten yourself with precise knowledge of Astrology and Vastu shaastra blogs written by our experts."
+  },
+  "faq": {
+    "head": "• Frequently Asked Questions •",
+    "f1": "How do I pay for a session?",
+    "f1a": "Simply go to the recharge option, choose the desired package, and click on Proceed to Pay. Then, select your preferred payment method, such as UPI, cards, net banking, or other wallet options. Once your payment is successfully completed, the recharge amount will be added to your Dhwani Astro wallet. You can then use this balance to consult with an astrologer.",
+    "f2": "Is Astrology Prediction True?",
+    "f2a": "One of the main criticisms of astrology is that there is no evidence to support the idea that the alignment of celestial bodies has any effect on human affairs...",
+    "f3": "How can Online Astrology help in predicting the future?",
+    "f3a": "Online astrology can provide you with personalized horoscopes and predictions based on your birth date and astrological sign...",
+    "f4": "What kind of questions can one ask from Online Astrologers?",
+    "f4a": "As long as you're polite and honest with your questions, you can ask an astrologer anything. Astrology has answers for almost everything..."
+  },
+  "testimonial": {
+    "head": "• Client Testimonials & Success Stories •"
+  },
+  "sign": {
+    "wel": "Welcome to Dhwani Astro",
+    "tag": "Please sign-in to create your account and start the journey",
+    "s1": "Sign-in as Customer",
+    "s2": "You will receive a 4 digit code for verification",
+    "s3": "Enter your phone number",
+    "s4": "By Signing up, you agree to our   ",
+    "s5":"Terms of Use",
+    "s6":"Privacy Policy",
+    "s7":"and",
+    "cont":"Continue with Mobile",
+    "num":"10 Digits mobile number"
   }
 }

@@ -3,6 +3,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import en from "../../src/i18n/en.json";
 import hi from "../../src/i18n/hi.json";
+import kn from "../../src/i18n/kn.json";
 
 const LanguageContext = createContext();
 
@@ -14,6 +15,7 @@ export const LanguageProvider = ({ children }) => {
   useEffect(() => {
     if (lang === "en") setMessages(en);
     if (lang === "hi") setMessages(hi);
+    if (lang === "kn") setMessages(kn);
   }, [lang]);
 
   return (
