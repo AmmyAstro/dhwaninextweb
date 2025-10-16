@@ -1,0 +1,69 @@
+// app/inKundli/getKundlipage/KundliRenderer.tsx
+'use client';
+
+import { useParams } from "next/navigation";
+import Basichart from "@/components/Kundli/Kundliinter/Basichart";
+import General from "@/components/Kundli/Kundliinter/Generallife/General";
+import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
+import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/KundliMilanPage";
+import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
+import Myday from "@/components/Kundli/Kundliinter/Myday/Myday";
+import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
+import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
+import Sadhesati from "@/components/Kundli/Kundliinter/Sadhesati/Sadhesati";
+import Suggestion from "@/components/Kundli/Kundliinter/Suggestion/Suggestion";
+import Ascendant from "@/components/Kundli/Kundliinter/Ascendant/Ascendant";
+import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
+
+export default function KundliRenderer() {
+  const params = useParams();
+  const path = (params.comp || []).map((p) => p.toLowerCase());
+
+  if (!path || path.length === 0) {
+    return <div>Invalid URL structure</div>;
+  }
+
+  const handleSubmit = (formData) => {
+    // console.log("Submitted data:", formData);
+  };
+
+  const kundliinteral = {
+    kundlibasic1: Basichart,
+    generalpred: General,
+    doshakundli: Doshas,
+    matchkundli: Matchkuinter,
+    numerokundli: Numerokundli,
+    mydaytoday: Myday,
+    nakshatra: Nakshatra,
+    lalkitab: Lalkitab,
+    sadhesati: Sadhesati,
+    suggestion: Suggestion,
+    ascendant: Ascendant,
+    charyogini: Charyogd,
+  };
+
+  const matchkundliinter = {
+    matchkundli: Matchkuinter,
+  };
+
+  let ComponentRef = null;
+  let componentProps = {};
+
+  if (path.length === 1) {
+    ComponentRef = kundliinteral[path[0]];
+    if (path[0] === "matchkundli") {
+      componentProps.handleSubmit = handleSubmit;
+    }
+  } else if (path.length === 2 && path[0] === "matchhoro") {
+    ComponentRef = matchkundliinter[path[1]];
+    componentProps.handleSubmit = handleSubmit;
+  }
+
+  return ComponentRef ? (
+    <ComponentRef {...componentProps} />
+  ) : (
+    <div className="text-center text-red-600 font-semibold py-10">
+      Page not found: <code>{path.join(" / ")}</code>
+    </div>
+  );
+}

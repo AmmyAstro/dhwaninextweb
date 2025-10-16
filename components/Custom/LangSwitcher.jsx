@@ -8,8 +8,8 @@ export default function LanguageSwitcher() {
   const [isOpen, setIsOpen] = useState(false);
 
   const languages = [
-    { code: "en", label: "English (EN)" },
-    { code: "hi", label: "हिंदी (HI)" },
+    { code: "en", label: "EN" },
+    { code: "hi", label: "HI" },
   ];
 
   return (
