@@ -14,7 +14,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import CustomInput from "../Custom/CustomInput";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function FilterBar({
   title,
   balance = 0,
@@ -22,10 +22,10 @@ export default function FilterBar({
   onSort,
   searchValue,
   onSearchChange,
-  searchPlaceholder = "Search by Name",
   mode,
   openAstrowaitPop,
 }) {
+  const {messages:t} = useLanguage();
   const dispatch = useDispatch();
   const router = useRouter();
 
@@ -148,7 +148,7 @@ export default function FilterBar({
               className="cursor-pointer text-xs sm:text-sm py-1.5 px-4 rounded-full border border-b-green-600 text-green-600"
               onClick={onRecharge}
             >
-              Recharge
+              {t?.astrocard?.recharge || "recharge"}
             </button>
           </div>
         </div>
@@ -243,7 +243,7 @@ export default function FilterBar({
                 onClick={() => setIsSortOpen((prev) => !prev)}
               >
                 <HiOutlineSortDescending className="text-[#000]" />
-                <h5 className="text-[#000]">Sort</h5>
+                <h5 className="text-[#000]">{t?.astrocard?.sort || "Sort"}</h5>
               </button>
               {isSortOpen && (
                 <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
@@ -273,7 +273,7 @@ export default function FilterBar({
           <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
             <CustomInput
               type="text"
-              placeholder={searchPlaceholder}
+              placeholder={t?.astrocard?.search || "Search by name.."}
               className="w-full text-[#000] p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[12px]"
               value={searchValue}
               onChange={onSearchChange}

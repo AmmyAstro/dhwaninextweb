@@ -7,8 +7,9 @@ import { useDispatch, useSelector } from "react-redux";
 import FilterBar from "../Smcompo/Filter";
 import AstroCCard from "./AstroCCard";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function Chatastro() {
+  const {messages : t} = useLanguage();
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -70,7 +71,7 @@ export default function Chatastro() {
   return (
     <section className="relative flex flex-col items-center self-center w-full p-2 sm:p-5">
       <FilterBar
-        title="Chat with Astrologer"
+        title={t?.astrocard?.headchat || "Chat With Atrologer"}
         balance={100}
         onRecharge={() => {}}
         onFilter={() => {}}

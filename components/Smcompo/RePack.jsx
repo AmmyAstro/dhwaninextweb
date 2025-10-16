@@ -7,9 +7,11 @@ import { fetchPack } from "../../app/redux/reducer/payment/packSlice";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import CustomButton from "../Custom/CustomButton";
+import { useLanguage } from "@/app/context/LangContext";
 
 
 const RePack = ({ setShowProDetail }) => {
+  const {messages:t} = useLanguage(); 
   const dispatch = useDispatch();
   const [cart, setCart] = useState(false);
   const [pack, setPack] = useState("");
@@ -34,13 +36,13 @@ const RePack = ({ setShowProDetail }) => {
     }
   }, []);
 
-useEffect(() => {
+  useEffect(() => {
 
-  console.log("packData", packData);
-  if (!packData || packData.length === 0) {
-    dispatch(fetchPack());
-  }
-}, [dispatch, packData]);
+    console.log("packData", packData);
+    if (!packData || packData.length === 0) {
+      dispatch(fetchPack());
+    }
+  }, [dispatch, packData]);
 
   return (
     <div className="p-6 w-7xl">
@@ -57,12 +59,12 @@ useEffect(() => {
               <div className="relative z-10 flex items-center justify-between w-full space-y-4">
                 <div className="text-lg font-semibold text-gray-800 ">
                   <span className="text-xl font-semibold">
-                    Add Money to Wallet
+                    {t?.astrocard?.add || "Add Money to Wallet"}
                   </span>
                 </div>
 
-           
-                
+
+
               </div>
             </div>
           </div>
@@ -74,7 +76,7 @@ useEffect(() => {
                 className="relative flex flex-col justify-between p-5 overflow-hidden bg-white border border-gray-200 shadow-lg rounded-xl"
               >
                 <span className="rotate-[-42deg] w-28 text-center absolute top-[17px] left-[-27px] bg-gradient-to-r from-yellow-400 to-orange-400 text-[0.6rem]  text-white px-2 py-1 rounded-tr-lg rounded-bl-lg shadow">
-                  Special Offer
+               {t?.astrocard?.offer || "Special Offer"}
                 </span>
                 <div className="text-center">
                   <h3 className="mb-1 text-lg font-semibold text-purple-700">
@@ -84,18 +86,14 @@ useEffect(() => {
                     ₹ {pack.package_amount}
                   </p>
                 </div>
-              
 
-                  <CustomButton
-                                                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
-                                                  variant="green"
-                                                  onClick={() => handleSelect(pack?.id)}
-                                                  
-                                                >
-              
-                <h5 className="text-[#fff]"> Select Pack</h5>
-              
-                                                </CustomButton>
+
+                <CustomButton
+                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                  variant="green"
+                  onClick={() => handleSelect(pack?.id)}>
+                  <h5 className="text-[#fff]"> {t?.astrocard?.pack || "Select Pack"}</h5>
+                </CustomButton>
 
 
               </div>

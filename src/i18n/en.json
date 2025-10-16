@@ -158,12 +158,21 @@
     "dwn": "  Get It On Your Device"
   },
   "astrocard": {
+    "headchat": "Chat With Astrologer",
+    "headcall": "Talk To Astrologer",
+    "recharge": "Recharge",
+    "sort": "Sort",
+    "min": "min",
     "top": "Top Ranking",
     "chat": "Chat",
     "free": "Free",
     "busy": "Busy",
     "off": "Offline",
-    "call": "Call"
+    "call": "Call",
+    "search":"Search By Name...",
+    "pack":"Select Pack",
+    "add" : "Add Money To Wallet",
+    "offer":"Special Offer"
   },
   "hblog": {
     "head": "• Latest<strong> Blogs</strong> •",
@@ -190,10 +199,10 @@
     "s2": "You will receive a 4 digit code for verification",
     "s3": "Enter your phone number",
     "s4": "By Signing up, you agree to our   ",
-    "s5":"Terms of Use",
-    "s6":"Privacy Policy",
-    "s7":"and",
-    "cont":"Continue with Mobile",
-    "num":"10 Digits mobile number"
+    "s5": "Terms of Use",
+    "s6": "Privacy Policy",
+    "s7": "and",
+    "cont": "Continue with Mobile",
+    "num": "10 Digits mobile number"
   }
 }

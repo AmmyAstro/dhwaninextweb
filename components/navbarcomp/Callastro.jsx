@@ -6,10 +6,11 @@ import AstroCCard from "./AstroCCard";
 import AstrowaitPop from "../Smcompo/AstrowaitPop";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useDispatch, useSelector } from "react-redux";
-
+import { useLanguage } from "@/app/context/LangContext";
 
 
 export default function Callastro() {
+  const {messages:t} = useLanguage();
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -82,7 +83,7 @@ export default function Callastro() {
     <section className="relative flex flex-col items-center self-center w-full p-2  sm:p-5">
 
       <FilterBar
-        title="Talk To Astrologer"
+        title={t?.astrocard?.headcall || "Talk To Astrologer"}
         balance={100}
         onRecharge={() => { }}
         onFilter={() => { }}
