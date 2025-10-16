@@ -2,27 +2,33 @@
 
 import { useState } from "react";
 import { useLanguage } from "../../app/context/LangContext";
+import { FiChevronDown } from "react-icons/fi";
 
 export default function LanguageSwitcher() {
   const { lang, setLang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   const languages = [
-    { code: "en", label: "English (EN)" },
-    { code: "hi", label: "हिंदी (HI)" },
+    { code: "en", label: "EN" },
+    { code: "hi", label: "HI" },
+    { code: "kn", label: "KN" },
   ];
 
   return (
     <div className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="px-3 py-1 bg-[#f5f5a8] cursor-pointer text-sm text-black rounded-md "
+        className="flex items-center gap-2 px-3 py-1 bg-[#f5f5a8] cursor-pointer text-sm text-black rounded-md transition-all hover:bg-[#f5e78a]"
       >
-        {languages.find((l) => l.code === lang)?.label || "Language"}
+        <span>{languages.find((l) => l.code === lang)?.label || "Language"}</span>
+        <FiChevronDown
+          className={`transition-transform duration-300 ${isOpen ? "rotate-180" : "rotate-0"}`}
+          size={18}
+        />
       </button>
 
       {isOpen && (
-        <ul className="absolute right-0 mt-1 bg-yellow-500 border rounded-md shadow-lg z-50">
+        <ul className="absolute overflow-hidden right-0 mt-1 bg-[#f5f5a8] border border-yellow-200 rounded-md shadow-lg z-50">
           {languages.map((l) => (
             <li
               key={l.code}
@@ -30,8 +36,8 @@ export default function LanguageSwitcher() {
                 setLang(l.code);
                 setIsOpen(false);
               }}
-              className={`px-3 py-2 text-sm cursor-pointer text-black bg-[#f5f5a8] hover:text-black ${
-                l.code === lang ? "bg-[#f5d8a8] text-black" : ""
+              className={`px-3 py-2 text-sm text-black cursor-pointer hover:bg-[#f5d8a8] ${
+                l.code === lang ? "bg-[#f5d8a8] font-semibold text-black" : ""
               }`}
             >
               {l.label}

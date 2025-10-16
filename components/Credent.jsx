@@ -52,18 +52,18 @@ export default function Credent() {
 
   const glances = [
     { id: 1, ulname: `${t?.promise?.tag7 || "Licensed Guide"}`, src: "/ds-img/contract.webp", },
-    { id: 2, ulname: `${t?.promise?.tag8 || "Astrologers"}`, src: "/ds-img/teamwork.webp", },
-    { id: 3, ulname: `${t?.promise?.tag9 || "Customer Base"}`, src: "/ds-img/global-user.webp", },
-    { id: 4, ulname: `${t?.promise?.tag10 || "Kundali Served"}`, src: "/ds-img/kundli.webp", },
-    { id: 5, ulname: `${t?.promise?.tag11 || "Consultaions"}`, src: "/ds-img/talk.webp", },
+    { id: 2, exp: `${t?.promise?.c1}`, ulname: `${t?.promise?.tag8 || "Astrologers"}`, src: "/ds-img/teamwork.webp", },
+    { id: 3, exp: `${t?.promise?.c2}`, ulname: `${t?.promise?.tag9 || "Customer Base"}`, src: "/ds-img/global-user.webp", },
+    { id: 4, exp: `${t?.promise?.c3}`, ulname: `${t?.promise?.tag10 || "Kundali Served"}`, src: "/ds-img/kundli.webp", },
+    { id: 5, exp: `${t?.promise?.c4}`, ulname: `${t?.promise?.tag11 || "Consultaions"}`, src: "/ds-img/talk.webp", },
     { id: 6, ulname: `${t?.promise?.tag12 || "Authentic  Products "}`, src: "/ds-img/transparency.webp", },
   ];
   return (
     <section>
       <div className="discuss-expert px-3">
         <div className="astro-paid-consultation flex flex-col gap-4 items-center justify-center">
-          <h1 dangerouslySetInnerHTML={{__html:t?.promise?.heading}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-         
+          <h1 dangerouslySetInnerHTML={{ __html: t?.promise?.heading }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+
           </h1>
           <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3  sm:gap-3 lg:gap-6 gap-4 z-10">
             {creden.map((cred) => (
@@ -80,7 +80,6 @@ export default function Credent() {
                   unoptimized
                 />
                 <h3 className="text-xs sm:text-sm lg:text-base text-[#2f1254]  ">
-
                   {cred.ulname}
                 </h3>
               </div>
@@ -102,9 +101,10 @@ export default function Credent() {
                   alt="da image"
                   unoptimized
                 />
-                <div className="flex flex-col gap-0">   <h3 className=" text-xs sm:text-sm font-semibold lg:text-base text-[#2f1254] ">{glan.exp}    </h3>
-                  <span className="text-base sm:text-sm lg:text-sm text-[#2f1254] ">{glan.ulname}</span> </div>
-
+                <div className="flex flex-col gap-0">
+                  <h3 className=" text-xs sm:text-sm font-semibold lg:text-base text-[#2f1254] ">{glan.exp}</h3>
+                  <span className="text-base sm:text-sm lg:text-sm text-[#2f1254] ">{glan.ulname}</span>
+                </div>
               </div>
             ))}
 

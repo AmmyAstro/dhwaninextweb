@@ -10,8 +10,10 @@ import "swiper/css/pagination";
 import { SiComma } from "react-icons/si";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
+import { useLanguage } from "@/app/context/LangContext";
 
 export default function Testimon() {
+  const {messages:t} = useLanguage();
   useScrollZoom(".head-wrap");
   const testim = [
     {
@@ -54,9 +56,7 @@ export default function Testimon() {
   return (
     <section className="flex w-full flex-col items-center self-center sm:max-w-7xl pt-2  px-3">
       <div className="py-3">
-        <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-          • Client Testimonials <strong> & Success Stories</strong> •
-        </h1>
+        <h1 dangerouslySetInnerHTML={{__html:t?.testimonial?.head || "Frequently Asked Questions"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"/>
 
       </div>
       <div className="slider-astrocard-home  w-full relative">

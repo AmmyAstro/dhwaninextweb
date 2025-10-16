@@ -76,6 +76,7 @@ export default function Header({ openSignInModal }) {
 
       {/* Desktop nav */}
       <div className="items-center justify-end hidden w-1/3 gap-4 sm:flex sm:gap-2 sm:w-1/2">
+      <LanguageSwitcher />
         <Link
           href="/blogComp"
           className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 sm:text-xs font-medium text-[#000] rounded-md bg-[#f5f5a8]"
@@ -83,7 +84,7 @@ export default function Header({ openSignInModal }) {
           {t?.header?.blogs || "Blogs"}
         </Link>
 
-        <LanguageSwitcher />
+        
 
         {!isLoggedIn && (
           <button

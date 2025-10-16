@@ -14,9 +14,10 @@ import {
 } from "@/app/redux/reducer/auth/authSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import { getUserFetch } from "../../../app/redux/reducer/auth/userSlice";
-
+import { useLanguage } from "@/app/context/LangContext";
 
 const SignInModal = ({ onClose }) => {
+  const { messages:t } = useLanguage();
   const dispatch = useDispatch();
   const [phone, setPhone] = useState("");
 
@@ -65,7 +66,7 @@ const SignInModal = ({ onClose }) => {
         document.getElementById(`otp-${nextIndex}`)?.focus();
       }
     }
-     else {
+    else {
       newOtp[index] = value.replace(/\D/, "");
       setOtp(newOtp);
 
@@ -140,7 +141,7 @@ const SignInModal = ({ onClose }) => {
       <div className="flex flex-col w-full max-w-2xl overflow-hidden text-black bg-white rounded-lg shadow-lg">
         <div className="relative py-4 flex items-center justify-center bg-[#3f1069]">
           <span className="text-xl font-semibold text-white">
-            Continue with Mobile
+            {t?.sign?.cont || "Continue With Mobile"}
           </span>
           <RxCrossCircled
             onClick={onClose}
@@ -159,10 +160,10 @@ const SignInModal = ({ onClose }) => {
               className="mb-4 w-38 h-15"
             />
             <h2 className="text-xl font-bold text-center">
-              Welcome to Dhwani Astro {otpnumber}
+              {t?.sign?.wel || "Welcome to Dhwani Astro"}{otpnumber}
             </h2>
             <p className="mt-2 text-xs text-center">
-              Please sign-in to create your account and start the journey
+              {t?.sign?.tag || "Please Sign In"}
             </p>
           </div>
 
@@ -170,14 +171,14 @@ const SignInModal = ({ onClose }) => {
           {!otpSent && (
             <div className="flex flex-col items-center justify-center w-3/5 gap-2 p-8">
               <h3 className="text-xl font-semibold text-center">
-                Sign-in as Customer
+          
               </h3>
               <p className="text-sm text-center text-gray-600">
-                You will receive a 4 digit code for verification
+                   {t?.sign?.s2 || "You will receive a 4 digit code for verification"}
               </p>
 
               <label className="mt-1 mb-1 text-sm">
-                Enter your phone number
+               {t?.sign?.s3 || " Enter your phone number"}  
               </label>
               <div className="flex items-center gap-3 rounded">
                 <span className="flex items-center px-3 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg shadow-lg">
@@ -187,7 +188,7 @@ const SignInModal = ({ onClose }) => {
                   type="tel"
                   maxLength={10}
                   className="flex-1 px-3 py-2 border border-gray-200 rounded-lg shadow-lg outline-none"
-                  placeholder="10 Digits mobile number"
+                  placeholder={t?.sign?.num || "10 Digits mobile number"} 
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                 />
@@ -205,13 +206,13 @@ const SignInModal = ({ onClose }) => {
               </button>
 
               <p className="mt-4 text-xs text-center text-gray-500">
-                By Signing up, you agree to our{" "}
+                {t?.sign?.s4 || "By Signing up, you agree to our"}{" "}
                 <a href="#" className="text-blue-600 underline">
-                  Terms of Use
+                  {t?.sign?.s5 || "Terms of Use"}
                 </a>{" "}
-                and{" "}
+                {t?.sign?.s7 || "and"}{" "}
                 <a href="#" className="text-blue-600 underline">
-                  Privacy Policy
+                 {t?.sign?.s6 || " Privacy Policy"}
                 </a>
               </p>
             </div>
