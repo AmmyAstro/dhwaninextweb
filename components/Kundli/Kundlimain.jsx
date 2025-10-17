@@ -16,8 +16,10 @@ import Callchatsec from "../Smcompo/Callchatsec";
 import CustomInput from "../Custom/CustomInput";
 import CustomButton from "../Custom/CustomButton";
 import { AlertLoading, LocationSelector } from "@/app/common";
-
+import { useLanguage } from "@/app/context/LangContext";
 const Kundlimain = () => {
+  const { messages: t } = useLanguage();
+
   const dispatch = useDispatch();
   const router = useRouter();
   const formRedux = useSelector((state) => state.daUserForm);
@@ -64,7 +66,7 @@ const Kundlimain = () => {
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
-          lat: Number(locationObj.latitude),
+      lat: Number(locationObj.latitude),
       lon: Number(locationObj.longitude),
     }));
   };
@@ -129,7 +131,7 @@ const Kundlimain = () => {
         /> */}
         <div className="kundli-para flex text-black flex-col text-sm">
           <h4 className="py-1 md:pb-1 text-xl md:text-2xl text-center uppercase font-bold">
-            Discover Your Future with a Free Online Personalized Kundli
+            {t?.kform?.top || "Discover Your Future with a Free Online Personalized Kundli"}
           </h4>
           <p>
             Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time... undli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time
@@ -164,8 +166,7 @@ const Kundlimain = () => {
 
             <div className=" w-full relative  col-span-4 p-4 bg-purple-200 shadow-lg rounded-2xl place-self-center">
               <h2 className="text-xl mt-3 font-semibold mb-5 text-center text-purple-700">
-                Get Personalized Kundli - Enter Your Details
-              </h2>
+                {t?.kform?.head || "Get Personalized Kundli - Enter Your Details"}              </h2>
               <form
                 onSubmit={handleSubmit}
                 className="max-w-md mx-auto flex flex-col gap-4 px-4"
@@ -178,7 +179,7 @@ const Kundlimain = () => {
                 )} */}
 
                 <CustomInput
-                  label="Name"
+                  label={t?.kform?.name || "Name"}
                   type="text"
                   name="name"
                   value={formData.name}
@@ -187,7 +188,7 @@ const Kundlimain = () => {
                 />
 
                 <CustomInput
-                  label="Date of Birth"
+                  label={t?.kform?.name || "Date of Birth"}
                   type="date"
                   name="dob"
                   value={formData.dob}
@@ -196,7 +197,7 @@ const Kundlimain = () => {
                 />
 
                 <CustomInput
-                  label="Birth Time"
+                  label={t?.kform?.name || "Birth Time"}
                   type="time"
                   name="birthTime"
                   value={formData.birthTime}
@@ -205,7 +206,7 @@ const Kundlimain = () => {
                 />
 
                 <LocationSelector
-                  placeholder="Your birth place/location"
+                  placeholder={t?.kform?.placeh || "Your birth place/location"}
                   onSelect={handleLocationSelect}
                 />
 
@@ -218,7 +219,7 @@ const Kundlimain = () => {
                   className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex rounded-full shadow-lg"
                   disabled={loading}
                 >
-                  {loading ? "Submitting..." : "Submit"}
+                  {loading ? `${t?.kform?.subi || "Submitting..."}` : `${t?.kform?.submit || "Submit"}`}
                 </CustomButton>
               </form>
 

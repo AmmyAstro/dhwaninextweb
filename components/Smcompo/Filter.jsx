@@ -25,7 +25,7 @@ export default function FilterBar({
   mode,
   openAstrowaitPop,
 }) {
-  const {messages:t} = useLanguage();
+  const { messages: t } = useLanguage();
   const dispatch = useDispatch();
   const router = useRouter();
 
@@ -109,12 +109,12 @@ export default function FilterBar({
   const [selected, setSelected] = useState("popularity");
 
   const sortOptions = [
-    { id: "expHigh", label: "Experience : High to Low" },
-    { id: "expLow", label: "Experience : Low to High" },
-    { id: "priceHigh", label: "Price : High to Low" },
-    { id: "priceLow", label: "Price : Low to High" },
-    { id: "ratingHigh", label: "Rating : High to Low" },
-    { id: "ratingLow", label: "Rating : Low to High" },
+    { id: "expHigh", label: `${t?.astrocard?.sort1 || "Experience : High to Low"}` },
+    { id: "expLow", label: `${t?.astrocard?.sort2 || "Experience : Low to High"}` },
+    { id: "priceHigh", label: `${t?.astrocard?.sort3 || "Price : High to Low"}` },
+    { id: "priceLow", label: `${t?.astrocard?.sort4 || "Price : Low to High"}` },
+    { id: "ratingHigh", label: `${t?.astrocard?.sort5 || "Rating : High to Low"}` },
+    { id: "ratingLow", label: `${t?.astrocard?.sort6 || "Rating : Low to High"}` },
   ];
 
   const handleSortSelect = (id) => {
@@ -182,8 +182,8 @@ export default function FilterBar({
                               key={tab}
                               onClick={() => setActiveTab(tab)}
                               className={`block w-full rounded-lg px-4 py-2 text-left font-medium text-sm ${activeTab === tab
-                                  ? "bg-purple-900 text-white"
-                                  : "text-purple-900 hover:bg-purple-100"
+                                ? "bg-purple-900 text-white"
+                                : "text-purple-900 hover:bg-purple-100"
                                 }`}
                             >
                               {tab.toUpperCase()}

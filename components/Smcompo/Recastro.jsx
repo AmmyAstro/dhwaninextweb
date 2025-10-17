@@ -17,59 +17,56 @@ import { AlertLoading } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import toast from "react-hot-toast";
 import React, { useContext } from 'react';
-
+import { useLanguage } from "@/app/context/LangContext";
 
 
 
 export default function Recastro() {
-
-  const socket = useContext(SocketContext);
- const [alert,setAlert]=useState(false);
-      const router = useRouter();
-     const { data = [], loading } = useSelector(
-    (state) => state.astrologerReducer
-  );
-const astrologerlist = data?.sortedAstrologers?.filter((item) => item.availability === 1);
-useEffect(()=>{
-},[astrologerlist])
-
-
+    const { messages: t } = useLanguage();
+    const socket = useContext(SocketContext);
+    const [alert, setAlert] = useState(false);
+    const router = useRouter();
+    const { data = [], loading } = useSelector(
+        (state) => state.astrologerReducer
+    );
+    const astrologerlist = data?.sortedAstrologers?.filter((item) => item.availability === 1);
+    useEffect(() => {
+    }, [astrologerlist])
 
 
- 
 
 
-const chatredirect = (astroid) => {
-    setAlert(true);
-    setTimeout(() => {
-      setAlert(false);
-      router.push(`/chatrequest/${astroid}`);
-    }, 1000);
-  };
+
+
+
+    const chatredirect = (astroid) => {
+        setAlert(true);
+        setTimeout(() => {
+            setAlert(false);
+            router.push(`/chatrequest/${astroid}`);
+        }, 1000);
+    };
 
     const callredirect = (astroid) => {
-    setAlert(true);
-    setTimeout(() => {
-      setAlert(false);
-      router.push(`/callrequest/${astroid}`);
-    }, 1000);
-  };
+        setAlert(true);
+        setTimeout(() => {
+            setAlert(false);
+            router.push(`/callrequest/${astroid}`);
+        }, 1000);
+    };
 
     const astrologerbusy = () => {
-    toast.success(
-      "Astrologer selected by you is Busy now so please choose another astrologer."
-    );
-  };
+        toast.success(
+            "Astrologer selected by you is Busy now so please choose another astrologer."
+        );
+    };
 
-   
+
 
     return (
         <section className="flex flex-col w-full items-center self-center sm:max-w-7xl my-2 ">
             <div className="py-3">
-                <h1 className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
-                    • Recommended <strong> Astrologers</strong> •
-                </h1>
-
+                <h1 dangerouslySetInnerHTML={{ __html: t?.comfree?.recastro || "Recommanded Astrologers" }} className="relative text-[#2f1254] text-md sm:text-2xl text-center font-semibold" />
 
             </div>
             <div className="slider-recastro  w-full relative">
@@ -124,8 +121,8 @@ const chatredirect = (astroid) => {
                         <SwiperSlide key={reca.id} style={{ width: "100%" }}>
                             <div className="border-1 border-purple-200 shadow-lg  rounded-lg p-2 flex flex-col gap-3 ">
                                 <div className="flex flex-col md:flex-row  items-center justify-center gap-3">
-                                    <Image className="md:w-16 md:h-16 w-12 h-12" width={50} height={50}  src={`/ds-img/${reca.profile_image}`} 
-                                                   alt={reca?.full_name} />
+                                    <Image className="md:w-16 md:h-16 w-12 h-12" width={50} height={50} src={`/ds-img/${reca.profile_image}`}
+                                        alt={reca?.full_name} />
 
                                     <div className="flex flex-col gap-1 justify-center items-center">
                                         <h5 className="text-center text-[#000] ">  {reca?.full_name}</h5>
@@ -135,15 +132,15 @@ const chatredirect = (astroid) => {
                                 </div>
                                 <div className="w-full md:px-10 flex items-center justify-between ">
 
-                                      
-                                  
- <><CustomButton type="button" variant={"green"}
-                                                onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton><CustomButton type="button" variant={"green"}
-                                                    onClick={() => callredirect(reca?.id)} className=""> Call</CustomButton></>
 
-                                    
 
-                                   
+                                    <><CustomButton type="button" variant={"green"}
+                                        onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton><CustomButton type="button" variant={"green"}
+                                            onClick={() => callredirect(reca?.id)} className=""> Call</CustomButton></>
+
+
+
+
                                 </div>
                             </div>
                         </SwiperSlide>

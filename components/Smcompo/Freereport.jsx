@@ -10,44 +10,45 @@ import "swiper/css/pagination";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function Freereport() {
+    const { messages: t } = useLanguage();
     useScrollZoom(".head-wrap");
     const freereport = [
         {
             id: 1,
             src: "/ds-img/dating.gif",
-            name: "Love Compatibilty",
+            name: `${t?.comfree?.love || "Love Compatibilty"}`,
             link: "/doubleform", slug: "kundlislug"
         },
         {
             id: 2,
             src: "/ds-img/mars.gif",
-            name: "Manglik Dosha ",
+            name: `${t?.comfree?.mangal || "Manglik Dosha"}`,
             link: "/formpage", slug: "manglik",
         },
         {
             id: 3,
             src: "/ds-img/solar-system.gif",
-            name: "Lal Kitab",
+            name: `${t?.comfree?.lal || "Lal Kitab"}`,
             link: "/formpage", slug: "lalkitab",
         },
         {
             id: 4,
             src: "/ds-img/uranus.gif",
-            name: "Sade Sati Report",
+            name: `${t?.comfree?.sade || "Sade Sati Report"}`,
             link: "/formpage", slug: "sadesati",
         },
         {
             id: 5,
             src: "/ds-img/horoscope.gif",
-            name: "Moon Sign ",
+            name: `${t?.comfree?.moon || "Moon Sign "}`,
             link: "/formpage", slug: "moonbio",
         },
         {
             id: 6,
             src: "/ds-img/taurus.gif",
-            name: "Ascendant Report ",
+            name: `${t?.comfree?.ascen || "Ascendant Report "}`,
             link: "/formpage", slug: "ascendant",
         },
     ];
@@ -55,9 +56,8 @@ export default function Freereport() {
     return (
         <section className=" flex-col w-full items-center self-center sm:max-w-7xl my-2  ">
             <div className="py-3">
-                <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-2xl text-center font-semibold">
-                    • Free Astrology <strong> Services & Reports</strong> •
-                </h1>
+                <h1 dangerouslySetInnerHTML={{__html : t?.comfree?.free || "Free Reports"}} className="relative head-wrap text-[#2f1254] text-md sm:text-2xl text-center font-semibold"/>
+
             </div>
             <div className="slider-freereport  w-full relative">
 

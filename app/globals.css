@@ -101,8 +101,9 @@ body {
 }
 
 .desk-nav-li:hover {
-  background-color: #f1a10d8d;
-  color: #ffffff;
+  /* background-color: #f1a10d8d; */
+  /* color: #ffffff; */
+  transform: translate(scale(1.04));
   cursor: pointer;
   text-decoration: none;
   border-radius: 10px;
@@ -123,7 +124,7 @@ body {
 }
 
 .desk-nav-li:hover .head-spn {
-  color: #fff;
+  /* color: #fff; */
 }
 
 .navbar-ul-head span {

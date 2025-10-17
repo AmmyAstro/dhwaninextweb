@@ -56,7 +56,7 @@ export default function Footerlinks() {
             <div className="flex flex-col items-start w-1/2 imp-links sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
-                  {t?.footer?.section1 || "Important Links"}
+                  {t?.footer?.link1 || "Important Links"}
                 </h5>
 
                 <ul className="footer_head">
