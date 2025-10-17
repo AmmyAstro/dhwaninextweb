@@ -27,7 +27,7 @@ useEffect(() => {
                 <><span className="text-base font-semibold text-red-500 line-through">
                     ₹{mode === "call" ? astro.astro_call_charges : astro.astro_chat_charges}
                 </span><span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                        {mode === "chat" ? `${t?.astrocard?.free || "Free"}`: `${t?.astrocard?.free || "Free"}`} /min
+                        {mode === "chat" ? `${t?.astrocard?.free || "Free"}`: `${t?.astrocard?.free || "Free"}`} /{t?.astrocard?.min || "min"}
                     </span></>
             )}
 

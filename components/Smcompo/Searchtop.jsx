@@ -2,12 +2,13 @@
 
 import CustomInput from "../Custom/CustomInput";
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function Searchtop({
     searchValue,
     onSearchChange,
-    searchPlaceholder = "Looking for something? Just type it...",
+    searchPlaceholder = `${t?.comfree.search || "Looking for something? Just type it..."}`,
 }) {
+    const {messages:t} = useLanguage();
     return (
         <div className="ui-group w-full">
             <div className=" bl-rec text-center flex flex-row items-center w-full justify-center gap-5">

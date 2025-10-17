@@ -12,6 +12,10 @@ export default function LanguageSwitcher() {
     { code: "en", label: "EN" },
     { code: "hi", label: "HI" },
     { code: "kn", label: "KN" },
+    { code: "ta", label: "TA" },
+    { code: "tl", label: "TL" },
+    { code: "ml", label: "ML" },
+    { code: "pb", label: "PB" },
   ];
 
   return (
@@ -36,9 +40,8 @@ export default function LanguageSwitcher() {
                 setLang(l.code);
                 setIsOpen(false);
               }}
-              className={`px-3 py-2 text-sm text-black cursor-pointer hover:bg-[#f5d8a8] ${
-                l.code === lang ? "bg-[#f5d8a8] font-semibold text-black" : ""
-              }`}
+              className={`px-3 py-2 text-sm text-black cursor-pointer hover:bg-[#f5d8a8] ${l.code === lang ? "bg-[#f5d8a8] font-semibold text-black" : ""
+                }`}
             >
               {l.label}
             </li>

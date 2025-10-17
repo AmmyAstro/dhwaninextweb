@@ -4,14 +4,16 @@ import React from "react";
 import CustomInput from "../Custom/CustomInput";
 import { LocationSelector } from "@/app/common";
 import { FaClock } from "react-icons/fa6";
+import { useLanguage } from "@/app/context/LangContext";
 const UserDetFD = ({
   title = "Your Details",
   namePlaceholder = "Enter your name...",
-  birthPlacePlaceholder = "Enter Birth Place...",
+  // birthPlacePlaceholder = "Enter Birth Place...",
   formData,
   handleChange,
   handleLocationSelect,
 }) => {
+  const {messages:t}= useLanguage();
   return (
     <div className="w-full p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
       <h2 className="text-base md:text-lg text-center text-black font-semibold mb-2">
@@ -22,7 +24,7 @@ const UserDetFD = ({
     
         <div>
           <CustomInput
-            label="Name"
+            label={t?.kform?.name || "Name"}
             type="text"
             name="name"
             value={formData.name || ""}
@@ -37,7 +39,7 @@ const UserDetFD = ({
         <div className="flex flex-col md:flex-row gap-4">
           <div className="w-full md:w-1/2">
             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-              Date of Birth
+      {t?.kform?.dob || "Date of Birth"}
             </label>
             <CustomInput
               type="date"
@@ -51,7 +53,7 @@ const UserDetFD = ({
 
           <div className="w-full md:w-1/2 relative">
             <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-              Birth Time
+             {t?.kform?.time || "Time of Birth"}
             </label>
             <div className="relative">
               <CustomInput
@@ -74,7 +76,8 @@ const UserDetFD = ({
       
         <div>
           <LocationSelector
-            placeholder={birthPlacePlaceholder}
+            placeholder= {t?.kform?.placeh || "Your birth place/location"}
+
             onSelect={handleLocationSelect} 
           />
         </div>

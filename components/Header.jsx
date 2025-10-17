@@ -89,7 +89,7 @@ export default function Header({ openSignInModal }) {
         {!isLoggedIn && (
           <button
             onClick={openSignInModal}
-            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
+            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
           >
             {t?.header?.signIn || "Sign In"}
           </button>
@@ -98,7 +98,7 @@ export default function Header({ openSignInModal }) {
         {isLoggedIn && (
           <button
             onClick={LogOut}
-            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-14 lg:text-[13.5px] lg:w-18 font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
+            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
           >
             {t?.header?.signOut || "Sign Out"}
           </button>

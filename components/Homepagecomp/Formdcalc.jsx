@@ -6,8 +6,9 @@ import UserDetFD from "../Smcompo/UserDetFD";
 import { useDispatch, useSelector } from "react-redux";
 import { setMatchData } from "../../app/redux/services/daUserFormSlice";
 import Image from "next/image";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function Formdcalc({ slug }) {
+  const { messages: t } = useLanguage();
   const router = useRouter();
   const dispatch = useDispatch();
 
@@ -97,7 +98,7 @@ export default function Formdcalc({ slug }) {
         />
         <div className="kundli-para text-black flex flex-col text-sm mt-2">
           <h4 className="py-1 md:pb-2 text-xl md:text-2xl text-center font-semibold">
-            KUNDLI FREE ONLINE
+            {t?.comfree?.kuhead || "Get Free Online Kundli Matching"}
           </h4>
           <p>
             Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time...
@@ -109,13 +110,13 @@ export default function Formdcalc({ slug }) {
         <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
           <div className="flex items-center justify-center gap-4">
             <UserDetFD
-              title="Boy's Details"
+              title={t?.comfree?.boy || "Boy's Details"}
               formData={matchData.boyData || {}}
               handleChange={handleBoyChange}
               handleLocationSelect={handleBoyLocationSelect}
             />
             <UserDetFD
-              title="Girl's Details"
+              title={t?.comfree?.boy || "Boy's Details"}
               formData={matchData.girlData || {}}
               handleChange={handleGirlChange}
               handleLocationSelect={handleGirlLocationSelect}
@@ -125,7 +126,7 @@ export default function Formdcalc({ slug }) {
           <button
             type="submit"
             className="w-[40%] cursor-pointer place-self-center mx-auto bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-full shadow-lg">
-            Show Match Details
+            {t?.comfree?.kumatch || "Show Match Details"}
           </button>
         </div>
       </form>

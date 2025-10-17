@@ -18,10 +18,12 @@ import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
 import Image from "next/image";
 import { AlertLoading, LocationSelector } from "@/app/common";
-
+import { useLanguage } from "@/app/context/LangContext";
 
 
 export default function Formremedies({ slug }) {
+  const { messages: t } = useLanguage();
+
   const dispatch = useDispatch();
   const router = useRouter();
 
@@ -103,7 +105,7 @@ export default function Formremedies({ slug }) {
         /> */}
         <div className="kundli-para flex text-black flex-col text-sm">
           <h4 className="py-1 md:pb-1 text-xl md:text-2xl text-center uppercase font-bold">
-            Discover Your Future with a Free Online Personalized Kundli
+            {t?.kform?.top || "Discover Your Future with a Free Online Personalized Kundli"}
           </h4>
           <p>
             Kundli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time... undli is an astrological chart that shows the exact positions of heavenly bodies and planets at a specific time
@@ -139,14 +141,14 @@ export default function Formremedies({ slug }) {
 
             <div className="flex col-span-4 flex-col gap-5 bg-[#dfc7fd6e] shadow-lg rounded-2xl p-6">
               <h2 className="text-xl mt-3 font-semibold mb-5 text-center text-purple-700">
-                Get Personalized Kundli - Enter Your Details
+                {t?.kform?.head || "Get Personalized Kundli - Enter Your Details"}
               </h2>
               <form
                 onSubmit={handleSubmit}
                 className=" flex flex-col gap-3 w-full"
               >
                 <CustomInput
-                  label="Name"
+                  label={t?.kform?.name || "Name"}
                   type="text"
                   name="name"
                   placeholder="Enter Your Name"
@@ -157,7 +159,7 @@ export default function Formremedies({ slug }) {
                 />
 
                 <div className="flex flex-col space-x-2 text-black">
-                  <label className="text-sm font-medium mb-1" htmlFor="Birth Time">Date of Birth</label>
+                  <label className="text-sm font-medium mb-1" htmlFor="Birth Time">{t?.kform?.dob || "Date of Birth"}</label>
                   <div className="flex">
                     {["day", "month", "year"].map((field, idx) => (
                       <CustomSelect
@@ -174,7 +176,7 @@ export default function Formremedies({ slug }) {
                 </div>
 
                 <div className="flex flex-col space-x-2 text-black">
-                  <label className="text-sm font-medium mb-1" htmlFor="Birth Time">Time of Birth</label>
+                  <label className="text-sm font-medium mb-1" htmlFor="Birth Time">{t?.kform?.time || "Time of Birth"}</label>
                   <div className="flex">
                     {["hour", "min"].map((field, idx) => (
                       <CustomSelect
@@ -191,13 +193,13 @@ export default function Formremedies({ slug }) {
                 </div>
 
                 <LocationSelector
-                  placeholder="Your birth place/location"
+                  placeholder={t?.kform?.placeh || "Your birth place/location"}
                   onSelect={handleLocationSelect}
                 />
 
                 <div className="flex justify-center">
                   <CustomButton type="submit" className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex  rounded-full shadow-lg">
-                    SUBMIT
+                    {t?.kform?.submit || "SUBMIT"}
                   </CustomButton>
                 </div>
               </form>

@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from "react";
 import { Country, State, City } from "country-state-city";
 import CustomInput from "@/components/Custom/CustomInput";
-
+import { useLanguage } from "../context/LangContext";
 const SearchLocation = ({ placeholder, onSelect }) => {
+  const {messages:t}= useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -68,7 +69,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
   return (
     <div className="relative">
       <CustomInput
-        label="Birth Place"
+        label={t?.kform?.place || "Birth Place" }
         value={searchTerm}
         placeholder={placeholder}
         className="w-full text-black border-gray-300"
