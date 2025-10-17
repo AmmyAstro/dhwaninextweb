@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { localStorageHelper } from "../../src/helpers/localStorageHelper";
 import toast from "react-hot-toast";
-
+import { useLanguage } from "@/app/context/LangContext";
 const variantClasses = {
   purple:
     "bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 hover:bg-purple-600 text-white rounded-full px-8 py-2",
@@ -26,7 +26,7 @@ export default function CustomButton({
   ...props
 }) {
   const [isMounted, setIsMounted] = useState(false);
-
+const {messages:t}= useLanguage();
 
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export default function CustomButton({
 
   const loginpopup = () => {
     
-    toast.error("Your Are Offline Please Connect to Login");
+    toast.error(`${t?.pop?.pop1 || "Your Are Offline Please Connect to Login"}`);
   };
 
   return isMounted ? (

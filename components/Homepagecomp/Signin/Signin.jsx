@@ -91,14 +91,14 @@ const SignInModal = ({ onClose }) => {
 
   const handleGetOTP = () => {
     if (!/^\d{10}$/.test(phone)) {
-      toast.error("Please enter a valid 10-digit mobile number!");
+      toast.error(`${t?.pop?.number || "Please enter a valid 10-digit mobile number!"}`);
     } else {
       const gmail = "";
       const name = "Guest";
       const phonenumber = phone;
       const otp = otpnumber;
       dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
-      toast.success("OTP sent successfully!", {
+      toast.success(`${t?.pop?.pop2 ||"OTP sent successfully!"}`, {
         position: "top-center",
       });
     }
@@ -106,11 +106,11 @@ const SignInModal = ({ onClose }) => {
 
   const handleVerifyOTP = () => {
     if (!/^\d{4}$/.test(otp.join(""))) {
-      toast.error("Please enter a valid 4-digit OTP!");
+      toast.error( `${t?.pop?.digit || "Please enter a valid 4-digit OTP!"}`);
       return;
     }
     if (otp.join("") === "") {
-      toast.error("Please enter the OTP received.");
+      toast.error(`${t?.pop?.enter || "Please enter the OTP received"}` );
       return;
     }
     const phonenumber = phone;
@@ -119,7 +119,7 @@ const SignInModal = ({ onClose }) => {
   useEffect(() => {
 
     if (statusCode === 200) {
-      toast.success("OTP verified successfully!", {
+      toast.success(`${t?.pop?.verify || "OTP verified successfully!"}`, {
         position: "top-center",
       });
 
@@ -129,7 +129,7 @@ const SignInModal = ({ onClose }) => {
       localStorageHelper.setItem("user_detail", user);
       dispatch(getUserFetch());
     } else if (statusCode === 201) {
-      toast.error("Please Enter Valid OTP!", {
+      toast.error( `${t?.pop?.valid || "Please Enter Valid OTP!"}`, {
         position: "top-center",
       });
       dispatch(resetStatusCode());
@@ -202,7 +202,7 @@ const SignInModal = ({ onClose }) => {
                 onClick={handleGetOTP}
                 disabled={loading}
               >
-                {loading ? "Sending OTP..." : "GET OTP"}
+                {loading ? `${t?.pop?.sotp || "Sending OTP..."}` : `${t?.pop?.get || "GET OTP"}`}
               </button>
 
               <p className="mt-4 text-xs text-center text-gray-500">
@@ -221,7 +221,7 @@ const SignInModal = ({ onClose }) => {
           {otpSent && (
             <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 otp">
               <div className="text-base font-semibold">
-                <span>OTP sent successfully to</span>{" "}
+                <span>{t?.pop?.sentto || "OTP sent successfully to"}</span>{" "}
                 <span className="text-base font-bold">+91- {phone}</span>{" "}
               </div>
               <div className="flex mt-4 space-x-4">
@@ -247,12 +247,12 @@ const SignInModal = ({ onClose }) => {
                 onClick={handleVerifyOTP}
                 disabled={loading}
               >
-                Verify OTP
+              {t?.pop?.votp ||  " Verify OTP" }
               </button>
 
               <div className="flex items-center mt-4 space-x-4">
                 <span className="text-green-600 font-sm">
-                  Resend OTP available
+                 {t?.pop?.resend || "Resend OTP available"}
                 </span>
                 <span className="text-red-400">10s</span>
               </div>

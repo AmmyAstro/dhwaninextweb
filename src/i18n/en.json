@@ -249,5 +249,19 @@
     "boy": "Boy's Details",
     "girl": "Girl's Details",
     "kuhead": "Get Free Online Kundli Matching"
+  },
+  "pop":{
+    "pop1":"Your Are Offline Please Connect to Login",
+    "pop2":"OTP sent successfully",
+    "sotp":"Sending OTP...",
+    "get":"GET OTP",
+    "verify": "OTP verified successfully!",
+    "valid":"Please Enter Valid OTP!",
+    "enter":"Please enter the OTP received",
+    "digit":"Please enter a valid 4-digit OTP!",
+    "number":"Please enter a valid 10-digit mobile number!",
+    "sentto":"OTP sent successfully to",
+    "votp":"Verify OTP",
+    "resend":"Resend OTP available"
   }
 }
