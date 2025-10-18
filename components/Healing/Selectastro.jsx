@@ -1,6 +1,6 @@
 'use client';
 import { useRouter, useParams } from 'next/navigation';
-import { healdata } from './Healcompo/healdata';
+import { Healdata } from './Healcompo/healdata';
 import Link from 'next/link';
 import Image from 'next/image';
 import CustomButton from '../Custom/CustomButton';
@@ -11,7 +11,7 @@ export default function Selectastro() {
     const pageName = params?.main?.[1];
 
     
-    const pageContent = healdata[pageName] || null;
+    const pageContent = Healdata[pageName] || null;
 
     const scrollToTop = () => {
         window.scrollTo({ top: 0, behavior: "smooth" });

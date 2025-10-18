@@ -1,5 +1,5 @@
 import { useRouter } from 'next/navigation';
-import { healdata } from './healdata';
+import { Healdata } from './healdata';
 import { useEffect, useState } from 'react';
 import Imagecom from '@/components/Homepagecomp/Consultations/Concompo/Imagecom';
 import Healdetail from './Healdetail';
@@ -19,7 +19,7 @@ import Searchtop from '@/components/Smcompo/Searchtop';
 const Heal = ({ pageName }) => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const pageContent = healdata[pageName] || null;
+  const pageContent = Healdata[pageName] || null;
   const [pkgId, setPkgId] = useState(null);
   const [formInput, setFormInput] = useState(false);
   const [healData, setHealData] = useState(true);

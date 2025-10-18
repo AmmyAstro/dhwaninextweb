@@ -20,3 +20,4 @@ export default function CustomInput({ label, type = "text", error, value, onChan
     </div>
   );
 }
+ 

@@ -47,7 +47,7 @@ import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import Doubleform from "../doubleform/page";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
 import RePack from "@/components/Smcompo/RePack";
-import AboutP from "@/components/Homepagecomp/FootPages/AboutUs";
+import AboutP from "@/components/Homepagecomp/FootPages/AboutUsp";
 import PrivacyP from "@/components/Homepagecomp/FootPages/PrivacyP";
 import RefundP from "@/components/Homepagecomp/FootPages/RefundP";
 import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";

@@ -1,6 +1,9 @@
 "use client";
 import Image from "next/image";
+import { useLanguage } from "@/app/context/LangContext";
+
 export default function AboutP() {
+            const {messages:t} = useLanguage();
 
     return (
         <div className="w-full flex flex-col items-center">
@@ -14,10 +17,8 @@ export default function AboutP() {
 
                 <div className="relative service-horocope flex flex-col justify-center">
                     <div className=" flex flex-col  justify-center  bg-[#000000c0] px-15 py-5 w-[50%] place-self-center rounded-xl">
-                        <span className="text-2xl text-white font-bold place-self-center">About Us</span>
-                        <h1 className="text-[#efd335] text-base sm:text-xl  text-center font-semibold">
-                            • Unlock Your Destiny With Dhwani Astro •
-                        </h1>
+                        <span className="text-2xl text-white font-bold place-self-center">{t?.fopages?.f1 || "About Us"}</span>
+                        <h1 dangerouslySetInnerHTML={{__html: t?.fopages?.f2 || "Unlock Your Destiny With Dhwani Astro"}} className="text-[#efd335] text-base sm:text-xl  text-center font-semibold"/>
                     </div>
                 </div>
 
@@ -26,18 +27,7 @@ export default function AboutP() {
             <div className="max-w-7xl place-self-center text-black py-5">
                 <div className="flex flex-col items-center  gap-5">
                     <div className="abp">
-                        <p className="text-base text-center">Dhwani Astro is India's most renowned astrology consultancy company. We're an online marketplace for
-                            astrology and related counselling services. As an increasing number of millennials turn to psychic and spiritual
-                            answers to fulfil their mental health issues, we've expanded our focus on providing them with industry experience
-                            with legitimate service providers. In the meantime, our teams are working on different modalities in Reiki Healing,
-                            Vedic Practices, Meditation. We have created our own site for you to communicate with an online astrologer, Dhwani
-                            Astro, in order to address any of the questions that the seeker may have. Numerology, Palmistry, Tarot Reading,
-                            Chinese Astrology, Horary, Reiki Healing, Vastu, Vedic Astrology, KP System, and Feng Shui are among the disciplines
-                            represented on our panel of experts. You can contact our astrologers for online readings for any reading in the given
-                            fields of astrology. Our goal is for you to be able to communicate with the astrologer both live and online.
-                            To receive a quick astrology consultation, simply log in, recharge your wallet, and connect with live astrologers.
-                            It includes a list of the best astrologers in India who specialise in various aspects of astrology. This is the
-                            place to go if you want to learn about astrology or see an authentic and professional online astrologer.</p>
+                        <p className="text-base text-center">{t?.fopages?.f3 || "Dhwani Astro is India's most renowned astrology consultancy company. We're an online marketplace for.."}.</p>
                     </div>
 
                     <div className="max-w-6xl mx-auto p-4 md:p-4">
@@ -57,14 +47,13 @@ export default function AboutP() {
 
                             <div className="text-center md:text-left text-gray-800">
                                 <h2 className="text-2xl md:text-3xl font-semibold text-purple-900  capitalize">
-                                    DAIVAGYA SHIROMANI PANDIT GAJANAND DIXIT
+                                    {t?.fopages?.f4 || "DAIVAGYA SHIROMANI PANDIT GAJANAND DIXIT"}
                                 </h2>
-                                <h3 className="font-semibold text-lg text-gray-700 italic mt-1">Mentor</h3>
+                                <h3 className="font-semibold text-lg text-gray-700 italic mt-1">{t?.fopages?.f5 || "Mentor"}</h3>
                                 <p className="mt-4 text-sm md:text-sm leading-relaxed text-gray-700">
-                                    A renowned Vedic Astrologer, Scholar & Life Coach having experience of more than 35+ years in the Field of Vedic Astrology.
+                                    {t?.fopages?.f6 || "A renowned Vedic Astrologer, Scholar & Life Coach having experience of more than 35+ years in the Field of Vedic Astrology"}.
                                     <br />
-                                    He opted the path of Vedic Culture and Sciences to enshrine the roots of wisdom, spirituality, dharma, self awareness and Devotion. He does In-depth evaluation of Horoscopes concerning to extensive Influential & Acclaimed Personalities all across the globe including Royal Families, Celebrities, Sportspersons, Industrialists, Highest Ranking Government (Bureaucrats) & Military Officials, Top Notch Businessmen, and Politicians.
-                                </p>
+{t?.fopages?.f7 || "He opted the path of Vedic Culture and Sciences to enshrine the roots of wisdom, spirituality, dharma, self awareness and Devotion."}                                </p>
                             </div>
                         </div>
                     </div>
@@ -86,15 +75,15 @@ export default function AboutP() {
 
                             <div className="text-center md:text-left text-gray-800">
                                 <h2 className="text-2xl md:text-3xl font-semibold text-purple-900  capitalize">
-                                    Dhwani Jain
+                                    {t?.fopages?.f8 || "Dhwani Jain"}
                                 </h2>
-                                <h3 className="font-semibold text-lg text-gray-700 italic mt-1">Founder</h3>
+                                <h3 className="font-semibold text-lg text-gray-700 italic mt-1">{t?.fopages?.f9 || "Founder"}</h3>
                                 <p className="mt-4 text-sm md:text-sm leading-relaxed text-gray-700">
-                                    A Legal consultant by profession, Mrs Dhwani found her path into spirituality 12 years ago, when she met her guru. And it was under his guidance and blessings, she discovered the real meaning of life.
+                                    {t?.fopages?.f10 || "A Legal consultant by profession, Mrs Dhwani found her path into spirituality 12 years ago, when she met her guru. And it was under his guidance and blessings, she discovered the real meaning of life."}
                                     <br />
-                                    Her journey started with meditation, but little did she know that it would lead her to a new world of spirituality and cosmic healing. Breaking the boundaries of border, she started consulting vastu, astrology, tarot reading, and healing online. Her strong desire to reach as many as she could, lead to the start of our digital platform Dhwani Astro.
+                                    {t?.fopages?.f11 || "Her journey started with meditation, but little did she know that it would lead her to a new world of spirituality and cosmic."}
                                     <br />
-                                    Passionate to provide skilled and holistic guidance to everyone in need, Dhwani jain along with the team of expert are here to guide you.
+                                    {t?.fopages?.f12 || "Passionate to provide skilled and holistic guidance to everyone in need, Dhwani jain along with the team of expert are here to guide you."}
                                 </p>
                             </div>
                         </div>

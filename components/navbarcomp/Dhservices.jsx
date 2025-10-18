@@ -7,42 +7,43 @@ import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import CustomInput from "../Custom/CustomInput";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Searchtop from "../Smcompo/Searchtop";
-
+import { useLanguage } from "@/app/context/LangContext";
 export default function Dhservices() {
+  const {messages:t} = useLanguage();
   useScrollZoom(".head-wrap");
   const dhservice = [
     {
-      name: "Healing",
+      name: `${t?.healing?.dh1 || "Healing"}`,
       img: "/ds-img/ser1.webp",
       href: "/inHealing",
     },
     {
-      name: "Puja",
+      name: `${t?.healing?.dh2 ||"Puja"}`,
       img: "/ds-img/ser2.webp",
       href: "https://shop.dhwaniastro.com/collections/online-puja"
     },
     {
-      name: "Face Reading",
+      name: `${t?.healing?.dh3 ||"Face Reading"}`,
       img: "/ds-img/ser3.webp",
       href: "/inHealing/faceread",
     },
     {
-      name: "Past Life Regression",
+      name: `${t?.healing?.dh4 ||"Past Life Regression"}`,
       img: "/ds-img/ser4.webp",
       href: "/inHealing/pastlife",
     },
     {
-      name: "Spells",
+      name:`${t?.healing?.dh5 || "Spells"}`,
       img: "/ds-img/ser5.webp",
       href: "/spelling"
     },
     {
-      name: "Birth Time Rectification",
+      name: `${t?.healing?.dh6 || "Birth Time Rectification"}`,
       img: "/ds-img/ser6.webp",
       href: "/inHealing/birth",
     },
     {
-      name: "Pendulum Dowsing",
+      name:  `${t?.healing?.dh7 ||"Pendulum Dowsing"}`,
       img: "/ds-img/ser7.webp",
       href: "/inHealing/pendulum",
     },
@@ -86,7 +87,7 @@ export default function Dhservices() {
                   <Link
                     href={dhser.href} aria-label={`Explore ${dhser.name} service`}
                     className="bg-[#8a2be2] w-[60%] text-white px-4 py-1 sm:py-1.5 rounded-full text-xs sm:text-base hover:bg-[#7325c0] transition">
-                    Explore Now
+                    {t?.healing?.exp || "Explore Now"}
                   </Link>
                 </div>
               </div>
