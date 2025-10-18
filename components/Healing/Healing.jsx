@@ -22,6 +22,8 @@ export default function Healing() {
     <section className="relative flex flex-col items-center self-center p-2 sm:p-5 w-[100%] xl:w-[90%]">
 
       <Searchtop
+        searchPlaceholder
+
         searchValue={search}
         onSearchChange={e => setSearch(e.target.value)}
       />
@@ -75,7 +77,7 @@ export default function Healing() {
         )}
       </div>
 
-      <Freereport/>
+      <Freereport />
 
     </section>
   );

@@ -6,7 +6,6 @@ import { useLanguage } from "@/app/context/LangContext";
 export default function Searchtop({
     searchValue,
     onSearchChange,
-    searchPlaceholder = `${t?.comfree.search || "Looking for something? Just type it..."}`,
 }) {
     const {messages:t} = useLanguage();
     return (
@@ -19,7 +18,7 @@ export default function Searchtop({
 
                         <CustomInput
                             type="text"
-                            placeholder={searchPlaceholder}
+                            placeholder={t?.comfree.search || "Looking for something? Just type it..."}
                             className="dash-inp focus:none text-black focus:ring-0 outline-0 border-0 placeholder:text-[#666] placeholder:text-xs"
                             value={searchValue}
                             onChange={onSearchChange}

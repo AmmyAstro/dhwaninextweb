@@ -239,7 +239,7 @@ export default function FilterBar({
 
             <div className="relative sort-btn">
               <button
-                className="sort-button cursor-pointer text-xs sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
+                className="sort-button cursor-pointer text-xs sm:text-sm py-2 px-8 w-fit bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setIsSortOpen((prev) => !prev)}
               >
                 <HiOutlineSortDescending className="text-[#000]" />
