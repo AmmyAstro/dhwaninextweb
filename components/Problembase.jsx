@@ -3,12 +3,12 @@
 import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"
-// import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
-// import { Navigation, Pagination, Autoplay } from "swiper/modules";
+import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { useLanguage } from "@/app/context/LangContext";
 export default function Problembase() {
   useScrollZoom(".head-wrap, .prob-wrap");
@@ -71,6 +71,8 @@ export default function Problembase() {
 
     },
   ];
+
+
   // const horoscopes = [
   //   { name: "Aries", img: "/ds-img/ARIESn.webp" },
   //   { name: "Taurus", img: "/ds-img/Taurusn.webp" },
@@ -85,6 +87,8 @@ export default function Problembase() {
   //   { name: "Gemini", img: "/ds-img/GEMINIn.webp" },
   //   { name: "Pisces", img: "/ds-img/PISCESn.webp" },
   // ];
+
+
   return (
     <section>
       <section className="relative w-full mx-auto py-5 sm:py-10 px-4">
@@ -103,27 +107,79 @@ export default function Problembase() {
             </div>
 
             <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
-              {chathorobox.map((chatbox) => (
-                <Link href={chatbox.href}
-                  key={chatbox.id}
-                  className="prob-wrap prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40"
+              <div className="slider-horo-home  w-full ">
+                <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] lg:left-[50px] transform -translate-y-1/2 z-50">
+                  <button className="swiper-button-prev-blg">‹</button>
+                </div>
+                <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] lg:right-[50px] transform -translate-y-1/2 z-50">
+                  <button className="swiper-button-next-blg">›</button>
+                </div>
+                <Swiper
+                  modules={[Navigation, Pagination, Autoplay]}
+                  spaceBetween={20}
+                  slidesPerView={4}
+                  navigation={{
+                    nextEl: ".swiper-button-next-blg",
+                    prevEl: ".swiper-button-prev-blg",
+                  }}
+                  // pagination={{ clickable: true }}
+                  autoplay={false}
+                  loop={true}
+                  className="mySiperblog"
+                  style={{
+                    "--swiper-navigation-color": "#fff",
+                    "--swiper-navigation-size": "25px",
+
+                  }}
+                  breakpoints={{
+                    320: {
+                      slidesPerView: 1,
+                      spaceBetween: 10,
+                    },
+                    480: {
+                      slidesPerView: 1,
+                      spaceBetween: 15,
+                    },
+                    768: {
+                      slidesPerView: 4,
+                      spaceBetween: 15,
+                    },
+                    1024: {
+                      slidesPerView: 4,
+                      spaceBetween: 20,
+                    },
+                    1280: {
+                      slidesPerView: 4,
+                      spaceBetween: 20,
+                    },
+                  }}
                 >
-                  <Image
-                    src={chatbox.src}
-                    className="prblm-image "
-                    width={35}
-                    height={35}
-                    alt="Image 1"
-                    unoptimized
-                    loading="lazy"
-                  />
-                  <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
-                    <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
-                      {chatbox.ulname}
-                    </h3>
-                  </div>
-                </Link>
-              ))}
+                  {chathorobox.map((chatbox) => (
+                    <SwiperSlide key={chatbox.id}>
+
+                      <Link href={chatbox.href}
+                        key={chatbox.id}
+                        className="prob-wrap prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40"
+                      >
+                        <Image
+                          src={chatbox.src}
+                          className="prblm-image "
+                          width={35}
+                          height={35}
+                          alt="Image 1"
+                          unoptimized
+                          loading="lazy"
+                        />
+                        <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
+                          <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
+                            {chatbox.ulname}
+                          </h3>
+                        </div>
+                      </Link>
+                    </SwiperSlide>
+                  ))}
+                </Swiper>
+              </div>
             </div>
 
           </div>
@@ -197,6 +253,8 @@ export default function Problembase() {
 
             </div>
           </div> */}
+
+
         </div>
       </section>
     </section>
