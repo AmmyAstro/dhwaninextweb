@@ -7,7 +7,7 @@ export default function Pujacards({ data, heading }) {
     useScrollZoom(".head-wrap");
     return (
         <div className="flex flex-col items-center gap-2">
-            <h1 className="head-wrap relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold" dangerouslySetInnerHTML={{ __html: heading }}>
+            <h1 className=" relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold" dangerouslySetInnerHTML={{ __html: heading }}>
 
             </h1>
 
@@ -15,7 +15,7 @@ export default function Pujacards({ data, heading }) {
             <div className="love-product-new grid md:grid-cols-3 lg:grid-cols-4 grid-cols-2 gap-4">
                 {data.map((card, index) => (
                     <Link key={index} target="-" href={card.href}
-                        className="head-wrap max-w-xs rounded-xl overflow-hidden  bg-white"
+                        className=" max-w-xs rounded-xl overflow-hidden  bg-white"
                     >
                         <div className="relative rounded-lg overflow-hidden w-full md:h-64 h-40">
                             <Image

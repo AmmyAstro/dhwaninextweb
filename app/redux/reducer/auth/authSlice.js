@@ -8,7 +8,7 @@ const initialState = {
   loading: false,
   error: null,
   statusCode: null,
-  otpnumber: [],
+  otpnumber: null, // ✅ this will hold the sent OTP
 };
 
 const authSlice = createSlice({
@@ -18,12 +18,22 @@ const authSlice = createSlice({
     sendOtpRequest: (state) => {
       state.loading = true;
       state.error = null;
+      state.otpSent = false;
+      state.otpnumber = null; // clear previous OTP
     },
     sendOtpSuccess: (state, action) => {
       state.loading = false;
       state.otpSent = true;
-      state.otpnumber = action.payload.otp;
+      state.otpnumber = action.payload?.otp || null; // ✅ store the OTP here
+      state.error = null;
     },
+    sendOtpFailure: (state, action) => {
+      state.loading = false;
+      state.otpSent = false;
+      state.error = action.payload || "Failed to send OTP";
+      state.otpnumber = null;
+    },
+
     verifyOtpRequest: (state) => {
       state.loading = true;
       state.error = null;
@@ -31,19 +41,20 @@ const authSlice = createSlice({
     verifyOtpSuccess: (state, action) => {
       state.loading = false;
       state.isLoggedIn = true;
-      state.user = action.payload.user;
-      state.token = action.payload.token;
-      state.otpSent = false;
-
+      state.user = action.payload?.user || null;
+      state.token = action.payload?.token || null;
       state.statusCode = 200;
-    
+      state.otpSent = false;
+      state.otpnumber = null; // OTP consumed
+      state.error = null;
     },
     verifyOtpFailure: (state, action) => {
       state.loading = false;
-      state.error = action.payload;
-      state.isLoggedIn = true;
+      state.isLoggedIn = false;
       state.statusCode = 201;
+      state.error = action.payload || "Invalid OTP";
     },
+
     resetStatusCode: (state) => {
       state.statusCode = null;
     },
@@ -53,6 +64,9 @@ const authSlice = createSlice({
       state.user = null;
       state.token = null;
       state.otpSent = false;
+      state.otpnumber = null;
+      state.error = null;
+      state.statusCode = null;
     },
   },
 });
@@ -61,10 +75,9 @@ export const {
   sendOtpRequest,
   sendOtpSuccess,
   sendOtpFailure,
-  verifyOtpStart,
+  verifyOtpRequest,
   verifyOtpSuccess,
   verifyOtpFailure,
-  verifyOtpRequest,
   logout,
   resetStatusCode,
 } = authSlice.actions;

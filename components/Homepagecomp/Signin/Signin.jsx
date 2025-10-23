@@ -15,11 +15,12 @@ import {
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import { getUserFetch } from "../../../app/redux/reducer/auth/userSlice";
 import { useLanguage } from "@/app/context/LangContext";
-
+import { useRouter } from "next/navigation";
 const SignInModal = ({ onClose }) => {
-  const { messages:t } = useLanguage();
+  const { messages: t } = useLanguage();
   const dispatch = useDispatch();
   const [phone, setPhone] = useState("");
+  const router = useRouter();
 
   const length = 4;
   const [otp, setOtp] = useState(new Array(length).fill(""));
@@ -89,28 +90,34 @@ const SignInModal = ({ onClose }) => {
     }
   };
 
-  const handleGetOTP = () => {
-    if (!/^\d{10}$/.test(phone)) {
-      toast.error(`${t?.pop?.number || "Please enter a valid 10-digit mobile number!"}`);
-    } else {
-      const gmail = "";
-      const name = "Guest";
-      const phonenumber = phone;
-      const otp = otpnumber;
-      dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
-      toast.success(`${t?.pop?.pop2 ||"OTP sent successfully!"}`, {
-        position: "top-center",
-      });
-    }
-  };
+ const handleGetOTP = () => {
+  if (!/^\d{10}$/.test(phone)) {
+    toast.error("Please enter a valid 10-digit mobile number!");
+    return;
+  }
+
+  const name = "Guest";
+  const gmail = "";
+  const phonenumber = phone;
+
+  // ✅ generate 4-digit OTP
+  const otp = Math.floor(1000 + Math.random() * 9000);
+
+  // ✅ dispatch to Redux
+  dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
+
+  toast.success(`OTP ${otp} sent successfully! (demo only)`, { position: "top-center" });
+};
+
+
 
   const handleVerifyOTP = () => {
     if (!/^\d{4}$/.test(otp.join(""))) {
-      toast.error( `${t?.pop?.digit || "Please enter a valid 4-digit OTP!"}`);
+      toast.error(`${t?.pop?.digit || "Please enter a valid 4-digit OTP!"}`);
       return;
     }
     if (otp.join("") === "") {
-      toast.error(`${t?.pop?.enter || "Please enter the OTP received"}` );
+      toast.error(`${t?.pop?.enter || "Please enter the OTP received"}`);
       return;
     }
     const phonenumber = phone;
@@ -129,138 +136,149 @@ const SignInModal = ({ onClose }) => {
       localStorageHelper.setItem("user_detail", user);
       dispatch(getUserFetch());
     } else if (statusCode === 201) {
-      toast.error( `${t?.pop?.valid || "Please Enter Valid OTP!"}`, {
+      toast.error(`${t?.pop?.valid || "Please Enter Valid OTP!"}`, {
         position: "top-center",
       });
       dispatch(resetStatusCode());
     }
   }, [statusCode, token, user]);
 
+  const term = () => {
+    router.push("/privacyp")
+  }
+  const privacy = () => {
+    router.push("/privacyp")
+  }
+
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-[#00000079] bg-opacity-50 z-50">
-      <div className="flex flex-col w-full max-w-2xl overflow-hidden text-black bg-white rounded-lg shadow-lg">
-        <div className="relative py-4 flex items-center justify-center bg-[#3f1069]">
-          <span className="text-xl font-semibold text-white">
-            {t?.sign?.cont || "Continue With Mobile"}
-          </span>
-          <RxCrossCircled
-            onClick={onClose}
-            className="text-white absolute right-[30px] cursor-pointer text-xl"
+    // <div className="fixed z-[9999999999]  flex items-center justify-center bg-[#00000079] bg-opacity-50 ">
+    <div className="flex  flex-col w-full max-w-2xl overflow-hidden text-black bg-white rounded-lg shadow-lg">
+      <div className="relative py-4 flex items-center justify-center bg-[#3f1069]">
+        <span className="text-xl font-semibold text-white">
+          {t?.sign?.cont || "Continue With Mobile"}
+        </span>
+        <RxCrossCircled
+          onClick={onClose}
+          className="text-white absolute right-[30px] cursor-pointer text-xl"
+        />
+      </div>
+
+      <div className="flex w-full bg-white shadow-lg">
+        {/* Left Side */}
+        <div className="bg-[#3f1069] text-white w-2/5 flex flex-col items-center justify-start p-8">
+          <Image
+            src="/ds-img/logo.webp"
+            alt="Dhwani Astro Logo"
+            height={100}
+            width={100}
+            className="mb-4 w-38 h-15"
           />
+          <h2 className="text-xl font-bold text-center">
+            {t?.sign?.wel || "Welcome to Dhwani Astro"}
+          </h2>
+          <p className="mt-2 text-xs text-center">
+            {t?.sign?.tag || "Please Sign In"}
+          </p>
+          <h2 className="text-xl font-bold text-center">
+            OTP (for dev): {otpnumber}
+          </h2>
+
         </div>
 
-        <div className="flex w-full bg-white shadow-lg">
-          {/* Left Side */}
-          <div className="bg-[#3f1069] text-white w-2/5 flex flex-col items-center justify-start p-8">
-            <Image
-              src="/ds-img/logo.webp"
-              alt="Dhwani Astro Logo"
-              height={100}
-              width={100}
-              className="mb-4 w-38 h-15"
-            />
-            <h2 className="text-xl font-bold text-center">
-              {t?.sign?.wel || "Welcome to Dhwani Astro"}{otpnumber}
-            </h2>
-            <p className="mt-2 text-xs text-center">
-              {t?.sign?.tag || "Please Sign In"}
+        {/* Right Side */}
+        {!otpSent && (
+          <div className="flex flex-col items-center justify-center w-3/5 gap-2 p-8">
+            <h3 className="text-xl font-semibold text-center">
+
+            </h3>
+            <p className="text-sm text-center text-gray-600">
+              {t?.sign?.s2 || "You will receive a 4 digit code for verification"}
             </p>
+
+            <label className="mt-1 mb-1 text-sm">
+              {t?.sign?.s3 || " Enter your phone number"}
+            </label>
+            <div className="flex items-center gap-3 rounded">
+              <span className="flex items-center px-3 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg shadow-lg">
+                🇮🇳 +91
+              </span>
+              <input
+                type="tel"
+                maxLength={10}
+                className="flex-1 px-3 py-2 border border-gray-200 rounded-lg shadow-lg outline-none"
+                placeholder={t?.sign?.num || "10 Digits mobile number"}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </div>
+
+            <button
+              className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
+                ? "bg-yellow-300 cursor-not-allowed"
+                : "bg-yellow-400 hover:bg-yellow-500"
+                }`}
+              onClick={handleGetOTP}
+              disabled={loading}
+            >
+              {loading ? `${t?.pop?.sotp || "Sending OTP..."}` : `${t?.pop?.get || "GET OTP"}`}
+            </button>
+
+            <div className="mt-4 text-xs text-center text-gray-500">
+              {t?.sign?.s4 || "By Signing up, you agree to our"}{" "}
+              <div onClick={term} href="#" className="text-blue-600 underline">
+                {t?.sign?.s5 || "Terms of Use"}
+              </div>{" "}
+              {t?.sign?.s7 || "and"}{" "}
+              <div onClick={privacy} className="text-blue-600 underline">
+                {t?.sign?.s6 || " Privacy Policy"}
+              </div>
+            </div>
           </div>
+        )}
 
-          {/* Right Side */}
-          {!otpSent && (
-            <div className="flex flex-col items-center justify-center w-3/5 gap-2 p-8">
-              <h3 className="text-xl font-semibold text-center">
-          
-              </h3>
-              <p className="text-sm text-center text-gray-600">
-                   {t?.sign?.s2 || "You will receive a 4 digit code for verification"}
-              </p>
-
-              <label className="mt-1 mb-1 text-sm">
-               {t?.sign?.s3 || " Enter your phone number"}  
-              </label>
-              <div className="flex items-center gap-3 rounded">
-                <span className="flex items-center px-3 py-2 text-sm bg-gray-100 border border-gray-200 rounded-lg shadow-lg">
-                  🇮🇳 +91
-                </span>
+        {otpSent && (
+          <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 otp">
+            <div className="text-base font-semibold">
+              <span>{t?.pop?.sentto || "OTP sent successfully to"}</span>{" "}
+              <span className="text-base font-bold">+91- {phone}</span>{" "}
+            </div>
+            <div className="flex mt-4 space-x-4">
+              {otp.map((digit, index) => (
                 <input
-                  type="tel"
-                  maxLength={10}
-                  className="flex-1 px-3 py-2 border border-gray-200 rounded-lg shadow-lg outline-none"
-                  placeholder={t?.sign?.num || "10 Digits mobile number"} 
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  key={index}
+                  id={`otp-${index}`}
+                  type="text"
+                  maxLength="1"
+                  value={digit}
+                  onKeyDown={(e) => handleKeyDown(e, index)}
+                  onChange={(e) => handleChange(e, index)}
+                  className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
                 />
-              </div>
-
-              <button
-                className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
-                  ? "bg-yellow-300 cursor-not-allowed"
-                  : "bg-yellow-400 hover:bg-yellow-500"
-                  }`}
-                onClick={handleGetOTP}
-                disabled={loading}
-              >
-                {loading ? `${t?.pop?.sotp || "Sending OTP..."}` : `${t?.pop?.get || "GET OTP"}`}
-              </button>
-
-              <p className="mt-4 text-xs text-center text-gray-500">
-                {t?.sign?.s4 || "By Signing up, you agree to our"}{" "}
-                <a href="#" className="text-blue-600 underline">
-                  {t?.sign?.s5 || "Terms of Use"}
-                </a>{" "}
-                {t?.sign?.s7 || "and"}{" "}
-                <a href="#" className="text-blue-600 underline">
-                 {t?.sign?.s6 || " Privacy Policy"}
-                </a>
-              </p>
+              ))}
             </div>
-          )}
 
-          {otpSent && (
-            <div className="flex flex-col items-center justify-center w-3/5 gap-4 p-8 otp">
-              <div className="text-base font-semibold">
-                <span>{t?.pop?.sentto || "OTP sent successfully to"}</span>{" "}
-                <span className="text-base font-bold">+91- {phone}</span>{" "}
-              </div>
-              <div className="flex mt-4 space-x-4">
-                {otp.map((digit, index) => (
-                  <input
-                    key={index}
-                    id={`otp-${index}`}
-                    type="text"
-                    maxLength="1"
-                    value={digit}
-                    onKeyDown={(e) => handleKeyDown(e, index)}
-                    onChange={(e) => handleChange(e, index)}
-                    className="w-12 h-12 text-lg text-center border-2 border-gray-200 rounded-lg shadow focus:outline-none"
-                  />
-                ))}
-              </div>
+            <button
+              className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
+                ? "bg-yellow-300 cursor-not-allowed"
+                : "bg-yellow-400 hover:bg-yellow-500"
+                }`}
+              onClick={handleVerifyOTP}
+              disabled={loading}
+            >
+              {t?.pop?.votp || " Verify OTP"}
+            </button>
 
-              <button
-                className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
-                  ? "bg-yellow-300 cursor-not-allowed"
-                  : "bg-yellow-400 hover:bg-yellow-500"
-                  }`}
-                onClick={handleVerifyOTP}
-                disabled={loading}
-              >
-              {t?.pop?.votp ||  " Verify OTP" }
-              </button>
-
-              <div className="flex items-center mt-4 space-x-4">
-                <span className="text-green-600 font-sm">
-                 {t?.pop?.resend || "Resend OTP available"}
-                </span>
-                <span className="text-red-400">10s</span>
-              </div>
+            <div className="flex items-center mt-4 space-x-4">
+              <span className="text-green-600 font-sm">
+                {t?.pop?.resend || "Resend OTP available"}
+              </span>
+              <span className="text-red-400">10s</span>
             </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
+    // </div>
   );
 };
 

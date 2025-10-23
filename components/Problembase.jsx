@@ -108,10 +108,10 @@ export default function Problembase() {
 
             <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
               <div className="slider-horo-home  w-full ">
-                <div className="absolute top-1/2 sm:left-[-5px] left-[-10px] lg:left-[50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-[59%] sm:left-[-5px] left-[-10px] lg:left-[50px] transform -translate-y-1/2 z-50">
                   <button className="swiper-button-prev-blg">‹</button>
                 </div>
-                <div className="absolute top-1/2 sm:right-[-5px] right-[-10px] lg:right-[50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-[59%] sm:right-[-5px] right-[-10px] lg:right-[50px] transform -translate-y-1/2 z-50">
                   <button className="swiper-button-next-blg">›</button>
                 </div>
                 <Swiper

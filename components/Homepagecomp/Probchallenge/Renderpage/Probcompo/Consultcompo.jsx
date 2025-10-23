@@ -55,7 +55,7 @@ export default function Consultcompo({ data }) {
                         </div>
                     </div>
 
-                    <div className="head-wrap grid md:grid-cols-1 grid-cols-1 items-center justify-center gap-5">
+                    <div className=" grid md:grid-cols-1 grid-cols-1 items-center justify-center gap-5">
                         <CustomButton
                             variant={"gcircle"}
                             onClick={() => setShowModal(true)} 

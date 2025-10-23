@@ -8,15 +8,15 @@ import Link from "next/link";
 export default function Procards({ data, heading }) {
     useScrollZoom(".head-wrap");
     return (
-        <div className="flex flex-col items-center gap-2">
+        <div className="relative flex flex-col items-center gap-2">
             <h1
-                className="head-wrap relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold"
+                className=" relative text-[#2f1254] text-md sm:text-2xl py-1  sm:py-2 text-center font-semibold"
                 dangerouslySetInnerHTML={{ __html: heading }}
             ></h1>
 
             <div className="love-product-new grid md:grid-cols-3 lg:grid-cols-4 grid-cols-2 place-self-center  gap-4">
                 {data.map((card, index) => (
-                    <Link href={card.href} key={index} className="head-wrap free_store_pro-home  w-auto md:h-70 h-40" >
+                    <Link href={card.href} key={index} className=" free_store_pro-home  w-auto md:h-70 h-40" >
                         <Image
                             className="store-img-home"
                             src={card.img}

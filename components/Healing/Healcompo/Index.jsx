@@ -19,7 +19,7 @@ import Searchtop from '@/components/Smcompo/Searchtop';
 const Heal = ({ pageName }) => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const pageContent = Healdata[pageName] || null;
+  const pageContent = Healdata()[pageName] || null;
   const [pkgId, setPkgId] = useState(null);
   const [formInput, setFormInput] = useState(false);
   const [healData, setHealData] = useState(true);
@@ -36,7 +36,7 @@ const Heal = ({ pageName }) => {
     txt: "",
   });
   if (!pageContent) {
-    return <div >Page not found</div>;
+    return <div className='text-purple-500 text-2xl' >Page not found</div>;
   }
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
