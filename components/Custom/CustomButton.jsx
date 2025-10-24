@@ -47,9 +47,9 @@ export default function CustomButton({
 
   const loginpopup = () => {
     toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
-    setTimeout(() => {
-      setShowLogin(true);
-    }, 2000);
+    // setTimeout(() => {
+    //   setShowLogin(true);
+    // }, 2000);
   };
 
   return (

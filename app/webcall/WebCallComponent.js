@@ -1,143 +1,116 @@
 "use client";
-import React, { useContext, useEffect, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState, useCallback } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import { decryptData } from "../helper/cryptoHelper";
 import SocketContext from "../context/socketContext";
-import { getUserFetch } from "../redux/reducer/auth/userSlice";
+import {
+  sendRequestCall,
+  callCode_Reset,
+} from "../redux/reducer/Calling/callCompletSlice";
 import { resetStatusCode } from "../redux/reducer/auth/authSlice";
-import { callCode_Reset, sendRequestCall } from "../redux/reducer/Calling/callCompletSlice";
-import { AlertLoading } from "../common";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
-
+import { AlertLoading } from "../common";
 
 export default function WebCallComponent() {
   const dispatch = useDispatch();
   const router = useRouter();
+  const socket = useContext(SocketContext);
+  const searchParams = useSearchParams();
+
 
   const containerRef = useRef(null);
   const zpRef = useRef(null);
   const intervalRef = useRef(null);
   const chatParamsRef = useRef({});
 
+
   const [timeLeft, setTimeLeft] = useState(0);
-  const [lowalert, setLowAlert] = useState(false);
+  const [lowAlert, setLowAlert] = useState(false);
   const [loadingState, setLoadingState] = useState(false);
   const [chatParams, setChatParams] = useState({});
 
-  const searchParams = useSearchParams();
-  const encryptedData = searchParams.get("data");
+  const { chatCode } = useSelector((state) => state.call_completed);
 
-  const { data = [], loading } = useSelector((state) => state.intake);
-  const intake_data = data?.intakedata;
-  const socket = useContext(SocketContext);
 
-  const { responseData, chatCode } = useSelector((state) => state.call_completed);
+  useEffect(() => {
+    const encryptedData = searchParams.get("data");
+    if (!encryptedData) return;
+
+    const params = decryptData(encryptedData) || {};
+
+
+    setChatParams(params);
+    if (params?.chattime) setTimeLeft(params.chattime * 60);
+  }, [searchParams]);
 
 
   useEffect(() => {
     chatParamsRef.current = chatParams;
   }, [chatParams]);
 
+  const completeChat = useCallback(() => {
+    const { roomId, astro_id, astro_price, is_promotional } = chatParamsRef.current || {};
+    if (!roomId) return;
 
-  useEffect(() => {
-    if (encryptedData) {
-      const params = decryptData(encryptedData) || {};
-      setChatParams(params);
-      if (params?.chattime) {
-        setTimeLeft(params.chattime * 60);
-      }
-    }
-  }, [encryptedData]);
-const comchat = useCallback(() => {
-  if (!chatParamsRef.current) return;
-
-  const { roomId, astro_id, astro_price, is_promotional } = chatParamsRef.current;
-
-  socket.emit("compltedchat", { room_id: roomId, astro_id }, (response) => {
-    console.log("Chat completion acknowledged", response);
-  });
-
-  setLoadingState(true);
-
-  dispatch(
-    sendRequestCall({
-      sessionId: roomId,
-      astro_amount: astro_price,
-      expert_id: astro_id,
-      is_promotional,
-    })
-  );
-}, [dispatch,socket]);
-
-
-
-  useEffect(() => {
-    const { roomId } = chatParams;
-    if (roomId) {
-      socket.emit("join_Chat", {
-        username: "customer",
-        room_id: roomId,
-        joinpersonid: 1723,
-      });
-    }
-  }, [chatParams,socket]);
-
-
-  useEffect(() => {
-    const handleChatCompleted = () => {
-      const { roomId, astro_id, astro_price, is_promotional } = chatParamsRef.current;
-      const sessionId = roomId;
-      const expert_id = astro_id;
-      const astro_amount = astro_price;
-
-      setLoadingState(true);
-      dispatch(sendRequestCall({ sessionId, astro_amount, expert_id, is_promotional }));
-    };
-
-    socket.on("compltedchat", handleChatCompleted);
-    return () => {
-      socket.off("compltedchat", handleChatCompleted);
-    };
-  }, [socket,dispatch]);
-
-const startTimer = useCallback(() => {
-  if (intervalRef.current) return;
-
-  intervalRef.current = setInterval(() => {
-    setTimeLeft((prevTime) => {
-      if (prevTime <= 1) {
-        clearInterval(intervalRef.current);
-        intervalRef.current = null;
-        return 0;
-      }
-
-      if (prevTime === 20) chatOpenPopup();
-      if (prevTime === 2) comchat();
-
-      return prevTime - 1;
+    socket.emit("compltedchat", { room_id: roomId, astro_id }, (response) => {
+      console.log("Chat completion acknowledged", response);
     });
-  }, 1000);
-}, [comchat]); 
 
+    setLoadingState(true);
+    dispatch(
+      sendRequestCall({
+        sessionId: roomId,
+        astro_amount: astro_price,
+        expert_id: astro_id,
+        is_promotional,
+      })
+    );
+  }, [dispatch, socket]);
 
-useEffect(() => {
-  startTimer();
-  return () => clearInterval(intervalRef.current);
-}, [startTimer]);
+  useEffect(() => {
+    if (!chatParams.roomId) return;
+
+    socket.emit("join_Chat", {
+      username: "customer",
+      room_id: chatParams.roomId,
+      joinpersonid: 1723,
+    });
+  }, [chatParams.roomId, socket]);
 
 
   useEffect(() => {
-    if (chatParams?.roomId && chatParams?.chattime) {
-      startTimer();
-    }
+    socket.on("compltedchat", completeChat);
+    return () => socket.off("compltedchat", completeChat);
+  }, [socket, completeChat]);
 
+  const startTimer = useCallback(() => {
+    if (intervalRef.current) return;
+
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          return 0;
+        }
+
+        if (prev === 20) setLowAlert(true);
+        if (prev === 2) completeChat();
+        return prev - 1;
+      });
+    }, 1000);
+  }, [completeChat]);
+
+  useEffect(() => {
+    if (chatParams.roomId && chatParams.chattime) startTimer();
     return () => {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
     };
-  }, [chatParams,startTimer]);
+  }, [chatParams.roomId, chatParams.chattime, startTimer]);
+
 
   useEffect(() => {
     if (!chatParams.roomId || !chatParams.astroname) return;
@@ -147,9 +120,8 @@ useEffect(() => {
 
       const appID = Number(process.env.NEXT_PUBLIC_ZEGO_APP_ID);
       const serverSecret = process.env.NEXT_PUBLIC_ZEGO_SERVER_SECRET;
-
       const userID = String(Math.floor(Math.random() * 10000));
-      const userName = chatParams.astroname + userID;
+      const userName = `${chatParams.astroname}${userID}`;
 
       const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
         appID,
@@ -163,6 +135,7 @@ useEffect(() => {
       zpRef.current = zp;
 
       zp.joinRoom({
+        container: containerRef.current,
         turnOnMicrophoneWhenJoining: true,
         turnOnCameraWhenJoining: false,
         showMyCameraToggleButton: false,
@@ -176,51 +149,38 @@ useEffect(() => {
         layout: "Auto",
         showLayoutButton: true,
         showPreJoinView: false,
-        container: containerRef.current,
-        scenario: {
-          mode: ZegoUIKitPrebuilt.OneONoneCall,
-        },
-        onLeaveRoom: () => {
-          comchat();
-        },
+        scenario: { mode: ZegoUIKitPrebuilt.OneONoneCall },
+        onLeaveRoom: completeChat,
       });
     };
 
     loadZego();
-  }, [chatParams,comchat]);
+  }, [chatParams, completeChat]);
 
 
   useEffect(() => {
-    if (chatCode === 200) {
-      dispatch(callCode_Reset());
-      dispatch(resetStatusCode());
-      dispatch(resetCode());
-      toast.success("Call End successfully!");
-      setLoadingState(false);
-      if (zpRef.current) {
-        zpRef.current.destroy();
-        router.push("/callAstro");
-      }
-    }
+    if (chatCode !== 200) return;
+
+    dispatch(callCode_Reset());
+    dispatch(resetStatusCode());
+    dispatch(resetCode());
+    toast.success("Call Ended Successfully!");
+
+    setLoadingState(false);
+    if (zpRef.current) zpRef.current.destroy();
+    router.push("/callAstro");
   }, [chatCode, dispatch, router]);
 
-  const chatOpenPopup = () => {
-    setLowAlert(true);
-  };
-
-  const lowBalance = () => {
-    setLowAlert(false);
-  };
 
   const formatTime = (seconds) => {
-    const minutes = Math.floor(seconds / 60);
-    const secs = seconds % 60;
-    return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
   };
 
   return (
     <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
-      {lowalert && (
+      {lowAlert && (
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 z-50">
           <div className="p-6 bg-white rounded-lg shadow-lg max-w-sm w-full text-center">
             <h2 className="text-xl font-semibold text-red-500">
@@ -229,15 +189,12 @@ useEffect(() => {
             <p className="mt-2 text-gray-600">
               Please recharge your wallet to continue chatting with the astrologer.
             </p>
-
-            <div className="flex justify-center gap-4 mt-4">
-              <button
-                className="px-4 py-2 text-white bg-green-500 rounded-md hover:bg-green-600"
-                onClick={lowBalance}
-              >
-                Ok
-              </button>
-            </div>
+            <button
+              className="mt-4 px-4 py-2 text-white bg-green-500 rounded-md hover:bg-green-600"
+              onClick={() => setLowAlert(false)}
+            >
+              OK
+            </button>
           </div>
         </div>
       )}
@@ -259,8 +216,7 @@ useEffect(() => {
       </div>
 
       <div ref={containerRef} style={{ width: "100%", height: "100%" }} />
-
-      <AlertLoading show={loadingState} title="Please wait CHAT PROCESSING...." />
+      <AlertLoading show={loadingState} title="Please wait, processing WebCall..." />
     </div>
   );
 }

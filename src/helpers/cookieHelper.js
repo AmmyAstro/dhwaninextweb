@@ -3,15 +3,15 @@ import Cookies from 'js-cookie';
 
  export const cookieHelper= {
 
-  set: (key, value, expiresHours = 12) => {
-    const safeValue = typeof value === 'object' ? JSON.stringify(value) : value;
-    Cookies.set(key, safeValue, {
-      expires: expiresHours / 24, 
-      path: '/',
-      secure: true,
-      sameSite: 'Strict',
-    });
-  },
+set: (key, value, expiresDays = 30) => { 
+  const safeValue = typeof value === 'object' ? JSON.stringify(value) : value;
+  Cookies.set(key, safeValue, {
+    expires: expiresDays, 
+    path: '/',
+    secure: true,
+    sameSite: 'Strict',
+  });
+},
 
 
   get: (key) => {

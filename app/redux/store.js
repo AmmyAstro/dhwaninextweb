@@ -37,6 +37,8 @@ import getIntakeData from "./reducer/intake/getIntakeData.js";
 
 import AstrologerDetail from "./reducer/astrologer/AstrologerDetail.js";
 
+import sendCallRequestSlice from "./reducer/call/sendCallRequestSlice.js";
+
 
 
 const daUserFormPersistConfig = {
@@ -115,11 +117,12 @@ const rootReducer = combineReducers({
   phonecall: phonecallSlice,
 
   id_slice:idSlice,
-  // Amrender Slice 
+
  daUserForm: persistedDaUserFormReducer, 
  chatbutton:chatButton,
  getintakedata:getIntakeData,
  astrologerdetail:AstrologerDetail,
+ send_request_call:sendCallRequestSlice,
 
   [astrologyApi.reducerPath]: astrologyApi.reducer
 });
