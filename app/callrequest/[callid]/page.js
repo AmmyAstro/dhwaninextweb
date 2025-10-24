@@ -11,10 +11,6 @@ import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams, useRouter } from "next/navigation";
 
-// import {
-//   resetCode,
-//   sendChatRequest,
-// } from "../../redux/reducer/chat/sendRequestSlice";
 
 
 
@@ -62,7 +58,7 @@ export default function RequestForm({ params }) {
 
 
   const [intake_Id, setInatkeId] = useState(null);
-  const [chatsend, setChatSend] = useState("");
+  const [send, setSend] = useState("");
     const [calltime, setcalltime] = useState("");
   useEffect(() => {
 
@@ -110,6 +106,9 @@ export default function RequestForm({ params }) {
     setOccupation(intakesingledata?.occupation || "");
   }, [data]);
   const sendRequest = (e) => {
+    setCallPopUp(true);
+setSend(1);
+
 
   }
 
@@ -122,6 +121,7 @@ export default function RequestForm({ params }) {
   const sendRequestcard = (intakeid) => {
     setInatkeId(intakeid);
     setCallPopUp(true);
+
   };
 
 
@@ -187,7 +187,7 @@ export default function RequestForm({ params }) {
       };
 
       let intakedata;
-      if (chatsend === 1) {
+      if (send === 1) {
         intakedata = {
           name,
           gender: usergender,
@@ -246,7 +246,7 @@ export default function RequestForm({ params }) {
     }
 
 
-  }, [callStatusCode, callData, error, chatsend, intake_data, 
+  }, [callStatusCode, callData, error, send, intake_data, 
     intake_Id, name, usergender, dob, time, occupation, place, phone, astro_id, user, astrologer, dispatch, socket]);
 
 
