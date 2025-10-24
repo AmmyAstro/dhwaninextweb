@@ -9,10 +9,10 @@ import { getHistoryRequest, getFetchHistory, getFetchHistoryFail } from "../../r
 
 const apiData = (payload) => {
   const token = getAuthHeaders();
-  const headers = {
-    Authorization: token, 
-    "Content-Type": "application/json",
-  }
+ const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+  };
   return axios.get(API_ENDPOINTS.AstrologerFollowHistory, {
     headers,
     params: payload,

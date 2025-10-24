@@ -15,6 +15,8 @@ import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import CustomInput from "../Custom/CustomInput";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useLanguage } from "@/app/context/LangContext";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
+
 export default function FilterBar({
   title,
   balance = 0,
@@ -37,7 +39,7 @@ export default function FilterBar({
   };
 
   useEffect(() => {
-    const token = localStorageHelper.getItem("access_token");
+    const token = cookieHelper.get("access_token");
 
     if (token) {
       dispatch(getUserFetch());

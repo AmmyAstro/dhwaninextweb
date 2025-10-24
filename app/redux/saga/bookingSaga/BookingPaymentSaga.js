@@ -15,10 +15,10 @@ const apiData = async (payload) => {
 
     try {
         const token = getAuthHeaders();
-      const headers = {
-    Authorization: token, 
-    "Content-Type": "application/json",
-  }
+ const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+  };
         return await axios.post(API_ENDPOINTS.SERVICE_BOOKING_PAYMENT, payload, { headers });
 
     } catch (error) {

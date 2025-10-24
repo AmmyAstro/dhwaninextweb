@@ -1,7 +1,7 @@
 
 import Cookies from 'js-cookie';
 
-const cookieHelper = {
+ export const cookieHelper= {
 
   set: (key, value, expiresHours = 12) => {
     const safeValue = typeof value === 'object' ? JSON.stringify(value) : value;
@@ -28,4 +28,4 @@ const cookieHelper = {
   },
 };
 
-export default cookieHelper;
+

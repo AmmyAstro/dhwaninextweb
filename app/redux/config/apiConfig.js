@@ -1,3 +1,4 @@
+import { cookieHelper } from "@/src/helpers/cookieHelper";
 import { localStorageHelper } from "../../../src/helpers/localStorageHelper";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5002/api/";
 const API_AUTH_URL = process.env.NEXT_PUBLIC_API_AUTH_URL || "http://localhost:5003/api/";
@@ -5,6 +6,7 @@ const PAYMENT_MICRO = process.env.NEXT_PUBLIC_PAYMENT_MICRO || "http://localhost
 const CHAT_MICRO = process.env.NEXT_PUBLIC_CHAT_MICRO || "http://localhost:8001/api/";
 const ASTROLOGY_API_BASE_URL = process.env.NEXT_PUBLIC_ASTROLOGY_API_BASE_URL || "https://json.astrologyapi.com/";
 export const customer_url =  process.env.customer_url || "http://localhost:3000/dashboard";
+
 
 
 
@@ -39,7 +41,7 @@ export const API_ENDPOINTS = {
 
 
 export const getAuthHeaders = () => {
-  const token = localStorageHelper.getItem("access_token");
-  return `Bearer ${token}`;
+  const token = cookieHelper.get("access_token");
+  return token;
 };
 

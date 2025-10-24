@@ -1,10 +1,12 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { localStorageHelper } from "../../src/helpers/localStorageHelper";
+
 import toast from "react-hot-toast";
 import { useLanguage } from "@/app/context/LangContext";
 import SignInModal from "../Homepagecomp/Signin/Signin";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
+
 
 const variantClasses = {
   purple:
@@ -37,7 +39,7 @@ export default function CustomButton({
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const token = localStorageHelper.getItem("access_token");
+      const token = cookieHelper.get("access_token");
       setIsMounted(!!token);
     }, 1000);
     return () => clearInterval(interval);

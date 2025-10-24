@@ -7,9 +7,10 @@ const apiData = (payload) => {
 
 
     const token = getAuthHeaders();
-    const headers = {
-        Authorization: `${token}`,
-    };
+   const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+  };
     return axios.post(API_ENDPOINTS.INTAKE_FROM_SAVE, payload, { headers })
 }
 

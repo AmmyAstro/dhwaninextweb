@@ -5,17 +5,12 @@ import React, { useState, useRef, useEffect } from "react";
 import toast from "react-hot-toast";
 import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
-
-import {
-  sendOtpRequest,
-  verifyOtpSuccess,
-  verifyOtpRequest,
-  resetStatusCode,
-} from "@/app/redux/reducer/auth/authSlice";
+import {sendOtpRequest,verifyOtpSuccess,verifyOtpRequest,resetStatusCode} from "@/app/redux/reducer/auth/authSlice";
 import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import { getUserFetch } from "../../../app/redux/reducer/auth/userSlice";
 import { useLanguage } from "@/app/context/LangContext";
 import { useRouter } from "next/navigation";
+import {cookieHelper} from "@/src/helpers/cookieHelper";
 const SignInModal = ({ onClose }) => {
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();
@@ -119,9 +114,13 @@ const SignInModal = ({ onClose }) => {
 
       dispatch(resetStatusCode());
       onClose();
-       dispatch(getUserFetch());
-      localStorageHelper.setItem("access_token", token);
-      localStorageHelper.setItem("user_detail", user);
+       cookieHelper.set("access_token", token);
+       cookieHelper.set("user_detail", user);
+      // localStorageHelper.setItem();
+      // localStorageHelper.setItem("user_detail", user);
+
+
+             dispatch(getUserFetch());
      
     } else if (statusCode === 201) {
       toast.error(`${t?.pop?.valid || "Please Enter Valid OTP!"}`, {
@@ -256,13 +255,13 @@ const SignInModal = ({ onClose }) => {
             >
               {t?.pop?.votp || "Verify OTP"}
             </button>
-
+{/* 
             <div className="flex items-center mt-4 space-x-4">
               <span className="text-green-600 font-sm">
                 {t?.pop?.resend || "Resend OTP available"}
               </span>
               <span className="text-red-400">10s</span>
-            </div>
+            </div> */}
           </div>
         )}
       </div>

@@ -8,11 +8,14 @@ import { useRouter } from "next/navigation";
 import { persistor } from "../app/redux/store";
 import { resetPaymentStatus } from "../app/redux/reducer/auth/userSlice";
 import toast from "react-hot-toast";
-import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+
 import { RxDashboard } from "react-icons/rx";
 import { FaWallet } from "react-icons/fa";
 import LanguageSwitcher from "../components/Custom/LangSwitcher";
 import { useLanguage } from "../app/context/LangContext";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
+
+
 
 export default function Header({ openSignInModal }) {
   const { messages: t } = useLanguage();
@@ -29,14 +32,19 @@ export default function Header({ openSignInModal }) {
     document.addEventListener("click", handleClickOutside);
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
-
+    const token = cookieHelper.get("access_token");
   useEffect(() => {
-    const token = localStorageHelper.getItem("access_token");
+
+
+
+    if(token){
     setIsLoggedIn(!!token);
-  }, []);
+    }
+
+  }, [token]);
 
   const LogOut = () => {
-    localStorageHelper.removeItem("access_token");
+    cookieHelper.remove("access_token");
     toast.success(t?.header?.logoutSuccess || "Logout successfully", {
       position: "top-center",
     });

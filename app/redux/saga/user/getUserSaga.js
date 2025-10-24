@@ -10,20 +10,19 @@ import {
 
 const get_user_detail = async (action) => {
 const token=getAuthHeaders();
-const headers = {
-     Authorization: `${token}`
-    };
+ const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+  };
 
-
- 
-  return await axios.get(API_ENDPOINTS.GET_USER, {headers});
+ return await axios.get(API_ENDPOINTS.GET_USER, {headers});
 };
 
 function* getDetail_User() {
   try {
     const response = yield call(get_user_detail);
-
-yield put(getUserSuccess(response?.data?.user));
+    console.log("saas",response);
+   yield put(getUserSuccess(response?.data?.user));
   } catch (error) {
   
     yield put(getUserFail(error));

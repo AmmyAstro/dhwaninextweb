@@ -10,7 +10,8 @@ import {
 const send_request = async (payload) => {
   const token = getAuthHeaders();
   const headers = {
-    Authorization: `${token}`,
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
   };
 
 

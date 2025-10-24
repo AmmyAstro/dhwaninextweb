@@ -7,9 +7,9 @@ import { sendRequestCall,callCompleted,callCode_Reset,callCompletedFail } from "
 const apichat = (payload) => {
   const token = getAuthHeaders();
 
-  const headers = {
-    Authorization: `${token}`,
-    "Content-Type": "application/json",
+ const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
   };
   return axios.post(API_ENDPOINTS.COMPLETED_CALL, payload, { headers });
 };

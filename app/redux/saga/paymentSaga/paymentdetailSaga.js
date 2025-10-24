@@ -11,14 +11,10 @@ import {
 
 const sendPayment_Detail = async (payload) => {
   const token = getAuthHeaders();
-const headers = {
-    Authorization: token, 
-    "Content-Type": "application/json",
-  }
-
-
-
-
+ const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+  };
 
 return await axios.post(API_ENDPOINTS.PAYMENT_DETAIL, payload, { headers });
 };

@@ -9,9 +9,9 @@ import { fetchUsersRequest, followUserRequest, unfollowUserRequest, userActionFa
 
 const apidata = (payload) => {
     const token = getAuthHeaders();
-   const headers = {
-    Authorization: token, 
-    "Content-Type": "application/json",
+  const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
   };
     return axios.post(API_ENDPOINTS.AstrologerFollow, payload, { headers })
 

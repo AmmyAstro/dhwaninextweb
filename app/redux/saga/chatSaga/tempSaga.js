@@ -10,9 +10,10 @@ import {
 
 const temp_order = async (payload) => {
     const token=getAuthHeaders();
-const headers = {
-     Authorization: `${token}`
-    };
+ const headers = {
+         Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+  };
  
   return await axios.post(API_ENDPOINTS.CHAT_TEMP_ORDER, payload,{headers});
 };
