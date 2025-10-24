@@ -5,9 +5,11 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchPack } from "../../app/redux/reducer/payment/packSlice";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
-import { localStorageHelper } from "../../src/helpers/localStorageHelper";
+
 import CustomButton from "../Custom/CustomButton";
 import { useLanguage } from "@/app/context/LangContext";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
+
 
 
 const RePack = ({ setShowProDetail }) => {
@@ -28,7 +30,7 @@ const RePack = ({ setShowProDetail }) => {
   };
 
   useEffect(() => {
-    const token = localStorageHelper.getItem("access_token");
+    const token = cookieHelper.get("access_token");
 
     if (token) {
       dispatch(getUserFetch());
