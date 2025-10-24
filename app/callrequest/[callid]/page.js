@@ -121,7 +121,7 @@ setSend(1);
   const sendRequestcard = (intakeid) => {
     setInatkeId(intakeid);
     setCallPopUp(true);
-    
+
   };
 
 
@@ -246,7 +246,7 @@ setSend(1);
     }
 
 
-  }, [callStatusCode, callData, error, chatsend, intake_data, 
+  }, [callStatusCode, callData, error, send, intake_data, 
     intake_Id, name, usergender, dob, time, occupation, place, phone, astro_id, user, astrologer, dispatch, socket]);
 
 
