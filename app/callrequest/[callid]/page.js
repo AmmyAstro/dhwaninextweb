@@ -169,7 +169,7 @@ export default function RequestForm({ params }) {
     if (callStatusCode === 200 && callData) {
       const roomId = callData.callId;
       setRoomId(roomId);
-      const callTime = callData.callTime;
+      const callTime = callData?.callTime;
       setcalltime(callTime);
       const requesttype="webcall";
 

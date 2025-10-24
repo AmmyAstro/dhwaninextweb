@@ -22,7 +22,7 @@ export default function CallOptionModal({
 }) {
 
 
-  console.log("XaXA",room_Id,time,astro_Name,astro_id,astro_price,is_promotional);
+
   const router = useRouter();
   const socket = useContext(SocketContext);
 
