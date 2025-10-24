@@ -42,7 +42,7 @@ export default function WebCallComponent() {
 
 
     setChatParams(params);
-    if (params?.chattime) setTimeLeft(params.chattime * 60);
+    if (params?.chattime) setTimeLeft(params.chattime);
   }, [searchParams]);
 
 

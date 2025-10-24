@@ -164,7 +164,7 @@ export default function RequestForm({ params }) {
 
 
   useEffect(() => {
-    console.log("Call Status:", { callStatusCode, callData, error });
+ 
 
     if (callStatusCode === 200 && callData) {
       const roomId = callData.callId;
@@ -246,7 +246,8 @@ export default function RequestForm({ params }) {
     }
 
 
-  }, [callStatusCode, callData, error, chatsend, intake_data, intake_Id, name, usergender, dob, time, occupation, place, phone, astro_id, user, astrologer, dispatch, socket]);
+  }, [callStatusCode, callData, error, chatsend, intake_data, 
+    intake_Id, name, usergender, dob, time, occupation, place, phone, astro_id, user, astrologer, dispatch, socket]);
 
 
   return (
