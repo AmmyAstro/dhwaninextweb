@@ -74,7 +74,7 @@ export default function CustomButton({
 
       {showLogin &&
         createPortal(
-          <div className="fixed inset-0 z-[99999999] flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[99999999] flex items-center justify-center bg-black/10 ">
             <SignInModal onClose={() => setShowLogin(false)} />
           </div>,
           document.body

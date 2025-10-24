@@ -35,18 +35,7 @@ const SignInModal = ({ onClose }) => {
     otpnumber,
   } = useSelector((state) => state.auth);
 
-  // const handleChange = (e, index) => {
-  //   const value = e.target.value.replace(/\D/, "");
-  //   if (!value) return;
 
-  //   const newOtp = [...otp];
-  //   newOtp[index] = value;
-  //   setOtp(newOtp);
-
-  //   if (index < 3) {
-  //     document.getElementById(`otp-${index + 1}`)?.focus();
-  //   }
-  // };
 
   const handleChange = (e, index) => {
     const value = e.target.value;
@@ -100,13 +89,12 @@ const SignInModal = ({ onClose }) => {
   const gmail = "";
   const phonenumber = phone;
 
-  // ✅ generate 4-digit OTP
-  const otp = Math.floor(1000 + Math.random() * 9000);
 
-  // ✅ dispatch to Redux
-  dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
 
-  toast.success(`OTP ${otp} sent successfully! (demo only)`, { position: "top-center" });
+
+  dispatch(sendOtpRequest({ name, phonenumber, gmail }));
+
+  toast.success('OTP sent successfully! (demo only)', { position: "top-center" });
 };
 
 
@@ -124,21 +112,22 @@ const SignInModal = ({ onClose }) => {
     dispatch(verifyOtpRequest({ phonenumber, otp: otp.join("") }));
   };
   useEffect(() => {
-
-    if (statusCode === 200) {
+     if (statusCode === 200) {
       toast.success(`${t?.pop?.verify || "OTP verified successfully!"}`, {
         position: "top-center",
       });
 
       dispatch(resetStatusCode());
       onClose();
+       dispatch(getUserFetch());
       localStorageHelper.setItem("access_token", token);
       localStorageHelper.setItem("user_detail", user);
-      dispatch(getUserFetch());
+     
     } else if (statusCode === 201) {
       toast.error(`${t?.pop?.valid || "Please Enter Valid OTP!"}`, {
         position: "top-center",
       });
+      
       dispatch(resetStatusCode());
     }
   }, [statusCode, token, user]);
@@ -265,7 +254,7 @@ const SignInModal = ({ onClose }) => {
               onClick={handleVerifyOTP}
               disabled={loading}
             >
-              {t?.pop?.votp || " Verify OTP"}
+              {t?.pop?.votp || "Verify OTP"}
             </button>
 
             <div className="flex items-center mt-4 space-x-4">

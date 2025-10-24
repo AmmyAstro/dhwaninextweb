@@ -16,9 +16,8 @@ const verifyOtpApi = (payload) => axios.post(API_ENDPOINTS.OTP_VERIFY, payload);
 function* handleSendOtp(action) {
   try {
     const response = yield call(sendOtpApi, action.payload);
-    if (response.status === 200 || response.status === 201) {
-      // ✅ store frontend-generated OTP in Redux
-      yield put(sendOtpSuccess({ otp: action.payload.otp }));
+  if (response.status === 200 || response.status === 201) {
+    yield put(sendOtpSuccess({ otp:response?.data?.otp}));
     } else {
       yield put(sendOtpFailure("Failed to send OTP"));
     }
@@ -30,6 +29,9 @@ function* handleSendOtp(action) {
 function* handleVerifyOtp(action) {
   try {
     const response = yield call(verifyOtpApi, action.payload);
+
+
+    console.log("xasxashxas",response);
     if (response?.data?.success) {
       yield put(
         verifyOtpSuccess({
@@ -41,6 +43,8 @@ function* handleVerifyOtp(action) {
       yield put(verifyOtpFailure("Invalid OTP"));
     }
   } catch (error) {
+
+    console.log("SXasxasx",error.message);
     yield put(verifyOtpFailure("Invalid OTP"));
   }
 }

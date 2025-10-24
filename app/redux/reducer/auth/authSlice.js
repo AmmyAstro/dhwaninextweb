@@ -8,7 +8,7 @@ const initialState = {
   loading: false,
   error: null,
   statusCode: null,
-  otpnumber: null, // ✅ this will hold the sent OTP
+  otpnumber: null,
 };
 
 const authSlice = createSlice({
@@ -19,12 +19,12 @@ const authSlice = createSlice({
       state.loading = true;
       state.error = null;
       state.otpSent = false;
-      state.otpnumber = null; // clear previous OTP
+      state.otpnumber = null; 
     },
     sendOtpSuccess: (state, action) => {
       state.loading = false;
       state.otpSent = true;
-      state.otpnumber = action.payload?.otp || null; // ✅ store the OTP here
+      state.otpnumber = action.payload?.otp || null; 
       state.error = null;
     },
     sendOtpFailure: (state, action) => {
@@ -45,7 +45,7 @@ const authSlice = createSlice({
       state.token = action.payload?.token || null;
       state.statusCode = 200;
       state.otpSent = false;
-      state.otpnumber = null; // OTP consumed
+      state.otpnumber = null; 
       state.error = null;
     },
     verifyOtpFailure: (state, action) => {
