@@ -40,9 +40,9 @@ export default function RootLayout({ children }) {
             <ZodiacProvider>
               <SocketProvider>
                 <SignInModalWrapper>
-                  <Header />
-                  <Navbarmob />
-                  <main className="flex justify-center w-full pt-12 lg:pt-0 md:pt-0 sm:pt-0">
+                  {/* <Header /> */}
+                  {/* <Navbarmob /> */}
+                  <main className="flex justify-center w-full pt-12 lg:pt-37 md:pt-37">
                     {children}
                     <ChatToast />
                   </main>
