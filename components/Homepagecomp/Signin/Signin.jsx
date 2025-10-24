@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
 import {sendOtpRequest,verifyOtpSuccess,verifyOtpRequest,resetStatusCode} from "@/app/redux/reducer/auth/authSlice";
-import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+
 import { getUserFetch } from "../../../app/redux/reducer/auth/userSlice";
 import { useLanguage } from "@/app/context/LangContext";
 import { useRouter } from "next/navigation";

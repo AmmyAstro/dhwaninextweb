@@ -11,6 +11,8 @@ import { localStorageHelper } from "@/src/helpers/localStorageHelper";
 import { ResetCode, setPaymentInput } from "@/app/redux/reducer/Booking/PaymentSlice";
 import { decryptData } from "@/app/helper/cryptoHelper";
 import { bookingResetCode } from "@/app/redux/reducer/Booking/BookingReducer";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
+
 
 
 
@@ -28,12 +30,12 @@ export default function Booking({ amount, generateid }) {
     const { resp, statusCode } = useSelector((state) => state.payment);
     const [user, setUserData] = useState("");
     const [loading, setLoading] = useState(false);
-    const userData = localStorageHelper.getItem("user_detail");
+     const { userData } = useSelector((state) => state.getuserDetail);
     useEffect(() => {
         if (userData) {
             setUserData(userData);
         }
-    }, []);
+    }, [userData]);
 
     useEffect(() => {
 
