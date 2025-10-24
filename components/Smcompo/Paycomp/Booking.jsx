@@ -12,13 +12,6 @@ import { ResetCode, setPaymentInput } from "@/app/redux/reducer/Booking/PaymentS
 import { decryptData } from "@/app/helper/cryptoHelper";
 import { bookingResetCode } from "@/app/redux/reducer/Booking/BookingReducer";
 
-
-
-
-
-
-
-
 export default function Booking({ amount, generateid }) {
 
     const router = useRouter();
