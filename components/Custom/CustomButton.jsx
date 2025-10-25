@@ -36,20 +36,15 @@ export default function CustomButton({
   const [isMounted, setIsMounted] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const { messages: t } = useLanguage();
+    const token = cookieHelper.get("access_token");
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      const token = cookieHelper.get("access_token");
-      setIsMounted(!!token);
-    }, 1000);
-    return () => clearInterval(interval);
-  }, []);
+  setIsMounted(!!token);
+ }, [token]);
 
   const loginpopup = () => {
     toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
-    // setTimeout(() => {
-    //   setShowLogin(true);
-    // }, 2000);
+   
   };
 
   return (
