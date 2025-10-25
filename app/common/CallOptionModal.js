@@ -28,7 +28,7 @@ export default function CallOptionModal({
 
   const [selectedMethod, setSelectedMethod] = useState("");
   const [callMethod, setCallMethod] = useState(true);
-  const [timeLeft, setTimeLeft] = useState(60);
+  const [timeLeft, setTimeLeft] = useState(20);
   const [showCalling, setShowCalling] = useState(true);
   const [alert, setAlert] = useState(false);
 
