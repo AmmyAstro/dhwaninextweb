@@ -8,6 +8,8 @@ import ta from "../../src/i18n/ta.json";
 import tl from "../../src/i18n/tl.json";
 import pb from "../../src/i18n/pb.json";
 import ml from "../../src/i18n/ml.json";
+import as from "../../src/i18n/as.json";
+
 
 const LanguageContext = createContext();
 
@@ -15,7 +17,6 @@ export const LanguageProvider = ({ children }) => {
   const [lang, setLang] = useState("en");
   const [messages, setMessages] = useState(en);
 
-  // Whenever lang changes, load the correct messages
   useEffect(() => {
     if (lang === "en") setMessages(en);
     if (lang === "hi") setMessages(hi);
@@ -24,6 +25,8 @@ export const LanguageProvider = ({ children }) => {
     if (lang === "tl") setMessages(tl);
     if (lang === "pb") setMessages(pb);
     if (lang === "ml") setMessages(ml);
+    if (lang === "as") setMessages(as);
+
   }, [lang]);
 
   return (

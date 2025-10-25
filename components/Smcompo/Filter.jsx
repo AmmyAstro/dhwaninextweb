@@ -25,7 +25,6 @@ export default function FilterBar({
   searchValue,
   onSearchChange,
   mode,
-  openAstrowaitPop,
 }) {
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();
@@ -127,7 +126,6 @@ export default function FilterBar({
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
       <button
-        onClick={openAstrowaitPop}
         className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold cursor-pointer"
       >
         {title}
@@ -136,15 +134,15 @@ export default function FilterBar({
       <div className="flex items-center justify-between w-full gap-10 pb-2 ava-search sm:gap-2 sm:w-auto sm:py-0">
         <div className="flex items-center justify-between gap-5 p-0 border-purple-500 rounded-lg avail-bal-rech">
           <div className="avail-bal">
-            
 
-              {loading ? (
-        <h5 className="text-[#000] flex items-center text-sm">
-          <FaWallet className="text-xl" /> &nbsp; ₹{userData.balance_amount}.00
-        </h5>
-      ) : (
-        <h5 className="text-[#000] text-sm">Loading...</h5>
-      )}
+
+            {loading ? (
+              <h5 className="text-[#000] flex items-center text-sm">
+                <FaWallet className="text-xl" /> &nbsp; ₹{userData.balance_amount}.00
+              </h5>
+            ) : (
+              <h5 className="text-[#000] text-sm">Loading...</h5>
+            )}
           </div>
           <div className="recharge-btn">
             <button

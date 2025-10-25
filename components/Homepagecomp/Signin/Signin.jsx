@@ -5,12 +5,12 @@ import React, { useState, useRef, useEffect } from "react";
 import toast from "react-hot-toast";
 import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
-import {sendOtpRequest,verifyOtpSuccess,verifyOtpRequest,resetStatusCode} from "@/app/redux/reducer/auth/authSlice";
+import { sendOtpRequest, verifyOtpSuccess, verifyOtpRequest, resetStatusCode } from "@/app/redux/reducer/auth/authSlice";
 
 import { getUserFetch } from "../../../app/redux/reducer/auth/userSlice";
 import { useLanguage } from "@/app/context/LangContext";
 import { useRouter } from "next/navigation";
-import {cookieHelper} from "@/src/helpers/cookieHelper";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
 const SignInModal = ({ onClose }) => {
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();
@@ -74,27 +74,27 @@ const SignInModal = ({ onClose }) => {
     }
   };
 
- const handleGetOTP = () => {
-  if (!/^\d{10}$/.test(phone)) {
-    toast.error("Please enter a valid 10-digit mobile number!");
-    return;
-  }
+  const handleGetOTP = () => {
+    if (!/^\d{10}$/.test(phone)) {
+      toast.error("Please enter a valid 10-digit mobile number!");
+      return;
+    }
 
-  const name = "Guest";
-  const gmail = "";
-  const phonenumber = phone;
-
-  
-  const otp = Math.floor(1000 + Math.random() * 9000);
+    const name = "Guest";
+    const gmail = "";
+    const phonenumber = phone;
 
 
-  dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
+    const otp = Math.floor(1000 + Math.random() * 9000);
 
 
-  // dispatch(sendOtpRequest({ name, phonenumber, gmail }));
+    dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
 
-  toast.success('OTP sent successfully! (demo only)', { position: "top-center" });
-};
+
+    // dispatch(sendOtpRequest({ name, phonenumber, gmail }));
+
+    toast.success('OTP sent successfully! (demo only)', { position: "top-center" });
+  };
 
 
 
@@ -111,26 +111,26 @@ const SignInModal = ({ onClose }) => {
     dispatch(verifyOtpRequest({ phonenumber, otp: otp.join("") }));
   };
   useEffect(() => {
-     if (statusCode === 200) {
+    if (statusCode === 200) {
       toast.success(`${t?.pop?.verify || "OTP verified successfully!"}`, {
         position: "top-center",
       });
 
       dispatch(resetStatusCode());
       onClose();
-       cookieHelper.set("access_token", token);
-       cookieHelper.set("user_detail", user);
+      cookieHelper.set("access_token", token);
+      cookieHelper.set("user_detail", user);
       // localStorageHelper.setItem();
       // localStorageHelper.setItem("user_detail", user);
 
 
-             dispatch(getUserFetch());
-     
+      dispatch(getUserFetch());
+
     } else if (statusCode === 201) {
       toast.error(`${t?.pop?.valid || "Please Enter Valid OTP!"}`, {
         position: "top-center",
       });
-      
+
       dispatch(resetStatusCode());
     }
   }, [statusCode, token, user]);
@@ -183,7 +183,7 @@ const SignInModal = ({ onClose }) => {
             <h3 className="text-xl font-semibold text-center">
 
             </h3>
-            <p className="text-sm text-center text-gray-600">
+            <p className="text-base text-center text-gray-600">
               {t?.sign?.s2 || "You will receive a 4 digit code for verification"}
             </p>
 
@@ -196,11 +196,15 @@ const SignInModal = ({ onClose }) => {
               </span>
               <input
                 type="tel"
-                maxLength={10}
-                className="flex-1 px-3 py-2 border border-gray-200 rounded-lg shadow-lg outline-none"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                className="flex-1 px-3 py-2 border border-gray-200 rounded-lg placeholder:text-xs shadow-lg outline-none"
                 placeholder={t?.sign?.num || "10 Digits mobile number"}
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value.replace(/\D/g, "");
+                  if (val.length <= 10) setPhone(val);
+                }}
               />
             </div>
 
@@ -215,15 +219,17 @@ const SignInModal = ({ onClose }) => {
               {loading ? `${t?.pop?.sotp || "Sending OTP..."}` : `${t?.pop?.get || "GET OTP"}`}
             </button>
 
-            <div className="mt-4 text-xs text-center text-gray-500">
+            <div className="mt-4 text-xs  text-center text-gray-500">
               {t?.sign?.s4 || "By Signing up, you agree to our"}{" "}
-              <div onClick={term} href="#" className="text-blue-600 underline">
+        <div className="flex items-center gap-2">
+                <div onClick={term} href="#" className="text-blue-600 underline">
                 {t?.sign?.s5 || "Terms of Use"}
               </div>{" "}
               {t?.sign?.s7 || "and"}{" "}
               <div onClick={privacy} className="text-blue-600 underline">
                 {t?.sign?.s6 || " Privacy Policy"}
               </div>
+        </div>
             </div>
           </div>
         )}
@@ -239,7 +245,7 @@ const SignInModal = ({ onClose }) => {
                 <input
                   key={index}
                   id={`otp-${index}`}
-                  type="text"
+                  type="number"
                   maxLength="1"
                   value={digit}
                   onKeyDown={(e) => handleKeyDown(e, index)}
@@ -259,7 +265,7 @@ const SignInModal = ({ onClose }) => {
             >
               {t?.pop?.votp || "Verify OTP"}
             </button>
-{/* 
+            {/* 
             <div className="flex items-center mt-4 space-x-4">
               <span className="text-green-600 font-sm">
                 {t?.pop?.resend || "Resend OTP available"}
