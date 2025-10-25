@@ -84,18 +84,14 @@ const SignInModal = ({ onClose }) => {
   const gmail = "";
   const phonenumber = phone;
 
-<<<<<<< Updated upstream
-
-=======
   
   const otp = Math.floor(1000 + Math.random() * 9000);
 
 
   dispatch(sendOtpRequest({ name, phonenumber, gmail, otp }));
->>>>>>> Stashed changes
 
 
-  dispatch(sendOtpRequest({ name, phonenumber, gmail }));
+  // dispatch(sendOtpRequest({ name, phonenumber, gmail }));
 
   toast.success('OTP sent successfully! (demo only)', { position: "top-center" });
 };
