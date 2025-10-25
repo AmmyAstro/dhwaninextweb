@@ -25,6 +25,7 @@ export default function FilterBar({
   searchValue,
   onSearchChange,
   mode,
+  onSortChnage,
 }) {
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();
@@ -121,7 +122,9 @@ export default function FilterBar({
   const handleSortSelect = (id) => {
     setSelected(id);
     setIsSortOpen(false);
+    if (onSortChnage) onSortChnage(id);
   };
+
 
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
@@ -246,28 +249,27 @@ export default function FilterBar({
                 <HiOutlineSortDescending className="text-[#000]" />
                 <h5 className="text-[#000]">{t?.astrocard?.sort || "Sort"}</h5>
               </button>
-              {isSortOpen && (
-                <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
-                  {sortOptions.map((option) => (
-                    <label
-                      key={option.id}
-                      className="flex items-center gap-2 cursor-pointer"
-                    >
-                      <input
-                        type="radio"
-                        name="sort"
-                        value={option.id}
-                        checked={selected === option.id}
-                        onChange={() => handleSortSelect(option.id)}
-                        className="text-blue-500 form-radio"
-                      />
-                      <span className="text-sm text-gray-800">
-                        {option.label}
-                      </span>
-                    </label>
-                  ))}
-                </div>
-              )}
+    {isSortOpen && (
+  <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
+    {sortOptions.map((option) => (
+      <label
+        key={option.id}
+        className="flex items-center gap-2 cursor-pointer"
+      >
+        <input
+          type="radio"
+          name="sort"
+          value={option.id}
+          checked={selected === option.id}
+          onChange={() => handleSortSelect(option.id)}
+          className="text-blue-500 form-radio"
+        />
+        <span className="text-sm text-gray-800">{option.label}</span>
+      </label>
+    ))}
+  </div>
+)}
+
             </div>
           </div>
 

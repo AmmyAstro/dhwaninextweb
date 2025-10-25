@@ -5,20 +5,20 @@ import { useLanguage } from "../context/LangContext";
 
 
 export default function AstrologerPrice({ mode, astro }) {
-const {messages:t} = useLanguage();
+    const { messages: t } = useLanguage();
 
 
     const dispatch = useDispatch();
-const { loading, userData } = useSelector((state) => state.getuserDetail);
+    const { loading, userData } = useSelector((state) => state.getuserDetail);
 
-const [auth, setAuth] = useState(false);
+    const [auth, setAuth] = useState(false);
 
-useEffect(() => {
+    useEffect(() => {
 
-  setAuth((prevAuth) => (prevAuth !== loading ? loading : prevAuth));
-}, [loading]);
+        setAuth((prevAuth) => (prevAuth !== loading ? loading : prevAuth));
+    }, [loading]);
 
-   
+
 
 
     return (
@@ -27,7 +27,7 @@ useEffect(() => {
                 <><span className="text-base font-semibold text-red-500 line-through">
                     ₹{mode === "call" ? astro.astro_call_charges : astro.astro_chat_charges}
                 </span><span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                        {mode === "chat" ? `${t?.astrocard?.free || "Free"}`: `${t?.astrocard?.free || "Free"}`} /{t?.astrocard?.min || "min"}
+                        {mode === "chat" ? `${t?.astrocard?.free || "Free"}` : `${t?.astrocard?.free || "Free"}`} /{t?.astrocard?.min || "min"}
                     </span></>
             )}
 
