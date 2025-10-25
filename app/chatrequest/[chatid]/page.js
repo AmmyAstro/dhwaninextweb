@@ -57,7 +57,7 @@ export default function RequestForm({ params }) {
   const dispatch = useDispatch();
 
   const [intake_Id, setInatkeId] = useState(null);
-const [chatsend,setChatSend]=useState("");
+  const [chatsend, setChatSend] = useState("");
 
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -82,19 +82,19 @@ const [chatsend,setChatSend]=useState("");
 
 
   useEffect(() => {
-      if (!socket) return;
-  dispatch(fetchIntakeRequest()); 
- 
-  }, [dispatch,socket]);
+    if (!socket) return;
+    dispatch(fetchIntakeRequest());
+
+  }, [dispatch, socket]);
 
 
 
 
 
-  const {astrologerloading,astrologerdata:astro}= useSelector((state)=>state.astrologerdetail);
-useEffect(() => {
- dispatch(RequestAstrologerDetail({astro_id: parseInt(astro_id)}))
- }, [dispatch,astro_id]);
+  const { astrologerloading, astrologerdata: astro } = useSelector((state) => state.astrologerdetail);
+  useEffect(() => {
+    dispatch(RequestAstrologerDetail({ astro_id: parseInt(astro_id) }))
+  }, [dispatch, astro_id]);
 
 
   useEffect(() => {
@@ -150,8 +150,8 @@ useEffect(() => {
 
       setChatSend(1);
 
-      
-    
+
+
       dispatch(resetChatAlertData());
       setDisabled(true);
     }
@@ -206,70 +206,81 @@ useEffect(() => {
       const roomid = chatData.chatId;
       const requesttype = "chat";
 
-      const intakedata = {
-        name,
-        gender: usergender,
-        dob,
-        btime: time,
-        occupation,
-        birth_place: place,
-        mobile: phone,
-        chatid: roomid,
-        request_type: requesttype,
-      };
-
-
-
+      let intakedata;
+      const intakeId = intake_data?.find((item) => item.id === intake_Id);
+      if (chatsend === 1) {
+        intakedata = {
+          name,
+          gender: usergender,
+          dob,
+          btime: time,
+          occupation,
+          birth_place: place,
+          mobile: phone,
+          chatid: roomid,
+          request_type: requesttype,
+        };
+      } else {
+        intakedata = {
+          name: intakeId?.name || name || "Unknown",
+          gender: intakeId?.gender || usergender || "",
+          dob: intakeId?.dob || dob || "",
+          btime: intakeId?.btime || time || "",
+          occupation: intakeId?.occupation || occupation || "",
+          birth_place: intakeId?.birth_place || place || "",
+          mobile: phone,
+          chatid: roomid,
+          request_type: requesttype,
+        };
+      }
 
       dispatch(IntakeFromRequest({ intakedata }));
 
-      
-
       setAlert(true);
       setRoomId(roomid);
-  const chattimeInMin = chatData.chatTime;
-const intakeId = intake_data?.find((item) => item.id === intake_Id);
+      const chattimeInMin = chatData.chatTime;
 
- let messageData = {
-      message: " sent a chat request!",
-      phoneNumber: "***********",
-      room_id: roomid,
-      astro_id: astro_id || "",
-      user_id: user?.id || "",
-      is_promotional: true,
-      astro_name: astrologer?.full_name || "",
-      maximum_time: chattimeInMin || 0,
-    };
 
-    
-
-   if (chatsend === 1) {
-
-      dispatch(getIntakeDataRequest(intakedata));
-      messageData = {
-        ...messageData,
-        userName: name || "Unknown",
-        gender: usergender || "",
-        dateOfBirth: dob || "",
-        timeOfBirth: time || "",
-        occupation: occupation || "",
-        location: place || "",
+      let messageData = {
+        message: " sent a chat request!",
+        phoneNumber: "***********",
+        room_id: roomid,
+        astro_id: astro_id || "",
+        user_id: user?.id || "",
+        is_promotional: true,
+        astro_name: astrologer?.full_name || "",
+        maximum_time: chattimeInMin || 0,
       };
-    } else {
-          dispatch(getIntakeDataRequest(intakeId));
-      messageData = {
-        ...messageData,
-        userName: intakeId?.name || name || "Unknown",
-        gender: intakeId?.gender || usergender || "",
-        dateOfBirth: intakeId?.dob || dob || "",
-        timeOfBirth: intakeId?.btime || time || "",
-        occupation: intakeId?.occupation || occupation || "",
-        location: intakeId?.birth_place || place || "",
-      };
-    }
 
- socket.emit("chat_request", messageData);
-const astrlogerdata = {
+
+
+      if (chatsend === 1) {
+
+        dispatch(getIntakeDataRequest(intakedata));
+        messageData = {
+          ...messageData,
+          userName: name || "Unknown",
+          gender: usergender || "",
+          dateOfBirth: dob || "",
+          timeOfBirth: time || "",
+          occupation: occupation || "",
+          location: place || "",
+        };
+      } else {
+        dispatch(getIntakeDataRequest(intakeId));
+        messageData = {
+          ...messageData,
+          userName: intakeId?.name || name || "Unknown",
+          gender: intakeId?.gender || usergender || "",
+          dateOfBirth: intakeId?.dob || dob || "",
+          timeOfBirth: intakeId?.btime || time || "",
+          occupation: intakeId?.occupation || occupation || "",
+          location: intakeId?.birth_place || place || "",
+        };
+      }
+
+      socket.emit("chat_request", messageData);
+      const astrlogerdata = {
         astro_id,
         status: 2,
       };
@@ -487,7 +498,7 @@ const astrlogerdata = {
       )}
 
       <AlertLoading show={dataloading} title="Please Wait..." />
-     <AlertLoading show={astrologerloading} title="Fetch Astrologer..." />
+      <AlertLoading show={astrologerloading} title="Fetch Astrologer..." />
     </div>
   );
 }

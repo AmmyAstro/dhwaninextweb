@@ -37,6 +37,7 @@ export const API_ENDPOINTS = {
   COMPLETED_CALL: `${CHAT_MICRO}call_complted`,
   COMPLETED_PHONECALL: `${CHAT_MICRO}phonecall_complted`,
   ASTROLOGER_DETAIL:`${API_BASE_URL}get_astrologer_profile`,
+    NEW_CALL_REQUEST: `${CHAT_MICRO}call/request`,
 };
 
 

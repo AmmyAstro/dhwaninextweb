@@ -136,14 +136,15 @@ export default function FilterBar({
       <div className="flex items-center justify-between w-full gap-10 pb-2 ava-search sm:gap-2 sm:w-auto sm:py-0">
         <div className="flex items-center justify-between gap-5 p-0 border-purple-500 rounded-lg avail-bal-rech">
           <div className="avail-bal">
-            {loading ? (
-              <h5 className="text-[#000] flex items-center text-sm">
-                <FaWallet className="text-xl" /> &nbsp; ₹
-                {userData?.balance_amount}.00
-              </h5>
-            ) : (
-              <></>
-            )}
+            
+
+              {loading ? (
+        <h5 className="text-[#000] flex items-center text-sm">
+          <FaWallet className="text-xl" /> &nbsp; ₹{userData.balance_amount}.00
+        </h5>
+      ) : (
+        <h5 className="text-[#000] text-sm">Loading...</h5>
+      )}
           </div>
           <div className="recharge-btn">
             <button
