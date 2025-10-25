@@ -123,11 +123,7 @@ export default function Footerlinks() {
                   {t?.footer?.link4 || "Dhwani Astro Links"}
                 </h5>
                 <ul className="footer_head">
-                  <li className="text-xs ft_a sm:text-sm lg:text-base">
-                    <Link href="#">
-                      <b>{t?.footer?.astro1 || "Astrologer"}</b>
-                    </Link>
-                  </li>
+              
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <Link
@@ -160,7 +156,7 @@ export default function Footerlinks() {
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">
                   {t?.footer?.contact || "Contact Us"}
                 </h5>
-                <ul className="footer_head">
+                <ul className="footer_head text-white">
                   <li className="flex items-start gap-1">   <IoLocationSharp className="pt-1 text-xl" />
                     <span dangerouslySetInnerHTML={{__html:t?.footer?.add || "908, 9th Floor, Mercantile <br /> House, KG Marg, New Delhi"}} className="text-xs sm:text-sm lg:text-base">
                     

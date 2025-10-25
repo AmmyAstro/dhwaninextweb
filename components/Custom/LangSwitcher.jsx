@@ -16,6 +16,8 @@ export default function LanguageSwitcher() {
     { code: "tl", label: "TL" },
     { code: "ml", label: "ML" },
     { code: "pb", label: "PB" },
+        { code: "as", label: "AS" },
+
   ];
 
   return (

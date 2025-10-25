@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState,useCallback,useRef } from "react";
 import FilterBar from "../Smcompo/Filter";
 import AstroCCard from "./AstroCCard";
-import AstrowaitPop from "../Smcompo/AstrowaitPop";
+// import AstrowaitPop from "../Smcompo/AstrowaitPop";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useLanguage } from "@/app/context/LangContext";
@@ -18,7 +18,7 @@ export default function Callastro() {
   const [page, setPage] = useState(1);
   const limit = 12;
 
-    const [showAstrowaitPop, setShowAstrowaitPop] = useState(false);
+    // const [showAstrowaitPop, setShowAstrowaitPop] = useState(false);
 
   const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
 
@@ -93,10 +93,10 @@ export default function Callastro() {
         mode="call"
        
       />
-      {showAstrowaitPop && (
+      {/* {showAstrowaitPop && (
         <AstrowaitPop onReject={() => setShowAstrowaitPop(false)} />
 
-      )}
+      )} */}
 
 
       <AstroCCard mode="call" data={filteredAstrologers} loading={loading}  />

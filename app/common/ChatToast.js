@@ -14,6 +14,7 @@ import {
 import UserChat from "../ChatComponent/UserChat";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { showChatButton, hideChatButton } from "../redux/reducer/chat/chatButton";
+import { createPortal } from "react-dom";
 
 export default function ChatToast({
   name = "Astro Name",
@@ -192,12 +193,13 @@ export default function ChatToast({
     stopTimer();
   };
 
-  return (
-    <>
-  
-      {code === 200 && (
-        <div className="fixed inset-0 flex items-center justify-center z-50 bottom-2">
-          <div className="bg-white absolute bottom-0 rounded-full shadow-lg px-8 py-1 flex gap-8 items-center min-w-[340px]">
+return (
+  <>
+   
+    {code === 200 &&
+      createPortal(
+        <div className="fixed inset-0 z-50 flex items-end justify-center pb-4 pointer-events-none">
+          <div className="pointer-events-auto bg-white rounded-full shadow-lg px-8 py-2 flex gap-8 items-center min-w-[340px]">
             <Image
               src={`/ds-img/${astrologerData?.data?.astro_image || "a.jpg"}`}
               alt={astrologerData?.data?.astro_name || name}
@@ -237,13 +239,15 @@ export default function ChatToast({
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
-
-      {openCode === 201 && (
-        <div className="fixed inset-0 z-99999 rounded-xl flex items-center justify-center bg-[#00000053] backdrop-blur-sm">
-          <div className="bg-white absolute z-999  rounded-xl h-[90vh] bottom-7 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[800px]">
+    {/* --- CHAT WINDOW --- */}
+    {openCode === 201 &&
+      createPortal(
+        <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#00000053] backdrop-blur-sm pointer-events-auto">
+          <div className="bg-white rounded-xl h-[90vh] bottom-7 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[800px]">
             <UserChat
               room_Id={room_Id}
               astro_Name={astrologerData?.data?.astro_name}
@@ -255,8 +259,10 @@ export default function ChatToast({
               userIntakeId={astrologerData?.data?.intakeId}
             />
           </div>
-        </div>
+        </div>,
+        document.body
       )}
-    </>
-  );
+  </>
+);
+
 }

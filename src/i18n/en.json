@@ -110,6 +110,10 @@
     "c3": "200 K",
     "c4": "100 K"
   },
+
+
+
+  
   "us": {
     "head": "About Us",
     "para": "Dhwani Astro is India's most renowned astrology consultancy company. We're an online marketplace for astrology and related counseling services. Promoted by Mrs. Dhwani Jain with blessing and mentorship of Pandit Gajanand Jee. We have expanded our focus on young people who need help with their mental health issues. In the meantime, our teams are working on different modalities in Reiki Healing, Vedic Practices, Meditation & etc.",
@@ -152,9 +156,9 @@
     "privacy": "Privacy Policy",
     "refund": "Refund Policy",
     "why": "  Why We’re Trusted",
-    "w1": "Private & <strong>Confidential</strong>",
-    "w2": "Verified Expert <strong>Astrologer</strong>",
-    "w3": "100% Secure <strong>Payments</strong>",
+    "w1": "Private & Confidential",
+    "w2": "Verified Expert Astrologer",
+    "w3": "100% Secure Payments",
     "dwn": "  Get It On Your Device"
   },
   "astrocard": {
