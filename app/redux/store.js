@@ -38,6 +38,7 @@ import getIntakeData from "./reducer/intake/getIntakeData.js";
 import AstrologerDetail from "./reducer/astrologer/AstrologerDetail.js";
 
 import sendCallRequestSlice from "./reducer/call/sendCallRequestSlice.js";
+import reviewSlice from "./reducer/auth/reviewSlice.js";
 
 
 
@@ -59,10 +60,6 @@ const daUserFormPersistConfig = {
 };
 
 
-// const astrologerPersistConfig = {
-//   key: "astrologerReducer",
-//   storage,
-// };
 
 
 const userDetailPersistConfig = {
@@ -75,18 +72,14 @@ const userIntakePersistConfig = {
   storage,
 };
 
-const rechagepackage = {
-  key: "packrecharge",
-  storage,
-}
-
-
+// const rechagepackage = {
+//   key: "packrecharge",
+//   storage,
+// }
 
 const persistedDaUserFormReducer = persistReducer(daUserFormPersistConfig, daUserFormReducer);
-// const persistedAstrologerReducer = persistReducer(astrologerPersistConfig, astrologerSlice);
-
 const persistedUserReducer = persistReducer(userDetailPersistConfig, userSlice);
-const persisterechagepackage = persistReducer(rechagepackage, packSlice);
+
 
 const persistedUserIntake = persistReducer(userIntakePersistConfig, intakeSlice);
 
@@ -97,7 +90,7 @@ const rootReducer = combineReducers({
   auth: authSlice,
  astrologerReducer: astrologerSlice,
   intake: persistedUserIntake,
-  packrecharge: persisterechagepackage,
+  packrecharge: packSlice,
   recharge_payment: rechargeSlice,
   getuserDetail: persistedUserReducer,
   temp_chat: TempChat,
@@ -123,6 +116,7 @@ const rootReducer = combineReducers({
  getintakedata:getIntakeData,
  astrologerdetail:AstrologerDetail,
  send_request_call:sendCallRequestSlice,
+ review:reviewSlice,
 
   [astrologyApi.reducerPath]: astrologyApi.reducer
 });

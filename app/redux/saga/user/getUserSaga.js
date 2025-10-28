@@ -21,7 +21,7 @@ const token=getAuthHeaders();
 function* getDetail_User() {
   try {
     const response = yield call(get_user_detail);
-    console.log("saas",response);
+
    yield put(getUserSuccess(response?.data?.user));
   } catch (error) {
   

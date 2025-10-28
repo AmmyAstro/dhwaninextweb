@@ -7,11 +7,6 @@ const CHAT_MICRO = process.env.NEXT_PUBLIC_CHAT_MICRO || "http://localhost:8001/
 const ASTROLOGY_API_BASE_URL = process.env.NEXT_PUBLIC_ASTROLOGY_API_BASE_URL || "https://json.astrologyapi.com/";
 export const customer_url =  process.env.customer_url || "http://localhost:3000/dashboard";
 
-
-
-
-
-
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
   CALL_HISTORY: `${API_BASE_URL}call-history`,
@@ -37,7 +32,8 @@ export const API_ENDPOINTS = {
   COMPLETED_CALL: `${CHAT_MICRO}call_complted`,
   COMPLETED_PHONECALL: `${CHAT_MICRO}phonecall_complted`,
   ASTROLOGER_DETAIL:`${API_BASE_URL}get_astrologer_profile`,
-    NEW_CALL_REQUEST: `${CHAT_MICRO}call/request`,
+  NEW_CALL_REQUEST: `${CHAT_MICRO}call/request`,
+  REVIEW_STORE: `${API_BASE_URL}review_save`,
 };
 
 

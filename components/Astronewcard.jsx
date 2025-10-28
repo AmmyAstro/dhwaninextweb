@@ -91,7 +91,7 @@ export default function Astronewcard() {
     setTimeout(() => {
       setAlert(false);
       router.push(`/chatrequest/${astroid}`);
-    }, 2000);
+    }, 1000);
   };
 
   const callredirect = (astroid) => {
@@ -99,7 +99,7 @@ export default function Astronewcard() {
     setTimeout(() => {
       setAlert(false);
       router.push(`/callrequest/${astroid}`);
-    }, 2000);
+    }, 1000);
   };
 
   useEffect(() => {
@@ -236,7 +236,7 @@ export default function Astronewcard() {
         >
           {astrologerlist?.map((astro, index) => (
             <SwiperSlide key={index}>
-              <Link href="#">
+              <div >
                 <div
                   className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-77 lg:h-80 sm:h-88 sm:p-1 back-astro-image"
                   style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
@@ -253,17 +253,21 @@ export default function Astronewcard() {
                           height={50}
                           loading="lazy"
                           alt={astro.full_name}
-                          onClick={() =>
-                            router.push(
-                              `/astrologerprofile/${astro?.id}`
-                            )
-                          }
+                           onClick={() =>
+                        router.push(
+                          `/astrologerprofile/${astro?.id}`
+                        )
+                      }
                         />
                       </div>
 
                       <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill md:p-2 bg-gradient-to-r from-violet-200 to-purple-200">
                         <div className="flex flex-col items-center gap-1 astro-name-exp">
-                          <h2 className="text-sm font-bold text-black  sm:text-base">
+                          <h2 className="text-sm font-bold text-black  sm:text-base"   onClick={() =>
+                        router.push(
+                          `/astrologerprofile/${astro?.id}`
+                        )
+                      }>
                             {astro?.full_name}
                           </h2>
 
@@ -332,7 +336,7 @@ export default function Astronewcard() {
                     </div>
                   </div>
                 </div>
-              </Link>
+              </div>
             </SwiperSlide>
           ))}
         </Swiper>
