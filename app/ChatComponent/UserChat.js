@@ -36,7 +36,8 @@ import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { hideChatButton } from "../redux/reducer/chat/chatButton";
 import Image from "next/image";
-import { createReviewRequest } from "../redux/reducer/auth/reviewSlice";
+import { createReviewRequest, resetReviewState } from "../redux/reducer/auth/reviewSlice";
+
 
 
 const UserChat = ({
@@ -72,6 +73,8 @@ const UserChat = ({
   const {loading:reviewloading,success,error} = useSelector((state) =>state.review);
 
   useEffect(() => {
+
+   
 
   }, [intakerecord])
   useEffect(() => {
@@ -247,6 +250,7 @@ const UserChat = ({
     if (success === true) {
       dispatch(resetOpenCode());
       setReview(false);
+      dispatch(resetReviewState());
       toast.success("Your FeedBack Has Been Submitted! Thank you!");
       }
   }, [success,dispatch]);
@@ -458,7 +462,9 @@ const UserChat = ({
       type:"chat",
       review_id: String(roomId),
       star: rating || 0,
-      comment: reviewText || ""
+      comment: reviewText || "",
+       user_name: intakerecord?.name || "",
+       astro_name: astroName || ""
     }
    dispatch(createReviewRequest(payload));
     
@@ -469,7 +475,9 @@ const UserChat = ({
   const closereview = () => {
     setReview(false);
     dispatch(resetOpenCode());
+      dispatch(resetReviewState());
     toast.success("Chat End successfully!");
+
     router.push("/chatAstro");
   };
 
