@@ -15,16 +15,34 @@ export default function Problembase() {
   const { messages: t } = useLanguage();
 
   const chathorobox = [
+
+     {
+      id: 7,
+      src: "/prblm/marriage.webp",
+      alt: "Marriage",
+      ulname: `${t.problem.prob7 || 'Marriage'}`,
+      href: "/marriage",
+
+    },
+      {
+      id: 6,
+      src: "/prblm/educat.webp",
+      alt: "Education",
+      ulname: `${t.problem.prob6 || 'Education'}`,
+      href: "/education",
+
+    },
     {
       id: 1,
-      src: "/ds-img/love1.png",
+      src: "/ds-img/love1.webp",
       alt: "Love",
       ulname: `${t.problem.prob1 || 'Love'}`,
       href: "/problemLove",
     },
+
     {
       id: 2,
-      src: "/ds-img/jobb.png",
+      src: "/ds-img/jobb.webp",
       alt: "Job",
       ulname: `${t.problem.prob2 || 'Job'}`,
       href: "/jobprob",
@@ -32,7 +50,7 @@ export default function Problembase() {
     },
     {
       id: 3,
-      src: "/prblm/moneyy.jpeg",
+      src: "/prblm/moneyy.webp",
       alt: "Money & Fame",
       ulname: `${t.problem.prob3 || 'Money & Fame'}`,
       href: "/moneyprob",
@@ -40,7 +58,7 @@ export default function Problembase() {
     },
     {
       id: 4,
-      src: "/prblm/healthpr.jpeg",
+      src: "/prblm/healthpr.webp",
       alt: "Health",
       ulname: `${t.problem.prob4 || 'Health'}`,
       href: "/health",
@@ -54,22 +72,8 @@ export default function Problembase() {
       href: "/pregnancy",
 
     },
-    {
-      id: 6,
-      src: "/prblm/educat.jpeg",
-      alt: "Education",
-      ulname: `${t.problem.prob6 || 'Education'}`,
-      href: "/education",
-
-    },
-    {
-      id: 7,
-      src: "/prblm/marriage.jpeg",
-      alt: "Marriage",
-      ulname: `${t.problem.prob7 || 'Marriage'}`,
-      href: "/marriage",
-
-    },
+  
+   
   ];
 
 
@@ -162,6 +166,7 @@ export default function Problembase() {
                         className="prob-wrap prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40"
                       >
                         <Image
+                     
                           src={chatbox.src}
                           className="prblm-image "
                           width={35}
