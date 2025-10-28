@@ -127,7 +127,7 @@ export default function Footerlinks() {
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <Link
-                      href="{{ route('signin') }}"
+                      href="https://astro-panel.onrender.com/"
                       className="text-xs sm:text-sm lg:text-base">
                       {t?.footer?.astro2 || "Astrologer Login"}
                     </Link>

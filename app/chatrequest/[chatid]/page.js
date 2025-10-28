@@ -378,6 +378,7 @@ export default function RequestForm({ params }) {
                     🇮🇳 +91
                   </span>
                   <CustomInput
+                  disabled
                     type="tel"
                     placeholder="Enter Phone Number"
                     className="w-full text-black border-b border-gray-500 focus:border-none"
@@ -427,7 +428,7 @@ export default function RequestForm({ params }) {
 
               <div className="flex flex-col">
                 <label className="mb-1 text-sm font-medium text-gray-700">
-                  Occupation <span className="text-red-500">*</span>
+                  Occupation
                 </label>
 
                 <CustomSelect

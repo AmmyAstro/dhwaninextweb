@@ -214,11 +214,11 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                         </CustomButton>
                       ) : busyAstros.includes(astro?.id) ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.busy || "fvrv"}</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.busy || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 0 ? (
                         <CustomButton variant="redo" onClick={astrologeroffline}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.off || "jijj"}</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.off || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 1 ? (
                         <CustomButton

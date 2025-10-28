@@ -144,6 +144,8 @@ alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'
               <span className="text-sm font-semibold text-black sm:text-sm lg:text-base">
                 {astro?.id}+ Satisfied Consultations
               </span>
+
+              
             </div>
 
             <div className="sm:w-[15rem] lg:w-[30rem] w-full flex flex-col text-black">

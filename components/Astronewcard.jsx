@@ -149,7 +149,7 @@ export default function Astronewcard() {
   return (
     <section className="flex-col items-center self-center w-full sm:max-w-7xl">
       <div className="flex flex-col items-center justify-center rounded-full p-4 sm:max-w-7xl">
-        <h1 className="text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
+        <h1 className=" text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
           <span dangerouslySetInnerHTML={{ __html: t?.consult?.heading || "Consult with our Top Premium Astrologers" }} />
         </h1>
         <div className="setup-wrap w-full">
