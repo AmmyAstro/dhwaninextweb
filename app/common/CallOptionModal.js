@@ -28,7 +28,7 @@ export default function CallOptionModal({
 
   const [selectedMethod, setSelectedMethod] = useState("");
   const [callMethod, setCallMethod] = useState(true);
-  const [timeLeft, setTimeLeft] = useState(60);
+  const [timeLeft, setTimeLeft] = useState(20);
   const [showCalling, setShowCalling] = useState(true);
   const [alert, setAlert] = useState(false);
 
@@ -104,7 +104,7 @@ export default function CallOptionModal({
     const handleCallRejected = (data) => {
       stopTimer();
       if (data.roomid === room_Id) {
-        toast.error("Call Rejected by Astrologer");
+        toast.error("WebCall Rejected by Astrologer");
         closeModal();
       }
     };
@@ -127,7 +127,9 @@ export default function CallOptionModal({
         onSelectMethod("webcall");
         setCallMethod(false);
       } else {
+        onSelectMethod("call");
         setCallMethod(true);
+          setShowCalling(false);
       }
     }, 1000);
   };
@@ -192,7 +194,7 @@ export default function CallOptionModal({
 
               {callMethod && (
                 <button
-                  onClick={() => handlerPhoneCall("Mobile Call")}
+                  onClick={() => handleSelect("Call")}
                   className="flex flex-col items-center p-5 transition shadow-md cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
                 >
                   <Image

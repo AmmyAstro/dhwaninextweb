@@ -35,9 +35,7 @@ function CustomerRequest({ name, dob, location, index,onClick,disabled  }) {
               {location}
             </span>
           </div>
-
-
-                                <CustomButton
+                                  <CustomButton
                                     className="  text-white transition bg-blue-500 rounded selct-btn hover:bg-blue-600"
                                     variant="green"
                                     onClick={onClick}

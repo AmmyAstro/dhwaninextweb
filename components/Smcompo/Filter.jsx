@@ -144,7 +144,7 @@ export default function FilterBar({
                 <FaWallet className="text-xl" /> &nbsp; ₹{userData.balance_amount}.00
               </h5>
             ) : (
-              <h5 className="text-[#000] text-sm">Loading...</h5>
+              <h5 className="text-[#000] text-sm"></h5>
             )}
           </div>
           <div className="recharge-btn">

@@ -60,6 +60,7 @@ export default function RequestForm({ params }) {
   const [intake_Id, setInatkeId] = useState(null);
   const [send, setSend] = useState("");
     const [calltime, setcalltime] = useState("");
+    const [type,setType] = useState("");
   useEffect(() => {
 
     if (userData) {
@@ -79,10 +80,12 @@ export default function RequestForm({ params }) {
   useEffect(() => {
     if (!socket) return;
 
-    if (!intake_data || intake_data.length === 0) {
+
       dispatch(fetchIntakeRequest());
-    }
-  }, [socket, intake_data, dispatch]);
+    
+  }, [socket, dispatch]);
+
+   
 
   const { astrologerloading, astrologerdata: astro } = useSelector((state) => state.astrologerdetail);
   useEffect(() => {
@@ -105,12 +108,24 @@ export default function RequestForm({ params }) {
     setTime(intakesingledata?.btime || "");
     setOccupation(intakesingledata?.occupation || "");
   }, [data]);
-  const sendRequest = (e) => {
-    setCallPopUp(true);
-setSend(1);
+  
 
+    const sendRequest = () => {
+    if (
+      name == "" ||
+      phone == "" ||
+      dob == "" ||
+      time == "" ||
+      occupation == "" || place == ""
+    ) {
+      toast.error("Please enter a valid Input");
+    } else {
 
-  }
+    
+  setCallPopUp(true);
+    setSend(1);
+ }
+  };
 
 
 
@@ -137,16 +152,16 @@ setSend(1);
     "None of the Above",
   ];
   const handleLocationSelect = (locationObj) => {
-
-
-    setPlace(`${locationObj.city}, ${locationObj.state}, ${locationObj.country}` || "");
+   setPlace(`${locationObj.city}, ${locationObj.state}, ${locationObj.country}` || "");
 
 
   };
   const SelectMethod = (method) => {
-    const expert_id = parseInt(astro_id);
+
+    setType(method);
+ const expert_id = parseInt(astro_id);
     const user_name = name || "";
-    const request_type = "webcall";
+    const request_type = method || "";
     const astro_charge = astrologer?.disc_call_charge || 0;
     const user_amount = userData?.balance_amount || 0;
     const is_promotional = userData?.user_status;
@@ -161,17 +176,13 @@ setSend(1);
     );
 
   }
-
-
-  useEffect(() => {
- 
-
-    if (callStatusCode === 200 && callData) {
+ useEffect(() => {
+  if (callStatusCode === 200 && callData) {
       const roomId = callData.callId;
       setRoomId(roomId);
       const callTime = callData?.callTime;
       setcalltime(callTime);
-      const requesttype="webcall";
+      const requesttype=type || "";
 
       const intakeItem = intake_data?.find(item => item.id === intake_Id);
 
@@ -231,10 +242,15 @@ setSend(1);
         };
       }
 
-
       dispatch(IntakeFromRequest({ intakedata }));
-      
-      socket?.emit("call_request", messageData);
+        if(type === "webcall"){
+        socket?.emit("call_request", messageData);
+        }else{
+
+        }
+
+
+
       socket?.emit("astrologer_request", { astro_id, status: 2 });
        dispatch(resetCallCode());
     }
@@ -247,7 +263,7 @@ setSend(1);
 
 
   }, [callStatusCode, callData, error, send, intake_data, 
-    intake_Id, name, usergender, dob, time, occupation, place, phone, astro_id, user, astrologer, dispatch, socket]);
+    intake_Id, name, usergender, dob, time, occupation, place, phone, astro_id, user, astrologer, dispatch, socket,type]);
 
 
   return (
@@ -261,8 +277,8 @@ setSend(1);
               </h2>
             </div>
 
-            <form
-              onSubmit={sendRequest}
+            <div
+             
               className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3"
             >
               <div className="flex flex-col">
@@ -350,14 +366,14 @@ setSend(1);
 
               <div className="mt-4 text-center md:col-span-3">
                 <button
-                  type="submit"
+                  onClick={sendRequest}
                   className="px-6 py-2 font-semibold text-black transition bg-yellow-400 rounded-full shadow-md hover:bg-yellow-500"
                   disabled={disabled}
                 >
                   Send chat Request to Astrologer {astrologer?.full_name || ""}
                 </button>
               </div>
-            </form>
+            </div>
           </div>
 
           {isClient && intake_data && (
