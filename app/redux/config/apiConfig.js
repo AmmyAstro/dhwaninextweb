@@ -33,7 +33,7 @@ export const API_ENDPOINTS = {
   COMPLETED_PHONECALL: `${CHAT_MICRO}phonecall_complted`,
   ASTROLOGER_DETAIL:`${API_BASE_URL}get_astrologer_profile`,
   NEW_CALL_REQUEST: `${CHAT_MICRO}call/request`,
-  REVIEW_STORE: `${API_BASE_URL}review_save`,
+  REVIEW_STORE: `${API_AUTH_URL}review_save`,
 };
 
 
