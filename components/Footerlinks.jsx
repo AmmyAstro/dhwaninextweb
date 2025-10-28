@@ -65,7 +65,7 @@ export default function Footerlinks() {
                       <RiArrowRightSLine className="text-yellow-400 " />
                       <Link
                         href={impli.link}
-                        className="text-xs sm:text-sm lg:text-base"
+                        className="text-xs sm:text-sm lg:text-sm"
                       >
                         {impli.ulname}
                       </Link>
@@ -86,7 +86,7 @@ export default function Footerlinks() {
                     <li key={otlin.id} className="flex items-center gap-0.5">
                       <RiArrowRightSLine className="text-yellow-400 " />
                       <Link href={otlin.slug ? `${otlin.link}?slug=${otlin.slug}` : otlin.link}
-                        className="text-xs sm:text-sm lg:text-base">
+                        className="text-xs sm:text-sm lg:text-sm">
                         {otlin.ulname}
                       </Link>
                     </li>
@@ -107,7 +107,7 @@ export default function Footerlinks() {
                       <RiArrowRightSLine className="text-yellow-400 " />
                       <Link
                         href={flink.link}
-                        className="text-xs sm:text-sm lg:text-base"
+                        className="text-xs sm:text-sm lg:text-sm"
                       >
                         {flink.ulname}
                       </Link>
@@ -128,20 +128,20 @@ export default function Footerlinks() {
                     <RiArrowRightSLine className="text-yellow-400 " />
                     <Link
                       href="{{ route('signin') }}"
-                      className="text-xs sm:text-sm lg:text-base">
+                      className="text-xs sm:text-sm lg:text-sm">
                       {t?.footer?.astro2 || "Astrologer Login"}
                     </Link>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <Link href="#" target="_blank" className="text-xs sm:text-sm lg:text-base">
+                    <Link href="#" target="_blank" className="text-xs sm:text-sm lg:text-sm">
                       {t?.footer?.astro3 || "Astrologer Registration"}
                     </Link>
                   </li>
 
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <Link href="/disclaimer" className="text-xs sm:text-sm lg:text-base">
+                    <Link href="/disclaimer" className="text-xs sm:text-sm lg:text-sm">
                       {t?.footer?.astro4 || "Disclaimer"}
                     </Link>
                   </li>
@@ -158,17 +158,17 @@ export default function Footerlinks() {
                 </h5>
                 <ul className="footer_head text-white">
                   <li className="flex items-start gap-1">   <IoLocationSharp className="pt-1 text-xl" />
-                    <span dangerouslySetInnerHTML={{__html:t?.footer?.add || "908, 9th Floor, Mercantile <br /> House, KG Marg, New Delhi"}} className="text-xs sm:text-sm lg:text-base">
+                    <span dangerouslySetInnerHTML={{__html:t?.footer?.add || "908, 9th Floor, Mercantile <br /> House, KG Marg, New Delhi"}} className="text-xs sm:text-sm lg:text-sm">
                     
                     </span>
                   </li>
                   <li className="flex items-center gap-1">  <IoIosMail />
-                    <span href="mailto:support@dhwaniastro.com" className="text-xs sm:text-sm lg:text-base">
+                    <span href="mailto:support@dhwaniastro.com" className="text-xs sm:text-sm lg:text-sm">
                       support@dhwaniastro.com
                     </span>
                   </li>
                   <li className="flex items-center gap-1"> <IoIosCall />
-                    <span href="tel:916366526901" className="text-xs sm:text-sm lg:text-base"> +91 6366526901</span>
+                    <span href="tel:916366526901" className="text-xs sm:text-sm lg:text-sm"> +91 6366526901</span>
                   </li>
                 </ul>
               </div>
@@ -183,15 +183,15 @@ export default function Footerlinks() {
                 <ul className="flex flex-col items-start footer_head">
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/aboutp" className="text-xs sm:text-sm lg:text-base">{t?.footer?.about || "About Us"}</a>
+                    <a href="/aboutp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.about || "About Us"}</a>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/privacyp" className="text-xs sm:text-sm lg:text-base">{t?.footer?.privacy || "Privacy Policy"}</a>
+                    <a href="/privacyp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.privacy || "Privacy Policy"}</a>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/refundp" className="text-xs sm:text-sm lg:text-base">{t?.footer?.refund || "Refund Policy"}</a>
+                    <a href="/refundp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.refund || "Refund Policy"}</a>
                   </li>
                 </ul>
               </div>

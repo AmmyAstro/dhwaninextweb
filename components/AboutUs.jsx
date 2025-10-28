@@ -22,9 +22,9 @@ useScrollZoom(".head-wrap");
         <div className="flex flex-col items-center gap-1 subsc-mail sm:gap-2 ">
           <h5 className="text-[#fff] text-sm sm:text-base font-bold">{t?.us?.subs || "SUBSCRIBE TO OUR NEWSLETTER"}</h5>
           <p className="text-[#fff]  text-sm sm:text-base">{t?.us?.tag || "Get Astrology Updates delivered to your doorstep."}</p>
-          <div className="flex items-center w-full input-search">
+          <div className="flex w-full input-search">
             <input className="input-email bg-[#fff] py-2 px-5 w-2/3" type="mail" placeholder="Enter E-mail ID" /> <button
-              className="submit-email bg-[#ffd70a] text-xs h-full text-[#000] py-2 px-5 w-1/3" type="submit">{t?.us?.subbtn || "SUBMIT"}</button>
+              className="submit-email bg-[#ffd70a] text-xs text-[#000] py-2 px-5 w-1/3" type="submit">{t?.us?.subbtn || "SUBMIT"}</button>
           </div>
         </div>
       </div>

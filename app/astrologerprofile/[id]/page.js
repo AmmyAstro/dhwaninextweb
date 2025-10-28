@@ -12,32 +12,25 @@ import { fetchUsersRequest } from "@/app/redux/reducer/astrologer/UserFollowSlic
 import { getHistoryRequest } from "@/app/redux/reducer/astrologer/getFollowHistory";
 import { RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
 
-
-
-
 export default function Astroprofile() {
   const router = useRouter();
   const { id } = useParams();
   const dispatch = useDispatch();
 
-  // Hooks at top level
   const [astrofollow, setAstroFollow] = useState("");
   const [hide, setHide] = useState(true);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
 
-
   const { loading } = useSelector((state) => state.followastrologer);
   const { resposeData } = useSelector((state) => state.getfollowhistory);
+  const { astrologerloading, astrologerdata: astro } = useSelector(
+    (state) => state.astrologerdetail
+  );
 
-const {astrologerloading,astrologerdata:astro}= useSelector((state)=>state.astrologerdetail);
-
-useEffect(()=>{
-
-},[astro])
-useEffect(() => {
+  useEffect(() => {
     if (id) {
       dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
-      dispatch(RequestAstrologerDetail({astro_id: parseInt(id)}))
+      dispatch(RequestAstrologerDetail({ astro_id: parseInt(id) }));
     }
   }, [dispatch, id]);
 
@@ -61,9 +54,7 @@ useEffect(() => {
     );
   };
 
-  const useunfollow = () => {
-    setShowConfirmModal(true);
-  };
+  const useunfollow = () => setShowConfirmModal(true);
 
   const unfollow = (confirm) => {
     if (confirm) {
@@ -80,26 +71,37 @@ useEffect(() => {
     }
   };
 
-
+  if (!astro)
+    return (
+      <div className="text-center text-gray-600 mt-10">
+        Loading astrologer details...
+      </div>
+    );
 
   return (
-
     <div className="w-full p-3 pt-5 md:p-6 md:pt-10">
       <div className="max-w-6xl p-3 mx-auto rounded-lg shadow-md bg-gradient-to-r from-yellow-100 via-yellow-50 to-yellow-100 md:p-6">
+        {/* Top Options */}
         <div className="flex items-center justify-end">
-          <div className="text-2xl font-bold text-gray-600 place-self-end">⋮</div>
+          <div className="text-2xl font-bold text-gray-600 place-self-end hidden">⋮</div>
         </div>
 
+        {/* Profile Section */}
         <div className="flex flex-col gap-5 sm:flex-row md:gap-10">
+          {/* Image and Follow */}
           <div className="flex flex-col items-center gap-2">
-        <Image
-  src={`/ds-img/${astro?.profile_image}`}
-alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'}
-  width={100}
-  height={100}
-  objectFit="cover"
-  className="overflow-hidden border-4 border-yellow-400 rounded-full lg:w-50 lg:h-50 w-30 h-30"
-/>
+            <Image
+              src={`/ds-img/${astro?.profile_image}`}
+              alt={
+                astro
+                  ? `Profile picture of ${astro.full_name}`
+                  : "Astrologer profile"
+              }
+              width={100}
+              height={100}
+              objectFit="cover"
+              className="overflow-hidden border-4 border-yellow-400 rounded-full lg:w-50 lg:h-50 w-30 h-30"
+            />
 
             {astrofollow === 1 && (
               <button
@@ -120,32 +122,58 @@ alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'
             )}
           </div>
 
+          {/* Astrologer Info */}
           <div className="flex flex-col gap-5 sm:flex-row md:items-start sm:gap-5 lg:gap-20">
             <div className="flex flex-col gap-2 py-2 text-sm md:text-base">
               <h2 className="flex items-center gap-1 text-xl text-gray-800 sm:text-xl sm:font-bold lg:text-3xl lg:font-semibold">
-                {astro?.full_name} <BiSolidBadgeCheck className="w-5 h-5 text-green-500" />
+                {astro?.full_name}
+                <BiSolidBadgeCheck className="w-5 h-5 text-green-500" />
               </h2>
 
-              <div className="flex items-center gap-2 text-sm sm:text-sm lg:text-base">
+              <div className="flex items-center gap-2">
                 <span className="w-3 h-3 bg-green-600 rounded-full"></span>
-                <span className="text-base font-semibold text-green-600">Available</span>
+                <span className="text-base font-semibold text-green-600">
+                  Available
+                </span>
               </div>
 
-              <div className="flex items-center gap-4 text-sm sm:text-sm lg:text-base">
-                <span className="font-semibold text-black">{astro?.rating}/5</span>
+              <div className="flex items-center gap-4">
+                <span className="font-semibold text-black">
+                  {astro?.rating}/5
+                </span>
                 <StarRating
                   className="text-yellow-500"
-                  onRate={(val) =>
-                     console.log("Rated:", val)
-                    }
+                  onRate={(val) => console.log("Rated:", val)}
                 />
               </div>
 
-              <span className="text-sm font-semibold text-black sm:text-sm lg:text-base">
+              <span className="text-sm font-semibold text-black">
                 {astro?.id}+ Satisfied Consultations
               </span>
+
+              {/* ✅ Price Section Extracted from Old Code */}
+              <div className="flex flex-col mt-0 text-sm text-gray-700 sm:gap-1 lg:gap-1">
+                <span className="font-semibold">Call/Chat Charges:</span>
+                <span className="font-bold charge-price flex items-center gap-2">
+                  {astro?.disc_chat_charge ? (
+                    <>
+                      <span className="text-lg text-green-600 font-extrabold">
+                        ₹{astro.disc_chat_charge}/min
+                      </span>
+                      <span className="line-through text-gray-500 text-sm">
+                        ₹{astro.astro_chat_charges}/min
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-lg">
+                      ₹{astro.astro_chat_charges}/min
+                    </span>
+                  )}
+                </span>
+              </div>
             </div>
 
+            {/* Extra Info */}
             <div className="sm:w-[15rem] lg:w-[30rem] w-full flex flex-col text-black">
               <div className="space-y-2 text-sm sm:text-sm lg:text-base">
                 <div className="grid grid-cols-2 gap-5 as-ex-grid">
@@ -163,8 +191,8 @@ alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'
                 <div className="grid grid-cols-2 gap-5 as-ex-grid">
                   <span className="font-semibold">Expertise</span>
                   <span>
-                    Career, Finance, Addiction, Anxiety, Child Birth, Family Conflicts, Family
-                    Problems
+                    Career, Finance, Addiction, Anxiety, Child Birth, Family
+                    Conflicts, Family Problems
                   </span>
                 </div>
               </div>
@@ -183,6 +211,7 @@ alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'
           </div>
         </div>
 
+        {/* About */}
         <div className="p-3 mt-4 border border-purple-100 rounded-lg shadow">
           <h3 className="mb-1 text-lg font-bold text-gray-800">About me</h3>
           <p className="text-sm text-gray-700">
@@ -191,6 +220,7 @@ alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'
         </div>
       </div>
 
+      {/* Confirm Unfollow */}
       {showConfirmModal && (
         <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
           <div className="p-6 bg-white rounded-lg shadow-lg">
@@ -215,6 +245,7 @@ alt={astro ? `Profile picture of ${astro.full_name}` : 'Astronaut profile image'
         </div>
       )}
 
+      {/* Loaders */}
       <AlertLoading show={loading} title="Please Wait.." />
       <AlertLoading show={astrologerloading} title="Please Wait" />
     </div>
