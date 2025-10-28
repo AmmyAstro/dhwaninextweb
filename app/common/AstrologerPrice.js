@@ -23,15 +23,25 @@ export default function AstrologerPrice({ mode, astro }) {
 
     return (
         <>
-            {!auth && (
-                <><div className="flex items-center gap-2">
-                    <span className="flex items-center justify-center gap-3 text-base font-semibold text-red-500 sm:text-[16px]">
-                        {mode === "chat" ? `${t?.astrocard?.free || "Free"}` : `${t?.astrocard?.free || "Free"}`} 
-                    </span>
-                     <span className="text-sm font-semibold text-black line-through">
-                    ₹{mode === "call" ? astro.astro_call_charges : astro.astro_chat_charges} /{t?.astrocard?.min || "min"}
-                </span></div></>
-            )}
+           {!auth && (
+  <>
+    <div className="flex items-center gap-2">
+      <span className="flex items-center justify-center gap-3 text-base font-semibold text-red-500 sm:text-[16px]">
+        {mode === "chat" 
+          ? `${t?.astrocard?.free || "Free"}` 
+          : `${t?.astrocard?.free || "Free"}`
+        }
+      </span>
+
+      <span className="text-sm font-semibold text-black line-through">
+        ₹{mode === "call" 
+          ? astro.astro_call_charges 
+          : astro.astro_chat_charges
+        } /{t?.astrocard?.min || "min"}
+      </span>
+    </div>
+  </>
+)}
 
             {auth && (
                 <>

@@ -6,11 +6,10 @@ import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
 
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 
-import SignInModal from "../Homepagecomp/Signin/Signin";
+
 import toast from "react-hot-toast";
-import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
+
 import { AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../../app/context/LangContext";
