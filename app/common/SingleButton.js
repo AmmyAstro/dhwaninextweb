@@ -8,6 +8,9 @@ import AlertLoading from './AlertLoading';
 import { useRouter } from "next/navigation";
 import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
+import { cookieHelper } from '@/src/helpers/cookieHelper';
+import { useLanguage } from '../context/LangContext';
+
 
 
 
@@ -19,10 +22,42 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
     const router = useRouter();
 
     const { userData } = useSelector((state) => state.getuserDetail);
-
-
+     const [isMounted, setIsMounted] = useState(false);
+  const { messages: t } = useLanguage();
+const token = cookieHelper.get("access_token");
+   useEffect(() => {
+  setIsMounted(!!token);
+ }, [token]);
     useEffect(() => {
+
     }, [userData])
+
+
+     const chatredirect = () => {
+
+           if (!token) {
+      toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
+    return; 
+         }
+        setAlert(true);
+        setTimeout(() => {
+            setAlert(false);
+            router.push(`/chatrequest/${astro_id}`);
+        }, 1000);
+    };
+
+    const callredirect = () => {
+
+         if (!token) {
+      toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
+    return; 
+         }
+        setAlert(true);
+        setTimeout(() => {
+            setAlert(false);
+            router.push(`/callrequest/${astro_id}`);
+        }, 2000);
+    };
 
     const astrologeroffline = () => {
         toast.error(
@@ -36,21 +71,7 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
         );
     };
 
-    const chatredirect = () => {
-        setAlert(true);
-        setTimeout(() => {
-            setAlert(false);
-            router.push(`/chatrequest/${astro_id}`);
-        }, 1000);
-    };
-
-    const callredirect = () => {
-        setAlert(true);
-        setTimeout(() => {
-            setAlert(false);
-            router.push(`/callrequest/${astro_id}`);
-        }, 2000);
-    };
+   
 
 
 

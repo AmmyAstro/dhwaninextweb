@@ -23,6 +23,7 @@ import phonecallSaga from './callingSaga/phonecallSaga';
 import idSaga from './chatSaga/idSaga';
 import AstrologerDetailSaga from './astrology-api-saga/AstrologerDetailSaga.js';
 import CallSendSaga from "./call/CallSendSaga.js";
+import reviewSaga from "./user/reviewSaga.js";
 
 
 export default function* rootSaga() {
@@ -49,6 +50,7 @@ export default function* rootSaga() {
   idSaga(),
   AstrologerDetailSaga(),
   CallSendSaga(),
+  reviewSaga(),
   ]);
 }
 
