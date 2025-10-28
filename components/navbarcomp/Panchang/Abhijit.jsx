@@ -177,15 +177,15 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
             <div className="flex flex-col gap-4 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-2xl rounded-2xl p-5">
                 <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
                     <span className="text-red-500">"Abhijit Muhurata : </span>
-                    (AAJ KA ABHIJIT MUHURATA)"
+                    (AAJ KA ABHIJIT Muhurata)"
                 </h5>
 
                 <div className="flex flex-col md:flex-row gap-1 text-sm">
                     <span>
                         Abhijit Muhurata is one of the most auspicious time periods in Vedic astrology, considered highly favorable for starting new ventures or performing important tasks.
                         It occurs daily, approximately 24 minutes before and after solar noon (the midpoint between sunrise and sunset).
-                        Unlike other muhurats, Abhijit Muhurata is free from most doshas and is ideal for success.
-                        It is especially useful when no other specific muhurat is available.
+                        Unlike other Muhuratas, Abhijit Muhurata is free from most doshas and is ideal for success.
+                        It is especially useful when no other specific Muhurata is available.
                     </span>
                 </div>
             </div>
@@ -274,7 +274,7 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
                 <div className="flex  items-center gap-2">
                     <div className="flex items-center gap-2">
                         <Image src={"/ds-img/candles.png"} width={40} height={40} alt="abhijit image" className="" />
-                        <h3 className="font-semibold "> Abhijit Muhurat Today :</h3>
+                        <h3 className="font-semibold "> Abhijit Muhurata Today :</h3>
                     </div>
                     <div>
                         {advIsLoading ? (
@@ -332,7 +332,7 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
                 ) : (
                     advPanchangData?.abhijit_muhurta && (
                         <div className="flex flex-col items-center justify-center gap-1 md:w-[60%] w-[100%] rounded-lg bg-yellow-200 px-10 py-3 ">
-                            <h5 className="text-red-500 text-lg font-semibold">Ajj ka Abhijit Muhurata</h5>
+                            <h5 className="text-red-500 text-lg font-semibold">Aaj ka Abhijit Muhurata</h5>
                             <Image src={"/ds-img/d2.png"} width={100} height={100} alt="abhijit image" />
                             <div className="flex flex-col gap-0 items-center justify-center">
                           
@@ -376,20 +376,19 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
                 )}
 
             </div>
-            <span className="flex items-start text-red-400 text-xs md:w-[60%] w-[100%]"><span className="font-semibold">Note:</span> <span> All timings are represented in 12 hours notation of local time of New Delhi, India with DST adjustment(if applicable).
-                Hours which are past midnight are suffixed with next day date. In Panchang day starts and ends with Sunrise.</span></span>
+            <span className="flex items-start text-red-400 text-xs md:w-[60%] w-[100%]"><span className="font-semibold">Note:</span> <span> All timings are shown in 12-hour format according to the local time of New Delhi, India, with Daylight Saving Time (DST) adjustments, if applicable. Timings that occur after midnight are marked with the next day’s date. In Panchang, each day begins and ends at sunrise.</span></span>
 
 
 
             <div className="flex flex-col gap-2 w-[90%] p-5 border border-gray-200 bg-purple-200 rounded-2xl">
                 <h2 className="text-lg font-semibold text-center">About the Abhijit Muhurata</h2>
                 <div className="text-base ">
-                    <b>Abhijit Muhurat </b> is auspicious time during midday which approximately lasts for 48 minutes. Abhijit Muhurat is capable of destroying innumerable Doshas and it is considered one of the best Muhurats to start all sort of auspicious works. Abhijit Muhurat is a powerful election and can be chosen for day-to-day life activities without going into intricacies of finding a suitable Muhurat for the day.<br />
-                    Abhijit Muhurat is the 8th Muhurat out of 15 Muhurats which prevail between the sunrise and the sunset. The time interval between the sunrise and the sunset is divided into 15 equal parts and the middle portion of fifteen parts is known as Abhijit Muhurat. <br />
-                    If the sunrise occurs at 6 a.m. and the sunset occurs at 6 p.m. for a particular location then Abhijit Muhurat would start exactly 24 minutes before midday and would end after 24 minutes of midday. In other words Abhijit Muhurat for such a location would be between 11:40 a.m. to 12:20 p.m. of the day. Due to seasonal change of sunrise and sunset timings, the exact time and duration of Abhijit Muhurat is not fixed. <br />
-                    It is believed that Lord Shiva killed demon Tripurasur during Abhijit Muhurat. Further, Abhijit Muhurat has blessing of Lord Vishnu who destroys innumerable Doshas with His Sudarshan Chakra during the currency of this Muhurat. <br />
-                    Abhijit Muhurat is also known as Abhijin Muhurat, Chaturtha Lagna, Kutub Muhurat, and Swami Tithiyansha Muhurat. Muhurat is also spelled as Muhurta and muhurtham. The counter part of Abhijit Muhurat is Nishita Kaal which prevails during midnight. <br />
-                    It should be noted that Abhijit Muhurat is not suitable on Wednesday as it forms a malefic Muhurta on this weekday. Abhijit Muhurat is also not suitable for Manglik activities like marriage and Upanayana ceremonies.
+                    <b>Abhijit Muhurata </b> is auspicious time during midday which approximately lasts for 48 minutes. Abhijit Muhurata is capable of destroying innumerable Doshas and it is considered one of the best Muhuratas to start all sort of auspicious works. Abhijit Muhurata is a powerful election and can be chosen for day-to-day life activities without going into intricacies of finding a suitable Muhurata for the day.<br />
+                    Abhijit Muhurata is the 8th Muhurata out of 15 Muhuratas which prevail between the sunrise and the sunset. The time interval between the sunrise and the sunset is divided into 15 equal parts and the middle portion of fifteen parts is known as Abhijit Muhurata. <br />
+                    If the sunrise occurs at 6 a.m. and the sunset occurs at 6 p.m. for a particular location then Abhijit Muhurata would start exactly 24 minutes before midday and would end after 24 minutes of midday. In other words Abhijit Muhurata for such a location would be between 11:40 a.m. to 12:20 p.m. of the day. Due to seasonal change of sunrise and sunset timings, the exact time and duration of Abhijit Muhurata is not fixed. <br />
+                    It is believed that Lord Shiva killed demon Tripurasur during Abhijit Muhurata. Further, Abhijit Muhurata has blessing of Lord Vishnu who destroys innumerable Doshas with His Sudarshan Chakra during the currency of this Muhurata. <br />
+                    Abhijit Muhurata is also known as Abhijin Muhurata, Chaturtha Lagna, Kutub Muhurata, and Swami Tithiyansha Muhurata. Muhurata is also spelled as Muhurta and muhurtham. The counter part of Abhijit Muhurata is Nishita Kaal which prevails during midnight. <br />
+                    It should be noted that Abhijit Muhurata is not suitable on Wednesday as it forms a malefic Muhurta on this weekday. Abhijit Muhurata is also not suitable for Manglik activities like marriage and Upanayana ceremonies.
                 </div>
 
             </div>

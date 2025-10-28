@@ -370,7 +370,7 @@ export default function RequestForm({ params }) {
                   className="px-6 py-2 font-semibold text-black transition bg-yellow-400 rounded-full shadow-md hover:bg-yellow-500"
                   disabled={disabled}
                 >
-                  Send chat Request to Astrologer {astrologer?.full_name || ""}
+                  Send call Request to  {astrologer?.full_name || ""}
                 </button>
               </div>
             </div>

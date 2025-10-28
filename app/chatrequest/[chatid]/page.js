@@ -455,7 +455,7 @@ export default function RequestForm({ params }) {
                   onClick={sendRequest}
                   disabled={disabled}
                 >
-                  Send chat Request to Astrologer {astrologer?.full_name || ""}
+                  Send chat Request to  {astrologer?.full_name || ""}
                 </button>
 
 
