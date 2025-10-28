@@ -189,10 +189,10 @@ export default function Astronewcard() {
 
       <div className="relative p-4 astrocard-swipe sm:max-w-7xl">
         {/* Custom Navigation Buttons */}
-        <div className="absolute top-1/2 left-[-0px] sm:left-[-1px] lg:left-[-50px] transform -translate-y-1/2 z-50">
+        <div className="absolute top-1/2 -left-0px sm:-left-1px lg:left-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-prev-astro">‹</button>
         </div>
-        <div className="absolute top-1/2 right-[-0px] sm:right-[-1px] lg:right-[-50px] transform -translate-y-1/2 z-50">
+        <div className="absolute top-1/2 -right-0px sm:-right-1px lg:right-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-next-astro">›</button>
         </div>
         <Swiper
@@ -253,6 +253,11 @@ export default function Astronewcard() {
                           height={50}
                           loading="lazy"
                           alt={astro.full_name}
+                          onClick={() =>
+                            router.push(
+                              `/astrologerprofile/${astro?.id}`
+                            )
+                          }
                         />
                       </div>
 

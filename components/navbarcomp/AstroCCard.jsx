@@ -181,7 +181,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
           <div key={index} className="overflow-hidden cursor-pointer">
             <div className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-80 md:h-51 sm:p-1 back-astro-image">
-              <div className="relative h-[100%] p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
+              <div className="relative h-full p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
                 <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
                   <span className="bg-[#ffd70a] p-1 text-[9px] text-[#000] w-30 inline-block text-center  px-8">
                     {t?.astrocard?.top || "Top ranking"}

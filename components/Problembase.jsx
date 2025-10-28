@@ -106,12 +106,12 @@ export default function Problembase() {
               </h1>
             </div>
 
-            <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-[10px]">
+            <div className="problem-base-card flex overflow-x-auto overflow-y-hidden py-2.5">
               <div className="slider-horo-home  w-full ">
-                <div className="absolute top-[59%] sm:left-[-5px] left-[-10px] lg:left-[50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-[59%] sm:left-[-5px] -left-10px lg:left-[50px] transform -translate-y-1/2 z-10">
                   <button className="swiper-button-prev-blg">‹</button>
                 </div>
-                <div className="absolute top-[59%] sm:right-[-5px] right-[-10px] lg:right-[50px] transform -translate-y-1/2 z-50">
+                <div className="absolute top-[59%] sm:right-[-5px] -right-10px lg:right-[50px] transform -translate-y-1/2 z-10">
                   <button className="swiper-button-next-blg">›</button>
                 </div>
                 <Swiper
@@ -170,7 +170,7 @@ export default function Problembase() {
                           unoptimized
                           loading="lazy"
                         />
-                        <div className="flex items-center justify-center absolute bottom-2 w-[100%] left-0">
+                        <div className="flex items-center justify-center absolute bottom-2 w-full left-0">
                           <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
                             {chatbox.ulname}
                           </h3>
