@@ -1,77 +1,23 @@
 "use client";
-
-import { useRouter } from "next/navigation";
-import { useState, useEffect, useCallback, useRef } from "react";
-import { useDispatch, useSelector } from "react-redux";
-
 import FilterBar from "../Smcompo/Filter";
 import AstroCCard from "./AstroCCard";
-import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useLanguage } from "@/app/context/LangContext";
+import { useAstroList } from "@/app/Hooks/useAstroList ";
+
 export default function Chatastro() {
-  const {messages : t} = useLanguage();
-  const router = useRouter();
-  const dispatch = useDispatch();
-
-  const [search, setSearch] = useState("");
-  const [page, setPage] = useState(1);
-  const limit = 12;
-
-  const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
-
-  const allAstrologers = Array.isArray(data.sortedAstrologers) ? data.sortedAstrologers : [];
-
-  const filteredAstrologers = allAstrologers.filter((item) =>
-    item.full_name?.toLowerCase().includes(search.toLowerCase())
-  );
-
-  const loadAstrologers = useCallback(() => {
-    dispatch(fetchAstrologers({ page, limit }));
-  }, [dispatch, page]);
-
-  useEffect(() => {
-    loadAstrologers();
-  }, [loadAstrologers]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [search]);
-
-
-  const debounceTimeout = useRef(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (debounceTimeout.current) return;
-
-      debounceTimeout.current = setTimeout(() => {
-        debounceTimeout.current = null;
-
-        const nearBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight;
-
-        const hasMore = allAstrologers.length < (data.total || 0);
-
-        if (nearBottom && !loading && hasMore) {
-          setPage((prevPage) => prevPage + 1);
-        }
-      }, 200); 
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      if (debounceTimeout.current) {
-        clearTimeout(debounceTimeout.current);
-      }
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [allAstrologers.length, data.total, loading]);
+  const { messages: t } = useLanguage();
+  const {
+    search,
+    setSearch,
+    handleSortChange,
+    filteredAstrologers,
+    loading,
+  } = useAstroList();
 
   return (
     <section className="relative flex flex-col items-center self-center w-full p-2 sm:p-5">
       <FilterBar
-        title={t?.astrocard?.headchat || "Chat With Atrologer"}
+        title={t?.astrocard?.headchat || "Chat With Astrologer"}
         balance={100}
         onRecharge={() => {}}
         onFilter={() => {}}
@@ -79,6 +25,7 @@ export default function Chatastro() {
         searchValue={search}
         onSearchChange={(e) => setSearch(e.target.value)}
         mode="chat"
+        onSortChnage={handleSortChange}
       />
 
       <AstroCCard mode="chat" data={filteredAstrologers} loading={loading} />
