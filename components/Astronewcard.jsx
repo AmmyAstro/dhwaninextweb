@@ -297,7 +297,7 @@ export default function Astronewcard() {
                         </div>
 
                         <div className="flex items-center justify-center w-full  astrologer-price-box">
-                          <p className="mt-2 text-[10px] sm:text-xs  font-semibold flex gap-1 items-center justify-center">
+                          <div className="mt-2 text-[10px] sm:text-xs  font-semibold flex gap-1 items-center justify-center">
                             {/* <span className="text-black">
                               Price : ₹ {astro?.disc_chat_charge}/min
                             </span>
@@ -305,7 +305,7 @@ export default function Astronewcard() {
                               ₹ {astro?.astro_chat_charges}/min
                             </span> */}
                             <AstrologerPrice mode="chat" astro={astro} />
-                          </p>
+                          </div>
                         </div>
                       </div>
                     </div>
