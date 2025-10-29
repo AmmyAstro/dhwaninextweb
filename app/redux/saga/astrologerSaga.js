@@ -16,14 +16,10 @@ const asteologerdata = ({ page = 1, limit = 12 }) => {
 
 function* fetchAstrologersWorker(action) {
   try {
-
-
-
-
- const existingData = yield select((state) => state.astrologerReducer.data);
-if (existingData && existingData.length > 0) {
-  return;
-}
+// const existingData = yield select((state) => state.astrologerReducer.data);
+//  if (existingData && existingData.length > 0) {
+//   return;
+// }
     const { page = 1, limit = 12 } = action.payload || {};
 
     
