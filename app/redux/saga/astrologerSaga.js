@@ -10,14 +10,23 @@ import {
 import { API_ENDPOINTS } from '../config/apiConfig';
 
 const asteologerdata = ({ page = 1, limit = 12 }) => {
+    console.log("2");
   return axios.get(`${API_ENDPOINTS.ASTROLOGER_LIST}?page=${page}&limit=${limit}`);
 };
 
 function* fetchAstrologersWorker(action) {
   try {
 
-    console.log("Action Payload in Saga:", action.payload);
+
+
+
+ const existingData = yield select((state) => state.astrologerReducer.data);
+if (existingData && existingData.length > 0) {
+  return;
+}
     const { page = 1, limit = 12 } = action.payload || {};
+
+    
 
     const response = yield call(asteologerdata, { page, limit });
 

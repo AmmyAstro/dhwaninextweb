@@ -19,7 +19,7 @@ import { fetchAstrologers, fetchAstrologersSuccess } from "../redux/reducer/astr
 export default function ChatAstrologer({serverdata}) {
 
 
-    console.log("sASAsaS",serverdata);
+  
   const {messages : t} = useLanguage();
   const router = useRouter();
   const dispatch = useDispatch();
@@ -27,6 +27,11 @@ export default function ChatAstrologer({serverdata}) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const limit = 12;
+
+
+  useEffect(()=>{
+    
+  },[serverdata])
 
   const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
 
@@ -36,6 +41,8 @@ export default function ChatAstrologer({serverdata}) {
   const filteredAstrologers = serverdata?.sortedAstrologers.filter((item) =>
     item.full_name?.toLowerCase().includes(search.toLowerCase())
   );
+
+
 
   const loadAstrologers = useCallback(() => {
      if (serverdata?.sortedAstrologers && serverdata?.sortedAstrologers?.length > 0) {
