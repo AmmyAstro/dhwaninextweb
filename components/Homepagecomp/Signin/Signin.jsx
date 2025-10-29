@@ -245,7 +245,7 @@ const SignInModal = ({ onClose }) => {
                 <input
                   key={index}
                   id={`otp-${index}`}
-                  type="number"
+                 
                   maxLength="1"
                   value={digit}
                   onKeyDown={(e) => handleKeyDown(e, index)}

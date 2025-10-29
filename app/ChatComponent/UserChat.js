@@ -36,7 +36,8 @@ import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { hideChatButton } from "../redux/reducer/chat/chatButton";
 import Image from "next/image";
-import { createReviewRequest } from "../redux/reducer/auth/reviewSlice";
+import { createReviewRequest, resetReviewState } from "../redux/reducer/auth/reviewSlice";
+
 
 
 const UserChat = ({
@@ -72,6 +73,8 @@ const UserChat = ({
   const {loading:reviewloading,success,error} = useSelector((state) =>state.review);
 
   useEffect(() => {
+
+   
 
   }, [intakerecord])
   useEffect(() => {
@@ -247,6 +250,7 @@ const UserChat = ({
     if (success === true) {
       dispatch(resetOpenCode());
       setReview(false);
+      dispatch(resetReviewState());
       toast.success("Your FeedBack Has Been Submitted! Thank you!");
       }
   }, [success,dispatch]);
@@ -454,11 +458,13 @@ const UserChat = ({
 
   const handleSubmitReview = () =>{
      const payload = {
-      astro_id:astro_id,
+      astro_id:parseInt(astro_id),
       type:"chat",
-      review_id: roomId,
+      review_id: String(roomId),
       star: rating || 0,
-      comment: reviewText || ""
+      comment: reviewText || "",
+       user_name: intakerecord?.name || "",
+       astro_name: astroName || ""
     }
    dispatch(createReviewRequest(payload));
     
@@ -469,7 +475,9 @@ const UserChat = ({
   const closereview = () => {
     setReview(false);
     dispatch(resetOpenCode());
+      dispatch(resetReviewState());
     toast.success("Chat End successfully!");
+
     router.push("/chatAstro");
   };
 
@@ -963,9 +971,9 @@ const UserChat = ({
         )}
 
         {review && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000a3] backdrop-blur-sm bg-opacity-50">
             <div className="relative w-full max-w-md p-6 text-center bg-white rounded-lg shadow-lg">
-              {/* Close Button */}
+           
               <button
                 onClick={closereview}
                 className="absolute text-xl font-bold text-gray-500 top-2 right-2 hover:text-red-500"
@@ -999,7 +1007,7 @@ const UserChat = ({
                 onChange={(e) => setReviewText(e.target.value)} />
 
               <div className="flex flex-col gap-3 mt-4" onClick={handleSubmitReview}>
-                <button className="px-4 py-2 font-semibold text-white bg-green-500 rounded hover:bg-green-600">
+                <button className="px-4 py-2 font-semibold text-white bg-pink-500 rounded hover:bg-pink-500">
                   Submit Review
                 </button>
               </div>

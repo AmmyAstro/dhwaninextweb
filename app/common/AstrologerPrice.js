@@ -23,42 +23,55 @@ export default function AstrologerPrice({ mode, astro }) {
 
     return (
         <>
-            {!auth && (
-                <><span className="text-base font-semibold text-red-500 line-through">
-                    ₹{mode === "call" ? astro.astro_call_charges : astro.astro_chat_charges}
-                </span><span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                        {mode === "chat" ? `${t?.astrocard?.free || "Free"}` : `${t?.astrocard?.free || "Free"}`} /{t?.astrocard?.min || "min"}
-                    </span></>
-            )}
+           {!auth && (
+  <>
+    <div className="flex items-center gap-2">
+      <span className="flex items-center justify-center gap-3 text-base font-semibold text-red-500 sm:text-[16px]">
+        {mode === "chat" 
+          ? `${t?.astrocard?.free || "Free"}` 
+          : `${t?.astrocard?.free || "Free"}`
+        }
+      </span>
+
+      <span className="text-sm font-semibold text-black line-through">
+        ₹{mode === "call" 
+          ? astro.astro_call_charges 
+          : astro.astro_chat_charges
+        } /{t?.astrocard?.min || "min"}
+      </span>
+    </div>
+  </>
+)}
 
             {auth && (
                 <>
-                    <span className="text-base font-semibold text-red-500 line-through">
-                        ₹{mode === "call" ? astro.astro_call_charges : astro.astro_chat_charges}
-                    </span>
+                 
 
                     {userData?.user_status === 0 && (
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                            {t?.astrocard?.free || "Free"} /min
+                        <span className="flex items-center justify-center gap-3 text-sm font-semibold text-red-500 sm:text-lg">
+                            {t?.astrocard?.free || "Free"} 
                         </span>
                     )}
 
                     {userData?.user_status === 1 && (
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
-                            ₹5 /min
+                        <span className="flex items-center justify-center gap-3 text-sm font-semibold text-red-500 sm:text-lg">
+                            ₹5 
                         </span>
                     )}
 
                     {userData?.user_status === 2 && (
-                        <span className="flex items-center justify-center gap-3 text-base font-semibold text-black sm:text-sm">
+                        <span className="flex items-center justify-center gap-3 text-sm font-semibold text-red-500 sm:text-lg">
                             ₹
                             {mode === "chat"
                                 ? astro.disc_chat_charge
                                 : astro.disc_call_charge}
-                            /min
+                            
                         </span>
+                        
                     )}
-
+   <span className="text-sm font-semibold text-black line-through">
+                        ₹{mode === "call" ? astro.astro_call_charges : astro.astro_chat_charges} /min
+                    </span>
 
                 </>
             )}

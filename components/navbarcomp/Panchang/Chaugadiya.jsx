@@ -190,8 +190,8 @@ export default function Chaugadiya() {
             <div className="flex flex-col gap-5 rounded-2xl shadow-lg items-center w-full p-3 pb-8">
                 <div className="flex flex-col gap-4  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
                     <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
-                        <span className="text-red-500">"CHOGHADIYA CHART : </span>
-                        (AAJ KA CHOGHADIYA CHART)"
+                        <span className="text-red-500">"CHAUGHADIYA CHART : </span>
+                        (AAJ KA CHAUGHADIYA CHART)"
                     </h5>
 
                     <div className="flex flex-col md:flex-row gap-1 text-sm">
@@ -226,7 +226,7 @@ export default function Chaugadiya() {
                     </div>
                     <div className="flex flex-col gap-2 relative z-50 items-center justify-center">
                         <h1 className="text-base font-semibold text-white">
-                            Get Chougadiya Details for :
+                            Get Chaugadiya Details for :
                         </h1>
                         <form
                             onSubmit={handleSearch}
@@ -364,11 +364,7 @@ export default function Chaugadiya() {
                             <div className="flex-items-center text-red-400 text-sm">
                                 <span className="font-semibold">Note :</span>
                                 <span>
-                                    All timings are represented in 12 hours notation of local
-                                    time of New Delhi, India with DST adjustment(if
-                                    applicable). Hours which are past midnight are suffixed
-                                    with next day date. In Panchang day starts and ends with
-                                    Sunrise.
+                                    All timings are shown in 12-hour format according to the local time of New Delhi, India, with Daylight Saving Time (DST) adjustments, if applicable. Timings that occur after midnight are marked with the next day’s date. In Panchang, each day begins and ends at sunrise.
                                 </span>
                             </div>
                             <div className="text-xs md:text-sm flex items-center justify-center md:gap-5 gap-2">

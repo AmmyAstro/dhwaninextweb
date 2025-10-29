@@ -15,7 +15,7 @@ const reviewapi = (payload) =>{
          Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
   };
-return axios.post(API_ENDPOINTS.REVIEW_STORE,payload,headers);
+return axios.post(API_ENDPOINTS.REVIEW_STORE,payload,{headers});
 
 
 
@@ -30,6 +30,7 @@ function* createReviewSaga(action) {
     console.log("Sasa",response);
     yield put(createReviewSuccess(response.data.review));
   } catch (error) {
+    console.log("ADSAsdad",error?.message);
     yield put(createReviewFailure(error.response?.data?.error || "Something went wrong"));
   }
 }

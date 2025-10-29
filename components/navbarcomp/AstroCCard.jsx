@@ -6,11 +6,10 @@ import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
 
 import { useDispatch, useSelector } from "react-redux";
-import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 
-import SignInModal from "../Homepagecomp/Signin/Signin";
+
 import toast from "react-hot-toast";
-import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
+
 import { AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../../app/context/LangContext";
@@ -214,11 +213,11 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                         </CustomButton>
                       ) : busyAstros.includes(astro?.id) ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.busy || "fvrv"}</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.busy || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 0 ? (
                         <CustomButton variant="redo" onClick={astrologeroffline}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.off || "jijj"}</h5>
+                          <h5 className="text-[#fff]">{t?.astrocard?.off || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 1 ? (
                         <CustomButton
