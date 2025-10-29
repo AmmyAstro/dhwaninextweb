@@ -5,15 +5,20 @@ import { fetchPack, fetchPackFail, fetchPackSucess } from "../../reducer/payment
 
 
 const packData = (payload) => {
-
-    return axios.get(API_ENDPOINTS.RECHARGE_PACKAGE);
-
+      console.log("zxaZaSZ",2);
+ return axios.get(API_ENDPOINTS.RECHARGE_PACKAGE);
 }
 
 
 
 function* RechargePack() {
     try {
+
+  const existingData = yield select((state) => state.packrecharge.packData);
+
+if (existingData && existingData.length > 0) {
+  return;
+}
         const response = yield call(packData);
 
 
