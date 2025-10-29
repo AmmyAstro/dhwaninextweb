@@ -61,6 +61,7 @@ import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokun
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
 import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
 
+
 export default function ServicePage() {
     const params = useParams();
     const path = Array.isArray(params.main) ? params.main : [params.main];

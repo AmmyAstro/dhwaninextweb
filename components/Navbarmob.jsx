@@ -16,7 +16,7 @@ const { messages: t } = useLanguage();
   const [isFreeOpen, setIsFreeOpen] = useState(false);
 
   const navbaritems = [
-    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: `${t.navbar.n1}`, href: "/chatAstro" },
+    { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: `${t.navbar.n1}`, href: "/chat-with-astrologer" },
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: `${t.navbar.n2}`, href: "/callAstro" },
     { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchangmain" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: `${t.navbar.n4}`, href: "https://shop.dhwaniastro.com/collections/kavach" },
