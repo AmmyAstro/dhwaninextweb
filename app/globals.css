@@ -21,6 +21,15 @@
   }
 }
 
+
+
+h1 span strong{
+  font-weight: 700;
+}
+h1 strong{
+  font-weight: 700;
+}
+
 .image-preview-container {
     position: absolute !important;
     display: inline-block;
