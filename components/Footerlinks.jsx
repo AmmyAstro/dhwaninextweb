@@ -37,7 +37,7 @@ export default function Footerlinks() {
 
   return (
     <footer>
-      <section className="footer-new flex flex-col items-center bg-gradient-to-r from-purple-900 to-purple-900 footer-mb pt-3">
+      <section className="footer-new flex flex-col items-center bg-linear-to-r from-purple-900 to-purple-900 footer-mb pt-3">
         <div className="flex flex-col items-center place-self-center self-center gap-1">
           <Image
             src={"/ds-img/logo.webp"}
