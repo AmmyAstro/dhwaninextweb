@@ -35,7 +35,7 @@ export default function FilterBar({
 
   const [user, setUser] = useState("");
   const onRecharge = () => {
-    router.push(`/${mode}Astro/repack?mode=${mode}`);
+    router.push('add-wallet-money/price-list');
   };
 
   useEffect(() => {

@@ -4,12 +4,12 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
+import { useLanguage } from "@/app/context/LangContext";
+import { fetchPack,fetchPackSucess } from "@/app/redux/reducer/payment/packSlice";
 import CustomButton from "@/components/Custom/CustomButton";
-
-import { useLanguage } from "../context/LangContext";
-
-import { fetchPack, fetchPackSucess } from "../redux/reducer/payment/packSlice";
 import CartPage from "@/components/Healing/CartPage";
+
+
 
 
 const RePack = ({serverdata }) => {
