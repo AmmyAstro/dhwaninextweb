@@ -188,7 +188,7 @@ const Kundlimain = () => {
                 />
 
                 <CustomInput
-                  label={t?.kform?.name || "Date of Birth"}
+                  label={t?.kform?.dob || "Date of Birth"}
                   type="date"
                   name="dob"
                   value={formData.dob}
@@ -197,7 +197,7 @@ const Kundlimain = () => {
                 />
 
                 <CustomInput
-                  label={t?.kform?.name || "Birth Time"}
+                  label={t?.kform?.time || "Birth Time"}
                   type="time"
                   name="birthTime"
                   value={formData.birthTime}

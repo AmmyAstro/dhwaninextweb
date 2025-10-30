@@ -33,34 +33,35 @@ export default function Formdcalc({ slug }) {
   };
 
 
-  const handleBoyLocationSelect = (loc) => {
-    dispatch(
-      setMatchData({
-        boyData: {
-          ...matchData.boyData,
-          birthplace: loc.label,
-          lat: loc.lat,
-          lon: loc.lon,
-        },
-        girlData: matchData.girlData,
-      })
-    );
-  };
+const handleBoyLocationSelect = (loc) => {
+  dispatch(
+    setMatchData({
+      boyData: {
+        ...(matchData?.boyData || {}),
+        birthplace: loc?.label || "",
+        lat: loc?.lat || 0,
+        lon: loc?.lon || 0,
+      },
+      girlData: matchData?.girlData || {},
+    })
+  );
+  
+};
 
+const handleGirlLocationSelect = (loc) => {
+  dispatch(
+    setMatchData({
+      boyData: matchData?.boyData || {},
+      girlData: {
+        ...(matchData?.girlData || {}),
+        birthplace: loc?.label || "",
+        lat: loc?.lat || 0,
+        lon: loc?.lon || 0,
+      },
+    })
+  );
+};
 
-  const handleGirlLocationSelect = (loc) => {
-    dispatch(
-      setMatchData({
-        boyData: matchData.boyData,
-        girlData: {
-          ...matchData.girlData,
-          birthplace: loc.label,
-          lat: loc.lat,
-          lon: loc.lon,
-        },
-      })
-    );
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -83,6 +84,7 @@ export default function Formdcalc({ slug }) {
 
     router.push(`/doubleform/doubleresult/${slug}`);
   };
+console.log("Current matchData:", matchData);
 
   return (
     <div className="basic-kundli-charts pt-3 max-w-7xl flex flex-col gap-3 md:col-span-4 items-center">
@@ -110,13 +112,13 @@ export default function Formdcalc({ slug }) {
         <div className="flex flex-col gap-5 w-full p-5 shadow-lg rounded-lg">
           <div className="flex items-center justify-center gap-4">
             <UserDetFD
-              title={t?.comfree?.boy || "Boy's Details"}
+              title={t?.comfree?.boy || "Your Details"}
               formData={matchData.boyData || {}}
               handleChange={handleBoyChange}
               handleLocationSelect={handleBoyLocationSelect}
             />
             <UserDetFD
-              title={t?.comfree?.boy || "Boy's Details"}
+              title={t?.comfree?.girl || "Partner Details"}
               formData={matchData.girlData || {}}
               handleChange={handleGirlChange}
               handleLocationSelect={handleGirlLocationSelect}

@@ -207,7 +207,7 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
                     </span>
 
                 </div>
-                <div className="flex flex-col gap-2 relative z-500 items-center justify-center">
+                <div className="flex flex-col gap-2 relative z-10 items-center justify-center">
                     <h1 className="text-base font-semibold text-white">
                         Get Abhijit Muhurata Details for :
                     </h1>

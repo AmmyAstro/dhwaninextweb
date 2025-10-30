@@ -33,13 +33,13 @@ const { messages: t } = useLanguage();
     { id: 5, name: `${t.navbar.n11}`, src: "/ds-img/mala.png", href: "https://shop.dhwaniastro.com/collections/mala" },
   ];
 
-  const freeServicesItems = [
-    { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
-    { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/formpage" },
-    { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli", slug: "numeroform" },
-    { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli" },
-    { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
-  ];
+  // const freeServicesItems = [
+  //   { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
+  //   { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/formpage" },
+  //   { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli", slug: "numeroform" },
+  //   { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli" },
+  //   { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
+  // ];
   const serdrop = [
     { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/inHoroscope", slug: "" },
     { id: 2, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },

@@ -36,21 +36,22 @@ const KundliMilan = () => {
             m_year: new Date(matchData.boyData.dob).getFullYear(),
             m_hour: +matchData.boyData.birthTime.split(':')[0],
             m_min: +matchData.boyData.birthTime.split(':')[1],
-            m_lat: 0,
-            m_lon: 0,
+            m_lat: matchData.boyData.lat || 0,
+            m_lon: matchData.boyData.lon || 0,
             m_tzone: 5.5,
-            m_birthplace: matchData.boyData.birthPlace,
+            m_birthplace: matchData.boyData.birthplace,
 
             f_day: new Date(matchData.girlData.dob).getDate(),
             f_month: new Date(matchData.girlData.dob).getMonth() + 1,
             f_year: new Date(matchData.girlData.dob).getFullYear(),
             f_hour: +matchData.girlData.birthTime.split(':')[0],
             f_min: +matchData.girlData.birthTime.split(':')[1],
-            f_lat: 0,
-            f_lon: 0,
+            f_lat: matchData.girlData.lat || 0,
+            f_lon: matchData.girlData.lon || 0,
             f_tzone: 5.5,
-            f_birthplace: matchData.girlData.birthPlace,
+            f_birthplace: matchData.girlData.birthplace,
         };
+
 
         const fetchData = async () => {
             try {
@@ -127,13 +128,13 @@ const KundliMilan = () => {
                             <p><strong>Name:</strong> {matchData?.boyData?.name}</p>
                             <p><strong>Birth Date:</strong> {matchData?.boyData?.dob}</p>
                             <p><strong>Birth Time:</strong> {matchData?.boyData?.birthTime}</p>
-                            <p><strong>Birth Place:</strong> {matchData?.boyData?.birthPlace}</p>
+                            <p><strong>Birth Place:</strong> {matchData?.boyData?.birthplace || matchData?.boyData?.birthPlace || '-'}</p>
                         </div>
                         <div className="bg-pink-200 p-4 rounded-lg flex flex-col gap-1">
                             <p><strong>Name:</strong> {matchData?.girlData?.name}</p>
                             <p><strong>Birth Date:</strong> {matchData?.girlData?.dob}</p>
                             <p><strong>Birth Time:</strong> {matchData?.girlData?.birthTime}</p>
-                            <p><strong>Birth Place:</strong> {matchData?.girlData?.birthPlace}</p>
+                            <p><strong>Birth Place:</strong> {matchData?.girlData?.birthplace || matchData?.girlData?.birthPlace || '-'}</p>
                         </div>
                     </div>
 

@@ -13,7 +13,7 @@ const UserDetFD = ({
   handleChange,
   handleLocationSelect,
 }) => {
-  const {messages:t}= useLanguage();
+  const { messages: t } = useLanguage();
   return (
     <div className="w-full p-3 pb-4 bg-purple-200 shadow-lg rounded-lg">
       <h2 className="text-base md:text-lg text-center text-black font-semibold mb-2">
@@ -21,7 +21,7 @@ const UserDetFD = ({
       </h2>
 
       <div className="flex flex-col gap-3">
-    
+
         <div>
           <CustomInput
             label={t?.kform?.name || "Name"}
@@ -38,8 +38,8 @@ const UserDetFD = ({
 
         <div className="flex flex-col md:flex-row gap-4">
           <div className="w-full md:w-1/2">
-            <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-      {t?.kform?.dob || "Date of Birth"}
+            <label className="block text-xs md:text-sm text-[#333] font-medium mb-1">
+              {t?.kform?.dob || "Date of Birth"}
             </label>
             <CustomInput
               type="date"
@@ -52,8 +52,8 @@ const UserDetFD = ({
           </div>
 
           <div className="w-full md:w-1/2 relative">
-            <label className="block text-xs md:text-sm text-[#666] font-medium mb-1">
-             {t?.kform?.time || "Time of Birth"}
+            <label className="block text-xs md:text-sm text-[#333] font-medium mb-1">
+              {t?.kform?.time || "Time of Birth"}
             </label>
             <div className="relative">
               <CustomInput
@@ -64,7 +64,7 @@ const UserDetFD = ({
                 className="w-full p-2 pl-10 shadow-md rounded-full text-sm bg-white outline-none border-none"
                 required
               />
-         
+
               <span className="absolute left-45 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
                 <FaClock />
               </span>
@@ -73,12 +73,12 @@ const UserDetFD = ({
 
         </div>
 
-      
+
         <div>
           <LocationSelector
-            placeholder= {t?.kform?.placeh || "Your birth place/location"}
+            placeholder={t?.kform?.placeh || "Your birth place/location"}
 
-            onSelect={handleLocationSelect} 
+            onSelect={handleLocationSelect}
           />
         </div>
       </div>

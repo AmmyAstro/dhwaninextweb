@@ -224,7 +224,7 @@ export default function Chaugadiya() {
                         </span>
 
                     </div>
-                    <div className="flex flex-col gap-2 relative z-50 items-center justify-center">
+                    <div className="flex flex-col gap-2 relative z-10 items-center justify-center">
                         <h1 className="text-base font-semibold text-white">
                             Get Chaugadiya Details for :
                         </h1>
