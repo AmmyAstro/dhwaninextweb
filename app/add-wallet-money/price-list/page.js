@@ -1,5 +1,6 @@
 import { API_ENDPOINTS } from "@/app/redux/config/apiConfig";
-import RePack from "@/components/Smcompo/RePack";
+import RePack from "./RePack";
+
 
 export default async function RechargePage() {
   const res = await fetch(API_ENDPOINTS.RECHARGE_PACKAGE, {
@@ -9,7 +10,6 @@ export default async function RechargePage() {
   const data = await res.json();
 
 
-  console.log("aAzxZX",data);
 
 
 return (
