@@ -40,56 +40,46 @@ export default function ChatAstrologer({serverdata}) {
 
    useEffect(()=>{
 
+   },[serverdata,allAstrologers])
 
-
-  },[serverdata,allAstrologers,page])
-
-  const filteredAstrologers = serverdata?.sortedAstrologers.filter((item) =>
-    item.full_name?.toLowerCase().includes(search.toLowerCase())
-  );
-
-
-
-//   const loadAstrologers = useCallback(() => {
-//      if (serverdata?.sortedAstrologers && serverdata?.sortedAstrologers?.length > 0) {
-//         dispatch(fetchAstrologersSuccess({
-//                 sortedAstrologers:serverdata?.sortedAstrologers,
-//                 total: serverdata?.total,
-//                 page: serverdata?.page,
-//               }))
-//               setPage(1);
-//         return; 
-//       }
-//   if (!allAstrologers || allAstrologers.length === 0) {
-//    dispatch(fetchAstrologers({ page, limit }));
-//       }
-
-  
-//   }, [dispatch, page,serverdata,allAstrologers]);
-
-  const loadAstrologers = useCallback(() => {
-    // ✅ Only first render → use server data
-    if (
+ 
+const loadAstrologers = useCallback(() => {
+if (
       page === 1 &&
       serverdata?.sortedAstrologers?.length > 0 &&
       allAstrologers.length === 0
     ) {
       dispatch(
         fetchAstrologersSuccess({
-          sortedAstrologers: serverdata.sortedAstrologers,
-          total: serverdata.total,
+          sortedAstrologers: serverdata?.sortedAstrologers,
+          total: serverdata?.total,
           page: 1,
         })
       );
+
+ 
+
       return;
     }
+}, [dispatch, page, serverdata, allAstrologers.length]);
+
+  useEffect(()=>{
+    if(page > 1){
+ dispatch(fetchAstrologers({ page, limit }));
+}
+  },[page,limit,dispatch])
 
 
-    console.log("AasaS");
-    // ✅ Pagination → Saga API call
-    dispatch(fetchAstrologers({ page, limit }));
-  }, [dispatch, page, limit, serverdata, allAstrologers.length]);
 
+
+
+
+
+
+
+ const filteredAstrologers = allAstrologers.filter((item) =>
+    item.full_name?.toLowerCase().includes(search.toLowerCase())
+  );
 
   useEffect(() => {
     loadAstrologers();
@@ -111,25 +101,20 @@ export default function ChatAstrologer({serverdata}) {
         debounceTimeout.current = null;
 
         const nearBottom =
-          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight;
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 50;
 
         const hasMore = allAstrologers.length < (data.total || 0);
 
         if (nearBottom && !loading && hasMore) {
-
-     
-           
-          setPage((prevPage) => prevPage + 1);
+          setPage((prev) => prev + 1);
         }
-      }, 200); 
+      }, 200);
     };
 
     window.addEventListener("scroll", handleScroll);
 
     return () => {
-      if (debounceTimeout.current) {
-        clearTimeout(debounceTimeout.current);
-      }
+      if (debounceTimeout.current) clearTimeout(debounceTimeout.current);
       window.removeEventListener("scroll", handleScroll);
     };
   }, [allAstrologers.length, data.total, loading]);
@@ -147,7 +132,9 @@ export default function ChatAstrologer({serverdata}) {
         mode="chat"
       />
 
-      <AstroCCard mode="chat" data={allAstrologers} loading={loading} />
+
+
+      <AstroCCard mode="chat" data={filteredAstrologers} loading={loading} />
     </section>
   );
 }

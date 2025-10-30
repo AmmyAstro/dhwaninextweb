@@ -6,7 +6,8 @@ const astrologerSlice = createSlice({
   initialState: {
     data: {
       sortedAstrologers: [],  
-      total: 0,             
+      total: 0, 
+      page:0,            
     },
     loading: false,
     error: null,
@@ -21,18 +22,8 @@ fetchAstrologersSuccess: (state, action) => {
 
   const { page, sortedAstrologers, total } = action.payload;
 
-  if (page === 1) {
-    
-    state.data.sortedAstrologers = sortedAstrologers;
-  } else {
-  
-    state.data.sortedAstrologers = [
-      ...(state.data.sortedAstrologers || []),
-      ...sortedAstrologers,
-    ];
-  }
 
- 
+  state.data.sortedAstrologers = [...(state.data.sortedAstrologers || []),...sortedAstrologers];
   state.data.page = page;
   state.data.total = total;
 },

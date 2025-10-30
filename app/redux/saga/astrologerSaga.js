@@ -1,4 +1,4 @@
-import { call, put, takeLatest } from 'redux-saga/effects';
+import { call, put,takeLatest,select } from 'redux-saga/effects';
 import axios from 'axios';
 
 import {
@@ -16,25 +16,27 @@ const asteologerdata = ({ page = 1, limit = 12 }) => {
 
 function* fetchAstrologersWorker(action) {
   try {
-// const existingData = yield select((state) => state.astrologerReducer.data);
-//  if (existingData && existingData.length > 0) {
-//   return;
-// }
-    const { page = 1, limit = 12 } = action.payload || {};
+const { page, limit } = action.payload;
 
-    
+const state = yield select((s) => s.astrologerReducer.data);
+if (
+      page === 1 && state.sortedAstrologers.length > 0 
+    ) {
+      return;
+    }
+ const response = yield call(asteologerdata, { page, limit });
 
-    const response = yield call(asteologerdata, { page, limit });
 
 
     yield put(
       fetchAstrologersSuccess({
-        sortedAstrologers: response.data.sortedAstrologers,
-        total: response.data.total,
-        page: response.data.page,
+        sortedAstrologers: response?.data.sortedAstrologers,
+        total: response?.data.total,
+        page: response?.data.page,
       })
     );
   } catch (error) {
+    console.log("XaXAX",error?.message);
     yield put(fetchAstrologersFailure(error.message));
   }
 }

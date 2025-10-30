@@ -57,8 +57,6 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
         }
     }, [statusCode, astro_id, dispatch, reqmode, router]);
     const handleCheckout = async (amount) => {
-
-
         try {
             setLoading(true);
             const res = await fetch("/api/createOrder", {
@@ -104,9 +102,7 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
                         const totalamount = amount || 0;
                         const method = order.paymentmethod;
 
-                        const res = dispatch(
-                            sendPaymentDetail({ userId, paymentId, totalamount, method })
-                        );
+                        const res = dispatch(sendPaymentDetail({ userId, paymentId, totalamount, method }));
                     } else {
                         alert(order);
                     }
