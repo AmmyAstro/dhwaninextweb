@@ -25,7 +25,7 @@
     "n14": "Kundli",
     "n15": "Match Making",
     "n16": "Panchang",
-    "n17": "Choghadiya Muhurat",
+    "n17": "Chaughadiya Muhurata",
     "n18": "Dhwani Shop",
     "n19": "Free Services",
     "n20": "Visit Shopify"
@@ -250,8 +250,8 @@
     "btn2": "Talk to Astrologer",
     "search": "Looking for something? Just type it...",
     "kumatch": "Show Match Details",
-    "boy": "Boy's Details",
-    "girl": "Girl's Details",
+    "boy": "Your Details",
+    "girl": "Partner Details",
     "kuhead": "Get Free Online Kundli Matching"
   },
   "pop": {

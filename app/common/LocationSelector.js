@@ -5,15 +5,15 @@ import { Country, State, City } from "country-state-city";
 import CustomInput from "@/components/Custom/CustomInput";
 import { useLanguage } from "../context/LangContext";
 const SearchLocation = ({ placeholder, onSelect }) => {
-  const {messages:t}= useLanguage();
+  const { messages: t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
   const [results, setResults] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [allCities, setAllCities] = useState([]);
   const [show, setShow] = useState(false);
-  const [selectedCity, setSelectedCity] = useState(null); 
+  const [selectedCity, setSelectedCity] = useState(null);
 
- 
+
   useEffect(() => {
     if (searchTerm.length < 2 || allCities.length > 0) return;
 
@@ -60,16 +60,28 @@ const SearchLocation = ({ placeholder, onSelect }) => {
 
   // Handle city selection
   const SelectLocation = (city) => {
-    setSelectedCity(city); 
+    setSelectedCity(city);
     setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
-  onSelect({  city: city.name,   state: city.stateCode,   country: city.countryCode,   latitude: city.latitude,   longitude: city.longitude, });
+
+    console.log("Selected city object:", city);
+
+    const dataToSend = {
+      label: `${city.name}, ${city.stateCode}, ${city.countryCode}`,
+      latitude: parseFloat(city.latitude),
+      longitude: parseFloat(city.longitude),
+    };
+
+    console.log("Sending to parent:", dataToSend);
+
+    onSelect(dataToSend);
     setShow(false);
   };
+
 
   return (
     <div className="relative">
       <CustomInput
-        label={t?.kform?.place || "Birth Place" }
+        label={t?.kform?.place || "Birth Place"}
         value={searchTerm}
         placeholder={placeholder}
         className="w-full text-black border-gray-300"
@@ -95,12 +107,11 @@ const SearchLocation = ({ placeholder, onSelect }) => {
                 selectedCity?.name === city.name &&
                 selectedCity?.stateCode === city.stateCode
               }
-              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${
-                selectedCity?.name === city.name &&
-                selectedCity?.stateCode === city.stateCode
+              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${selectedCity?.name === city.name &&
+                  selectedCity?.stateCode === city.stateCode
                   ? "bg-blue-100"
                   : "bg-gray-50 hover:bg-gray-100"
-              }`}
+                }`}
               onClick={() => SelectLocation(city)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

@@ -172,9 +172,9 @@ const handleGirlLocationSelect = (locationObj) => {
                 <div className="flex flex-col w-full gap-10">
                     <form onSubmit={handleSubmit} className="w-full space-y-6 pt-4 flex flex-col justify-center">
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <UserDetFD title="Boy's Details" formData={boyData} handleChange={handleBoyChange} handleLocationSelect={handleBoyLocationSelect}
+                            <UserDetFD title="Your Details" formData={boyData} handleChange={handleBoyChange} handleLocationSelect={handleBoyLocationSelect}
                             />
-                            <UserDetFD title="Girl's Details" formData={girlData} handleChange={handleGirlChange} handleLocationSelect={handleGirlLocationSelect} />
+                            <UserDetFD title="Partner Details" formData={girlData} handleChange={handleGirlChange} handleLocationSelect={handleGirlLocationSelect} />
                         </div>
                         {formError && (
                             <div className="text-center text-red-500 font-semibold text-sm py-2">{formError}</div>
