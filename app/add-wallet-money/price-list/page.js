@@ -9,6 +9,9 @@ export default async function RechargePage() {
   const data = await res.json();
 
 
+  console.log("aAzxZX",data);
+
+
 return (
     <RePack serverdata={data} /> 
   );

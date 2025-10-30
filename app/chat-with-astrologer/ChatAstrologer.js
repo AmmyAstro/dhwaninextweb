@@ -44,19 +44,19 @@ export default function ChatAstrologer({ serverdata }) {
     }
   }, [dispatch, serverdata, allAstrologers.length]);
 
-  // ✅ 2. Fetch new astrologers for next pages only
+
   useEffect(() => {
     if (page > 1) {
       dispatch(fetchAstrologers({ page, limit }));
     }
   }, [dispatch, page, limit]);
 
-  // ✅ 3. Reset page when search changes
+
   useEffect(() => {
     setPage(1);
   }, [search]);
 
-  // ✅ 4. Infinite scroll (throttled)
+
   const debounceTimeout = useRef(null);
 
   useEffect(() => {
@@ -100,7 +100,7 @@ export default function ChatAstrologer({ serverdata }) {
 
 
 
-      <AstroCCard mode="chat" data={filteredAstrologers} loading={loading} />
+      <AstroCCard mode="chat" data={allAstrologers} loading={loading} />
     </section>
   );
 }
