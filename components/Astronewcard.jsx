@@ -148,7 +148,7 @@ export default function Astronewcard() {
 
   return (
     <section className="flex-col items-center self-center w-full sm:max-w-7xl">
-      <div className="flex flex-col items-center justify-center rounded-full p-4 sm:max-w-7xl">
+      <div className="flex flex-col items-center justify-center rounded-full px-4 sm:py-4 py-0 sm:max-w-7xl">
         <h1 className=" text-[#2f1254] text-md sm:text-xl lg:text-2xl  py-3 text-center font-semibold">
           <span dangerouslySetInnerHTML={{ __html: t?.consult?.heading || "Consult with our Top Premium Astrologers" }} />
         </h1>
@@ -189,10 +189,10 @@ export default function Astronewcard() {
 
       <div className="relative p-4 astrocard-swipe sm:max-w-7xl">
         {/* Custom Navigation Buttons */}
-        <div className="absolute top-1/2 -left-0px sm:-left-1px lg:left-[-50px] transform -translate-y-1/2 z-10">
+        <div className="absolute top-1/2 left-0 sm:-left-1px lg:left-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-prev-astro">‹</button>
         </div>
-        <div className="absolute top-1/2 -right-0px sm:-right-1px lg:right-[-50px] transform -translate-y-1/2 z-10">
+        <div className="absolute top-1/2 right-0  sm:-right-1px lg:right-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-next-astro">›</button>
         </div>
         <Swiper
@@ -238,7 +238,7 @@ export default function Astronewcard() {
             <SwiperSlide key={index}>
               <div >
                 <div
-                  className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-77 lg:h-80 sm:h-88 sm:p-1 back-astro-image"
+                  className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg md:h-77 h-68 lg:h-80 sm:h-88 sm:p-1 back-astro-image"
                   style={{ backgroundImage: "url('/ds-img/mnew.jpg')" }}
                 >
                   <div className="absolute inset-0 bg-[#00000030] bg-opacity-0"></div>

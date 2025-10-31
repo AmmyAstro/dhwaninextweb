@@ -30,7 +30,7 @@ export default function Remecalc() {
     { id: 9, ulname: `${t.calculator.calc4 || 'Moon Biorhythm'}`, src: "/ds-img/esoteric.png", link: "/formpage", slug: "moonbio" },
   ];
   return (
-    <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-5 px-3 md:px-6">
+    <div className="astrology-remedies-section flex flex-col items-center justify-center relative w-full mx-auto py-0 sm:py-5 px-4 md:px-6">
 
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-full h-full bg-cover bg-center opacity-100"
@@ -38,9 +38,9 @@ export default function Remecalc() {
         </div>
       </div>
 
-      <div className="remedies-and-query max-w-7xl w-[85%] flex flex-col  items-start justify-between sm:gap-5 lg:gap-8">
+      <div className="remedies-and-query max-w-7xl sm:w-[85%] flex flex-col  items-start justify-between gap-4 sm:gap-5 lg:gap-8">
 
-        <div className="grid grid-cols-1 items-start justify-center sm:gap-5 lg:gap-8 w-full">
+        <div className="grid grid-cols-1 items-start justify-center gap-4 sm:gap-5 lg:gap-8 w-full">
 
           <div className="heading-astro-remed relative flex flex-col w-full gap-2">
             <h1 dangerouslySetInnerHTML={{ __html: t?.remedies?.heading || "About Heading" }} className="head-wrap relative text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0 text-center font-semibold">
@@ -55,12 +55,12 @@ export default function Remecalc() {
                     query: { slug: rembx.slug },
                   }}
                     key={rembx.id}
-                    className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                    className="remedies-card-top head-wrap bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl  sm:h-26 h-23   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
                   >
-                    <h3 className="sm:text-sm text-xs text-[#000] ">
+                    <h3 className="sm:text-sm text-xs text-black ">
                       {rembx.ulname}
                     </h3>
-                    <Image className="w-9 sm:w-10 lg:w-11" src={rembx.src} width={50} height={50} alt="service image" />
+                    <Image className="w-8 sm:w-10 lg:w-11" src={rembx.src} width={50} height={50} alt="service image" />
                   </Link>
                 ))}
               </div>
@@ -80,12 +80,12 @@ export default function Remecalc() {
                     query: { slug: remd.slug },
                   }}
                     key={remd.id}
-                    className="remedies-card-top head-wrap bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl  h-26   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                    className="remedies-card-top head-wrap bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl  sm:h-26 h-23   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
                   >
-                    <h3 className="sm:text-sm text-xs text-[#000] ">
+                    <h3 className="sm:text-sm text-xs text-black ">
                       {remd.ulname}
                     </h3>
-                    <Image className="w-9 sm:w-10 lg:w-11" src={remd.src} width={50} height={50} alt="service image" />
+                    <Image className="w-8 sm:w-10 lg:w-11" src={remd.src} width={50} height={50} alt="service image" />
                   </Link>
                 ))}
               </div>
@@ -94,7 +94,7 @@ export default function Remecalc() {
 
         </div>
 
-        <div className="astro-free-calculator w-full  flex flex-col gap-4 items-center justify-center">
+        <div className="astro-free-calculator w-full  flex flex-col gap-2 items-center justify-center">
           <h1 dangerouslySetInnerHTML={{__html:t?.calculator?.heading} || "About Calcculator"} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-0 lg:py-0  text-center font-semibold">
        
           </h1>
@@ -102,12 +102,12 @@ export default function Remecalc() {
             {calbox.map((calcu, index) => (
 
               <Link href={calcu.link ? { pathname: calcu.link, query: { slug: calcu.slug }, } : `/${calcu.slug}`}
-                key={index} className="calculator-card-top head-wrap  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
-                <h3 className="md:text-sm text-xs   text-[#000] ">
+                key={index} className="calculator-card-top head-wrap  sm:h-26 h-23  bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
+                <h3 className="md:text-sm text-xs   text-black ">
                   {calcu.ulname}
                 </h3>
                 <Image
-                  className="w-9 sm:w-10 lg:w-11"
+                  className="w-8 sm:w-10 lg:w-11"
                   src={calcu.src}
                   alt="free calculator image"
                   height={15}

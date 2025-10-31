@@ -61,7 +61,7 @@ export default function Credent() {
   return (
     <section>
       <div className="discuss-expert px-3">
-        <div className="astro-paid-consultation flex flex-col gap-4 items-center justify-center">
+        <div className="astro-paid-consultation flex flex-col gap-2 items-center justify-center">
           <h1 dangerouslySetInnerHTML={{ __html: t?.promise?.heading }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
 
           </h1>
@@ -90,7 +90,7 @@ export default function Credent() {
             {glances.map((glan) => (
               <div
                 key={glan.id}
-                className=" pro-card-top flex-col justify-between gap-1 head-wrap bg-[#fff]  rounded-2xl shadow-lg p-1 text-center flex items-center "
+                className=" pro-card-top flex-col justify-between gap-1 head-wrap bg-[#fff]  rounded-2xl shadow-lg p-2 text-center flex items-center "
               >
                 <Image
                   src={glan.src}
@@ -103,7 +103,7 @@ export default function Credent() {
                 />
                 <div className="flex flex-col gap-0">
                   <h3 className=" text-xs sm:text-sm font-semibold lg:text-base text-[#2f1254] ">{glan.exp}</h3>
-                  <span className="text-base sm:text-sm lg:text-sm text-[#2f1254] ">{glan.ulname}</span>
+                  <span className="text-xs sm:text-sm lg:text-sm text-[#2f1254] ">{glan.ulname}</span>
                 </div>
               </div>
             ))}

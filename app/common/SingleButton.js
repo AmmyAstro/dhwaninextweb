@@ -111,7 +111,7 @@ const token = cookieHelper.get("access_token");
             {
                 availability === 2 &&
 
-                <button className="flex items-center gap-3 px-8y py-1 text-white bg-yellow-500 rounded-full shadow md:py-3" onClick={astrologerbusy}>
+                <button className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-yellow-500 rounded-full shadow md:py-3" onClick={astrologerbusy}>
                     <div className="flex flex-col gap-1">
 
                         <div className="flex items-center gap-3">
@@ -136,7 +136,7 @@ const token = cookieHelper.get("access_token");
             {
                 availability == 1 &&
 
-                <button className="flex items-center gap-3 px-8 py-1 text-white bg-green-600 rounded-full shadow md:py-3"
+                <button className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-green-600 rounded-full shadow md:py-3"
                     onClick={() => chatredirect()}>
                     <div className="flex flex-col gap-1">
 
@@ -161,7 +161,7 @@ const token = cookieHelper.get("access_token");
             {
                 availability == 0 &&
 
-                <button className="flex items-center gap-3 px-8 py-1 text-white bg-red-600 rounded-full shadow md:py-3" onClick={astrologeroffline}>
+                <button className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-red-600 rounded-full shadow md:py-3" onClick={astrologeroffline}>
                     <div className="flex flex-col gap-1">
 
                         <div className="flex items-center gap-3">
@@ -192,7 +192,7 @@ const token = cookieHelper.get("access_token");
             {
                 availability == 1 &&
 
-                <button className="flex items-center gap-3 px-8 py-1 text-white bg-green-600 rounded-full shadow md:py-3" onClick={callredirect}>
+                <button className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-green-600 rounded-full shadow md:py-3" onClick={callredirect}>
                     <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">
                         <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Start Call</span></div>
                         <div className="hidden items-center gap-3"> <span className="text-sm font-semibold line-through">₹
@@ -209,7 +209,7 @@ const token = cookieHelper.get("access_token");
                 availability == 0 &&
 
 
-                <button className="flex items-center gap-3 px-8 py-1 text-white bg-red-600 rounded-full shadow md:py-3" onClick={astrologeroffline}>
+                <button className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-red-600 rounded-full shadow md:py-3" onClick={astrologeroffline}>
                     <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">
                         <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Offline</span></div>
                         <div className="hidden items-center gap-3">
@@ -224,7 +224,7 @@ const token = cookieHelper.get("access_token");
                 availability == 2 &&
 
 
-                <button className="flex items-center gap-3 px-8 py-1 text-white bg-yellow-500 rounded-full shadow md:py-3" onClick={astrologerbusy}>
+                <button className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-yellow-500 rounded-full shadow md:py-3" onClick={astrologerbusy}>
                     <div className="flex flex-col gap-1">  <div className="flex items-center gap-3">
                         <BiSolidPhoneCall className="text-xl" /><span className="font-semibold"> Busy</span></div>
                         <div className="hidden items-center gap-3">

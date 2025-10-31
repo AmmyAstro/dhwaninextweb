@@ -116,16 +116,16 @@ export default function Astroprofile() {
   const profileData = astro;
 
   return (
-    <div className="w-full p-3 pt-5 md:pt-5">
+    <div className="w-full sm:p-3 pt-3 md:pt-5">
       <div className="max-w-7xl p-3 mx-auto rounded-lg shadow-md  md:p-6">
         <div className="flex items-start justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center sm:self-start self-center gap-2">
             <Image
               src={`/ds-img/${astro?.profile_image}`}
               alt={`Profile of ${astro.full_name}`}
               width={100}
               height={100}
-              className="border-4 border-yellow-400 rounded-full w-35 h-35 object-cover"
+              className="border-4 border-yellow-400 rounded-full w-30 h-30 sm:w-35 sm:h-35 object-cover"
             />
 
             {astrofollow === 1 ? (
@@ -146,18 +146,18 @@ export default function Astroprofile() {
           </div>
 
           <div className="flex flex-col gap-5 sm:flex-row md:items-start sm:gap-5 lg:gap-20">
-            <div className="flex flex-col gap-2 py-2 text-sm md:text-base">
+            <div className="flex flex-col gap-2 py-2 text-sm items-center md:text-base">
               <h2 className="flex items-center gap-1 text-xl text-gray-800 sm:text-xl sm:font-bold lg:text-3xl lg:font-semibold">
                 {astro?.full_name}
                 <BiSolidBadgeCheck className="w-5 h-5 text-green-500" />
               </h2>
-
+{/* 
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 bg-green-600 rounded-full"></span>
                 <span className="text-base font-semibold text-green-600">
                   Available
                 </span>
-              </div>
+              </div> */}
 
               <div className="flex items-center gap-4">
                 <span className="font-semibold text-black">
@@ -220,18 +220,18 @@ export default function Astroprofile() {
           </div>
 
           <div className="astro-rate flex flex-col md:flex-row gap-8 py-6 rounded-2xl">
-            <div className="as-tate-simi shadow-xl rounded-2xl p-4 flex-1 bg-linear-to-r from-purple-50  md:p-6 via-violet-50 to-yellow-50">
+            <div className="as-tate-simi shadow-xl rounded-2xl p-2 sm:p-4 flex-1 bg-linear-to-r from-purple-50  md:p-6 via-violet-50 to-yellow-50">
               <div className="flex flex-col items-center justify-center text-center">
-                <h5 className="text-lg font-semibold mb-4 text-gray-800">
+                <h5 className="text-lg font-semibold sm:mb-4 mb-2 text-gray-800">
                   Check Similar Consultants
                 </h5>
 
-                <div className="flex flex-wrap justify-center gap-4">
+                <div className="grid grid-cols-2 w-full justify-center gap-4">
                   {astrologersList.length > 0 ? (
                     astrologersList.map((astro, index) => (
                       <div
                         key={index}
-                        className="flex items-center justify-around gap-3 bg-[#ffffffe7] rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 p-3 w-[220px]"
+                        className="flex items-center justify-around gap-3 bg-[#ffffffe7] rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 p-1 sm:p-3"
                       >
                         <Link href={`/expert/${astro.slug}/${astro.user_id}`}>
                           <Image
@@ -245,12 +245,12 @@ export default function Astroprofile() {
 
                         <div className="flex flex-col items-start">
                           <Link href={`/expert/${astro.slug}/${astro.user_id}`}>
-                            <h5 className="font-medium text-gray-700 hover:text-blue-600 transition-colors">
+                            <h5 className="font-medium text-xs sm:text-sm text-gray-700 hover:text-blue-600 transition-colors">
                               {astro.name || "Unknown"}
                             </h5>
                           </Link>
                           <Link href={`/expert/${astro.slug}/${astro.user_id}`}>
-                            <span className="text-sm text-gray-500">
+                            <span className="text-xs sm:text-sm text-gray-500">
                               ₹{astro.disc_call_charge ?? 0}/min
                             </span>
                           </Link>
@@ -264,8 +264,8 @@ export default function Astroprofile() {
               </div>
             </div>
 
-            <div className="flex flex-col shadow-xl rounded-2xl p-4 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
-              <h5 className="text-lg font-semibold  text-gray-800 text-center mb-4">
+            <div className="flex flex-col shadow-xl rounded-2xl sm:p-4 p-2 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
+              <h5 className="text-lg font-semibold  text-gray-800 text-center sm:mb-4 mb-2">
                 Ratings & Reviews
               </h5>
 
@@ -277,7 +277,7 @@ export default function Astroprofile() {
                       .map((review, i) => (
                         <div
                           key={i}
-                          className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all p-4"
+                          className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all sm:p-4 p-2"
                         >
                           <div className="flex justify-between items-center mb-2">
                             <h5 className="font-semibold text-gray-700">
@@ -309,7 +309,7 @@ export default function Astroprofile() {
                           </div>
 
                           {review.Astroreply && (
-                            <div className="bg-gray-50 p-3 rounded-md text-sm text-black border-l-4 border-blue-400">
+                            <div className="bg-gray-50 p-3 text-xs rounded-md text-sm text-black border-l-4 border-blue-400">
                               <strong className="text-gray-700">
                                 {profileData?.name || "Astrologer"}:
                               </strong>{" "}

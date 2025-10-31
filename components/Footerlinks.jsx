@@ -44,12 +44,12 @@ export default function Footerlinks() {
             unoptimized
             width={100}
             height={100}
-            className=""
+            className="w-35 h-13 sm:w-60 sm:h-20 justify-self-center"
             alt="footer logo image"
           />
           <span className="font-serif italic font-semibold tracking-wide text-yellow-500">"{t?.footer?.main || "unlock"}"</span>
         </div>
-        <div className="w-[90%] flex flex-col place-self-center self-center justify-center footer-cont gap-4">
+        <div className="w-[90%] flex flex-col place-self-center self-center justify-center p-1 md:p-2 gap-4">
           <div className="flex flex-wrap items-start justify-around ds-imp-links">
 
 
@@ -150,7 +150,7 @@ export default function Footerlinks() {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-start justify-around px-2 foot-con-trst">
+          <div className="flex flex-wrap items-start justify-around  foot-con-trst">
             <div className="flex flex-col items-start w-1/2 contact_list sm:w-1/4">
               <div className="flex flex-col items-start">
                 <h5 className="text-sm sm:text-base underline ab-po-h underline-offset-4">

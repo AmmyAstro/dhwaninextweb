@@ -9,12 +9,12 @@ export default function Aboutdirect() {
   const { messages: t } = useLanguage(); 
 
   return (
-    <div className="about-director-section py-8 px-4 max-w-7xl flex flex-col gap-4 items-center justify-center self-center">
+    <div className="about-director-section py-5 px-4 max-w-7xl flex flex-col gap-4 items-center justify-center self-center">
       <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
         <span dangerouslySetInnerHTML={{ __html: t?.about?.heading || "About Heading" }} />
       </h1>
 
-      <div className="relative head-wrap py-5 px-0 items-center justify-center flex flex-col sm:flex-row gap-6 z-10">
+      <div className="relative head-wrap py-3 px-0 items-center justify-center flex flex-col sm:flex-row sm:gap-6 gap-4 z-10">
         <div className="founder-video-frame">
           <iframe
             width="350"

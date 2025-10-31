@@ -68,11 +68,11 @@ export default function Astrostore() {
         ></h1>
 
         <div className="relative w-full">
-           <div className="absolute top-[55%] sm:left-[-5px] -left-10px lg:left-[-50px] transform -translate-y-1/2 z-10">
-                  <button className="swiper-button-prev-blg">‹</button>
+           <div className="absolute top-[55%] sm:left-[-5px] -left-2.5 lg:left-[-50px] transform -translate-y-1/2 z-10">
+                  <button className="swiper-button-prev-str">‹</button>
                 </div>
-                <div className="absolute top-[55%] sm:right-[-5px] -right-10px lg:right-[-50px] transform -translate-y-1/2 z-10">
-                  <button className="swiper-button-next-blg">›</button>
+                <div className="absolute top-[55%] sm:right-[-5px] -right-2.5 lg:right-[-50px] transform -translate-y-1/2 z-10">
+                  <button className="swiper-button-next-str">›</button>
                 </div>
 
           <Swiper
@@ -80,8 +80,8 @@ export default function Astrostore() {
             spaceBetween={20}
             slidesPerView={4}
             navigation={{
-              nextEl: ".swiper-button-next-store",
-              prevEl: ".swiper-button-prev-store",
+              nextEl: ".swiper-button-next-str",
+              prevEl: ".swiper-button-prev-str",
             }}
             autoplay={false}
             loop={true}
@@ -91,7 +91,7 @@ export default function Astrostore() {
               "--swiper-navigation-size": "25px",
             }}
             breakpoints={{
-              320: { slidesPerView: 1, spaceBetween: 10 },
+              320: { slidesPerView: 2, spaceBetween: 10 },
               480: { slidesPerView: 2, spaceBetween: 15 },
               768: { slidesPerView: 3, spaceBetween: 20 },
               1024: { slidesPerView: 4, spaceBetween: 20 },

@@ -37,7 +37,7 @@ export default function Downapp() {
             <div className="grid grid-cols-2 gap-10 z-10">
               <div className="flex flex-col items-center justify-center">
                 <div className="scan-image head-wrap">
-                  <Image className="w-53  md:35 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/scanner-app.webp" alt="scanner image" unoptimized
+                  <Image className="w-35  md:35 h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/scanner-app.webp" alt="scanner image" unoptimized
                     loading="lazy" width={50} height={50} />
                 </div>
                 <Link href="https://play.google.com/store/apps/details?id=com.DhwaniAstro.app" target="_blank" className="download-ios-ps head-wrap cursor-pointer">
@@ -47,7 +47,7 @@ export default function Downapp() {
               </div>
               <div className="flex flex-col items-center gap-4 justify-center">
                 <div className="scan-image head-wrap">
-                  <Image className="w-53  h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/ios2.png" alt="scanner image" unoptimized
+                  <Image className="w-35  h-35 sm:w-50 sm:h-50 rounded-lg" src="/ds-img/ios2.png" alt="scanner image" unoptimized
                     loading="lazy" width={50} height={50} />
                 </div>
                 <Link href="https://apps.apple.com/in/app/dhwaniastro/id6467093479" target="_blank" className="download-ios-ps head-wrap cursor-pointer">

@@ -23,44 +23,48 @@
 
 
 
-h1 span strong{
+h1 span strong {
   font-weight: 700;
 }
-h1 strong{
+
+h1 strong {
   font-weight: 700;
 }
 
 .image-preview-container {
-    position: absolute !important;
-    display: inline-block;
-    /* margin-top: 8px; */
-    left: 20px;
-    max-width: 150px;
-    max-height: 150px;
-    border-radius: 8px;
-    border: 2px solid #ddd;
-    overflow: hidden;
-    bottom: 80px !important;
+  position: absolute !important;
+  display: inline-block;
+  /* margin-top: 8px; */
+  left: 20px;
+  max-width: 150px;
+  max-height: 150px;
+  border-radius: 8px;
+  border: 2px solid #ddd;
+  overflow: hidden;
+  bottom: 80px !important;
 }
+
 .image-preview {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 8px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
 }
+
 .remove-image-preview {
-    position: absolute;
-    top: 5px;
-    right: 5px;
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 12px;
-    height: 1.5rem;
-    width: 1.5rem;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 12px;
+  height: 1.5rem;
+  width: 1.5rem;
 }
+
 /* API loader ----------- */
 .loader-all {
   width: 25px;
@@ -70,7 +74,9 @@ h1 strong{
   color: #9810fa;
   animation: fill 1s ease-in infinite alternate;
 }
-.loader-all::before , .loader-all::after {
+
+.loader-all::before,
+.loader-all::after {
   content: '';
   position: absolute;
   height: 100%;
@@ -88,10 +94,15 @@ h1 strong{
 }
 
 @keyframes fill {
- 0% {  box-shadow: 0 0 0 2px inset }
- 100%{ box-shadow: 0 0 0 10px inset }
+  0% {
+    box-shadow: 0 0 0 2px inset
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px inset
+  }
 }
-  
+
 
 body {
   color: var(--foreground);
@@ -180,7 +191,6 @@ body {
   transition: 0.4s;
   color: #ffffff;
   text-decoration: none;
-  padding: 8px 15px;
   margin: 0 0px;
   /* width: 110px; */
 }
@@ -339,7 +349,7 @@ body {
 
 .prblm-card-top {
   position: relative;
-  margin-right: 10px;
+  /* margin-right: 10px; */
   border-radius: 10px;
   object-fit: cover;
   cursor: pointer;
@@ -592,13 +602,10 @@ body {
 .bldate {
   border-top: .5px solid #999999a2;
   border-bottom: .5px solid #99999999;
-  padding: .5rem 0;
   width: 100%;
-  gap: 1rem;
 }
 
 .bldat1 {
-  gap: .4rem;
   display: flex;
 }
 
@@ -747,55 +754,22 @@ body {
 
 /* Swiper buttons  */
 
-.swiper-button-prev-free,
-.swiper-button-next-free {
-  background-color: #6a5781;
-  color: white;
-  border: none;
-  padding: .2rem .8rem;
-  font-size: 25px;
-  cursor: pointer;
-  transition: background 0.3s;
-}
 
-.swiper-button-prev-rec,
-.swiper-button-next-rec {
-  background-color: #6a5781;
-  color: white;
-  border: none;
-  padding: .2rem .8rem;
-  font-size: 25px;
-  border-radius: 10%;
-  cursor: pointer;
-  transition: background 0.3s;
-}
 
-.swiper-button-prev-blg,
-.swiper-button-next-blg {
-  background-color: #6a5781;
-  color: white;
-  border: none;
-  padding: .2rem .8rem;
-  font-size: 25px;
-  border-radius: 10%;
-  cursor: pointer;
-  transition: background 0.3s;
-}
 
-.swiper-button-prev-tst,
-.swiper-button-next-tst {
-  background-color: #6a5781;
-  color: white;
-  border: none;
-  padding: .2rem .8rem;
-  font-size: 25px;
-  border-radius: 10%;
-  cursor: pointer;
-  transition: background 0.3s;
-}
 
 .swiper-button-prev-astro,
-.swiper-button-next-astro {
+.swiper-button-next-astro,
+.swiper-button-prev-str,
+.swiper-button-next-str,
+.swiper-button-prev-tst,
+.swiper-button-next-tst,
+.swiper-button-prev-blg,
+.swiper-button-next-blg,
+.swiper-button-prev-rec,
+.swiper-button-next-rec,
+.swiper-button-prev-free,
+.swiper-button-next-free {
   background-color: #6a5781;
   color: white;
   border: none;
@@ -926,17 +900,18 @@ body {
   box-shadow: 0px 2px 15px rgb(223 199 252 / 59%);
   padding: 1rem;
 }
+
 .bl-cat-main-nw::-webkit-scrollbar {
-  width: 8px; 
+  width: 8px;
 }
 
 .bl-cat-main-nw::-webkit-scrollbar-thumb {
-  background-color: #888; 
-  border-radius: 9999px; 
+  background-color: #888;
+  border-radius: 9999px;
 }
 
 .bl-cat-main-nw::-webkit-scrollbar-track {
-  background: #eee; 
+  background: #eee;
   border-radius: 9999px;
 }
 
@@ -1342,7 +1317,7 @@ body {
 
   /* credentials */
   .pro-card-top {
-    height: 6rem;
+    height: 5rem;
     gap: 2px;
   }
 
@@ -1363,32 +1338,16 @@ body {
     padding: 0rem;
   }
 
-  .swiper-button-prev-astro,
-  .swiper-button-next-astro {
-    background-color: #6a5781;
-    color: white;
-    border: none;
-    padding: .2rem .4rem;
-    font-size: 25px;
-    border-radius: 10%;
-    cursor: pointer;
-    transition: background 0.3s;
-  }
 
-  .swiper-button-prev-blg,
-  .swiper-button-next-blg {
-    background-color: #6a5781;
-    color: white;
-    border: none;
-    padding: .2rem .4rem;
-    font-size: 25px;
-    border-radius: 10%;
-    cursor: pointer;
-    transition: background 0.3s;
-  }
 
   .swiper-button-prev-tst,
-  .swiper-button-next-tst {
+  .swiper-button-next-tst,
+  .swiper-button-prev-str,
+  .swiper-button-next-str,
+  .swiper-button-prev-blg,
+  .swiper-button-next-blg,
+  .swiper-button-prev-astro,
+  .swiper-button-next-astro {
     background-color: #6a5781;
     color: white;
     border: none;

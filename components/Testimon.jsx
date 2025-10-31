@@ -55,16 +55,16 @@ export default function Testimon() {
 
   return (
     <section className="flex w-full flex-col items-center self-center sm:max-w-7xl pt-2  px-3">
-      <div className="py-3">
+      <div className="sm:py-3 py-1">
         <h1 dangerouslySetInnerHTML={{__html:t?.testimonial?.head || "Frequently Asked Questions"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"/>
 
       </div>
       <div className="slider-astrocard-home  w-full relative">
         {/* Custom Navigation Buttons */}
-        <div className="absolute top-1/2 sm:-left-0px -left-10px lg:left-[-50px] transform -translate-y-1/2 z-10">
+        <div className="absolute top-1/2 sm:-left-0px -left-2 lg:left-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-prev-tst">‹</button>
         </div>
-        <div className="absolute top-1/2 sm:-right-0px -right-10px lg:right-[-50px] transform -translate-y-1/2 z-10">
+        <div className="absolute top-1/2 sm:-right-0px -right-2 lg:right-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-next-tst">›</button>
         </div>
         <Swiper
@@ -146,7 +146,7 @@ export default function Testimon() {
               </Link>
             </SwiperSlide>
           ))}
-          ;
+        
         </Swiper>
       </div>
     </section>

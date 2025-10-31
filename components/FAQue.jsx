@@ -41,7 +41,7 @@ export default function FAQue() {
   return (
 
     <div className="md:max-w-7xl w-full  mx-auto bg-white p-1 sm:p-6 px-4 py-3">
-      <h2 dangerouslySetInnerHTML={{__html:t?.faq?.head|| "Frequently Asked Questions"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-5 text-center font-semibold" />
+      <h2 dangerouslySetInnerHTML={{__html:t?.faq?.head|| "Frequently Asked Questions"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl sm:py-5 pb-2 text-center font-semibold" />
       <div className="space-y-4">
         <div className="faq-sec flex flex-wrap gap-5">
           {faqs.map((faq, index) => (

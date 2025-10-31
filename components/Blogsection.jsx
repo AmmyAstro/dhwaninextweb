@@ -58,7 +58,7 @@ export default function Blogsection() {
   ];
 
   return (
-    <section className="flex flex-col gap-4 w-full items-center self-center sm:max-w-7xl my-4 p-3 ">
+    <section className="flex flex-col gap-4 w-full items-center self-center sm:max-w-7xl sm:my-4 p-3 ">
       <div className="py-3 flex flex-col gap-2">
         <h1 dangerouslySetInnerHTML={{__html: t?.hblog?.head || "Latest Blogs"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"/>
           
@@ -68,10 +68,10 @@ export default function Blogsection() {
       </div>
       <div className="slider-astrocard-home  w-full relative">
         {/* Custom Navigation Buttons */}
-        <div className="absolute top-1/2 sm:left-[-5px] -left-10px lg:left-[-50px] transform -translate-y-1/2 z-10">
+        <div className="absolute top-[59%] sm:left-[-5px] -left-2 lg:left-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-prev-blg">‹</button>
         </div>
-        <div className="absolute top-1/2 sm:right-[-5px] -right-10px lg:right-[-50px] transform -translate-y-1/2 z-10">
+        <div className="absolute top-[59%] sm:right-[-5px] -right-2 lg:right-[-50px] transform -translate-y-1/2 z-10">
           <button className="swiper-button-next-blg">›</button>
         </div>
         <Swiper
@@ -128,12 +128,12 @@ export default function Blogsection() {
                     unoptimized
                   />
 
-                  <div className="bl-con px-4  flex flex-col  justify-between">
+                  <div className="bl-con px-2  flex flex-col  justify-between">
                     <div href="#" className="text-decoration-none">
-                      <h6 className="bl-h">{blgsec.ulname}</h6>
+                      <h6 className="bl-h line-clamp-2">{blgsec.ulname}</h6>
                     </div>
-                    <div className="bldate  items-center justify-between ">
-                      <span className="bldat1 flex items-center justify-between flex-col xl:flex-row">
+                    <div className="bldate gap-2 py-1  items-center justify-between ">
+                      <span className="bldat1 gap-1 flex items-center flex-col xl:flex-row">
                         <span className="bl-d-t flex items-center text-[#000]">
                           <FaCalendarAlt />&nbsp;
                           {blgsec.dat}

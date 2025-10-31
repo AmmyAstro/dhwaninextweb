@@ -173,9 +173,9 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
     };
 
     return (
-        <div className="w-full md:max-w-7xl flex flex-col rounded-2xl shadow-lg p-4 gap-5 items-center my-10 text-black">
-            <div className="flex flex-col gap-4 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-2xl rounded-2xl p-5">
-                <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
+        <div className="w-full md:max-w-7xl flex flex-col rounded-2xl shadow-lg sm:p-4 gap-5 items-center my-10 text-black">
+            <div className="flex flex-col gap-4 bg-linear-to-r from-pink-100 to-yellow-100 shadow-2xl rounded-2xl p-3 sm:p-5">
+                <h5 className="text-base md:text-xl text-black font-semibold text-center">
                     <span className="text-red-500">"Abhijit Muhurata : </span>
                     (AAJ KA ABHIJIT Muhurata)"
                 </h5>
@@ -191,88 +191,90 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
             </div>
 
 
-            <div className="md:w-[90%] astrology-remedies-section h-[10rem]  rounded-2xl flex  items-center justify-between relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
-                <div className="absolute inset-0 flex items-center justify-center">
-                    <div
-                        className="w-full h-full  bg-cover bg-center rounded-2xl opacity-95"
-                        style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
-                    ></div>
-                </div>
-                <div className="flex flex-col justify-between relative items-start text-sm gap-3 font-semibold">
-                    <span className="flex items-center gap-2 bg-[#fff] rounded-full px-6 py-2">
-                        <FaLocationDot /> {locationName}
-                    </span>
-                    <span className="flex items-center gap-2 bg-[#fff] rounded-full px-6 py-2">
-                        <SlCalender /> {new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
-                    </span>
+              <div className="md:w-[90%] astrology-remedies-section h-40  rounded-2xl flex flex-col sm:flex-row  items-center justify-between relative w-full mx-auto py-2 sm:py-10 px-3 md:px-6">
+                    <div className="absolute inset-0 flex items-center justify-center">
+                        <div
+                            className="w-full h-full  bg-cover bg-center rounded-2xl opacity-900"
+                            style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
+                        ></div>
+                    </div>
+                    <div className="flex sm:flex-col w-full justify-between relative items-start text-sm gap-3 font-semibold">
+                        <span className="flex items-center gap-2 text-white text-base ">
+                            <FaLocationDot /> {locationName}
+                        </span>
+                        <span className="flex items-center gap-2 text-white text-base">
+                            <SlCalender /> {new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
+                        </span>
 
-                </div>
-                <div className="flex flex-col gap-2 relative z-10 items-center justify-center">
-                    <h1 className="text-base font-semibold text-white">
-                        Get Abhijit Muhurata Details for :
-                    </h1>
-                    <form
-                        onSubmit={handleSearch}
-                        className="flex flex-col sm:flex-row gap-4 "
-                    >
-                        <input
-                            type="date"
-                            className="border-gray-200 p-2  bg-[#fff]px-3 text-sm flex-1 rounded-full"
-                            value={date}
-                            onChange={(e) => setDate(e.target.value)}
-                            max={getToday()}
-                            aria-label="Select date"
-                        />
-
-                        <div className="relative flex-1">
+                    </div>
+                    <div className="flex flex-col gap-2 w-full rounded-lg bg-[#0000007b] relative z-10 items-center justify-center">
+                        <h1 className="text-base font-semibold text-white">
+                            Get Abhijit Muhurata Details for :
+                        </h1>
+                        <form
+                            onSubmit={handleSearch}
+                            className="flex sm:flex-col  gap-4 "
+                        >
                             <input
-                                type="text"
-                                className="border-gray-200 p-2 px-3 text-sm w-full rounded-full"
-                                value={searchText}
-                                onChange={handleInputChange}
-                                placeholder="Enter city name"
-                                onFocus={() => setShowSuggestions(true)}
-                                onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
-                                aria-autocomplete="list"
-                                aria-haspopup="true"
-                                aria-expanded={showSuggestions}
-                                aria-controls="location-suggestions"
+                                type="date"
+                                className="border-gray-200 p-1  bg-white px-3 text-sm flex-1 rounded-full"
+                                value={date}
+                                onChange={(e) => setDate(e.target.value)}
+                                max={getToday()}
+                                aria-label="Select date"
                             />
-                            {showSuggestions && suggestions.length > 0 && (
-                                <ul
-                                    id="location-suggestions"
-                                    className="absolute z-50 bg-white border max-h-48 overflow-auto w-full rounded shadow-md mt-1"
-                                    role="listbox"
-                                >
-                                    {suggestions.map((item) => (
-                                        <li
-                                            key={item.place_id}
-                                            className="p-2 hover:bg-gray-200 cursor-pointer text-sm"
-                                            onClick={() => handleSuggestionClick(item)}
-                                            role="option"
-                                            tabIndex={-1}
-                                        >
-                                            {item.display_name}
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </div>
 
+                            <div className="relative flex-1">
+                                <input
+                                    type="text"
+                                    className="border-gray-200 p-1 px-3 text-sm w-full rounded-full"
+                                    value={searchText}
+                                    onChange={handleInputChange}
+                                    placeholder="Enter city name"
+                                    onFocus={() => setShowSuggestions(true)}
+                                    onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+                                    aria-autocomplete="list"
+                                    aria-haspopup="true"
+                                    aria-expanded={showSuggestions}
+                                    aria-controls="location-suggestions"
+                                />
+                                {showSuggestions && suggestions.length > 0 && (
+                                    <ul
+                                        id="location-suggestions"
+                                        className="absolute z-50 bg-white border max-h-48 overflow-auto w-full rounded shadow-md mt-1"
+                                        role="listbox"
+                                    >
+                                        {suggestions.map((item) => (
+                                            <li
+                                                key={item.place_id}
+                                                className="p-2 hover:bg-gray-200 cursor-pointer text-sm"
+                                                onClick={() => handleSuggestionClick(item)}
+                                                role="option"
+                                                tabIndex={-1}
+                                            >
+                                                {item.display_name}
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+
+
+                        </form>
                         <button
                             type="submit"
-                            className="bg-purple-400 cursor-pointer text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
-                            aria-label="Get Panchang">
+                            className="bg-purple-400 w-30 cursor-pointer text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
+                            aria-label="Get Panchang"
+                        >
                             <FaSearch />
                         </button>
-                    </form>
+                    </div>
                 </div>
-            </div>
 
 
-            <div className="rounded-full  flex items-center bg-green-300 justify-between py-6 shadow-lg px-20 mt-4 w-full md:w-[90%]">
+            <div className="sm:rounded-full gap-3  flex flex-col md:flex-row items-center bg-green-300 justify-between py-6 shadow-lg px-4 sm:px-20 mt-4 w-full md:w-[90%]">
                 <div className="flex  items-center gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex  items-center gap-2">
                         <Image src={"/ds-img/candles.png"} width={40} height={40} alt="abhijit image" className="" />
                         <h3 className="font-semibold "> Abhijit Muhurata Today :</h3>
                     </div>
@@ -281,10 +283,10 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
                             <p>Loading Abhijit Muhurta...</p>
                         ) : (
                             advPanchangData?.abhijit_muhurta && (
-                                <div className="bg-yellow-300  flex flex-col rounded-2xl px-6 py-2 gap-0 text-center w-full ">
+                                <div className="bg-yellow-300  flex flex-col rounded-2xl sm:px-6 px-2 py-2 gap-0 text-center w-full ">
                                     <span className="font-bold text-black">{getStatus()}</span>
 
-                                    <div className="flex gap-1">
+                                    <div className="flex text-sm gap-1">
                                         <p className="text-purple-600">
                                             <span className="font-bold">{advPanchangData.abhijit_muhurta.start}</span>
                                         </p>
@@ -326,12 +328,12 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
             </div>
 
 
-            <div className="flex flex-col items-center justify-center gap-5 md:w-[60%] w-[100%] rounded-lg bg-yellow-200 px-10 py-3 ">
+            <div className="flex flex-col items-center  gap-5 md:w-[60%] w-full rounded-lg bg-yellow-200 px-10 py-3 ">
                 {advIsLoading ? (
                     <p>Loading Abhijit Muhurta...</p>
                 ) : (
                     advPanchangData?.abhijit_muhurta && (
-                        <div className="flex flex-col items-center justify-center gap-1 md:w-[60%] w-[100%] rounded-lg bg-yellow-200 px-10 py-3 ">
+                        <div className="flex flex-col items-center justify-center gap-1 md:w-[60%] w-full rounded-lg bg-yellow-200 sm:px-10 py-3 ">
                             <h5 className="text-red-500 text-lg font-semibold">Aaj ka Abhijit Muhurata</h5>
                             <Image src={"/ds-img/d2.png"} width={100} height={100} alt="abhijit image" />
                             <div className="flex flex-col gap-0 items-center justify-center">
@@ -376,11 +378,15 @@ export default function AbhijitMuhurta({ panchangData, isLoading }) {
                 )}
 
             </div>
-            <span className="flex items-start text-red-400 text-xs md:w-[60%] w-[100%]"><span className="font-semibold">Note:</span> <span> All timings are shown in 12-hour format according to the local time of New Delhi, India, with Daylight Saving Time (DST) adjustments, if applicable. Timings that occur after midnight are marked with the next day’s date. In Panchang, each day begins and ends at sunrise.</span></span>
+    <div className="flex-items-center text-red-400 text-sm px-1">
+                                <span className="font-semibold">Note :</span>
+                                <span>
+                                    All timings are shown in 12-hour format according to the local time of New Delhi, India, with Daylight Saving Time (DST) adjustments, if applicable. Timings that occur after midnight are marked with the next day’s date. In Panchang, each day begins and ends at sunrise.
+                                </span>
+                            </div>
 
 
-
-            <div className="flex flex-col gap-2 w-[90%] p-5 border border-gray-200 bg-purple-200 rounded-2xl">
+            <div className="flex flex-col gap-2 sm:w-[90%] p-5 border border-gray-200 bg-purple-200 rounded-2xl">
                 <h2 className="text-lg font-semibold text-center">About the Abhijit Muhurata</h2>
                 <div className="text-base ">
                     <b>Abhijit Muhurata </b> is auspicious time during midday which approximately lasts for 48 minutes. Abhijit Muhurata is capable of destroying innumerable Doshas and it is considered one of the best Muhuratas to start all sort of auspicious works. Abhijit Muhurata is a powerful election and can be chosen for day-to-day life activities without going into intricacies of finding a suitable Muhurata for the day.<br />
