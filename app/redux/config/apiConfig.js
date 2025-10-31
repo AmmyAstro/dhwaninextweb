@@ -34,6 +34,7 @@ export const API_ENDPOINTS = {
   ASTROLOGER_DETAIL:`${API_BASE_URL}get_astrologer_profile`,
   NEW_CALL_REQUEST: `${CHAT_MICRO}call/request`,
   REVIEW_STORE: `${API_AUTH_URL}review_save`,
+  GET_REVIEW : `${API_AUTH_URL}astrologer_review`,
 };
 
 

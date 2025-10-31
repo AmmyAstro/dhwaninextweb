@@ -93,8 +93,12 @@ export default function RequestForm({ params }) {
 
   const { astrologerloading, astrologerdata: astro } = useSelector((state) => state.astrologerdetail);
   useEffect(() => {
-    dispatch(RequestAstrologerDetail({ astro_id: parseInt(astro_id) }))
-  }, [dispatch, astro_id]);
+     if (!astro || astro.length === 0) {
+    
+ dispatch(RequestAstrologerDetail({ astro_id: parseInt(astro_id) }));
+    }
+
+  }, [dispatch, astro_id,astro]);
 
 
   useEffect(() => {
@@ -378,7 +382,7 @@ export default function RequestForm({ params }) {
                     🇮🇳 +91
                   </span>
                   <CustomInput
-                  disabled
+                    disabled
                     type="tel"
                     placeholder="Enter Phone Number"
                     className="w-full text-black border-b border-gray-500 focus:border-none"

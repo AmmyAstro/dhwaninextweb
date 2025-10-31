@@ -1,5 +1,5 @@
 import axios from "axios";
-import { call, put, takeLatest } from "redux-saga/effects";
+import { call, put, takeLatest,select } from "redux-saga/effects";
 import { API_ENDPOINTS, getAuthHeaders } from "../../config/apiConfig";
 import {
   RequestAstrologerDetail,
@@ -9,6 +9,7 @@ import {
 
 
 const astrologerapi = (payload) => {
+  console.log("server",2);
  return axios.get(API_ENDPOINTS.ASTROLOGER_DETAIL, {
  params: payload, 
   });
@@ -17,10 +18,22 @@ const astrologerapi = (payload) => {
 
 function* getAstrologerDetail(action) {
   try {
-    const { astro_id } = action.payload;
+const existingData = yield select((state) => state.astrologerdetail.astrologerdata);
+
+
+console.log("SsA",existingData);
+
+if (existingData && existingData.length > 0) {
+  return;
+}
+
+ const { astro_id } = action.payload;
 const response = yield call(astrologerapi, { astro_id });
  yield put(getAstrologerData(response?.data?.profile));
   } catch (error) {
+
+
+    console.log("asaSA",error?.message);
 
     yield put(getFailAstrologer(error?.message));
   }

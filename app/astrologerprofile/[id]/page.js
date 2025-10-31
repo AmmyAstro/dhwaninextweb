@@ -1,370 +1,51 @@
-"use client";
+import { API_ENDPOINTS } from "@/app/redux/config/apiConfig";
 
-import Image from "next/image";
-import { useParams, useRouter } from "next/navigation";
-import { BiSolidBadgeCheck } from "react-icons/bi";
-import StarRating from "@/components/Homepagecomp/Remedosha/StarRating";
-import { AlertLoading, SingleButton } from "@/app/common";
-import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
-import toast from "react-hot-toast";
-import { fetchUsersRequest } from "@/app/redux/reducer/astrologer/UserFollowSlice";
-import { getHistoryRequest } from "@/app/redux/reducer/astrologer/getFollowHistory";
-import { RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
-import Link from "next/link";
-
-export default function Astroprofile() {
-  const router = useRouter();
-  const { id } = useParams();
-  const dispatch = useDispatch();
-
-  const [astrofollow, setAstroFollow] = useState("");
-  const [hide, setHide] = useState(true);
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [showAll, setShowAll] = useState(false);
-
-  const { loading } = useSelector((state) => state.followastrologer);
-  const { resposeData } = useSelector((state) => state.getfollowhistory);
-  const { astrologerloading, astrologerdata: astro } = useSelector(
-    (state) => state.astrologerdetail
-  );
+import axios from "axios";
+import ProfileAstro from "./ProfileAstro";
 
 
-  useEffect(() => {
-    if (id) {
-      dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
-      dispatch(RequestAstrologerDetail({ astro_id: parseInt(id) }));
-    }
-  }, [dispatch, id]);
+async function getAstrologer(id){
 
 
-  useEffect(() => {
-    if (resposeData?.follow_status !== undefined) {
-      setAstroFollow(resposeData.follow_status);
-    }
-  }, [resposeData]);
+
+  const response= await fetch(`${API_ENDPOINTS.ASTROLOGER_DETAIL}?astro_id=${id}`,{
+      cache: "no-store",
+  })
 
 
-  const follow = () => {
-    dispatch(
-      fetchUsersRequest({
-        astro_id: parseInt(id),
-        follow_status: 1,
-      })
-    );
-    setAstroFollow(1);
-    setHide(false);
-    toast.success(
-      `We will notify you when ${astro.full_name} goes live, comes online, or runs an offer!`
-    );
-  };
-
-
-  const useunfollow = () => setShowConfirmModal(true);
-
-  const unfollow = (confirm) => {
-    if (confirm) {
-      dispatch(
-        fetchUsersRequest({
-          astro_id: parseInt(id),
-          follow_status: 0,
-        })
-      );
-      setAstroFollow(0);
-      setHide(false);
-      toast.success("Astrologer unfollowed successfully!");
-      setShowConfirmModal(false);
-    }
-  };
-
-  if (!astro)
-    return (
-      <div className="text-center text-gray-600 mt-10">
-        Loading astrologer details...
-      </div>
-    );
-
-  const astrologersList = [
-    {
-      slug: "astro-ram",
-      user_id: 1,
-      name: "Astro Ram",
-      image_path: "/images/",
-      image: "astro1.jpg",
-      disc_call_charge: 50,
-    },
-    {
-      slug: "astro-raj",
-      user_id: 2,
-      name: "Astro Raj",
-      image_path: "/images/",
-      image: "astro2.jpg",
-      disc_call_charge: 40,
-    },
-  ];
-
-  const reviewsComments = [
-    {
-      name: "Priya Sharma",
-      created_at: "2025-08-01",
-      ratingHTML: "<span>⭐⭐⭐⭐⭐</span>",
-      comments: "Amazing experience!",
-      Astroreply: "Thank you for your kind words 🙏",
-    },
-  ];
-
-  const profileData = astro;
-
-  return (
-    <div className="w-full p-3 pt-5 md:pt-5">
-      <div className="max-w-7xl p-3 mx-auto rounded-lg shadow-md  md:p-6">
-        <div className="flex items-start justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
-          <div className="flex flex-col items-center gap-2">
-            <Image
-              src={`/ds-img/${astro?.profile_image}`}
-              alt={`Profile of ${astro.full_name}`}
-              width={100}
-              height={100}
-              className="border-4 border-yellow-400 rounded-full w-35 h-35 object-cover"
-            />
-
-            {astrofollow === 1 ? (
-              <button
-                className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit"
-                onClick={useunfollow}
-              >
-                Following
-              </button>
-            ) : (
-              <button
-                className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit"
-                onClick={follow}
-              >
-                Follow
-              </button>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-5 sm:flex-row md:items-start sm:gap-5 lg:gap-20">
-            <div className="flex flex-col gap-2 py-2 text-sm md:text-base">
-              <h2 className="flex items-center gap-1 text-xl text-gray-800 sm:text-xl sm:font-bold lg:text-3xl lg:font-semibold">
-                {astro?.full_name}
-                <BiSolidBadgeCheck className="w-5 h-5 text-green-500" />
-              </h2>
-
-              <div className="flex items-center gap-2">
-                <span className="w-3 h-3 bg-green-600 rounded-full"></span>
-                <span className="text-base font-semibold text-green-600">
-                  Available
-                </span>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <span className="font-semibold text-black">
-                  {astro?.rating}/5
-                </span>
-                <StarRating
-                  className="text-yellow-500"
-                  onRate={(val) => console.log("Rated:", val)}
-                />
-              </div>
-
-              <span className="text-sm font-semibold text-black">
-                {astro?.id}+ Satisfied Consultations
-              </span>
-            </div>
-
-            <div className="sm:w-60 lg:w-120 w-full flex flex-col text-black">
-              <div className="space-y-2 text-sm sm:text-sm lg:text-base">
-                <div className="grid grid-cols-2 gap-5">
-                  <span className="font-semibold">Experience</span>
-                  <span>{astro.experience} Years</span>
-                </div>
-                <div className="grid grid-cols-2 gap-5">
-                  <span className="font-semibold">Language</span>
-                  <span>{astro.languages}</span>
-                </div>
-                <div className="grid grid-cols-2 gap-5">
-                  <span className="font-semibold">Skills</span>
-                  <span>{astro.specialisation}</span>
-                </div>
-                <div className="grid grid-cols-2 gap-5">
-                  <span className="font-semibold">Expertise</span>
-                  <span>
-                    Career, Finance, Addiction, Anxiety, Child Birth, Family
-                    Conflicts, Family Problems
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-center gap-5 mt-6 text-sm sm:flex-col lg:flex-row md:text-base">
-                <SingleButton
-                  astro_charge_chat={astro.astro_call_charges}
-                  astro_charge_call={astro.astro_chat_charges}
-                  disprice_chat={astro?.disc_chat_charge}
-                  disprice_call={astro?.disc_chat_charge}
-                  availability={astro?.availability}
-                  astro_id={id}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-5">
-          <div className="p-4 mt-4 border   shadow bg-linear-to-r from-purple-50  rounded-2xl md:p-6 via-violet-50 to-yellow-50">
-            <h3 className="mb-1 text-lg font-bold text-gray-800">About Me</h3>
-            <p className="text-sm text-gray-700">
-              {astro?.about_me_en || "No description available."}
-            </p>
-          </div>
-
-          <div className="astro-rate flex flex-col md:flex-row gap-8 py-6 rounded-2xl">
-            <div className="as-tate-simi shadow-xl rounded-2xl p-4 flex-1 bg-linear-to-r from-purple-50  md:p-6 via-violet-50 to-yellow-50">
-              <div className="flex flex-col items-center justify-center text-center">
-                <h5 className="text-lg font-semibold mb-4 text-gray-800">
-                  Check Similar Consultants
-                </h5>
-
-                <div className="flex flex-wrap justify-center gap-4">
-                  {astrologersList.length > 0 ? (
-                    astrologersList.map((astro, index) => (
-                      <div
-                        key={index}
-                        className="flex items-center justify-around gap-3 bg-[#ffffffe7] rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 p-3 w-[220px]"
-                      >
-                        <Link href={`/expert/${astro.slug}/${astro.user_id}`}>
-                          <Image
-                            src={astro.image_path + astro.image}
-                            alt={astro.name || "Astrologer"}
-                            width={60}
-                            height={60}
-                            className="rounded-full object-cover"
-                          />
-                        </Link>
-
-                        <div className="flex flex-col items-start">
-                          <Link href={`/expert/${astro.slug}/${astro.user_id}`}>
-                            <h5 className="font-medium text-gray-700 hover:text-blue-600 transition-colors">
-                              {astro.name || "Unknown"}
-                            </h5>
-                          </Link>
-                          <Link href={`/expert/${astro.slug}/${astro.user_id}`}>
-                            <span className="text-sm text-gray-500">
-                              ₹{astro.disc_call_charge ?? 0}/min
-                            </span>
-                          </Link>
-                        </div>
-                      </div>
-                    ))
-                  ) : (
-                    <p className="text-gray-500">No similar consultants found.</p>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-col shadow-xl rounded-2xl p-4 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
-              <h5 className="text-lg font-semibold  text-gray-800 text-center mb-4">
-                Ratings & Reviews
-              </h5>
-
-              {reviewsComments.length > 0 ? (
-                <>
-                  <div className="w-full max-w-xl space-y-5">
-                    {reviewsComments
-                      .slice(0, showAll ? reviewsComments.length : 2)
-                      .map((review, i) => (
-                        <div
-                          key={i}
-                          className="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all p-4"
-                        >
-                          <div className="flex justify-between items-center mb-2">
-                            <h5 className="font-semibold text-gray-700">
-                              {review.name?.split(" ")[0]}
-                            </h5>
-                            <div className="text-right">
-                              <p className="text-xs text-gray-400">
-                                {new Date(review.created_at).toLocaleDateString(
-                                  "en-US",
-                                  {
-                                    month: "long",
-                                    day: "numeric",
-                                    year: "numeric",
-                                  }
-                                )}
-                              </p>
-                              <div
-                                dangerouslySetInnerHTML={{
-                                  __html: review.ratingHTML,
-                                }}
-                              />
-                            </div>
-                          </div>
-
-                          <hr className="border-gray-200 mb-3" />
-
-                          <div className="text-sm italic text-gray-600 mb-2">
-                            {review.comments}
-                          </div>
-
-                          {review.Astroreply && (
-                            <div className="bg-gray-50 p-3 rounded-md text-sm text-black border-l-4 border-blue-400">
-                              <strong className="text-gray-700">
-                                {profileData?.name || "Astrologer"}:
-                              </strong>{" "}
-                              <i >{review.Astroreply}</i>
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                  </div>
-
-                  {!showAll && reviewsComments.length > 2 && (
-                    <div className="mt-5">
-                      <button
-                        onClick={() => setShowAll(true)}
-                        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm transition-all"
-                      >
-                        View More
-                      </button>
-                    </div>
-                  )}
-                </>
-              ) : (
-                <div className="text-gray-500">No reviews yet</div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {showConfirmModal && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black/60">
-          <div className="p-6 bg-white rounded-lg shadow-lg">
-            <p className="text-sm text-center text-black">
-              Are you sure you want to unfollow {astro?.full_name}?
-            </p>
-            <div className="flex justify-center gap-4 mt-4">
-              <button
-                className="px-4 py-2 text-white bg-green-500 rounded-md"
-                onClick={() => unfollow(true)}
-              >
-                Yes
-              </button>
-              <button
-                className="px-4 py-2 text-white bg-red-500 rounded-md"
-                onClick={() => setShowConfirmModal(false)}
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      <AlertLoading show={loading} title="Please Wait.." />
-      <AlertLoading show={astrologerloading} title="Please Wait" />
-    </div>
-  );
+  console.log("server",1);
+   if (!response.ok) 
+    throw new Error("Failed to fetch server-side review data");
+    return response.json();
 }
+
+export default async function Page({params}){
+
+  const astroid= params?.id;
+   let astrologerdata=[]
+  try {
+
+  astrologerdata=await getAstrologer(astroid);
+
+
+
+
+  return <ProfileAstro serverData={astrologerdata}/>
+ 
+    
+  } catch (error) {
+
+    console.log("ERROR",error?.message);
+    
+  }
+
+}
+
+
+
+
+
+
+
+
+

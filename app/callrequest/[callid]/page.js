@@ -61,13 +61,7 @@ export default function RequestForm({ params }) {
   const [send, setSend] = useState("");
     const [calltime, setcalltime] = useState("");
     const [type,setType] = useState("");
-  useEffect(() => {
 
-    if (userData) {
-      setUser(userData);
-    }
-    dispatch(fetchAstrologers());
-  }, [dispatch, userData]);
 
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
@@ -75,6 +69,8 @@ export default function RequestForm({ params }) {
   useEffect(() => {
     setIsClient(true);
   }, []);
+
+  
 
 
   useEffect(() => {
@@ -88,9 +84,18 @@ export default function RequestForm({ params }) {
    
 
   const { astrologerloading, astrologerdata: astro } = useSelector((state) => state.astrologerdetail);
+
+
   useEffect(() => {
-    dispatch(RequestAstrologerDetail({ astro_id: parseInt(astro_id) }))
-  }, [dispatch, astro_id]);
+     if (!astro || astro.length === 0) {
+      
+   dispatch(RequestAstrologerDetail({ astro_id: parseInt(astro_id) }));
+      }
+  }, [dispatch, astro_id,astro]);
+
+  
+
+
   useEffect(() => {
     if (astro) {
       setAstrologer(astro);

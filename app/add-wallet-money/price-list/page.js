@@ -6,12 +6,7 @@ export default async function RechargePage() {
   const res = await fetch(API_ENDPOINTS.RECHARGE_PACKAGE, {
     cache: "no-store",  
   });
-
-  const data = await res.json();
-
-
-
-
+const data = await res.json();
 return (
     <RePack serverdata={data} /> 
   );
