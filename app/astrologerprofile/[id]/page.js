@@ -14,48 +14,46 @@ if (!response.ok)
     return response.json();
 }
 
+
 async function getReview(id) {
+
+
+  console.log("ASAs",id);
   if (!id) throw new Error("astro_id is required");
 
-  const token = getAuthHeaders();
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    "Content-Type": "application/json",
-  };
+const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
+    cache: "no-store",
+
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || "Failed to fetch review data");
+  }
+
+  const data = await response.json();
+
+  return data?.reviewdata;
 }
-
-
-
-
-//   const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
-//     cache: "no-store",
-//     headers,
-//   });
-
-//   if (!response.ok) {
-//     const errorData = await response.json().catch(() => ({}));
-//     throw new Error(errorData.message || "Failed to fetch review data");
-//   }
-
-//   const data = await response.json();
-//   console.log("AaXA", data);
-//   return data;
-// }
 
 
 export default async function Page({params}){
 
-  const astroid= params?.id;
+
+  
+  const astroid= params.id;
    let astrologerdata=[]
+   let reviewdata=[];
 
   try {
 
   astrologerdata=await getAstrologer(astroid);
+  reviewdata = await getReview(astroid);
 
 
 
 
-  return <ProfileAstro serverData={astrologerdata}/>
+  return <ProfileAstro serverData={astrologerdata} serverreviewdata={reviewdata}/>
  
     
   } catch (error) {
