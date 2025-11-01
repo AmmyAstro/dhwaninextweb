@@ -197,8 +197,8 @@ const PanchangPage = ({ data }) => {
 
     return (
         <div className="kundli-page w-full md:max-w-7xl flex flex-col gap-5 items-center my-5">
-            <div className="flex flex-col gap-5 items-center w-full my-5">
-                <div className="kundloi-top head-wrap flex flex-col bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
+            <div className="flex flex-col gap-5 items-center w-full sm:my-5">
+                <div className="kundloi-top head-wrap flex flex-col bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg  p-3 sm:p-5">
 
                     <div className="flex flex-col md:flex-row items-center justify-between gap-10">
                         <Image
@@ -210,11 +210,11 @@ const PanchangPage = ({ data }) => {
                             src="/ds-img/ganeshji-img.jpg"
                         />
                         <div className="kundli-para flex flex-col text-[#000] text-sm md:text-sm gap-3">
-                            <h5 className="text-sm text-center md:text-xl font-semibold">
+                            <h5 className="text-base text-center md:text-xl font-semibold">
                                 <span className="text-red-500">"Today's Panchang : </span>
                                 (AAJ KA PANCHANG)"
                             </h5>
-                            <p>
+                            <p className="text-[13px]">
                                 Panchang is the Hindu calender followed by Vedic astrology,
                                 which provides complete details on each day's Tithis and
                                 auspicious and inauspicious timings. Today's panchang on anytime
@@ -230,32 +230,31 @@ const PanchangPage = ({ data }) => {
 
                 </div>
 
-                <div className="md:w-[90%] w-[90%] p-8 px-10 bg-purple-200 shadow-lg self-center rounded-2xl">
-                    <div className="text-[#000] head-wrap flex flex-col gap-4 md:flex-row justify-between items-center w-full">
-                        <div className="text-sm md:text-base flex flex-col gap-1 items-start font-semibold w-[60%]">
-                            <span className="location flex items-center gap-2">
+                <div className="md:w-[90%] w-[95%] md:p-8 p-4 sm:px-10 bg-purple-200 shadow-lg self-center rounded-2xl">
+                    <div className="text-black head-wrap flex flex-col gap-4 md:flex-row justify-between items-center w-full">
+                        <div className="text-sm md:text-base flex flex-row sm:flex-col gap-1 items-start font-semibold w-full justify-between sm:w-[60%]">
+                            <span className="location text-base flex items-center gap-2">
                                 {" "}
                                 <FaLocationDot />
                                 {locationName}
                             </span>
-                            <span className="tod-date flex items-center gap-2">
+                            <span className="tod-date text-base flex items-center gap-2">
                                 {" "}
                                 <SlCalender />
                                 <p className="tod-date"> {date}</p>
                             </span>
                         </div>
                         <div className="panchdate flex flex-col md:flex-row items-end gap-4 relative">
-                            <div className="flex flex-col gap-1 items-center justify-center">
+                            <div className="flex flex-col gap-2 items-center justify-center">
                                 <h1 className="text-base font-semibold">
                                     Get Panchang Details for :
                                 </h1>
                                 <form
                                     onSubmit={handleSearch}
-                                    className="flex flex-col sm:flex-row gap-4 "
-                                >
+                                    className="flex flex-row sm:flex-col gap-4 ">
                                     <input
                                         type="date"
-                                        className="border-gray-200 p-2 px-3 text-sm flex-1 rounded-full"
+                                        className="border-gray-200 p-1 px-3 text-sm flex-1 rounded-full"
                                         value={date}
                                         onChange={(e) => setDate(e.target.value)}
                                         max={getToday()}
@@ -265,7 +264,7 @@ const PanchangPage = ({ data }) => {
                                     <div className="relative flex-1">
                                         <input
                                             type="text"
-                                            className="border-gray-200 p-2 px-3 text-sm w-full rounded-full"
+                                            className="border-gray-200 p-1 px-3 text-sm w-full rounded-full"
                                             value={searchText}
                                             onChange={handleInputChange}
                                             placeholder="Enter city name"
@@ -297,14 +296,15 @@ const PanchangPage = ({ data }) => {
                                         )}
                                     </div>
 
-                                    <button
-                                        type="submit"
-                                        className="bg-purple-400 cursor-pointer text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
-                                        aria-label="Get Panchang"
-                                    >
-                                        <FaSearch />
-                                    </button>
+
                                 </form>
+                                <button
+                                    type="submit"
+                                    className="bg-purple-400 cursor-pointer w-30 text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
+                                    aria-label="Get Panchang"
+                                >
+                                    <FaSearch />
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -312,21 +312,21 @@ const PanchangPage = ({ data }) => {
 
                 {isLoading && <p>Loading Panchang...</p>}
                 {fetchedPanchangData && (
-                    <div className="rounded-2xl p-3 py-5 shadow-xl flex flex-col items-center md:w-[90%] w-[90%]"> 
+                    <div className="rounded-2xl p-3 py-5 shadow-xl flex flex-col items-center md:w-[90%] w-[95%]">
                         <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-4 my-6 text-black">
                             {["sunrise", "sunset", "moonrise", "moonset"].map((key) => (
-                                <div key={key} className="p-4 bg-[#dfc7fd] rounded-full shadow text-center">
-                                    <div className="text-lg font-semibold capitalize mb-1">
+                                <div key={key} className="sm:p-4 p-1 bg-[#dfc7fd] rounded-full shadow text-center">
+                                    <div className="sm:text-lg font-semibold capitalize mb-1">
                                         {key}
                                     </div>
-                                    <div className="text-lg font-bold text-purple-700">
+                                    <div className="sm:text-lg font-bold text-purple-700">
                                         {fetchedPanchangData[key] || "—"}
                                     </div>
                                 </div>
                             ))}
                         </div>
 
-                        <div className="grid grid-cols-2 gap-6 md:w-[90%] w-[90%]">
+                        <div className="grid sm:grid-cols-2 gap-6 md:w-[90%] w-[100%]">
                             {fetchedPanchangData.tithi?.details && (
                                 <SectionBlock title="Tithi Details" data={fetchedPanchangData.tithi.details} />
                             )}
@@ -362,18 +362,19 @@ const PanchangPage = ({ data }) => {
                 )}
             </div>
 
-            <div className="side-sec   p-5  w-[90%]">
-                <h5 className="head-wrap text-center md:text-xl text-[#000] font-semibold py-2">
-                    <span className="text-red-500">"Get to know about : </span>
+            <div className="side-sec mt-5  flex flex-col sm:p-5  sm:w-[90%] w-[95%]">
+                <h5 className="head-wrap text-center md:text-xl text-black text-lg font-semibold py-2">
+                    <span className="text-red-500 ">"Get to know about : </span>
                     Best Muhurata"
                 </h5>
-                <div className="basic-list">
-                    <div className="basic-li md:grid md:grid-cols-2 grid grid-cols-2 bg-purple-200 shadow-lg rounded-2xl border w-[90%] md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
+             <div className="flex flex-col gap-3">
+                   <div className="basic-list w-full">
+                    <div className="basic-li md:grid md:grid-cols-2 w-full grid grid-cols-2 bg-purple-200 shadow-lg rounded-2xl border  md:w-full place-self-center border-purple-100 py-5 px-2 items-center gap-5 justify-center">
                         {pancharray.map((panch) => (
                             <div
                                 key={panch.id}
                                 onClick={() => setpanchTab(panch.id)}
-                                className={`head-wrap panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-2 md:text-base lg:py-3 rounded-full ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
+                                className={`head-wrap panch-tab cursor-pointer flex flex-col items-center justify-center lg:px-5 text-xs px-2 py-2 md:text-base lg:py-3 rounded-2xl sm:rounded-full ${panchTab === panch.id ? "bg-purple-400  text-white " : "text-black"
                                     }`}
                             >
                                 <Image
@@ -392,6 +393,7 @@ const PanchangPage = ({ data }) => {
                 <div className="head-wrap basic-down py-1">
                     {pancharray.find((panch) => panch.id === panchTab)?.component}
                 </div>
+             </div>
             </div>
 
         </div>

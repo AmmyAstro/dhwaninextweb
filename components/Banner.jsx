@@ -16,7 +16,7 @@ export default function Banner() {
     if (swiperInstance) swiperInstance.update();
   };
 
-  // ✅ Detect screen size once on mount and on resize
+
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 640);
     checkMobile();
@@ -24,7 +24,7 @@ export default function Banner() {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // ✅ Common slide generator
+
   const slides = [
     { desktop: "/frame-banner.webp", mobile: "/ds-img/mobvw.png" },
     { desktop: "/dhwaniastro.webp", mobile: "/ds-img/mobvw.png" },
@@ -53,7 +53,7 @@ export default function Banner() {
               alt={`Slide ${i + 1}`}
               width={1000}
               height={450}
-              className="w-full h-[250px] sm:h-[215px] lg:h-[450px] object-cover"
+              className="w-full h-[230px] sm:h-[215px] lg:h-[450px] object-cover"
               onLoad={handleImageLoad}
               priority={i === 0}
             />

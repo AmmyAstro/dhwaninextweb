@@ -28,7 +28,6 @@ export default function ChatAstrologer({ serverdata }) {
     ? data.sortedAstrologers
     : [];
 
-  // ✅ 1. Hydrate Redux once from SSR
   useEffect(() => {
     if (
       serverdata?.sortedAstrologers?.length > 0 &&
@@ -44,18 +43,15 @@ export default function ChatAstrologer({ serverdata }) {
     }
   }, [dispatch, serverdata, allAstrologers.length]);
 
-
   useEffect(() => {
     if (page > 1) {
       dispatch(fetchAstrologers({ page, limit }));
     }
   }, [dispatch, page, limit]);
 
-
   useEffect(() => {
     setPage(1);
   }, [search]);
-
 
   const debounceTimeout = useRef(null);
 
@@ -86,13 +82,13 @@ export default function ChatAstrologer({ serverdata }) {
   }, [allAstrologers.length, data.total, loading]);
 
   return (
-    <section className="relative flex flex-col items-center self-center w-full p-2 sm:p-5">
+    <section className="relative flex flex-col items-center self-center w-full  sm:p-5">
       <FilterBar
         title={t?.astrocard?.headchat || "Chat With Astrologer"}
         balance={100}
-        onRecharge={() => {}}
-        onFilter={() => {}}
-        onSort={() => {}}
+        onRecharge={() => { }}
+        onFilter={() => { }}
+        onSort={() => { }}
         searchValue={search}
         onSearchChange={(e) => setSearch(e.target.value)}
         mode="chat"

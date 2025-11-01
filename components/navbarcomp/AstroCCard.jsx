@@ -175,20 +175,20 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
   return (
     <section className="relative flex flex-col items-center w-full p-2 sm:p-5">
-      <section className="chatastro-cards-main items-center flex-wrap gap-3 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around w-full lg:w-[95%]">
+      <section className="chatastro-cards-main items-center flex-wrap gap-2 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around w-full lg:w-[95%]">
         {data.slice(0, visibleCount).map((astro, index) => (
 
           <div key={index} className="overflow-hidden cursor-pointer">
-            <div className="relative w-full p-1 overflow-hidden bg-center bg-cover rounded-lg shadow-lg h-80 md:h-51 sm:p-1 back-astro-image">
-              <div className="relative h-full p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-gradient-to-r from-purple-100 via-indigo-100 to-purple-100">
+            <div className="relative w-full   bg-center bg-cover  shadow-lg h-75 md:h-51 sm:p-1 back-astro-image">
+              <div className="relative h-full p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-linear-to-r from-purple-100 via-indigo-100 to-purple-100">
                 <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
-                  <span className="bg-[#ffd70a] p-1 text-[9px] text-[#000] w-30 inline-block text-center  px-8">
+                  <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
                     {t?.astrocard?.top || "Top ranking"}
                   </span>
                 </div>
 
                 <div className="flex flex-col items-center justify-between w-full gap-2 astro-image-price-box md:flex-row md:gap-3">
-                  <div className="w-[30%] flex flex-col items-center justify-between gap-1 pt-5 astro-image-name place-self-center sm:gap-2">
+                  <div className="md:w-[30%] flex flex-col items-center justify-between gap-1 md:pt-5 astro-image-name place-self-center sm:gap-2">
                     <Image
                       src={astro?.profile_image ? `/ds-img/${astro.profile_image}` : '/man.png'}
                       className="object-cover border-4 border-yellow-400 rounded-full shadow-md w-22 h-22 sm:w-22 sm:h-22"
@@ -209,26 +209,26 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
-                          <h5 className="text-[#fff]">{buttonLabel}</h5>
+                          <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
                       ) : busyAstros.includes(astro?.id) ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.busy || ""}</h5>
+                          <h5 className="text-white">{t?.astrocard?.busy || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 0 ? (
                         <CustomButton variant="redo" onClick={astrologeroffline}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.off || ""}</h5>
+                          <h5 className="text-white">{t?.astrocard?.off || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 1 ? (
                         <CustomButton
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
-                          <h5 className="text-[#fff]">{buttonLabel}</h5>
+                          <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
                       ) : astro?.availability === 2 ? (
                         <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">{t?.astrocard?.busy}</h5>
+                          <h5 className="text-white">{t?.astrocard?.busy}</h5>
                         </CustomButton>
                       ) : null}
                     </div>
@@ -236,15 +236,15 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
                   </div>
-                  <div className="w-[70%] flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
-                    <div className="flex flex-col items-center gap-1.5 astro-name-exp">
+                  <div className="md:w-[70%] flex flex-col items-center justify-center md:p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
+                    <div className="flex flex-col items-center md:gap-1.5 gap-1 astro-name-exp">
                       <h2
                         onClick={() =>
                           router.push(
                             `/astrologerprofile/${astro?.id}`
                           )
                         }
-                        className="text-[18px] font-semibold text-black sm:mt-1 sm:text-[18px]"
+                        className="text-[17px] font-semibold text-black sm:mt-1 sm:text-[18px]"
                       >
                         {astro.full_name}
                       </h2>
@@ -260,13 +260,13 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                       </div>
 
                       <span className="flex flex-wrap items-center justify-center gap-1 ">
-                        <p className="text-[11px] text-black border border-purple-300 rounded-lg py-1 px-2 w-fit">
+                        <p className="text-[11px] text-black border border-purple-300 rounded-lg md:py-1 px-1 w-fit">
                           Exp: {astro.experience} Yrs
                         </p>
-                        <span className="text-[11px] text-black border border-purple-300 flex gap-1  p-1 rounded-lg">
+                        <span className="text-[11px] text-black border border-purple-300 flex gap-1  md:p-1 px-1 rounded-lg">
                           2000 <h6>Orders</h6>
                         </span>
-                        <p className="text-[11px]  text-black border border-purple-300 rounded-lg py-1 px-2 w-fit flex items-center gap-2">
+                        <p className="text-[11px]  text-black border border-purple-300 rounded-lg md:py-1 px-1 w-fit flex items-center gap-2">
                           {astro.rating}
                           <FaStarHalfAlt className="text-xs text-yellow-500" />
                           <FaStarHalfAlt className="text-xs text-yellow-500" />
@@ -278,9 +278,39 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                       </span>
                     </div>
 
-                    <div className="flex items-center justify-center w-full gap-2 pb-2 mt-3 astrologer-price-box">
+                    <div className="flex items-center justify-center w-full gap-2 pb-2 md:mt-3 astrologer-price-box">
                       <AstrologerPrice mode={mode} astro={astro} />
 
+                    </div>
+                    <div className="sm:hidden space-x-4 justify-around w-[80%]">
+
+                      {sameUser === astro?.id ? (
+                        <CustomButton className="w-full"
+                          variant="green"
+                          onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
+                        >
+                          <h5 className="text-white">{buttonLabel}</h5>
+                        </CustomButton>
+                      ) : busyAstros.includes(astro?.id) ? (
+                        <CustomButton variant="yellow" onClick={astrologerbusy} className="w-full">
+                          <h5 className="text-white">{t?.astrocard?.busy || ""}</h5>
+                        </CustomButton>
+                      ) : astro?.availability === 0 ? (
+                        <CustomButton variant="redo" onClick={astrologeroffline} className="w-full">
+                          <h5 className="text-white">{t?.astrocard?.off || ""}</h5>
+                        </CustomButton>
+                      ) : astro?.availability === 1 ? (
+                        <CustomButton className="w-full"
+                          variant="green"
+                          onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
+                        >
+                          <h5 className="text-white">{buttonLabel}</h5>
+                        </CustomButton>
+                      ) : astro?.availability === 2 ? (
+                        <CustomButton variant="yellow" onClick={astrologerbusy} className="w-full">
+                          <h5 className="text-white">{t?.astrocard?.busy}</h5>
+                        </CustomButton>
+                      ) : null}
                     </div>
 
                     <div className=" md:hidden flex space-x-4 justify-around w-[80%]"></div>

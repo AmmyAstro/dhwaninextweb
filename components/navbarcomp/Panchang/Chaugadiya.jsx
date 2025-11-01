@@ -187,9 +187,9 @@ export default function Chaugadiya() {
     };
     return (
         <div className="kundli-page w-full md:max-w-7xl flex flex-col gap-5 items-center my-2 text-black">
-            <div className="flex flex-col gap-5 rounded-2xl shadow-lg items-center w-full p-3 pb-8">
-                <div className="flex flex-col gap-4  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
-                    <h5 className="text-sm md:text-xl text-[#000] font-semibold text-center">
+            <div className="flex flex-col gap-5 rounded-2xl shadow-lg items-center w-full  sm:pb-8">
+                <div className="flex flex-col gap-4  bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-2 sm:p-5">
+                    <h5 className="text-sm md:text-xl text-black font-semibold text-center">
                         <span className="text-red-500">"CHAUGHADIYA CHART : </span>
                         (AAJ KA CHAUGHADIYA CHART)"
                     </h5>
@@ -208,33 +208,33 @@ export default function Chaugadiya() {
                     </div>
                 </div>
 
-                <div className="md:w-[90%] astrology-remedies-section h-[10rem]  rounded-2xl flex  items-center justify-between relative w-full mx-auto py-0 sm:py-10 px-3 md:px-6">
+                <div className="md:w-[90%] astrology-remedies-section h-40  rounded-2xl flex flex-col sm:flex-row  items-center justify-between relative w-full mx-auto py-2 sm:py-10 px-3 md:px-6">
                     <div className="absolute inset-0 flex items-center justify-center">
                         <div
-                            className="w-full h-full  bg-cover bg-center rounded-2xl opacity-95"
+                            className="w-full h-full  bg-cover bg-center rounded-2xl opacity-900"
                             style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
                         ></div>
                     </div>
-                    <div className="flex flex-col justify-between relative items-start text-sm gap-3 font-semibold">
-                        <span className="flex items-center gap-2 bg-[#fff] rounded-full px-6 py-2">
+                    <div className="flex sm:flex-col w-full justify-between relative items-start text-sm gap-3 font-semibold">
+                        <span className="flex items-center gap-2 text-white text-base ">
                             <FaLocationDot /> {locationName}
                         </span>
-                        <span className="flex items-center gap-2 bg-[#fff] rounded-full px-6 py-2">
+                        <span className="flex items-center gap-2 text-white text-base">
                             <SlCalender /> {new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
                         </span>
 
                     </div>
-                    <div className="flex flex-col gap-2 relative z-10 items-center justify-center">
+                    <div className="flex flex-col gap-2 w-full rounded-lg bg-[#0000007b] relative z-10 items-center justify-center">
                         <h1 className="text-base font-semibold text-white">
                             Get Chaugadiya Details for :
                         </h1>
                         <form
                             onSubmit={handleSearch}
-                            className="flex flex-col sm:flex-row gap-4 "
+                            className="flex sm:flex-col  gap-4 "
                         >
                             <input
                                 type="date"
-                                className="border-gray-200 p-2  bg-[#fff]px-3 text-sm flex-1 rounded-full"
+                                className="border-gray-200 p-1  bg-white px-3 text-sm flex-1 rounded-full"
                                 value={date}
                                 onChange={(e) => setDate(e.target.value)}
                                 max={getToday()}
@@ -244,7 +244,7 @@ export default function Chaugadiya() {
                             <div className="relative flex-1">
                                 <input
                                     type="text"
-                                    className="border-gray-200 p-2 px-3 text-sm w-full rounded-full"
+                                    className="border-gray-200 p-1 px-3 text-sm w-full rounded-full"
                                     value={searchText}
                                     onChange={handleInputChange}
                                     placeholder="Enter city name"
@@ -276,18 +276,19 @@ export default function Chaugadiya() {
                                 )}
                             </div>
 
-                            <button
-                                type="submit"
-                                className="bg-purple-400 cursor-pointer text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
-                                aria-label="Get Panchang"
-                            >
-                                <FaSearch />
-                            </button>
+
                         </form>
+                        <button
+                            type="submit"
+                            className="bg-purple-400 w-30 cursor-pointer text-white px-4 py-2 rounded-full flex items-center justify-center gap-2"
+                            aria-label="Get Panchang"
+                        >
+                            <FaSearch />
+                        </button>
                     </div>
                 </div>
 
-                <div className="rounded-full  flex items-center bg-purple-200 justify-between py-6 shadow-lg px-6 mt-4 w-full md:w-[90%]">
+                <div className="sm:rounded-full  flex flex-col gap-3 md:flex-row items-center bg-purple-200 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full md:w-[95%]">
                     <div className="flex items-center gap-2">
                         <h3 className="font-semibold ">Current Chaughadiya:</h3>
                         <p>{getCurrentChaughadiya()}</p>
@@ -322,8 +323,8 @@ export default function Chaugadiya() {
                 {isLoading ? (
                     <p>Loading Chaugadiya...</p>
                 ) : (
-                    <div className="flex flex-col items-center justify-center gap-5 md:w-[90%]  shadow-lg p-4 rounded-2xl">
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 w-full md:w-[90%] mt-0">
+                    <div className="flex flex-col items-center justify-center gap-5 md:w-[90%] w-full  shadow-lg  p-2 sm:p-4 rounded-2xl">
+                        <div className="grid grid-cols-1 md:grid-cols-2 sm:gap-10 gap-5 w-full md:w-[90%] mt-0">
                             <div>
                                 <h4 className="font-semibold flex items-center justify-center gap-2  my-3">
                                     <FaSun className="text-yellow-400" /> Day Chaughadiya
@@ -334,7 +335,7 @@ export default function Chaugadiya() {
                                     if (muhurta === "Char") bg = "bg-violet-400";
                                     if (muhurta === "Amrit") bg = "bg-green-500";
                                     return (
-                                        <div key={i} className={`grid grid-cols-2 ${bg} rounded-xl my-2`}>
+                                        <div key={i} className={`grid grid-cols-2 text-sm ${bg} rounded-xl my-2`}>
                                             <p className="px-3 py-2 text-center">{muhurta}</p>
                                             <p className="px-3 py-2 text-center">{time}</p>
                                         </div>
@@ -352,7 +353,7 @@ export default function Chaugadiya() {
                                     if (muhurta === "Char") bg = "bg-violet-400";
                                     if (muhurta === "Amrit") bg = "bg-green-500";
                                     return (
-                                        <div key={i} className={`grid grid-cols-2 ${bg} rounded-xl my-2`}>
+                                        <div key={i} className={`grid grid-cols-2 text-sm ${bg} rounded-xl my-2`}>
                                             <p className="px-3 py-2 text-center">{muhurta}</p>
                                             <p className="px-3 py-2 text-center">{time}</p>
                                         </div>

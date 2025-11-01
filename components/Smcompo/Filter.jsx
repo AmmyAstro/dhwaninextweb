@@ -125,6 +125,11 @@ export default function FilterBar({
     if (onSortChnage) onSortChnage(id);
   };
 
+  const handleReset = () => {
+    setSelected("popularity");
+    setIsSortOpen(false);
+    if (onSortChnage) onSortChnage("popularity");
+  };
 
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
@@ -140,16 +145,16 @@ export default function FilterBar({
 
 
             {loading ? (
-              <h5 className="text-[#000] flex items-center text-sm">
+              <h5 className="text-black flex items-center text-sm">
                 <FaWallet className="text-xl" /> &nbsp; ₹{userData.balance_amount}.00
               </h5>
             ) : (
-              <h5 className="text-[#000] text-sm"></h5>
+              <h5 className="text-black text-sm"></h5>
             )}
           </div>
           <div className="recharge-btn">
             <button
-              className="cursor-pointer text-xs sm:text-sm py-1.5 px-4 rounded-full border border-b-green-600 text-green-600"
+              className="cursor-pointer text-xs sm:text-sm py-2 px-4 rounded-full border border-b-green-600 text-green-600"
               onClick={onRecharge}
             >
               {t?.astrocard?.recharge || "recharge"}
@@ -158,19 +163,19 @@ export default function FilterBar({
         </div>
 
         <div className="flex items-center justify-between gap-5 filter-sort-search">
-          <div className="fixed z-22 bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3  md:bg-transparent flex items-center justify-center sm:gap-3">
-            <div className="relative filter-btn">
-              {/* <button
+          <div className="fixed z-22 w-full bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3  md:bg-transparent flex items-center  justify-evenly sm:gap-3">
+            {/* <div className="relative hidden filter-btn">
+              <button
                 className="text-xs cursor-pointer sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setShowPopup(true)}
               >
                 <IoFilterOutline className="text-[#000]" />
                 <h5 className="text-[#000]">Filter</h5>
-              </button> */}
+              </button>
 
               {showPopup && (
-                <div className="bg-gradient-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-2xl p-4 space-y-3 w-100">
-                  <div className="bg-white w-[100%] max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
+                <div className="bg-linear-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-2xl p-4 space-y-3 w-100">
+                  <div className="bg-white w-full max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
                     <button
                       onClick={() => setShowPopup(false)}
                       className="absolute text-xl font-bold text-gray-500 top-2 right-3 hover:text-black"
@@ -239,49 +244,61 @@ export default function FilterBar({
                   </div>
                 </div>
               )}
-            </div>
+            </div> */}
+
 
             <div className="relative sort-btn">
               <button
                 className="sort-button cursor-pointer text-xs sm:text-sm py-2 px-8 w-fit bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setIsSortOpen((prev) => !prev)}
               >
-                <HiOutlineSortDescending className="text-[#000]" />
-                <h5 className="text-[#000]">{t?.astrocard?.sort || "Sort"}</h5>
+                <HiOutlineSortDescending className="text-black" />
+                <h5 className="text-black">{t?.astrocard?.sort || "Sort"}</h5>
               </button>
-    {isSortOpen && (
-  <div className="absolute left-0 z-30 w-64 p-4 mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-gradient-to-r from-yellow-100 to-yellow-200 top-full">
-    {sortOptions.map((option) => (
-      <label
-        key={option.id}
-        className="flex items-center gap-2 cursor-pointer"
-      >
-        <input
-          type="radio"
-          name="sort"
-          value={option.id}
-          checked={selected === option.id}
-          onChange={() => handleSortSelect(option.id)}
-          className="text-blue-500 form-radio"
-        />
-        <span className="text-sm text-gray-800">{option.label}</span>
-      </label>
-    ))}
-  </div>
-)}
+              {isSortOpen && (
+                <div className="absolute sm:left-0 -left-16  z-30 w-50 sm:w-64 p-4 sm:mt-2 space-y-3 bg-white rounded-2xl shadow-lg bg-linear-to-r from-yellow-100 to-yellow-200 -top-50 md:top-full">
+                  {sortOptions.map((option) => (
+                    <label
+                      key={option.id}
+                      className="flex items-center gap-2 cursor-pointer"
+                    >
+                      <input
+                        type="radio"
+                        name="sort"
+                        value={option.id}
+                        checked={selected === option.id}
+                        onChange={() => handleSortSelect(option.id)}
+                        className="text-blue-500 form-radio"
+                      />
+                      <span className="sm:text-sm text-xs text-gray-800">{option.label}</span>
+                    </label>
+                  ))}
+                </div>
+              )}
 
             </div>
+
+            <div className="relative reset-btn">
+              <button
+                className="cursor-pointer text-xs sm:text-sm py-2 px-8 w-fit bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
+                onClick={handleReset}
+              >
+                <HiOutlineSortDescending className="text-black" />
+                <h5 className="text-black">{t?.astrocard?.reset || "Reset"}</h5>
+              </button>
+            </div>
+
           </div>
 
-          <div className="search-astro h-[2.5rem] w-[8rem] sm:w-[17rem] flex items-center gap-1 px-5 rounded-full border border-green-600">
+          <div className="search-astro h-[2.1rem] w-50 sm:w-68 flex items-center gap-1 px-5 rounded-full border border-green-600">
             <CustomInput
               type="text"
               placeholder={t?.astrocard?.search || "Search by name.."}
-              className="w-full text-[#000] p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[12px]"
+              className="w-full text-black p-0 px-1 text-sm sm:text-md outline-none border-none rounded-full placeholder:text-[12px]"
               value={searchValue}
               onChange={onSearchChange}
             />
-            <IoSearch className="text-[#000]" />
+            <IoSearch className="text-black" />
           </div>
         </div>
       </div>
