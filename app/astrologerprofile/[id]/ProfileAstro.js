@@ -19,7 +19,7 @@ import GiftPop from "@/components/Smcompo/GiftPop";
 
 
 
-export default function ProfileAstro({serverData,serverreviewdata}) {
+export default function ProfileAstro({ serverData, serverreviewdata }) {
   const router = useRouter();
   const { id } = useParams();
   const dispatch = useDispatch();
@@ -27,7 +27,7 @@ export default function ProfileAstro({serverData,serverreviewdata}) {
 
   const astrologerdetail = serverData?.profile;
 
-const [showGiftPopup, setShowGiftPopup] = useState(false);
+  const [showGiftPopup, setShowGiftPopup] = useState(false);
 
   const [astrofollow, setAstroFollow] = useState("");
   const [hide, setHide] = useState(true);
@@ -46,9 +46,9 @@ const [showGiftPopup, setShowGiftPopup] = useState(false);
   }, [dispatch, id]);
 
 
-  useEffect(()=>{
+  useEffect(() => {
 
-  },[serverreviewdata])
+  }, [serverreviewdata])
 
 
 
@@ -295,7 +295,7 @@ const [showGiftPopup, setShowGiftPopup] = useState(false);
               </div>
             </div>
 
-           <div className="flex flex-col shadow-xl rounded-2xl p-4 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
+            <div className="flex flex-col shadow-xl rounded-2xl p-4 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
               <h5 className="text-lg font-semibold  text-gray-800 text-center mb-4">
                 Ratings & Reviews
               </h5>
@@ -326,17 +326,17 @@ const [showGiftPopup, setShowGiftPopup] = useState(false);
                                 )}
                               </p>
                               <div>
-                                  {[...Array(review?.star)].map((_, i) => (
-      <span
-        key={i}
-        style={{ color: i < review.star ? 'gold' : 'lightgray', fontSize: '18px' }}
-      >
-        ★
-      </span>
-    ))}
-                                </div>
-                                
-                             
+                                {[...Array(review?.star)].map((_, i) => (
+                                  <span
+                                    key={i}
+                                    style={{ color: i < review.star ? 'gold' : 'lightgray', fontSize: '18px' }}
+                                  >
+                                    ★
+                                  </span>
+                                ))}
+                              </div>
+
+
                             </div>
                           </div>
 
@@ -372,7 +372,7 @@ const [showGiftPopup, setShowGiftPopup] = useState(false);
               ) : (
                 <div className="text-gray-500">No reviews yet</div>
               )}
-            </div> 
+            </div>
           </div>
         </div>
       </div>
@@ -400,7 +400,7 @@ const [showGiftPopup, setShowGiftPopup] = useState(false);
           </div>
         </div>
       )}
-<GiftPop open={showGiftPopup} onClose={() => setShowGiftPopup(false)} />
+      <GiftPop open={showGiftPopup} astrologername={astro?.full_name} astro_id={astro?.id} onClose={() => setShowGiftPopup(false)} />
 
       <AlertLoading show={loading} title="Please Wait.." />
       <AlertLoading show={astrologerloading} title="Please Wait" />

@@ -24,6 +24,7 @@ import idSaga from './chatSaga/idSaga';
 import AstrologerDetailSaga from './astrology-api-saga/AstrologerDetailSaga.js';
 import CallSendSaga from "./call/CallSendSaga.js";
 import reviewSaga from "./user/reviewSaga.js";
+import watchGiftSaga from "./gift/giftSaga.js";
 
 
 export default function* rootSaga() {
@@ -51,6 +52,7 @@ export default function* rootSaga() {
   AstrologerDetailSaga(),
   CallSendSaga(),
   reviewSaga(),
+  watchGiftSaga()
   ]);
 }
 

@@ -39,6 +39,7 @@ import AstrologerDetail from "./reducer/astrologer/AstrologerDetail.js";
 
 import sendCallRequestSlice from "./reducer/call/sendCallRequestSlice.js";
 import reviewSlice from "./reducer/auth/reviewSlice.js";
+import giftSlice from "./reducer/giftSlice/giftSlice.js";
 
 
 
@@ -117,6 +118,7 @@ const rootReducer = combineReducers({
  astrologerdetail:AstrologerDetail,
  send_request_call:sendCallRequestSlice,
  review:reviewSlice,
+ gift:giftSlice,
 
   [astrologyApi.reducerPath]: astrologyApi.reducer
 });

@@ -5,7 +5,7 @@ import { fetchPack, fetchPackFail, fetchPackSucess } from "../../reducer/payment
 
 
 const packData = (payload) => {
-      console.log("zxaZaSZ",2);
+    
  return axios.get(API_ENDPOINTS.RECHARGE_PACKAGE);
 }
 

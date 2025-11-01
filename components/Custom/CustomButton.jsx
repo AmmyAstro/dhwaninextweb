@@ -9,6 +9,7 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
 import { useSelector } from "react-redux";
 
 
+
 const variantClasses = {
   purple:
     "bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 hover:bg-purple-600 text-white rounded-full px-8 py-2",

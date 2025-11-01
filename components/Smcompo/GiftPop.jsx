@@ -1,25 +1,82 @@
-"use client";
+'use client'
 import Image from "next/image";
 import { IoClose } from "react-icons/io5";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import toast from "react-hot-toast";
+import { AlertLoading } from "@/app/common";
+import { addGiftRequest, clearGiftState } from "@/app/redux/reducer/giftSlice/giftSlice";
+
+
+
+
 const gifts = [
   { name: "Namaste", price: "Free", img: "/prblm/namaste.gif" },
-  { name: "Heart", price: "₹11", img: "/prblm/heart.gif" },
-  { name: "Rose", price: "₹21", img: "/prblm/rose.gif" },
-  { name: "Chocolate", price: "₹51", img: "/prblm/chocolate-bar.gif" },
-  { name: "Teddy", price: "₹51", img: "/prblm/teddy-bear.gif" },
-  { name: "Cupcake", price: "₹51", img: "/prblm/cupcake.gif" },
-  { name: "Rudraksh Mala", price: "₹101", img: "/prblm/wreath.gif" },
-  { name: "Bouquet", price: "₹101", img: "/prblm/bouquet.gif" },
-  { name: "Ittar", price: "₹151", img: "/prblm/perfume.gif" },
-//   { name: "Shivling", price: "₹251", img: "/gifts/shivling.png" },
-  { name: "Dakshina", price: "₹501", img: "/prblm/kalash-pot.gif" },
+  { name: "Heart", price: "11", img: "/prblm/heart.gif" },
+  { name: "Rose", price: "21", img: "/prblm/rose.gif" },
+  { name: "Chocolate", price: "51", img: "/prblm/chocolate-bar.gif" },
+  { name: "Teddy", price: "51", img: "/prblm/teddy-bear.gif" },
+  { name: "Cupcake", price: "51", img: "/prblm/cupcake.gif" },
+  { name: "Rudraksh Mala", price: "101", img: "/prblm/wreath.gif" },
+  { name: "Bouquet", price: "101", img: "/prblm/bouquet.gif" },
+  { name: "Ittar", price: "151", img: "/prblm/perfume.gif" },
+  { name: "Dakshina", price: "501", img: "/prblm/kalash-pot.gif" },
 ];
 
-export default function GiftPop({ open, onClose }) {
+export default function GiftPop({ open, onClose,astrologername,astro_id }) {
+
+  const dispatch= useDispatch();
+  // --- HOOKS ALWAYS FIRST ---
   const [selected, setSelected] = useState(null);
   const [balance, setBalance] = useState(0);
   const rechargeOptions = [99, 200, 500, 1000, 2000];
+  const {  userData } = useSelector((state) => state.getuserDetail);
+  const {loading,successMessage,responsedata} = useSelector((state) => state.gift);
+  
+
+  
+
+  useEffect(() => {
+    console.log("SAasa",responsedata?.update_price);
+  }, [userData,responsedata]);
+
+ useEffect(() => {
+ if(successMessage ===  200){
+  toast.success("🎉Your gift has been sent with love!");
+  onClose();
+  dispatch(clearGiftState());
+ }
+  
+  }, [successMessage,userData]);
+
+const sendGift = () => {
+  if (!selected) {
+    toast.error("Please select one gift");
+    return;
+  }
+let gift_price=0;
+  if(selected?.price === "Free"){
+    gift_price=0;
+  }else{
+    gift_price=selected?.price;
+  }
+ 
+
+  const payload={
+     astro_id:astro_id,
+     giftname:selected?.name || "",
+     giftprice:gift_price || 0,
+     user_name:userData?.full_name,
+     astro_name:astrologername
+  }
+
+  dispatch(addGiftRequest(payload));
+
+  
+
+
+};
+
 
   if (!open) return null;
 
@@ -41,9 +98,9 @@ export default function GiftPop({ open, onClose }) {
           {gifts.map((gift, i) => (
             <div
               key={i}
-              onClick={() => setSelected(gift.name)}
+              onClick={() => setSelected(gift)}
               className={`cursor-pointer flex flex-col items-center justify-center w-[70px] sm:w-[110px] h-[100px] bg-white shadow-purple-200 shadow-xl rounded-2xl  hover:scale-110 transition-all border ${
-                selected === gift.name
+                selected?.name === gift.name
                   ? "border-yellow-500 shadow-inner"
                   : "border-transparent "
               }`}
@@ -58,7 +115,7 @@ export default function GiftPop({ open, onClose }) {
               <p className="text-xs sm:text-xs text-center mt-1 font-medium text-gray-800">
                 {gift.name}
               </p>
-              <p className="text-[11px] text-gray-500">{gift.price}</p>
+              <p className="text-[11px] text-gray-500">₹{gift.price}</p>
             </div>
           ))}
         </div>
@@ -77,21 +134,34 @@ export default function GiftPop({ open, onClose }) {
               </button>
             ))}
           </div>
-          <p className="text-[12px] text-center mt-2 text-yellow-700 font-medium">
+          {/* <p className="text-[12px] text-center mt-2 text-yellow-700 font-medium">
             Get ₹49 cashback in wallet on this recharge.
-          </p>
+          </p> */}
         </div>
 
         <div className="flex justify-between items-center">
           <div>
-            <p className="text-gray-700 font-semibold">₹{balance}</p>
-            <p className="text-xs text-gray-500">Low Balance</p>
+            {
+              responsedata?.update_price ? 
+  <p className="text-gray-700 font-semibold">₹{responsedata?.update_price}.00</p>
+
+  :
+    <p className="text-gray-700 font-semibold">₹{userData?.balance_amount}.00</p>
+
+
+            }
+          
+            <p className="text-xs text-gray-500">Wallet Balance</p>
           </div>
-          <button className="px-6 py-2 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold rounded-full shadow-[4px_4px_10px_#b9b9b9,-4px_-4px_10px_#ffffffa0] transition-all">
-            RECHARGE & SEND
+          <button 
+          className="px-6 py-2 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold 
+          rounded-full shadow-[4px_4px_10px_#b9b9b9,-4px_-4px_10px_#ffffffa0] transition-all" 
+          onClick={sendGift}>
+            Send
           </button>
         </div>
       </div>
+      <AlertLoading show={loading} title="Please Wait.."/>
     </div>
   );
 }
