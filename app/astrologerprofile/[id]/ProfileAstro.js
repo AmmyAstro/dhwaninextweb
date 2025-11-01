@@ -14,19 +14,20 @@ import { getAstrologerData, RequestAstrologerDetail } from "@/app/redux/reducer/
 import Link from "next/link";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import CustomButton from "@/components/Custom/CustomButton";
+import GiftPop from "@/components/Smcompo/GiftPop";
 
 
 
-
-export default function ProfileAstro({serverData}) {
+export default function ProfileAstro({ serverData }) {
   const router = useRouter();
   const { id } = useParams();
   const dispatch = useDispatch();
 
 
-const astrologerdetail= serverData?.profile;
+  const astrologerdetail = serverData?.profile;
 
- 
+const [showGiftPopup, setShowGiftPopup] = useState(false);
+
   const [astrofollow, setAstroFollow] = useState("");
   const [hide, setHide] = useState(true);
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -37,35 +38,35 @@ const astrologerdetail= serverData?.profile;
   const { astrologerloading, astrologerdata: astro } = useSelector(
     (state) => state.astrologerdetail
   );
-    useEffect(() => {
+  useEffect(() => {
     if (id) {
       dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
- }
+    }
   }, [dispatch, id]);
 
 
 
-useEffect(() => {
- if( typeof astrologerdetail && Object.keys(astrologerdetail).length > 0){
-dispatch(getAstrologerData(astrologerdetail));
-    return;
-  }
-
-  if (!astro || astro.length === 0) {
- dispatch(RequestAstrologerDetail({ astro_id: parseInt(id) }));
+  useEffect(() => {
+    if (typeof astrologerdetail && Object.keys(astrologerdetail).length > 0) {
+      dispatch(getAstrologerData(astrologerdetail));
+      return;
     }
 
- 
-  }, [dispatch,id,astrologerdetail,astro]);
+    if (!astro || astro.length === 0) {
+      dispatch(RequestAstrologerDetail({ astro_id: parseInt(id) }));
+    }
 
-  
 
-useEffect(() => {
+  }, [dispatch, id, astrologerdetail, astro]);
+
+
+
+  useEffect(() => {
     if (resposeData?.follow_status !== undefined) {
       setAstroFollow(resposeData.follow_status);
     }
   }, [resposeData]);
-const follow = () => {
+  const follow = () => {
     dispatch(
       fetchUsersRequest({
         astro_id: parseInt(id),
@@ -80,23 +81,23 @@ const follow = () => {
   };
 
 
-    const { data = [] } = useSelector((state) => state.astrologerReducer);
+  const { data = [] } = useSelector((state) => state.astrologerReducer);
 
 
-    useEffect(() => {
-if (!data?.sortedAstrologers || data.sortedAstrologers.length === 0) {
-   dispatch(fetchAstrologers({ page: 1, limit: 6 }));
-  }
-}, [dispatch, data.sortedAstrologers, data]);
-const astrologersData = Array.isArray(data?.sortedAstrologers)
-  ? data.sortedAstrologers
-  : Array.isArray(data?.astrologers)
-  ? data.astrologers
-  : [];
-const astrologerlist = astrologersData
-  .filter(item => item.availability === 1)
-  .slice(0, 6);
-const useunfollow = () => setShowConfirmModal(true);
+  useEffect(() => {
+    if (!data?.sortedAstrologers || data.sortedAstrologers.length === 0) {
+      dispatch(fetchAstrologers({ page: 1, limit: 6 }));
+    }
+  }, [dispatch, data.sortedAstrologers, data]);
+  const astrologersData = Array.isArray(data?.sortedAstrologers)
+    ? data.sortedAstrologers
+    : Array.isArray(data?.astrologers)
+      ? data.astrologers
+      : [];
+  const astrologerlist = astrologersData
+    .filter(item => item.availability === 1)
+    .slice(0, 6);
+  const useunfollow = () => setShowConfirmModal(true);
 
   const unfollow = (confirm) => {
     if (confirm) {
@@ -127,7 +128,7 @@ const useunfollow = () => setShowConfirmModal(true);
     <div className="w-full p-3 pt-5 md:pt-5">
       <div className="max-w-7xl p-3 mx-auto rounded-lg shadow-md  md:p-6">
         <div className="flex items-start justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
-          <div className="flex flex-col items-center gap-2">
+          <div className="flex flex-col items-center justify-center gap-2">
             <Image
               src={`/ds-img/${astrologerdetail?.profile_image}`}
               alt={`Profile of ${astrologerdetail?.full_name}`}
@@ -138,19 +139,30 @@ const useunfollow = () => setShowConfirmModal(true);
 
             {astrofollow === 1 ? (
 
-                <CustomButton variant="yellow" onClick={useunfollow}   
+              <CustomButton variant="yellow" onClick={useunfollow}
                 className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit">
-                                        <h5 className="text-[#fff]">Following</h5>
-                                      </CustomButton>
-            
-            ) : (
-             
+                <h5 className="text-white ">Following</h5>
+              </CustomButton>
 
-               <CustomButton variant="yellow" onClick={follow}   
+            ) : (
+
+
+              <CustomButton variant="yellow" onClick={follow}
                 className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit">
-                                        <h5 className="text-[#fff]">Follow</h5>
-                                      </CustomButton>
+                <h5 className="text-white">Follow</h5>
+              </CustomButton>
             )}
+
+            <button
+              onClick={() => setShowGiftPopup(true)}
+              className="relative shine-text mt-7 px-5 py-2 rounded-full text-white font-medium
+             bg-linear-to-r from-pink-500 to-red-500 shadow-[4px_4px_8px_rgba(0,0,0,0.2)]
+             overflow-hidden transition-transform duration-300 hover:scale-105">
+              🎁 Send Gift
+
+            </button>
+
+
           </div>
 
           <div className="flex flex-col gap-5 sm:flex-row md:items-start sm:gap-5 lg:gap-20">
@@ -241,20 +253,20 @@ const useunfollow = () => setShowConfirmModal(true);
                         key={index}
                         className="flex items-center justify-around gap-3 bg-[#ffffffe7] rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 p-3 w-[220px]"
                       >
-                   
-                          <Image
-                        src={`/ds-img/${astro?.profile_image}`}
-                              alt={astro?.full_name}
-                            width={60}
-                            height={60}
-                            className="rounded-full object-cover"
-                                  onClick={() =>
-                        router.push(
-                          `/astrologerprofile/${astro?.id}`
-                        )
-                      }
-                          />
-                    
+
+                        <Image
+                          src={`/ds-img/${astro?.profile_image}`}
+                          alt={astro?.full_name}
+                          width={60}
+                          height={60}
+                          className="rounded-full object-cover"
+                          onClick={() =>
+                            router.push(
+                              `/astrologerprofile/${astro?.id}`
+                            )
+                          }
+                        />
+
 
                         <div className="flex flex-col items-start">
                           <Link href={`/astrologerprofile/${astro?.id}`}>
@@ -375,6 +387,7 @@ const useunfollow = () => setShowConfirmModal(true);
           </div>
         </div>
       )}
+<GiftPop open={showGiftPopup} onClose={() => setShowGiftPopup(false)} />
 
       <AlertLoading show={loading} title="Please Wait.." />
       <AlertLoading show={astrologerloading} title="Please Wait" />

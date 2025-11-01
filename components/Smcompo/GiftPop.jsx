@@ -1,0 +1,97 @@
+"use client";
+import Image from "next/image";
+import { IoClose } from "react-icons/io5";
+import { useState } from "react";
+const gifts = [
+  { name: "Namaste", price: "Free", img: "/prblm/namaste.gif" },
+  { name: "Heart", price: "₹11", img: "/prblm/heart.gif" },
+  { name: "Rose", price: "₹21", img: "/prblm/rose.gif" },
+  { name: "Chocolate", price: "₹51", img: "/prblm/chocolate-bar.gif" },
+  { name: "Teddy", price: "₹51", img: "/prblm/teddy-bear.gif" },
+  { name: "Cupcake", price: "₹51", img: "/prblm/cupcake.gif" },
+  { name: "Rudraksh Mala", price: "₹101", img: "/prblm/wreath.gif" },
+  { name: "Bouquet", price: "₹101", img: "/prblm/bouquet.gif" },
+  { name: "Ittar", price: "₹151", img: "/prblm/perfume.gif" },
+//   { name: "Shivling", price: "₹251", img: "/gifts/shivling.png" },
+  { name: "Dakshina", price: "₹501", img: "/prblm/kalash-pot.gif" },
+];
+
+export default function GiftPop({ open, onClose }) {
+  const [selected, setSelected] = useState(null);
+  const [balance, setBalance] = useState(0);
+  const rechargeOptions = [99, 200, 500, 1000, 2000];
+
+  if (!open) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/10 ">
+      <div className="relative w-[70%] max-w-md sm:max-w-xl rounded-3xl p-6 bg-white backdrop-blur-lg border border-white/30 shadow-[8px_8px_20px_#bebebe,-8px_-8px_20px_#ffffff1a]">
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 text-gray-800 hover:text-red-600 transition-all"
+        >
+          <IoClose size={28} />
+        </button>
+
+        <h2 className="text-xl font-bold text-center text-[#2f1254] mb-4 drop-shadow">
+          Send Gifts
+        </h2>
+
+        <div className="grid grid-cols-4 sm:grid-cols-4 gap-3 sm:gap-4 justify-items-center mb-5">
+          {gifts.map((gift, i) => (
+            <div
+              key={i}
+              onClick={() => setSelected(gift.name)}
+              className={`cursor-pointer flex flex-col items-center justify-center w-[70px] sm:w-[110px] h-[100px] bg-white shadow-purple-200 shadow-xl rounded-2xl  hover:scale-110 transition-all border ${
+                selected === gift.name
+                  ? "border-yellow-500 shadow-inner"
+                  : "border-transparent "
+              }`}
+            >
+              <Image
+                src={gift.img}
+                alt={gift.name}
+                width={40}
+                height={40}
+                className="object-contain"
+              />
+              <p className="text-xs sm:text-xs text-center mt-1 font-medium text-gray-800">
+                {gift.name}
+              </p>
+              <p className="text-[11px] text-gray-500">{gift.price}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="w-full bg-white/40 p-3 rounded-xl shadow-inner border border-white/40 mb-4">
+          <p className="text-center text-sm font-semibold text-[#2f1254] mb-2">
+            Recharge to seek blessing
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {rechargeOptions.map((amt) => (
+              <button
+                key={amt}
+                className="px-3 py-2 text-xs sm:text-sm rounded-full bg-yellow-100 hover:bg-yellow-300 text-[#2f1254] font-semibold shadow-[2px_2px_6px_#b9b9b9]"
+              >
+                ₹{amt}
+              </button>
+            ))}
+          </div>
+          <p className="text-[12px] text-center mt-2 text-yellow-700 font-medium">
+            Get ₹49 cashback in wallet on this recharge.
+          </p>
+        </div>
+
+        <div className="flex justify-between items-center">
+          <div>
+            <p className="text-gray-700 font-semibold">₹{balance}</p>
+            <p className="text-xs text-gray-500">Low Balance</p>
+          </div>
+          <button className="px-6 py-2 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold rounded-full shadow-[4px_4px_10px_#b9b9b9,-4px_-4px_10px_#ffffffa0] transition-all">
+            RECHARGE & SEND
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
