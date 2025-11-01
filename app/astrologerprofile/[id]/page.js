@@ -22,35 +22,36 @@ async function getReview(id) {
     Authorization: `Bearer ${token}`,
     "Content-Type": "application/json",
   };
-
-
-  console.log("dad",headers);
-
-  const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
-    cache: "no-store",
-    headers,
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || "Failed to fetch review data");
-  }
-
-  const data = await response.json();
-  console.log("AaXA", data);
-  return data;
 }
+
+
+
+
+//   const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
+//     cache: "no-store",
+//     headers,
+//   });
+
+//   if (!response.ok) {
+//     const errorData = await response.json().catch(() => ({}));
+//     throw new Error(errorData.message || "Failed to fetch review data");
+//   }
+
+//   const data = await response.json();
+//   console.log("AaXA", data);
+//   return data;
+// }
 
 
 export default async function Page({params}){
 
   const astroid= params?.id;
    let astrologerdata=[]
-   let reviewdata=[];
+
   try {
 
   astrologerdata=await getAstrologer(astroid);
-  reviewdata = await getReview(astroid);
+
 
 
 
