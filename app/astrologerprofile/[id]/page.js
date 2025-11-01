@@ -1,32 +1,56 @@
-import { API_ENDPOINTS } from "@/app/redux/config/apiConfig";
+import { API_ENDPOINTS, getAuthHeaders } from "@/app/redux/config/apiConfig";
 
 import axios from "axios";
 import ProfileAstro from "./ProfileAstro";
 
 
+
 async function getAstrologer(id){
-
-
-
-  const response= await fetch(`${API_ENDPOINTS.ASTROLOGER_DETAIL}?astro_id=${id}`,{
+ const response= await fetch(`${API_ENDPOINTS.ASTROLOGER_DETAIL}?astro_id=${id}`,{
       cache: "no-store",
   })
-
-
-  console.log("server",1);
-   if (!response.ok) 
+if (!response.ok) 
     throw new Error("Failed to fetch server-side review data");
     return response.json();
 }
+
+async function getReview(id) {
+  if (!id) throw new Error("astro_id is required");
+
+  const token = getAuthHeaders();
+  const headers = {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+  };
+
+
+  console.log("dad",headers);
+
+  const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
+    cache: "no-store",
+    headers,
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.message || "Failed to fetch review data");
+  }
+
+  const data = await response.json();
+  console.log("AaXA", data);
+  return data;
+}
+
 
 export default async function Page({params}){
 
   const astroid= params?.id;
    let astrologerdata=[]
+   let reviewdata=[];
   try {
 
   astrologerdata=await getAstrologer(astroid);
-
+  reviewdata = await getReview(astroid);
 
 
 

@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { useLanguage } from "@/app/context/LangContext";
 import SignInModal from "../Homepagecomp/Signin/Signin";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
+import { useSelector } from "react-redux";
 
 
 const variantClasses = {
@@ -36,14 +37,22 @@ export default function CustomButton({
   const [isMounted, setIsMounted] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const { messages: t } = useLanguage();
-    const token = cookieHelper.get("access_token");
 
-  useEffect(() => {
-  setIsMounted(!!token);
- }, [token]);
+
+  const {token}= useSelector((state=>state.auth));
+
+   useEffect(() => {
+    const cookieToken = cookieHelper.get("access_token"); 
+    if (token || cookieToken) {
+      setIsMounted(true);
+    }
+  }, [token]);
 
   const loginpopup = () => {
+    
+          
     toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
+        
    
   };
 

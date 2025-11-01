@@ -14,6 +14,8 @@ import { FaWallet } from "react-icons/fa";
 import LanguageSwitcher from "../components/Custom/LangSwitcher";
 import { useLanguage } from "../app/context/LangContext";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
+import { logout } from "@/app/redux/reducer/auth/authSlice";
+
 
 
 
@@ -23,6 +25,8 @@ export default function Header({ openSignInModal }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
   const dispatch = useDispatch();
+
+
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -48,7 +52,7 @@ export default function Header({ openSignInModal }) {
     toast.success(t?.header?.logoutSuccess || "Logout successfully", {
       position: "top-center",
     });
-    persistor.purge();
+  dispatch(logout());
     router.push("/");
     dispatch(resetPaymentStatus());
     setIsLoggedIn(false);

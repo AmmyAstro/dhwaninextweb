@@ -13,6 +13,8 @@ import { getHistoryRequest } from "@/app/redux/reducer/astrologer/getFollowHisto
 import { getAstrologerData, RequestAstrologerDetail } from "@/app/redux/reducer/astrologer/AstrologerDetail";
 import Link from "next/link";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+import CustomButton from "@/components/Custom/CustomButton";
+
 
 
 
@@ -44,11 +46,7 @@ const astrologerdetail= serverData?.profile;
 
 
 useEffect(() => {
-
-
-
-
-  if( typeof astrologerdetail && Object.keys(astrologerdetail).length > 0){
+ if( typeof astrologerdetail && Object.keys(astrologerdetail).length > 0){
 dispatch(getAstrologerData(astrologerdetail));
     return;
   }
@@ -98,11 +96,7 @@ const astrologersData = Array.isArray(data?.sortedAstrologers)
 const astrologerlist = astrologersData
   .filter(item => item.availability === 1)
   .slice(0, 6);
-
-
-
-
-  const useunfollow = () => setShowConfirmModal(true);
+const useunfollow = () => setShowConfirmModal(true);
 
   const unfollow = (confirm) => {
     if (confirm) {
@@ -143,19 +137,19 @@ const astrologerlist = astrologersData
             />
 
             {astrofollow === 1 ? (
-              <button
-                className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit"
-                onClick={useunfollow}
-              >
-                Following
-              </button>
+
+                <CustomButton variant="yellow" onClick={useunfollow}   
+                className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit">
+                                        <h5 className="text-[#fff]">Following</h5>
+                                      </CustomButton>
+            
             ) : (
-              <button
-                className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit"
-                onClick={follow}
-              >
-                Follow
-              </button>
+             
+
+               <CustomButton variant="yellow" onClick={follow}   
+                className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit">
+                                        <h5 className="text-[#fff]">Follow</h5>
+                                      </CustomButton>
             )}
           </div>
 
