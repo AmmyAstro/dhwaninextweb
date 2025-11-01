@@ -18,7 +18,7 @@ import CustomButton from "@/components/Custom/CustomButton";
 
 
 
-export default function ProfileAstro({serverData}) {
+export default function ProfileAstro({serverData,serverreviewdata}) {
   const router = useRouter();
   const { id } = useParams();
   const dispatch = useDispatch();
@@ -42,6 +42,11 @@ const astrologerdetail= serverData?.profile;
       dispatch(getHistoryRequest({ astro_id: parseInt(id) }));
  }
   }, [dispatch, id]);
+
+
+  useEffect(()=>{
+
+  },[serverreviewdata])
 
 
 
@@ -277,15 +282,15 @@ const useunfollow = () => setShowConfirmModal(true);
               </div>
             </div>
 
-            {/* <div className="flex flex-col shadow-xl rounded-2xl p-4 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
+           <div className="flex flex-col shadow-xl rounded-2xl p-4 items-center flex-1 bg-linear-to-r from-yellow-50  md:p-6 via-violet-50 to-purple-100">
               <h5 className="text-lg font-semibold  text-gray-800 text-center mb-4">
                 Ratings & Reviews
               </h5>
 
-              {reviewsComments.length > 0 ? (
+              {serverreviewdata?.length > 0 ? (
                 <>
                   <div className="w-full max-w-xl space-y-5">
-                    {reviewsComments
+                    {serverreviewdata
                       .slice(0, showAll ? reviewsComments.length : 2)
                       .map((review, i) => (
                         <div
@@ -294,7 +299,7 @@ const useunfollow = () => setShowConfirmModal(true);
                         >
                           <div className="flex justify-between items-center mb-2">
                             <h5 className="font-semibold text-gray-700">
-                              {review.name?.split(" ")[0]}
+                              {review?.user_name?.split(" ")[0]}
                             </h5>
                             <div className="text-right">
                               <p className="text-xs text-gray-400">
@@ -307,18 +312,25 @@ const useunfollow = () => setShowConfirmModal(true);
                                   }
                                 )}
                               </p>
-                              <div
-                                dangerouslySetInnerHTML={{
-                                  __html: review.ratingHTML,
-                                }}
-                              />
+                              <div>
+                                  {[...Array(review?.star)].map((_, i) => (
+      <span
+        key={i}
+        style={{ color: i < review.star ? 'gold' : 'lightgray', fontSize: '18px' }}
+      >
+        ★
+      </span>
+    ))}
+                                </div>
+                                
+                             
                             </div>
                           </div>
 
                           <hr className="border-gray-200 mb-3" />
 
                           <div className="text-sm italic text-gray-600 mb-2">
-                            {review.comments}
+                            {review?.comment}
                           </div>
 
                           {review.Astroreply && (
@@ -333,7 +345,7 @@ const useunfollow = () => setShowConfirmModal(true);
                       ))}
                   </div>
 
-                  {!showAll && reviewsComments.length > 2 && (
+                  {/* {!showAll && reviewsComments.length > 2 && (
                     <div className="mt-5">
                       <button
                         onClick={() => setShowAll(true)}
@@ -342,12 +354,12 @@ const useunfollow = () => setShowConfirmModal(true);
                         View More
                       </button>
                     </div>
-                  )}
+                  )} */}
                 </>
               ) : (
                 <div className="text-gray-500">No reviews yet</div>
               )}
-            </div> */}
+            </div> 
           </div>
         </div>
       </div>
