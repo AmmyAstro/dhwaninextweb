@@ -23,12 +23,14 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
 
     const offers = [50, 100, 200, 500];
     const dispatch = useDispatch();
-    const { statusCode } = useSelector((state) => state.recharge_payment);
+
     const [user, setUserData] = useState("");
 
    
     
       const { userData } = useSelector((state) => state.getuserDetail);
+
+          const { statusCode } = useSelector((state) => state.recharge_payment);
 
     useEffect(() => {
 
@@ -56,6 +58,8 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
 
         }
     }, [statusCode, astro_id, dispatch, reqmode, router]);
+
+
     const handleCheckout = async (amount) => {
         try {
             setLoading(true);
@@ -126,6 +130,9 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
         } finally {
         }
     };
+
+
+    ``
     return (
         <div>
             <Script
