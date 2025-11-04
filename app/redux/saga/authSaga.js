@@ -7,11 +7,17 @@ import {
   verifyOtpFailure,
   verifyOtpSuccess,
   verifyOtpRequest,
+  sendRequestName,
+  updateNameDone
 } from "../reducer/auth/authSlice";
 import { API_ENDPOINTS } from "../config/apiConfig";
 
 const sendOtpApi = (payload) => axios.post(API_ENDPOINTS.CUSTOMER_LOGIN, payload);
 const verifyOtpApi = (payload) => axios.post(API_ENDPOINTS.OTP_VERIFY, payload);
+const updatename = (payload) => axios.post(API_ENDPOINTS.USERNAME_UPDATE, payload);
+
+
+
 
 function* handleSendOtp(action) {
   try {
@@ -49,7 +55,23 @@ function* handleVerifyOtp(action) {
   }
 }
 
+
+
+function* HandleUpdateName(action){
+ try {
+   const response= yield call(updatename,action.payload);
+   console.log("aSas",response);
+  if(response?.status === 200){
+    yield put(updateNameDone(response?.data))
+  }
+ } catch (error) {
+  console.log("error",error?.message);
+ }
+
+}
+
 export default function* authSaga() {
   yield takeLatest(sendOtpRequest.type, handleSendOtp);
   yield takeLatest(verifyOtpRequest.type, handleVerifyOtp);
+  yield takeLatest(sendRequestName.type,HandleUpdateName);
 }

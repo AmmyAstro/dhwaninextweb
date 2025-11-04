@@ -36,6 +36,7 @@ export const API_ENDPOINTS = {
   REVIEW_STORE: `${API_AUTH_URL}review_save`,
   GET_REVIEW : `${API_AUTH_URL}astrologer_review_site`,
   GIFT_STORE:`${API_AUTH_URL}giftsend`,
+  USERNAME_UPDATE : `${API_AUTH_URL}auth/username`,
 };
 
 

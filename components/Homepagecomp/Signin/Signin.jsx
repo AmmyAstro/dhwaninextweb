@@ -9,11 +9,13 @@ import {
   sendOtpRequest,
   verifyOtpRequest,
   resetStatusCode,
+  sendRequestName,
 } from "@/app/redux/reducer/auth/authSlice";
 import { getUserFetch } from "@/app/redux/reducer/auth/userSlice";
 import { useLanguage } from "@/app/context/LangContext";
 import { useRouter } from "next/navigation";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
+import { AlertLoading } from "@/app/common";
 
 const SignInModal = ({ onClose }) => {
   const { messages: t } = useLanguage();
@@ -30,7 +32,7 @@ const SignInModal = ({ onClose }) => {
   const getOtpBtnRef = useRef(null);
   const getOtpvrRef = useRef(null);
 
-  const { user, token, otpSent, loading, statusCode, otpnumber } = useSelector(
+  const { user, token, otpSent, loading, statusCode, otpnumber,updatenameCode,nameloading } = useSelector(
     (state) => state.auth
   );
 
@@ -88,19 +90,59 @@ const SignInModal = ({ onClose }) => {
     if (statusCode === 200) {
       toast.success("OTP verified successfully!", { position: "top-center" });
       dispatch(resetStatusCode());
+          
+      
       cookieHelper.set("access_token", token);
       cookieHelper.set("user_detail", user);
       dispatch(getUserFetch());
-      setTimeout(() => {
-        if (user?.isReturning || user?.name) setIsReturning(true);
-        else setIsReturning(false);
-        setShowWelcomePopup(true);
-      }, 500);
+
+ setShowWelcomePopup(true);
+  
+
+
+
     } else if (statusCode === 201) {
       toast.error("Please enter a valid OTP!", { position: "top-center" });
       dispatch(resetStatusCode());
     }
   }, [statusCode, token, user, dispatch]);
+
+   useEffect(() => {
+    if (updatenameCode === 202) {
+                      toast.success(`Welcome, ${userName}!`);
+                          setShowWelcomePopup(false);
+                              onClose();
+
+    }
+  }, [updatenameCode]);
+
+
+  
+
+
+
+  const handleupdatename = () =>{
+       try {
+          if (!userName.trim()) {
+                      toast.error("Please enter your name");
+                      return;
+  }
+
+dispatch(sendRequestName({
+  name:userName || "",
+  phonenumber:phone
+}))
+
+
+
+                    
+                   
+        
+       } catch (error) {
+        
+       }
+
+  }
 
 
   const term = () => router.push("/privacyp");
@@ -259,13 +301,8 @@ const SignInModal = ({ onClose }) => {
                 />
                 <button
                   onClick={() => {
-                    if (!userName.trim()) {
-                      toast.error("Please enter your name");
-                      return;
-                    }
-                    toast.success(`Welcome, ${userName}!`);
-                    setShowWelcomePopup(false);
-                    onClose();
+                     handleupdatename()
+
                   }}
                   className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-6 py-2 rounded-full"
                 >
@@ -276,6 +313,7 @@ const SignInModal = ({ onClose }) => {
           </div>
         </div>
       )}
+      <AlertLoading show={nameloading} title="Please Wait.." />
     </div>
   );
 };

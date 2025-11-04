@@ -9,6 +9,8 @@ const initialState = {
   error: null,
   statusCode: null,
   otpnumber: null,
+  updatenameCode:null,
+  nameloading:false
 };
 
 const authSlice = createSlice({
@@ -55,9 +57,23 @@ const authSlice = createSlice({
       state.error = action.payload || "Invalid OTP";
     },
 
+    sendRequestName:(state)=>{
+     state.nameloading = true;
+
+    },
+    updateNameDone: (state,action) =>{ 
+      state.nameloading=false;
+      state.updatenameCode=202;
+ },
+
+
     resetStatusCode: (state) => {
       state.statusCode = null;
+      state.updatenameCode = null;
     },
+
+
+
 
     logout: (state) => {
       state.isLoggedIn = false;
@@ -67,6 +83,8 @@ const authSlice = createSlice({
       state.otpnumber = null;
       state.error = null;
       state.statusCode = null;
+      state.nameloading= false;
+      state.updatenameCode= null;
     },
   },
 });
@@ -78,6 +96,8 @@ export const {
   verifyOtpRequest,
   verifyOtpSuccess,
   verifyOtpFailure,
+  sendRequestName,
+  updateNameDone,
   logout,
   resetStatusCode,
 } = authSlice.actions;
