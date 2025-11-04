@@ -31,7 +31,7 @@ function* handleVerifyOtp(action) {
     const response = yield call(verifyOtpApi, action.payload);
 
 
-    console.log("xasxashxas",response);
+
     if (response?.data?.success) {
       yield put(
         verifyOtpSuccess({
