@@ -164,11 +164,10 @@ const SignInModal = ({ onClose }) => {
             </div>
 
             <button
-              className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${
-                loading
+              className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
                   ? "bg-yellow-300 cursor-not-allowed"
                   : "bg-yellow-400 hover:bg-yellow-500"
-              }`}
+                }`}
               onClick={handleGetOTP}
               disabled={loading}
               ref={getOtpBtnRef}
@@ -208,11 +207,10 @@ const SignInModal = ({ onClose }) => {
             </div>
 
             <button
-              className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${
-                loading
+              className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
                   ? "bg-yellow-300 cursor-not-allowed"
                   : "bg-yellow-400 hover:bg-yellow-500"
-              }`}
+                }`}
               onClick={handleVerifyOTP}
               disabled={loading}
               ref={getOtpvrRef}
@@ -226,7 +224,7 @@ const SignInModal = ({ onClose }) => {
       {showWelcomePopup && (
         <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[999999]">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-[90%] max-w-md text-center relative">
-      
+
             {isReturning ? (
               <>
                 <h2 className="text-2xl font-bold text-purple-700 mb-3">
