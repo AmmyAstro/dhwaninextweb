@@ -144,14 +144,14 @@ export default function Header({ openSignInModal }) {
                       </p>
                     </Link>
                   </li>
-                  <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
+                  {/* <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                     <Link href="/" className="free-drp-a flex items-center">
                       <FaWallet className="user-drp-img text-xl text-purple-900 font-semibold" />
                       <p className="user-drp-txt text-[#fff] text-sm font-semibold">
                         {t?.header?.wallet || "Wallet"}
                       </p>
                     </Link>
-                  </li>
+                  </li> */}
                 </ul>
               </div>
             )}

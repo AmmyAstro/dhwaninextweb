@@ -358,7 +358,7 @@ export default function RequestForm({ params }) {
           <div className="w-full max-w-5xl overflow-hidden bg-white border border-gray-200 shadow-lg rounded-2xl">
             <div className="bg-[#2e0854] py-4 px-6 rounded-t-2xl">
               <h2 className="text-xl font-semibold text-center text-white">
-                Request to Astrologer
+                Consultation Form
               </h2>
             </div>
 
