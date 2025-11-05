@@ -345,6 +345,7 @@ const SignInModal = ({ onClose }) => {
                   handleupdatename()
 
                 }}
+                    disabled={nameloading}
                 className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-6 py-2 rounded-full"
               >
                 Submit
@@ -354,7 +355,7 @@ const SignInModal = ({ onClose }) => {
         </div>
       }
 
-      <AlertLoading show={nameloading} title="Please Wait.." />
+     
     </div>
   );
 };

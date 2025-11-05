@@ -18,7 +18,7 @@ if (!response.ok)
 async function getReview(id) {
 
 
-  console.log("ASAs",id);
+
   if (!id) throw new Error("astro_id is required");
 
 const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
@@ -32,6 +32,8 @@ const response = await fetch(`${API_ENDPOINTS.GET_REVIEW}?astro_id=${id}`, {
   }
 
   const data = await response.json();
+
+
 
   return data?.reviewdata;
 }

@@ -48,6 +48,8 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
 
   useEffect(() => {
 
+
+
   }, [serverreviewdata])
 
 
@@ -304,7 +306,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
                 <>
                   <div className="w-full max-w-xl space-y-5">
                     {serverreviewdata
-                      .slice(0, showAll ? reviewsComments.length : 2)
+                      .slice(0, showAll ? serverreviewdata.length : 3)
                       .map((review, i) => (
                         <div
                           key={i}
@@ -346,19 +348,19 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
                             {review?.comment}
                           </div>
 
-                          {review.Astroreply && (
+                          {review?.reply_to && (
                             <div className="bg-gray-50 p-3 rounded-md text-sm text-black border-l-4 border-blue-400">
                               <strong className="text-gray-700">
-                                {profileData?.name || "Astrologer"}:
+                                {review?.astro_name || "Astrologer"}:
                               </strong>{" "}
-                              <i >{review.Astroreply}</i>
+                              <i >{review?.reply_to}</i>
                             </div>
                           )}
                         </div>
                       ))}
                   </div>
 
-                  {/* {!showAll && reviewsComments.length > 2 && (
+                  {!showAll && serverreviewdata?.length > 2 && (
                     <div className="mt-5">
                       <button
                         onClick={() => setShowAll(true)}
@@ -367,7 +369,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
                         View More
                       </button>
                     </div>
-                  )} */}
+                  )}
                 </>
               ) : (
                 <div className="text-gray-500">No reviews yet</div>
