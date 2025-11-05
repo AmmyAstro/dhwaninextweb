@@ -23,7 +23,9 @@ function* handleSendOtp(action) {
   try {
     const response = yield call(sendOtpApi, action.payload);
   if (response.status === 200 || response.status === 201) {
-    yield put(sendOtpSuccess({ otp:response?.data?.otp}));
+
+
+  yield put(sendOtpSuccess({ otp:response?.data?.otp,type:response?.data?.type}));
     } else {
       yield put(sendOtpFailure("Failed to send OTP"));
     }

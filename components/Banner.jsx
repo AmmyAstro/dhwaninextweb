@@ -46,10 +46,10 @@ export default function Banner() {
         autoplay={{ delay: 3000, disableOnInteraction: false }}
         className="mySwiper flex items-center justify-center"
       >
-        {slides.map((slide, i) => (
+        {slides?.map((slide, i) => (
           <SwiperSlide key={i}>
             <Image
-              src={isMobile ? slide.mobile : slide.desktop}
+              src={isMobile ? slide?.mobile : slide?.desktop}
               alt={`Slide ${i + 1}`}
               width={1000}
               height={450}

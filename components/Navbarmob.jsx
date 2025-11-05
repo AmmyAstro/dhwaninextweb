@@ -249,7 +249,7 @@ const { messages: t } = useLanguage();
               <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n19}</span>
             </Link>
             <ul className="free-service-drop-n ">
-              {serdrop.map((sdrp) => (
+              {serdrop?.map((sdrp) => (
                 <li key={sdrp.id} >
                   <Link href={
                     sdrp.slug
@@ -259,7 +259,7 @@ const { messages: t } = useLanguage();
                     className="free-drp-a flex items-center ">
                     <Image
                       className="free-drp-img"
-                      src={sdrp.src}
+                      src={sdrp?.src}
                       width={35}
                       height={35}
                       alt="free image"
