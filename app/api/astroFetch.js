@@ -35,11 +35,10 @@ async function astroPost(endpoint, params) {
   }
 }
 
-// === Individual API wrappers ===
+
 
 // Panchang
-export async function fetchAdvPanchang(params) {
-    
+export async function fetchAdvPanchang(params) {    
   return astroPost(ASTRO_ENDPOINTS.ADV_PANCHANG, params);
 }
 
@@ -51,4 +50,8 @@ export async function fetchChaughadiya(params) {
 // Abhijit Muhurat
 export async function fetchAbhijitMuhurat(params) {
   return astroPost(ASTRO_ENDPOINTS.ABHIJIT_MUHURTA, params);
+}
+// Hora muhurta 
+export async function fetchHoraMuhurat(params) {
+  return astroPost(ASTRO_ENDPOINTS.HORA_MUHURTA, params);
 }

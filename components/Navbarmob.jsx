@@ -10,7 +10,7 @@ import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useLanguage } from "../app/context/LangContext";
 export default function Navbarmob() {
   useScrollZoom(".head-wrap")
-const { messages: t } = useLanguage();
+  const { messages: t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [isDhwaniOpen, setIsDhwaniOpen] = useState(false);
   const [isFreeOpen, setIsFreeOpen] = useState(false);
@@ -18,7 +18,7 @@ const { messages: t } = useLanguage();
   const navbaritems = [
     { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: `${t.navbar.n1}`, href: "/chat-with-astrologer" },
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: `${t.navbar.n2}`, href: "/talk-to-astrologer" },
-    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchangmain" },
+    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchang" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: `${t.navbar.n4}`, href: "https://shop.dhwaniastro.com/collections/kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/inHealing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
