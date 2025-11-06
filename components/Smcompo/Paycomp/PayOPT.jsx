@@ -40,7 +40,7 @@ export default function PayOPT({ amount,oriamount }) {
     if (statusCode === 200) {
       setLoading(false);
       toast.success("Payment Add successfully!");
-      route.push("/chatAstro");
+      route.push("/chat-with-astrologer");
       dispatch(resetStatusCode());
       
     }

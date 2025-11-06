@@ -182,7 +182,7 @@ const UserChat = ({
         setShowPopup(true);
         setTimeout(() => {
           setShowPopup(false);
-          router.push("/chatAstro");
+          router.push("/chat-with-astrologer");
         }, 3000);
       }
     });
@@ -478,7 +478,7 @@ const UserChat = ({
       dispatch(resetReviewState());
     toast.success("Chat End successfully!");
 
-    router.push("/chatAstro");
+    router.push("/chat-with-astrologer");
   };
 
   const sendMessage = () => {

@@ -18,7 +18,7 @@ export default function Callchatsec() {
         </h3>
       </div>
       <div className="flex items-center justify-center gap-5">
-        <Link href="/chatAstro" className="head-wrap">
+        <Link href="/chat-with-astrologer" className="head-wrap">
           <CustomButton type="button" variant={"red"} className="" >  <IoIosChatbubbles className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> {t?.comfree?.btn1 || "Chat With Astrologers"}</span></CustomButton></Link>
 

@@ -39,7 +39,7 @@ export default function Booking({ amount, generateid }) {
             toast.success("Thank you for your booking. Your service has been scheduled successfully.");
 
             const timeout = setTimeout(() => {
-                router.push("/chatAstro");
+                router.push("/chat-with-astrologer");
                 dispatch(ResetCode());
                 dispatch(bookingResetCode());
             }, 4000);

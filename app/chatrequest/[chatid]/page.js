@@ -307,7 +307,7 @@ export default function RequestForm({ params }) {
             },
           })
         );
-        router.push("/chatAstro");
+        router.push("/chat-with-astrologer");
         setAlert(false);
       }, 100);
     }

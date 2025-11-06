@@ -16,7 +16,7 @@ export default function Footerlinks() {
 
   ];
   const implink = [
-    { id: 1, ulname: `${t.footer.li1}`, link: "/chatAstro" },
+    { id: 1, ulname: `${t.footer.li1}`, link: "/chat-with-astrologer" },
     { id: 2, ulname: `${t.footer.li2}`, link: "/callAstro" },
     { id: 3, ulname: `${t.footer.li3}`, link: "https://shop.dhwaniastro.com/" },
     { id: 4, ulname: `${t.footer.li4}`, link: "/inKundli" },
