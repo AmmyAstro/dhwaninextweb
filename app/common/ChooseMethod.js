@@ -90,7 +90,7 @@ socket.emit("allastrologerfree", { astro_id: expert_id });
       dispatch(resetCallingCode());
       if (onSelect) 
         onSelect();
-      router.push("/callAstro");
+      router.push("/talk-to-astrologer");
     }
 
     

@@ -168,7 +168,7 @@ export default function WebCallComponent() {
 
     setLoadingState(false);
     if (zpRef.current) zpRef.current.destroy();
-    router.push("/callAstro");
+    router.push("/talk-to-astrologer");
   }, [chatCode, dispatch, router]);
 
 

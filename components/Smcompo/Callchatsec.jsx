@@ -22,7 +22,7 @@ export default function Callchatsec() {
           <CustomButton type="button" variant={"red"} className="" >  <IoIosChatbubbles className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> {t?.comfree?.btn1 || "Chat With Astrologers"}</span></CustomButton></Link>
 
-        <Link href="/callAstro" className="head-wrap">
+        <Link href="/talk-to-astrologer" className="head-wrap">
           <CustomButton type="button" variant={"red"} className="" >  <IoCall className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> {t?.comfree?.btn2 || "Talk To Astrologers"}</span></CustomButton>
         </Link>
