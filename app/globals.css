@@ -21,6 +21,15 @@
   }
 }
 
+@media print {
+  body {
+    background: white !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
+
+
 .shine-text {
   position: relative;
   overflow: hidden;
@@ -82,6 +91,10 @@
   animation: scaleUp 0.25s ease-out forwards;
 }
 
+
+.tab-img-c:active{
+    filter: brightness(0) invert(1);
+}
 
 
 

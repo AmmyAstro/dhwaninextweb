@@ -5,4 +5,5 @@ export const ASTRO_ENDPOINTS = {
   ADV_PANCHANG: "/advanced_panchang",
   CHAUGHADIYA: "/chaughadiya_muhurta",
   ABHIJIT_MUHURTA: "/abhijit_muhurta",
+  HORA_MUHURTA: "/hora_muhurta",
 };

@@ -2,8 +2,8 @@ import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
 // const encodedAuth = 'NjE4NzQyOjdjMjA1OTllYjIzYmUyNzZlOGM4YWNlOGJlZjg4MGMy';
 
-const USER_ID = process.env.ASTROLOGY_USER_ID;
-const API_KEY = process.env.ASTROLOGY_API_KEY;
+const USER_ID = process.env.NEXT_PUBLIC_ASTROLOGY_USER_ID;
+const API_KEY = process.env.NEXT_PUBLIC_ASTROLOGY_API_KEY;
 export const astrologyApi = createApi({
   reducerPath: 'astrologyApi',
   baseQuery: fetchBaseQuery({

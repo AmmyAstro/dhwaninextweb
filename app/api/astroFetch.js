@@ -5,6 +5,7 @@ const USER_ID = process.env.NEXT_PUBLIC_ASTROLOGY_USER_ID;
 const API_KEY = process.env.NEXT_PUBLIC_ASTROLOGY_API_KEY;
 
 async function astroPost(endpoint, params) {
+
   try {
 
     console.log("Params sent to Astro API:", USER_ID,API_KEY);
@@ -22,20 +23,24 @@ async function astroPost(endpoint, params) {
       throw new Error(`Astro API Error ${res.status}: ${res.statusText}`);
     }
 
-    console.log("xxxxxxxxxxxxxxxxxxx", await res.json());
+    // console.log("xxxxxxxxxxxxxxxxxxx", await res.json());
     
 
-    return await res.json();
+    const response= await res.json();
+
+    console.log("Response from Astro APIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii:", response);
+
+    return response;
   } catch (err) {
-    console.error(`Astro API call failed (${endpoint}):`, err);
-    return null;
+    console.error("❌ Astro API Fetch Error:", err?.message);
+    
   }
 }
 
-// === Individual API wrappers ===
+
 
 // Panchang
-export async function fetchAdvPanchang(params) {
+export async function fetchAdvPanchang(params) {    
   return astroPost(ASTRO_ENDPOINTS.ADV_PANCHANG, params);
 }
 
@@ -45,6 +50,12 @@ export async function fetchChaughadiya(params) {
 }
 
 // Abhijit Muhurat
-export async function fetchAbhijitMuhurat(params) {
-  return astroPost(ASTRO_ENDPOINTS.ABHIJIT_MUHURTA, params);
+// export async function fetchAbhijitMuhurat(params) { 
+//   console.log("gfhgdjjfdgfdhfdshgfshgfsgfsjsfjgsf", params);
+  
+//   return astroPost(ASTRO_ENDPOINTS.ABHIJIT_MUHURTA, params);
+// }
+// Hora muhurta 
+export async function fetchHoraMuhurat(params) {
+  return astroPost(ASTRO_ENDPOINTS.HORA_MUHURTA, params);
 }
