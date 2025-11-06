@@ -10,9 +10,10 @@ import { useDispatch, useSelector } from "react-redux";
 
 import toast from "react-hot-toast";
 
-import { AstrologerPrice, IntentRechage } from "@/app/common";
+import { AlertLoading, AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../../app/context/LangContext";
+
 
 
 export default function AstroCCard({ mode = "chat", data = [], loading }) {
@@ -34,6 +35,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
   const [astroId, setAstroId] = useState(0);
   const [busyastro, setBusyAstro] = useState(null);
   const [sameUser, setSameUser] = useState(0);
+  const [alert,setAlert] = useState(false);
 
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -166,6 +168,14 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
+ const astrologerprofile = (id) => {
+  setAlert(true);
+  setTimeout(() => {
+    setAlert(false);
+    router.push(`/astrologerprofile/${id}`);
+  }, 1500); 
+};
+
 
 
 
@@ -196,11 +206,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                       height={50}
                       loading="lazy"
                       alt="Astro Image"
-                      onClick={() =>
-                        router.push(
-                          `/astrologerprofile/${astro?.id}`
-                        )
-                      }
+                      onClick={()=>astrologerprofile(astro?.id)}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
@@ -239,11 +245,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                   <div className="md:w-[70%] flex flex-col items-center justify-center md:p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center md:gap-1.5 gap-1 astro-name-exp">
                       <h2
-                        onClick={() =>
-                          router.push(
-                            `/astrologerprofile/${astro?.id}`
-                          )
-                        }
+                         onClick={()=>astrologerprofile(astro?.id)}
                         className="text-[17px] font-semibold text-black sm:mt-1 sm:text-[18px]"
                       >
                         {astro.full_name}
@@ -345,6 +347,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
       )}
 
       <div ref={loaderRef} className="h-10" />
+      <AlertLoading show={alert} title="Please Wait.." />
 
       <IntentRechage showrecharge={quick} astro_id={astroId} reqmode={mode} />
     </section>
