@@ -200,6 +200,29 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
               <span className="text-sm font-semibold text-black">
                 {astrologerdetail?.id}+ Satisfied Consultations
               </span>
+
+
+
+
+                  <div className="flex flex-col mt-0 text-sm text-gray-700 sm:gap-1 lg:gap-1">
+                <span className="font-semibold">Call/Chat Charges:</span>
+                <span className="font-bold charge-price flex items-center gap-2">
+                  {astro?.disc_chat_charge ? (
+                    <>
+                      <span className="text-lg text-green-600 font-extrabold">
+                        ₹{astro.disc_chat_charge}/min
+                      </span>
+                      <span className="line-through text-gray-500 text-sm">
+                        ₹{astro.astro_chat_charges}/min
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-lg">
+                      ₹{astro.astro_chat_charges}/min
+                    </span>
+                  )}
+                </span>
+              </div>
             </div>
 
             <div className="sm:w-60 lg:w-120 w-full flex flex-col text-black">

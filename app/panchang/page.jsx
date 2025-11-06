@@ -1,7 +1,7 @@
 import PanchangPage from "./PanchangPage";
-import { fetchAdvPanchang } from "../api/astroFetch";
+import { fetchAdvPanchang, fetchChaughadiya, fetchHoraMuhurat } from "../api/astroFetch";
 
-// ✅ Server-side rendered page for Panchang
+
 export const metadata = {
   title: "Today’s Panchang | Hindu Calendar & Muhurta",
   description:
@@ -11,21 +11,25 @@ export const metadata = {
 export default async function Panchang() {
   const now = new Date();
 
-  // ✅ Use ACTUAL input structure your component expects (no dummy)
   const params = {
     day: now.getDate(),
     month: now.getMonth() + 1,
     year: now.getFullYear(),
-    lat: 28.6139, // Default Delhi – later replaced by geolocation
+    lat: 28.6139,
     lon: 77.209,
     tzone: 5.5,
     hour: now.getHours(),
     min: now.getMinutes(),
   };
 
-  // 🧾 Server fetch (SSR)
   const data = await fetchAdvPanchang(params);
+  const chaughadiyaData = await fetchChaughadiya(params);
+  const horaData = await fetchHoraMuhurat(params);
 
-  // ✅ Pass SSR data into your original component
-  return <PanchangPage data={data?.data || data} />;
+
+  console.log("SSR Panchang Data:", data);
+  console.log("SSR Chaughadiya Data:", chaughadiyaData);
+  console.log("SSR Hora Data:", horaData);
+
+  return <PanchangPage data={data?.data || data} chaughadiyaData={chaughadiyaData?.data || chaughadiyaData} horaData={horaData?.data || horaData} />;
 }

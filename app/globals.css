@@ -21,6 +21,15 @@
   }
 }
 
+@media print {
+  body {
+    background: white !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+}
+
+
 .shine-text {
   position: relative;
   overflow: hidden;

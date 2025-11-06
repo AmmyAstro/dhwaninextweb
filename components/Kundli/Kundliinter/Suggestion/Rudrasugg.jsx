@@ -13,6 +13,8 @@ export default function Rudrasugg() {
 
   const [getRudraSugg] = useGetRudraSuggMutation();
   const { mainData: rudraData, loading, error } = useAPIFetchMHook(getRudraSugg, formData);
+  console.log("klklklklkkkkkkkkkkkkkkkkkkkkkkkkkk", rudraData, formData);
+  
   if (
     !formData?.day ||
     !formData?.month ||

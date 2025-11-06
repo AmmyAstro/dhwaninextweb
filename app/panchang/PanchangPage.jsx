@@ -3,12 +3,21 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { SlCalender } from "react-icons/sl";
 import Image from "next/image";
-// import Chaugadiya from "./Chaugadiya";
-// import Hora from "./Hora";
 import { fetchAdvPanchang } from "../api/astroFetch";
+import ChaughadiyaPage from "../chaughadiya/ChaughadiyaPage";
+import HoraPage from "../hora/HoraPage";
 
-const PanchangPage = ({ data }) => {
-  // ✅ Initialize with SSR data (SEO-ready prefetch)
+const PanchangPage = ({ data, chaughadiyaData, horaData}) => {
+
+
+useEffect(()=>{
+
+
+  // console.log("Client Panchang qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq Data:", abhijitData);
+
+
+},[ data, chaughadiyaData, horaData]);
+
   const [panchangData, setPanchangData] = useState(data || null);
 
   const [panchTab, setPanchTab] = useState("chaugadiya");
@@ -156,20 +165,20 @@ const PanchangPage = ({ data }) => {
       </div>
     );
   
-    // const panchArray = [
-    //   {
-    //     id: "chaugadiya",
-    //     label: "Chaughadiya Muhurata",
-    //     src: "/ds-img/kundli.webp",
-    //     component: <Chaugadiya inputParams={getParams()} />,
-    //   },
-    //   {
-    //     id: "hora",
-    //     label: "Hora Muhurata",
-    //     src: "/ds-img/compass.png",
-    //     component: <Hora />,
-    //   },
-    // ];
+    const panchArray = [
+      {
+        id: "chaugadiya",
+        label: "Chaughadiya Muhurata",
+        src: "/ds-img/kundli.webp",
+        component: <ChaughadiyaPage inputParams={getParams()}  initialData={chaughadiyaData}  data={data} />,
+      },
+      {
+        id: "hora",
+        label: "Hora Muhurata",
+        src: "/ds-img/compass.png",
+        component: <HoraPage inputParams={getParams()} initialData={horaData}  />,
+      },
+    ];
   
     return (
       <div className="w-full md:max-w-7xl flex flex-col gap-5 items-center my-5">
@@ -336,7 +345,7 @@ const PanchangPage = ({ data }) => {
       <span className="text-red-500">"Get to know about:"</span> Best Muhurata
     </h5>
   
-    {/* <div className="flex items-center bg-purple-200 justify-center rounded-2xl py-4 px-2 gap-4">
+    <div className="flex items-center bg-purple-200 justify-center rounded-2xl py-4 px-2 gap-4">
       {panchArray.map((panch) => (
         <div
           key={panch.id}
@@ -359,11 +368,11 @@ const PanchangPage = ({ data }) => {
           <span>{panch.label}</span>
         </div>
       ))}
-    </div> */}
+    </div>
   
-    {/* <div className="mt-3">
+    <div className="mt-3">
       {panchArray.find((p) => p.id === panchTab)?.component}
-    </div> */}
+    </div>
   </div>
   
       </div>

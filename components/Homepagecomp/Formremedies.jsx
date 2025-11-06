@@ -59,7 +59,6 @@ export default function Formremedies({ slug }) {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const handleLocationSelect = (locationObj) => {
-    // console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", locationObj);
     setFormData((prev) => ({
       ...prev,
       birthplace: `${locationObj.city}, ${locationObj.state}, ${locationObj.country}`,
@@ -69,6 +68,9 @@ export default function Formremedies({ slug }) {
   };
 
   const handleSubmit = async (e) => {
+
+            console.log("Locationxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:", formData,setFormData );
+
     e.preventDefault();
     setAlert(true);
 
@@ -84,6 +86,7 @@ export default function Formremedies({ slug }) {
       tzone: Number(formData.tzone),
       birthplace: formData.birthplace,
     };
+
 
     dispatch(setdaUserForm(payload));
 
