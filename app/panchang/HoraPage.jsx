@@ -8,7 +8,6 @@ import { FaLocationDot } from "react-icons/fa6";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import dayjs from "dayjs";
 
-// 🔹 Debounce utility
 const debounce = (fn, delay = 400) => {
   let timer;
   return (...args) => {
@@ -18,7 +17,8 @@ const debounce = (fn, delay = 400) => {
 };
 
 export default function HoraPage({ initialData }) {
-  const [date, setDate] = useState("");
+  const today = useMemo(() => new Date().toISOString().split("T")[0], []);
+  const [date, setDate] = useState(today);
   const [locationName, setLocationName] = useState("New Delhi");
   const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
   const [searchText, setSearchText] = useState("New Delhi");
@@ -28,19 +28,16 @@ export default function HoraPage({ initialData }) {
   const [loading, setLoading] = useState(false);
   const [isUserSearch, setIsUserSearch] = useState(false);
 
-  const today = useMemo(() => new Date().toISOString().split("T")[0], []);
-
-  // 🔹 Build parameters for API
   const getParams = useCallback(
-    (customDate = date) => {
-      const d = new Date(customDate || new Date());
+    (customDate = date, customCoords = coords) => {
+      const d = new Date(customDate);
       const now = new Date();
       return {
         day: d.getDate(),
         month: d.getMonth() + 1,
         year: d.getFullYear(),
-        lat: coords.lat,
-        lon: coords.lon,
+        lat: customCoords.lat,
+        lon: customCoords.lon,
         tzone: 5.5,
         hour: now.getHours(),
         min: now.getMinutes(),
@@ -49,7 +46,6 @@ export default function HoraPage({ initialData }) {
     [coords, date]
   );
 
-  // 🔹 Fetch hora data
   const getHoraData = useCallback(async (params) => {
     try {
       setLoading(true);
@@ -62,7 +58,6 @@ export default function HoraPage({ initialData }) {
     }
   }, []);
 
-  // 🔹 Debounced location suggestions
   const fetchSuggestions = useMemo(
     () =>
       debounce(async (query) => {
@@ -90,11 +85,13 @@ export default function HoraPage({ initialData }) {
     fetchSuggestions(val);
   };
 
-  const handleSuggestionClick = (item) => {
+  const handleSuggestionClick = async (item) => {
+    const newCoords = { lat: parseFloat(item.lat), lon: parseFloat(item.lon) };
     setSearchText(item.display_name);
-    setCoords({ lat: parseFloat(item.lat), lon: parseFloat(item.lon) });
+    setCoords(newCoords);
     setLocationName(item.display_name);
     setShowSuggestions(false);
+    await getHoraData(getParams(date, newCoords));
   };
 
   const handleSearch = async (e) => {
@@ -102,11 +99,7 @@ export default function HoraPage({ initialData }) {
     await getHoraData(getParams());
   };
 
-  // 🔹 Initialize location and date
   useEffect(() => {
-    const initDate = today;
-    setDate(initDate);
-
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -115,18 +108,16 @@ export default function HoraPage({ initialData }) {
             lon: pos.coords.longitude,
           };
           setCoords(newCoords);
-          if (!isUserSearch) getHoraData(getParams(initDate, newCoords));
+          if (!isUserSearch) {
+            setLocationName("Current Location");
+            getHoraData(getParams(today, newCoords));
+          }
         },
         () => console.warn("⚠️ Geolocation denied.")
       );
     }
   }, [today, getParams, getHoraData, isUserSearch]);
 
-  useEffect(() => {
-    if (date) getHoraData(getParams());
-  }, [date, coords, getParams, getHoraData]);
-
-  // 🔹 Current running hora
   const getCurrentHora = useCallback(() => {
     if (!horaData?.hora) return "Loading...";
     const now = dayjs();
@@ -140,28 +131,23 @@ export default function HoraPage({ initialData }) {
     return "No running hora";
   }, [horaData, date]);
 
-  // 🔹 Date navigation
-const changeDate = async (offset) => {
-  const newDate = new Date(date);
-  newDate.setDate(newDate.getDate() + offset);
-  const newDateStr = newDate.toISOString().split("T")[0];
-  setDate(newDateStr);
+  const changeDate = async (offset) => {
+    const newDate = new Date(date);
+    newDate.setDate(newDate.getDate() + offset);
+    const newDateStr = newDate.toISOString().split("T")[0];
+    setDate(newDateStr);
+    await getHoraData(getParams(newDateStr, coords));
+  };
 
-  // Force-fetch new data for the changed date
-  await getHoraData(getParams(newDateStr));
-};
+  const setToday = async () => {
+    setDate(today);
+    await getHoraData(getParams(today, coords));
+  };
 
-const setToday = async () => {
-  setDate(today);
-  await getHoraData(getParams(today));
-};
-
-  // 🔹 UI
   return (
     <div className="kundli-page w-full md:max-w-7xl flex flex-col p-5 gap-5 rounded-2xl shadow-lg items-center my-2 text-black">
       <div className="flex flex-col gap-5 items-center md:w-[95%] w-full sm:pb-8">
-        {/* Header */}
-        <div className="flex w-full flex-col gap-4 bg-gradient-to-r from-yellow-100 to-blue-100 shadow-lg rounded-2xl p-2 sm:p-5">
+        <div className="flex w-full flex-col gap-4 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-2 sm:p-5">
           <h5 className="text-sm md:text-xl text-black font-semibold text-center">
             <span className="text-purple-600">"HORA MUHURAT CHART:"</span> (AAJ KA HORA)
           </h5>
@@ -170,7 +156,6 @@ const setToday = async () => {
           </p>
         </div>
 
-        {/* Search Section */}
         <div
           className="h-40 rounded-2xl flex flex-col sm:flex-row items-center justify-between relative w-full mx-auto py-2 sm:py-10 px-3 md:px-6 bg-cover bg-center"
           style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
@@ -230,8 +215,7 @@ const setToday = async () => {
           </form>
         </div>
 
-        {/* Current Hora */}
-        <div className="flex flex-col gap-3 md:flex-row items-center bg-yellow-200 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full rounded-2xl">
+        <div className="flex flex-col gap-3 md:flex-row items-center bg-linear-to-r from-pink-100 to-yellow-100 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full rounded-2xl">
           <div className="flex items-center gap-2">
             <h3 className="font-bold">Current Hora:</h3>
             <p className="px-3 py-2 bg-green-300 rounded-2xl shadow-lg font-bold">
@@ -261,7 +245,6 @@ const setToday = async () => {
           </div>
         </div>
 
-        {/* Hora Chart */}
         {loading ? (
           <p className="text-center py-5">Loading Hora Chart...</p>
         ) : (

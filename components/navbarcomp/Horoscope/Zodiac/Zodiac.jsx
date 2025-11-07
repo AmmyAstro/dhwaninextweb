@@ -51,7 +51,7 @@ const Zodiac = () => {
             if (start < end) {
                 return formatted >= start && formatted <= end;
             } else {
-                return formatted >= start || formatted <= end; // for Capricorn
+                return formatted >= start || formatted <= end; 
             }
         });
 

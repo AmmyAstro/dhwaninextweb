@@ -27,7 +27,6 @@ export default function AbhijitClient({ initialData }) {
   const [loading, setLoading] = useState(false);
   const today = new Date().toISOString().split("T")[0];
 
-  // 🔹 Build API Params
    const getParams = useCallback(
      (customDate = date) => {
        const d = new Date(customDate || new Date());
@@ -91,7 +90,6 @@ export default function AbhijitClient({ initialData }) {
     setShowSuggestions(false);
   };
 
-  // 🔹 On Mount → Update location
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -107,12 +105,10 @@ export default function AbhijitClient({ initialData }) {
     }
   }, []);
 
-  // 🔹 Re-fetch on date/coords change
   useEffect(() => {
     if (date && coords.lat && coords.lon) getAbhijitData(getParams(date));
   }, [date, coords]);
 
-  // 🔹 Date Navigation
   const changeDate = (offset) => {
     const d = new Date(date);
     d.setDate(d.getDate() + offset);
@@ -120,7 +116,6 @@ export default function AbhijitClient({ initialData }) {
   };
   const setToday = () => setDate(today);
 
-  // 🔹 Duration + Status
   const calcDuration = (start, end) => {
     const s = new Date(`1970-01-01T${start}`);
     const e = new Date(`1970-01-01T${end}`);
@@ -144,8 +139,7 @@ export default function AbhijitClient({ initialData }) {
 
   return (
     <div className="kundli-page w-full md:max-w-7xl flex flex-col p-5 gap-5 rounded-2xl shadow-lg items-center my-2 text-black">
-      {/* Header */}
-      <div className="flex flex-col gap-5 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5 w-full text-center">
+      <div className="flex flex-col gap-5 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5 w-full text-center">
         <h5 className="text-lg md:text-xl font-semibold text-black">
           <span className="text-red-500">"ABHIJIT MUHURTA:"</span> (AAJ KA ABHIJIT MUHURTA)
         </h5>
@@ -154,7 +148,6 @@ export default function AbhijitClient({ initialData }) {
         </p>
       </div>
 
-      {/* Search Section */}
       <div
         className="h-40 rounded-2xl flex flex-col sm:flex-row items-center justify-between relative w-full py-10 px-6 bg-cover bg-center"
         style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
@@ -210,7 +203,6 @@ export default function AbhijitClient({ initialData }) {
         </form>
       </div>
 
-      {/* Data Section */}
       <div className="flex flex-col items-center gap-3 md:flex-row bg-green-200 py-6 px-5 rounded-2xl shadow-lg w-full justify-between">
         <div className="flex items-center gap-3">
           <Image src="/ds-img/candles.png" width={40} height={40} alt="Abhijit" />
@@ -242,7 +234,6 @@ export default function AbhijitClient({ initialData }) {
         </div>
       </div>
 
-      {/* Render Data */}
       {loading ? (
         <p className="text-center py-5">Loading Abhijit Muhurat...</p>
       ) : (

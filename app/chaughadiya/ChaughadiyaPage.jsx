@@ -6,8 +6,8 @@ import { FaSun, FaMoon, FaSearch } from "react-icons/fa";
 import { SlCalender } from "react-icons/sl";
 import { FaLocationDot } from "react-icons/fa6";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
-import AbhijitPage from "../abhijit/AbhijitPage";
-// 🔹 Debounce utility
+import AbhijitPage from "../panchang/AbhijitPage";
+
 const debounce = (fn, delay = 400) => {
   let timer;
   return (...args) => {
@@ -16,14 +16,9 @@ const debounce = (fn, delay = 400) => {
   };
 };
 
-export default function ChaughadiyaPage({data, initialData }) {
-  useEffect(() => {
-
-    //  console.log("Client Panchang ttttttttttttttttttttttttttttttttt Data:" , abhijitData);
-
-
-  }, [initialData, data]);
-  const [date, setDate] = useState("");
+export default function ChaughadiyaPage({ data, initialData }) {
+  const today = useMemo(() => new Date().toISOString().split("T")[0], []);
+  const [date, setDate] = useState(today);
   const [locationName, setLocationName] = useState("New Delhi");
   const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
   const [searchText, setSearchText] = useState("New Delhi");
@@ -33,28 +28,23 @@ export default function ChaughadiyaPage({data, initialData }) {
   const [loading, setLoading] = useState(false);
   const [isUserSearch, setIsUserSearch] = useState(false);
 
-  const today = useMemo(() => new Date().toISOString().split("T")[0], []);
-
-
-   const getParams = useCallback(
-     (customDate = date) => {
-       const d = new Date(customDate || new Date());
-       const now = new Date();
- 
-       return {
-         day: d.getDate(),
-         month: d.getMonth() + 1,
-         year: d.getFullYear(),
-         lat: coords.lat,
-         lon: coords.lon,
-         tzone: 5.5,
-         hour: now.getHours(),
-         min: now.getMinutes(),
-       };
-     },
-     [coords, date]
-   );
-
+  const getParams = useCallback(
+    (customDate) => {
+      const targetDate = new Date(customDate || date);
+      const now = new Date();
+      return {
+        day: targetDate.getDate(),
+        month: targetDate.getMonth() + 1,
+        year: targetDate.getFullYear(),
+        lat: coords.lat,
+        lon: coords.lon,
+        tzone: 5.5,
+        hour: now.getHours(),
+        min: now.getMinutes(),
+      };
+    },
+    [coords, date]
+  );
 
   const getChaughadiyaData = useCallback(async (params) => {
     try {
@@ -104,14 +94,11 @@ export default function ChaughadiyaPage({data, initialData }) {
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    await getChaughadiyaData(buildParams());
+    const params = getParams(date);
+    await getChaughadiyaData(params);
   };
 
-  // 🔹 Geolocation + initial data
   useEffect(() => {
-    const initDate = today;
-    setDate(initDate);
-
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (pos) => {
@@ -120,18 +107,32 @@ export default function ChaughadiyaPage({data, initialData }) {
             lon: pos.coords.longitude,
           };
           setCoords(newCoords);
-          if (!isUserSearch) getChaughadiyaData(getParams(initDate, newCoords));
+          if (!isUserSearch) getChaughadiyaData(getParams(today));
         },
         () => console.warn("⚠️ Geolocation denied.")
       );
+    } else {
+      getChaughadiyaData(getParams(today));
     }
   }, [today, getParams, getChaughadiyaData, isUserSearch]);
 
   useEffect(() => {
-    if (date) getChaughadiyaData(getParams());
+    if (date) {
+      const params = getParams(date);
+      getChaughadiyaData(params);
+    }
   }, [date, coords, getParams, getChaughadiyaData]);
 
-  // 🔹 Compute Current Chaughadiya
+  const changeDate = (offset) => {
+    setDate((prevDate) => {
+      const newDate = new Date(prevDate);
+      newDate.setDate(newDate.getDate() + offset);
+      return newDate.toISOString().split("T")[0];
+    });
+  };
+
+  const setToday = () => setDate(today);
+
   const getCurrentChaughadiya = useCallback(() => {
     if (!chaughadiyaData?.chaughadiya) return "Loading...";
     const now = new Date();
@@ -155,31 +156,18 @@ export default function ChaughadiyaPage({data, initialData }) {
     return "No muhurta found";
   }, [chaughadiyaData]);
 
-  // 🔹 Date Navigation
-  const changeDate = (offset) => {
-    const d = new Date(date);
-    d.setDate(d.getDate() + offset);
-    setDate(d.toISOString().split("T")[0]);
-  };
-
-  const setToday = () => setDate(today);
-
-  // 🔹 UI Rendering
   return (
     <div className="kundli-page w-full md:max-w-7xl flex flex-col p-5 gap-5 rounded-2xl shadow-lg items-center my-2 text-black">
       <div className="flex flex-col gap-5 items-center md:w-[95%] w-full sm:pb-8">
-        {/* Header */}
-        <div className="flex w-full flex-col gap-4 bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-2 sm:p-5">
+        <div className="flex w-full flex-col gap-4 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-2 sm:p-5">
           <h5 className="text-sm md:text-xl text-black font-semibold text-center">
             <span className="text-red-500">"CHAUGHADIYA CHART:"</span> (AAJ KA CHAUGHADIYA)
           </h5>
           <p className="text-sm text-center">
-            Chaughadiya divides the day and night into 8 parts, each ruled by planets.
-            Shubh, Amrit, Labh = auspicious 🌞 | Kaal, Rog, Udveg = inauspicious 🌑.
+   nooooooooooooooooooooooooooooooooooooooooooooo
           </p>
         </div>
 
-        {/* Search Section */}
         <div
           className="h-40 rounded-2xl flex flex-col sm:flex-row items-center justify-between relative w-full mx-auto py-2 sm:py-10 px-3 md:px-6 bg-cover bg-center"
           style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
@@ -239,8 +227,7 @@ export default function ChaughadiyaPage({data, initialData }) {
           </form>
         </div>
 
-        {/* Current Chaughadiya */}
-        <div className="flex flex-col gap-3 md:flex-row items-center bg-purple-200 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full rounded-2xl">
+        <div className="flex flex-col gap-3 md:flex-row items-center bg-linear-to-r from-pink-100 to-yellow-100 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full rounded-2xl">
           <div className="flex items-center gap-2">
             <h3 className="font-bold">Current Chaughadiya:</h3>
             <p className="px-3 py-2 bg-yellow-300 rounded-2xl shadow-lg font-bold ">
@@ -270,9 +257,8 @@ export default function ChaughadiyaPage({data, initialData }) {
           </div>
         </div>
 
-        {/* Render Chaughadiya */}
         {loading ? (
-          <p className="text-center py-5">Loading Chaughadiya...</p>
+          <p className="text-center py-5 animate-pulse">Loading Chaughadiya...</p>
         ) : (
           chaughadiyaData && (
             <div className="flex flex-col items-center justify-center gap-5 md:w-[90%] w-full shadow-lg p-4 rounded-2xl">
@@ -315,7 +301,7 @@ export default function ChaughadiyaPage({data, initialData }) {
         )}
       </div>
 
-      <AbhijitPage inputParams={getParams()} initialData={data} />
+      <AbhijitPage inputParams={getParams(date)} initialData={data} />
     </div>
   );
 }

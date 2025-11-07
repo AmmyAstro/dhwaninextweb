@@ -41,12 +41,12 @@ export default function Navbarmob() {
   //   { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
   // ];
   const serdrop = [
-    { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/inHoroscope", slug: "" },
+    { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/horoscope", slug: "" },
     { id: 2, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
     { id: 3, name: `${t.navbar.n14}`, src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
     { id: 4, name: `${t.navbar.n15}`, src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
-    { id: 5, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchangmain", slug: "" },
-    { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiyamuhurat", slug: "" },
+    { id: 5, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
+    { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiya", slug: "" },
 
   ];
 

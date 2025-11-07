@@ -189,8 +189,7 @@ export default function Chaughadiya() {
             <span className="text-red-500">"CHAUGHADIYA CHART:"</span> (AAJ KA CHAUGHADIYA)
           </h5>
           <p className="text-sm text-center">
-            Chaughadiya divides the day and night into 8 parts, each ruled by planets. Shubh, Amrit, Labh = auspicious 🌞 |
-            Kaal, Rog, Udveg = inauspicious 🌑.
+           hellooooooooooooooooooo
           </p>
         </div>
 

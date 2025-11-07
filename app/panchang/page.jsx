@@ -27,9 +27,9 @@ export default async function Panchang() {
   const horaData = await fetchHoraMuhurat(params);
 
 
-  console.log("SSR Panchang Data:", data);
-  console.log("SSR Chaughadiya Data:", chaughadiyaData);
-  console.log("SSR Hora Data:", horaData);
+  // console.log("SSR Panchang Data:", data);
+  // console.log("SSR Chaughadiya Data:", chaughadiyaData);
+  // console.log("SSR Hora Data:", horaData);
 
   return <PanchangPage data={data?.data || data} chaughadiyaData={chaughadiyaData?.data || chaughadiyaData} horaData={horaData?.data || horaData} />;
 }
