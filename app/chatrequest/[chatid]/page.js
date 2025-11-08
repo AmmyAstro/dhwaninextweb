@@ -73,25 +73,14 @@ export default function RequestForm({ params }) {
 
   const { data = [], loading } = useSelector((state) => state.intake);
   const intake_data = data?.intakedata;
-
-  useEffect(() => {
+useEffect(() => {
     setIsClient(true);
   }, []);
-
-
-
-
-  useEffect(() => {
+useEffect(() => {
     if (!socket) return;
     dispatch(fetchIntakeRequest());
-
-  }, [dispatch, socket]);
-
-
-
-
-
-  const { astrologerloading, astrologerdata: astro } = useSelector((state) => state.astrologerdetail);
+ }, [dispatch, socket]);
+const { astrologerloading, astrologerdata: astro } = useSelector((state) => state.astrologerdetail);
   useEffect(() => {
      if (!astro || astro.length === 0) {
     
@@ -169,11 +158,8 @@ export default function RequestForm({ params }) {
   const sendRequestcard = (intakeid) => {
 
     if (
-      name == "" ||
-      phone == "" ||
-      dob == "" ||
-      time == "" ||
-      occupation == ""
+      name == "" 
+     
 
     ) {
       toast.error("Please enter a valid Input");
