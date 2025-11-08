@@ -41,7 +41,7 @@ export default function RequestForm({ params }) {
   const [phone, setPhone] = useState("");
   const [dob, setDob] = useState("");
   const [time, setTime] = useState("");
-  const [occupation, setOccupation] = useState("");
+  const [occupation, setOccupation] = useState("Private Job");
   const [disabled, setDisabled] = useState(false);
   const [request, setRequest] = useState(false);
   const [roomId, setRoomId] = useState("");
@@ -130,7 +130,7 @@ export default function RequestForm({ params }) {
       phone == "" ||
       dob == "" ||
       time == "" ||
-      occupation == "" || place == ""
+   place == ""
     ) {
       toast.error("Please enter a valid Input");
     } else {
@@ -307,7 +307,7 @@ export default function RequestForm({ params }) {
             },
           })
         );
-        router.push("/chat-with-astrologer");
+        router.push("/");
         setAlert(false);
       }, 100);
     }
@@ -346,7 +346,9 @@ export default function RequestForm({ params }) {
   const handleLocationSelect = (locationObj) => {
 
 
-    setPlace(`${locationObj.city}, ${locationObj.state}, ${locationObj.country}` || "");
+
+
+    setPlace(locationObj?.label || "");
 
 
   };

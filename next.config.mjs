@@ -5,7 +5,7 @@ const nextConfig = {
     domains: ['json.astrologyapi.com'],
   },
   experimental: {
-    turbo: false, // disable Turbopack
+   turbo: {},
   },
 };
 
