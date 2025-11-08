@@ -13,7 +13,7 @@ import Header from "@/components/Header";
 import Navbarmob from "@/components/Navbarmob";
 import SignInModalWrapper from "../components/Homepagecomp/Signin/SignInWrap";
 import { ChatToast } from "./common";
-import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
+// import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
 import ScrollToTop from "../Hooks/ScrollTop";
 
 import { LanguageProvider } from "./context/LangContext";
@@ -37,7 +37,7 @@ export default function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <LanguageProvider>
           <Providers>
-            <ZodiacProvider>
+            {/* <ZodiacProvider> */}
               <SocketProvider>
                 <SignInModalWrapper>
                   {/* <Header /> */}
@@ -51,7 +51,7 @@ export default function RootLayout({ children }) {
                 </SignInModalWrapper>
                 <Toaster position="top-center" reverseOrder={false} />
               </SocketProvider>
-            </ZodiacProvider>
+            {/* </ZodiacProvider> */}
           </Providers>
           <ScrollToTop />
         </LanguageProvider>

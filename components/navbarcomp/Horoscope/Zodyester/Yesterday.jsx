@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { useGetSunSignPredPrevMutation } from "@/app/redux/services/astrologyAPI";
-import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
+import { useZodiac } from "../../../../app/context/ZodiacContext";
 
 const defaultCategories = [
   { id: 0, name: "Personal Life", icon: "/ds-img/user2.png", key: "personal_life" },
@@ -66,7 +66,7 @@ export default function Yesterday() {
               onClick={() => setActiveCategory(category.id)}
               className={`bg-gradient-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-2xl gap-2 cursor-pointer transition-all ${
                 activeCategory === category.id
-                  ? "border border-white shadow-lg bg-gradient-to-r from-[#8d5c9cec] to-[#5b35b3f9] "
+                  ? "border border-white shadow-lg bg-linear-to-r from-[#8d5c9cec] to-[#5b35b3f9] "
                   : ""
               }`}>
               <Image

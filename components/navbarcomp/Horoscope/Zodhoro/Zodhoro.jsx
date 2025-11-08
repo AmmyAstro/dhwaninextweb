@@ -1,7 +1,6 @@
-'use client'
+"use client";
 import { useState } from "react";
-import { useZodiac } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";
-
+import { useZodiac } from "../../../../app/context/ZodiacContext";
 import Today from "@/components/navbarcomp/Horoscope/Zodyester/Today";
 import Tomorrow from "@/components/navbarcomp/Horoscope/Zodyester/Tomorrow";
 import Yesterday from "@/components/navbarcomp/Horoscope/Zodyester/Yesterday";
@@ -14,35 +13,36 @@ const tabs = [
 ];
 
 export default function Zodhoro() {
-  useScrollZoom(".head-wrap")
+  useScrollZoom(".head-wrap");
   const [activeTab, setActiveTab] = useState("today");
   const { zodiac } = useZodiac();
 
   return (
     <section className="zodiac-main-box flex flex-col items-center justify-center head-wrap">
       <h5 className="text-center md:text-2xl text-base text-[#000] font-semibold">
-        {zodiac ? zodiac.charAt(0).toUpperCase() + zodiac.slice(1) : "Select Zodiac"}
+        {zodiac ? `${zodiac}` : "Select Zodiac"}
       </h5>
       <section className="zod-days w-[90%] m-5 justify-self-center">
-        <div className="zodiac-days">
-          <ul className="zodiac-days-ul rounded-2xl px-10 flex  flex-wrap gap-5">
-            {tabs.map((tab) => (
-              <li
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`cursor-pointer lg:px-5 text-xs  px-2 py-2 md:text-base lg:py-2 rounded-full ${activeTab === tab.id ? "bg-purple-500 text-white" : " text-black"
-                  }`}>
-                {tab.label}
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="flex justify-center bg-linear-to-r from-[#8d5c9cec] to-[#5b35b3f9] rounded-2xl w-full p-3 flex-wrap gap-5">
+          {tabs.map((tab) => (
+            <li
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`cursor-pointer text-sm lg:text-base px-4 py-1.5 rounded-xl transition ${
+                activeTab === tab.id
+                  ? "bg-purple-600 text-white"
+                  : "bg-gray-200 text-black hover:bg-gray-300"
+              }`}
+            >
+              {tab.label}
+            </li>
+          ))}
+        </ul>
 
-
-        <div className="zod-det-down mt-4">
+        <div className="mt-5">
           {tabs.find((tab) => tab.id === activeTab)?.component}
         </div>
       </section>
     </section>
   );
-} 
+}

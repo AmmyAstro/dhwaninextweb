@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "../app/context/LangContext";
 export default function AboutUs() {
   const { messages: t } = useLanguage();
-useScrollZoom(".head-wrap");
+  useScrollZoom(".head-wrap");
   return (
     <section className="bg-linear-to-r from-purple-900  to-purple-900  p-5 mb-px flex items-center justify-center">
       <div

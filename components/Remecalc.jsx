@@ -55,7 +55,7 @@ export default function Remecalc() {
                     query: { slug: rembx.slug },
                   }}
                     key={rembx.id}
-                    className="remedies-card-top head-wrap bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl  sm:h-26 h-23   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                    className="remedies-card-top hover:scale-105 head-wrap bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl  sm:h-26 h-23   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
                   >
                     <h3 className="sm:text-sm text-xs text-black ">
                       {rembx.ulname}
@@ -80,7 +80,7 @@ export default function Remecalc() {
                     query: { slug: remd.slug },
                   }}
                     key={remd.id}
-                    className="remedies-card-top head-wrap bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl  sm:h-26 h-23   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
+                    className="remedies-card-top hover:scale-105 head-wrap bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl  sm:h-26 h-23   shadow-lg p-3 text-center flex flex-col items-center justify-center gap-2"
                   >
                     <h3 className="sm:text-sm text-xs text-black ">
                       {remd.ulname}
@@ -102,7 +102,7 @@ export default function Remecalc() {
             {calbox.map((calcu, index) => (
 
               <Link href={calcu.link ? { pathname: calcu.link, query: { slug: calcu.slug }, } : `/${calcu.slug}`}
-                key={index} className="calculator-card-top head-wrap  sm:h-26 h-23  bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
+                key={index} className="calculator-card-top head-wrap hover:scale-105 sm:h-26 h-23  bg-linear-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
                 <h3 className="md:text-sm text-xs   text-black ">
                   {calcu.ulname}
                 </h3>

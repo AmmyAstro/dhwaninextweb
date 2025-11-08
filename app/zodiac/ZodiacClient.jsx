@@ -39,9 +39,9 @@ export default function ZodiacClient({ zodiacData, rashiData }) {
             type="date"
             value={birthDate}
             onChange={(e) => setBirthDate(e.target.value)}
-            className="p-2 text-gray-800 outline-none"
+            className="px-2 py-2.5 text-gray-800 outline-none"
           />
-          <CustomButton onClick={findZodiac} className="bg-purple-800 hover:bg-purple-900 w-52 py-2 rounded-full">
+          <CustomButton onClick={findZodiac} className="bg-purple-800 hover:bg-purple-900 w-65 py-2 rounded-full">
             Find Zodiac Sign
           </CustomButton>
         </div>
@@ -52,7 +52,7 @@ export default function ZodiacClient({ zodiacData, rashiData }) {
             placeholder="Enter Your Name"
             value={userName}
             onChange={(e) => setUserName(e.target.value)}
-            className="p-2 text-gray-800 outline-none text-center"
+            className="px-2 py-2.5 text-gray-800 outline-none text-start placeholder:text-gray-400"
           />
           <CustomButton onClick={findRashiByName} className="bg-purple-800 hover:bg-purple-900 w-52 py-2 rounded-full">
             Find Rashi

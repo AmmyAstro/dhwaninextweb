@@ -10,9 +10,9 @@ import { useLanguage } from "../app/context/LangContext";
 export default function Footerlinks() {
   const { messages: t } = useLanguage();
   const footlink = [
-    { id: 1, ulname: `${t.footer.horo1}`, link: "/inHoroscope" },
-    { id: 2, ulname: `${t.footer.horo2}`, link: "/inHoroscope#zodiac" },
-    { id: 3, ulname: `${t.footer.horo3}`, link: "/inHoroscope#zodiac" },
+    { id: 1, ulname: `${t.footer.horo1}`, link: "/horoscope" },
+    { id: 2, ulname: `${t.footer.horo2}`, link: "/horoscope#zodiac" },
+    { id: 3, ulname: `${t.footer.horo3}`, link: "/horoscope#zodiac" },
 
   ];
   const implink = [
@@ -44,7 +44,7 @@ export default function Footerlinks() {
             unoptimized
             width={100}
             height={100}
-            className="w-35 h-13 sm:w-60 sm:h-20 justify-self-center"
+            className="w-35 h-13 sm:w-40 sm:h-15 justify-self-center"
             alt="footer logo image"
           />
           <span className="font-serif italic font-semibold tracking-wide text-yellow-500">"{t?.footer?.main || "unlock"}"</span>

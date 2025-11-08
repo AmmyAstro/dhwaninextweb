@@ -20,7 +20,7 @@ export default function Navbarmob() {
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: `${t.navbar.n2}`, href: "/talk-to-astrologer" },
     { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchang" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: `${t.navbar.n4}`, href: "https://shop.dhwaniastro.com/collections/kavach" },
-    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/inHealing" },
+    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/healing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
     { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: `${t.navbar.n6}`, href: "/dhServices" },
   ];
@@ -42,10 +42,10 @@ export default function Navbarmob() {
   // ];
   const serdrop = [
     { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/horoscope", slug: "" },
-    { id: 2, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
+    { id: 2, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
     { id: 3, name: `${t.navbar.n14}`, src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
     { id: 4, name: `${t.navbar.n15}`, src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
-    { id: 5, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
+    { id: 5, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
     { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiya", slug: "" },
 
   ];

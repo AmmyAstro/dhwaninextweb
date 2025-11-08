@@ -1,6 +1,7 @@
-// app/horoscope/page.js
 import HoroscopeClient from "@/components/navbarcomp/Horoscope/Horoscope";
-import { Metadata } from "next";
+import ZodiacServer from "@/app/zodiac/ZodiacServer";
+import Freereport from "@/components/Smcompo/Freereport";
+import { ZodiacProvider } from "../context/ZodiacContext";
 
 export const metadata = {
   title: "Daily Horoscope | Free Zodiac Predictions",
@@ -24,8 +25,8 @@ export const metadata = {
   },
 };
 
+// ✅ Runs on the server
 export default async function HoroscopePage() {
-  // Preload any data here if needed for SEO
   const horoscopezod = [
     { name: "Aries", img: "/ds-img/ARIESn.webp", indate: "Mar 21 - Apr 19" },
     { name: "Taurus", img: "/ds-img/Taurusn.webp", indate: "Apr 20 - May 20" },
@@ -41,5 +42,21 @@ export default async function HoroscopePage() {
     { name: "Pisces", img: "/ds-img/PISCESn.webp", indate: "Feb 19 - Mar 20" },
   ];
 
-  return <HoroscopeClient horoscopezod={horoscopezod} />;
+  return (
+    <>
+        <ZodiacProvider>
+      <div className="flex flex-col max-w-7xl gap-8 justify-center">
+
+
+        <HoroscopeClient horoscopezod={horoscopezod} />
+        <div id="zodiac">
+          <ZodiacServer />
+        </div>
+        <div>
+          <Freereport />
+        </div>
+      </div>
+      </ZodiacProvider>
+    </>
+  );
 }
