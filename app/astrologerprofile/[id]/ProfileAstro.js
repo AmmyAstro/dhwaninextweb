@@ -15,7 +15,7 @@ import Link from "next/link";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import CustomButton from "@/components/Custom/CustomButton";
 import GiftPop from "@/components/Smcompo/GiftPop";
-
+import { useLanguage } from "@/app/context/LangContext";
 
 
 
@@ -23,6 +23,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
   const router = useRouter();
   const { id } = useParams();
   const dispatch = useDispatch();
+  const {messages: t} = useLanguage();
 
 
   const astrologerdetail = serverData?.profile;
@@ -135,7 +136,12 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
   return (
     <div className="w-full p-3 pt-5 md:pt-5">
       <div className="max-w-7xl p-3 mx-auto rounded-lg shadow-md  md:p-6">
-        <div className="flex items-start justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
+        <div className="flex items-start relative overflow-hidden justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
+           <div className="celeb-tag absolute -rotate-45 top-4 left-[-35px] z-20">
+                  <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
+                    {t?.astrocard?.top || "Top ranking"}
+                  </span>
+                </div>
           <div className="flex flex-col items-center justify-center gap-2">
             <Image
               src={`/ds-img/${astrologerdetail?.profile_image}`}
@@ -207,8 +213,8 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
                 <span className="font-bold charge-price flex items-center gap-2">
                   {astro?.disc_chat_charge ? (
                     <>
-                      <span className="text-lg text-green-600 font-extrabold">
-                        ₹{astro.disc_chat_charge}/min
+                      <span className="text-lg text-red-600 font-extrabold">
+                        ₹{astro.disc_chat_charge}
                       </span>
                       <span className="line-through text-gray-500 text-sm">
                         ₹{astro.astro_chat_charges}/min
