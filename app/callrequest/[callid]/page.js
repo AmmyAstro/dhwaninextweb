@@ -11,11 +11,6 @@ import SocketContext from "@/app/context/socketContext";
 import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
 import { useParams, useRouter } from "next/navigation";
 
-
-
-
-
-
 import CallRequestCard from "../../CallComponent/CallRequestCard";
 
 import { CallOptionModal } from "../../common";
@@ -157,7 +152,8 @@ export default function RequestForm({ params }) {
     "None of the Above",
   ];
   const handleLocationSelect = (locationObj) => {
-   setPlace(`${locationObj.city}, ${locationObj.state}, ${locationObj.country}` || "");
+      setPlace(locationObj?.label || "");
+
 
 
   };

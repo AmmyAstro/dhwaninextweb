@@ -494,6 +494,7 @@ const UserChat = ({
           room_id: roomId,
           received_id,
           message: messageToSend,
+          sender: "user",
           image: imageBase64,
         });
 

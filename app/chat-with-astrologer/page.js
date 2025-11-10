@@ -12,31 +12,27 @@ export default function astrologerPage() {
 }
 
 
- async function AstrologerData() {
+async function AstrologerData() {
   const page = 1;
   const limit = 12;
-
   const url = `${API_ENDPOINTS.ASTROLOGER_LIST}?page=${page}&limit=${limit}`;
-
 
   const res = await fetch(url, { cache: "no-store" });
 
-  const text = await res.text();
-
   if (!res.ok) {
-  throw new Error(`HTTP error! Status: ${res.status}`);
-}
-
+    const errorText = await res.text();
+    throw new Error(`HTTP error! Status: ${res.status}, Message: ${errorText}`);
+  }
 
   let data;
   try {
-    data = JSON.parse(text);
+    data = await res.json();
   } catch (err) {
-  
-    throw err;
+    throw new Error("Failed to parse JSON: " + err.message);
   }
 
   return <ChatAstrologer serverdata={data} />;
 }
+
 
 
