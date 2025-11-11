@@ -1,5 +1,11 @@
 "use client";
-import React, { useContext, useEffect, useRef, useState, useCallback } from "react";
+import React, {
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useCallback,
+} from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -19,46 +25,40 @@ export default function WebCallComponent() {
   const socket = useContext(SocketContext);
   const searchParams = useSearchParams();
 
-
   const containerRef = useRef(null);
   const zpRef = useRef(null);
   const intervalRef = useRef(null);
   const chatParamsRef = useRef({});
 
-
   const [timeLeft, setTimeLeft] = useState(0);
   const [lowAlert, setLowAlert] = useState(false);
   const [loadingState, setLoadingState] = useState(false);
   const [chatParams, setChatParams] = useState({});
-
   const { chatCode } = useSelector((state) => state.call_completed);
 
-
+  // Decrypt params
   useEffect(() => {
     const encryptedData = searchParams.get("data");
     if (!encryptedData) return;
 
     const params = decryptData(encryptedData) || {};
-
-
     setChatParams(params);
     if (params?.chattime) setTimeLeft(params.chattime);
   }, [searchParams]);
-
 
   useEffect(() => {
     chatParamsRef.current = chatParams;
   }, [chatParams]);
 
+  // Complete chat logic
   const completeChat = useCallback(() => {
-    const { roomId, astro_id, astro_price, is_promotional } = chatParamsRef.current || {};
+    const { roomId, astro_id, astro_price, is_promotional } =
+      chatParamsRef.current || {};
     if (!roomId) return;
 
-    socket.emit("compltedchat", { room_id: roomId, astro_id }, (response) => {
-      console.log("Chat completion acknowledged", response);
-    });
-
+    socket.emit("compltedchat", { room_id: roomId, astro_id });
     setLoadingState(true);
+
     dispatch(
       sendRequestCall({
         sessionId: roomId,
@@ -69,25 +69,9 @@ export default function WebCallComponent() {
     );
   }, [dispatch, socket]);
 
-  useEffect(() => {
-    if (!chatParams.roomId) return;
-
-    socket.emit("join_Chat", {
-      username: "customer",
-      room_id: chatParams.roomId,
-      joinpersonid: 1723,
-    });
-  }, [chatParams.roomId, socket]);
-
-
-  useEffect(() => {
-    socket.on("compltedchat", completeChat);
-    return () => socket.off("compltedchat", completeChat);
-  }, [socket, completeChat]);
-
+  // Timer setup
   const startTimer = useCallback(() => {
     if (intervalRef.current) return;
-
     intervalRef.current = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
@@ -95,7 +79,6 @@ export default function WebCallComponent() {
           intervalRef.current = null;
           return 0;
         }
-
         if (prev === 20) setLowAlert(true);
         if (prev === 2) completeChat();
         return prev - 1;
@@ -105,72 +88,89 @@ export default function WebCallComponent() {
 
   useEffect(() => {
     if (chatParams.roomId && chatParams.chattime) startTimer();
-    return () => {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    };
+    return () => clearInterval(intervalRef.current);
   }, [chatParams.roomId, chatParams.chattime, startTimer]);
 
-
+  // Initialize Zego (lazy-loaded + chunk-named)
   useEffect(() => {
     if (!chatParams.roomId || !chatParams.astroname) return;
 
+    let isMounted = true;
     const loadZego = async () => {
-      const { ZegoUIKitPrebuilt } = await import("@zegocloud/zego-uikit-prebuilt");
+      try {
+        const { ZegoUIKitPrebuilt } = await import(
+          /* webpackChunkName: "zego-uikit-prebuilt" */
+          "@zegocloud/zego-uikit-prebuilt"
+        );
 
-      const appID = Number(process.env.NEXT_PUBLIC_ZEGO_APP_ID);
-      const serverSecret = process.env.NEXT_PUBLIC_ZEGO_SERVER_SECRET;
-      const userID = String(Math.floor(Math.random() * 10000));
-      const userName = `${chatParams.astroname}${userID}`;
+        if (!isMounted) return;
 
-      const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
-        appID,
-        serverSecret,
-        chatParams.roomId,
-        userID,
-        userName
-      );
+        const appID = Number(process.env.NEXT_PUBLIC_ZEGO_APP_ID);
+        const serverSecret = process.env.NEXT_PUBLIC_ZEGO_SERVER_SECRET;
+        const userID = String(Math.floor(Math.random() * 10000));
+        const userName = `${chatParams.astroname}${userID}`;
 
-      const zp = ZegoUIKitPrebuilt.create(kitToken);
-      zpRef.current = zp;
+        const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
+          appID,
+          serverSecret,
+          chatParams.roomId,
+          userID,
+          userName
+        );
 
-      zp.joinRoom({
-        container: containerRef.current,
-        turnOnMicrophoneWhenJoining: true,
-        turnOnCameraWhenJoining: false,
-        showMyCameraToggleButton: false,
-        showMyMicrophoneToggleButton: true,
-        showAudioVideoSettingsButton: false,
-        showScreenSharingButton: false,
-        showTextChat: true,
-        showUserList: true,
-        showLeaveRoomButton: true,
-        maxUsers: 2,
-        layout: "Auto",
-        showLayoutButton: true,
-        showPreJoinView: false,
-        scenario: { mode: ZegoUIKitPrebuilt.OneONoneCall },
-        onLeaveRoom: completeChat,
-      });
+        const zp = ZegoUIKitPrebuilt.create(kitToken);
+        zpRef.current = zp;
+
+        zp.joinRoom({
+          container: containerRef.current,
+          turnOnMicrophoneWhenJoining: true,
+          turnOnCameraWhenJoining: false,
+          showMyCameraToggleButton: false,
+          showMyMicrophoneToggleButton: true,
+          showAudioVideoSettingsButton: false,
+          showScreenSharingButton: false,
+          showTextChat: true,
+          showUserList: true,
+          showLeaveRoomButton: true,
+          maxUsers: 2,
+          layout: "Auto",
+          showLayoutButton: true,
+          showPreJoinView: false,
+          scenario: { mode: ZegoUIKitPrebuilt.OneONoneCall },
+          onLeaveRoom: completeChat,
+        });
+      } catch (error) {
+        console.error("Zego failed to load:", error);
+      }
     };
 
-    loadZego();
+    // defer to next frame for smoother load
+    const timeout = setTimeout(loadZego, 100);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timeout);
+      if (zpRef.current) zpRef.current.destroy();
+    };
   }, [chatParams, completeChat]);
 
+  // Handle chat completion from socket
+  useEffect(() => {
+    socket.on("compltedchat", completeChat);
+    return () => socket.off("compltedchat", completeChat);
+  }, [socket, completeChat]);
 
+  // Redux response handling
   useEffect(() => {
     if (chatCode !== 200) return;
-
     dispatch(callCode_Reset());
     dispatch(resetStatusCode());
     dispatch(resetCode());
     toast.success("Call Ended Successfully!");
-
     setLoadingState(false);
     if (zpRef.current) zpRef.current.destroy();
     router.push("/talk-to-astrologer");
   }, [chatCode, dispatch, router]);
-
 
   const formatTime = (seconds) => {
     const m = Math.floor(seconds / 60);
@@ -187,7 +187,8 @@ export default function WebCallComponent() {
               Your wallet balance is low.
             </h2>
             <p className="mt-2 text-gray-600">
-              Please recharge your wallet to continue chatting with the astrologer.
+              Please recharge your wallet to continue chatting with the
+              astrologer.
             </p>
             <button
               className="mt-4 px-4 py-2 text-white bg-green-500 rounded-md hover:bg-green-600"
@@ -216,7 +217,10 @@ export default function WebCallComponent() {
       </div>
 
       <div ref={containerRef} style={{ width: "100%", height: "100%" }} />
-      <AlertLoading show={loadingState} title="Please wait, processing WebCall..." />
+      <AlertLoading
+        show={loadingState}
+        title="Please wait, processing WebCall..."
+      />
     </div>
   );
 }

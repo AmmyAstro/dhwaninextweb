@@ -1,40 +1,66 @@
 "use client";
+
 import React, { useEffect, useRef } from "react";
 
 export default function VideoCall() {
-    const containerRef = useRef();
-useEffect(() => {
-        const loadZego = async () => {
-            const { ZegoUIKitPrebuilt } = await import("@zegocloud/zego-uikit-prebuilt");
+  const containerRef = useRef(null);
 
-            const appID = Number(process.env.NEXT_PUBLIC_ZEGO_APP_ID);
-            const serverSecret = process.env.NEXT_PUBLIC_ZEGO_SERVER_SECRET;
-            const roomID = "demo-room";
-            const userID = String(Math.floor(Math.random() * 10000));
-            const userName = "User_" + userID;
+  useEffect(() => {
+    let isMounted = true;
 
-            const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
-                appID,
-                serverSecret,
-                roomID,
-                userID,
-                userName
-            );
+    const initZego = async () => {
+      try {
+        // Dynamic import — loads only when the component actually mounts
+        const { ZegoUIKitPrebuilt } = await import(
+          /* webpackChunkName: "zego-uikit-prebuilt" */
+          "@zegocloud/zego-uikit-prebuilt"
+        );
 
-            const zp = ZegoUIKitPrebuilt.create(kitToken);
-            zp.joinRoom({
-                container: containerRef.current,
-                scenario: {
-                    mode: ZegoUIKitPrebuilt.VideoConference,
-                },
-            });
-        };
+        if (!isMounted) return;
 
-        loadZego();
-    }, []);
+        const appID = Number(process.env.NEXT_PUBLIC_ZEGO_APP_ID);
+        const serverSecret = process.env.NEXT_PUBLIC_ZEGO_SERVER_SECRET;
+        const roomID = "demo-room";
+        const userID = String(Math.floor(Math.random() * 10000));
+        const userName = "User_" + userID;
 
-    return (
-        <div ref={containerRef} style={{ width: "100vw", height: "100vh" }} />
-    )
+        const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
+          appID,
+          serverSecret,
+          roomID,
+          userID,
+          userName
+        );
 
+        const zp = ZegoUIKitPrebuilt.create(kitToken);
+
+        zp.joinRoom({
+          container: containerRef.current,
+          scenario: {
+            mode: ZegoUIKitPrebuilt.VideoConference,
+          },
+        });
+      } catch (err) {
+        console.error("Zego load failed:", err);
+      }
+    };
+
+    // Small delay prevents blocking render
+    const timer = setTimeout(initZego, 100);
+
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        width: "100vw",
+        height: "100vh",
+      }}
+    />
+  );
 }

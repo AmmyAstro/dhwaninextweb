@@ -10,7 +10,7 @@ import Providers from "./redux/provider";
 import { SocketProvider } from "./context/socketContext";
 import Footerlinks from "@/components/Footerlinks";
 import Header from "@/components/Header";
-import Navbarmob from "@/components/Navbarmob";
+import Navbarmob from "../components/Navbarmob";
 import SignInModalWrapper from "../components/Homepagecomp/Signin/SignInWrap";
 import { ChatToast } from "./common";
 // import { ZodiacProvider } from "@/components/navbarcomp/Horoscope/Zodyester/Context/ZodiacContext";

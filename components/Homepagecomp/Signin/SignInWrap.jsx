@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Header from "@/components/Header";
-import Navbarmob from "@/components/Navbarmob";
+import Navbarmob from "../../Navbarmob";
 import SignInModal from "@/components/Homepagecomp/Signin/Signin";
 import { createPortal } from "react-dom";
 

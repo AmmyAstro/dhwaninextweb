@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Country, State, City } from "country-state-city";
 import CustomInput from "@/components/Custom/CustomInput";
 import { useLanguage } from "../context/LangContext";
+
 const SearchLocation = ({ placeholder, onSelect }) => {
   const { messages: t } = useLanguage();
   const [searchTerm, setSearchTerm] = useState("");
@@ -13,33 +13,29 @@ const SearchLocation = ({ placeholder, onSelect }) => {
   const [show, setShow] = useState(false);
   const [selectedCity, setSelectedCity] = useState(null);
 
-
+  // ✅ Load cities from API route instead of heavy package
   useEffect(() => {
     if (searchTerm.length < 2 || allCities.length > 0) return;
 
-    setIsLoading(true);
-
-    const loadCities = () => {
-      const countries = Country.getAllCountries();
-      const india = countries.find((country) => country.name === "India");
-
-      if (india) {
-        const states = State.getStatesOfCountry(india.isoCode);
-        const cities = states.flatMap((state) =>
-          City.getCitiesOfState(india.isoCode, state.isoCode)
-        );
-        setAllCities(cities);
+    const loadCities = async () => {
+      setIsLoading(true);
+      try {
+        const res = await fetch("/api/cities", { cache: "force-cache" }); // cache for performance
+        if (!res.ok) throw new Error("Failed to fetch cities");
+        const data = await res.json();
+        setAllCities(data);
+      } catch (err) {
+        console.error("Error fetching cities:", err);
+      } finally {
+        setIsLoading(false);
       }
-
-      setIsLoading(false);
     };
 
     const timeout = setTimeout(loadCities, 0);
-
     return () => clearTimeout(timeout);
   }, [searchTerm, allCities.length]);
 
-  // Handle input changes
+  // 🔍 Handle user input search
   const handleSearch = (e) => {
     const term = e.target.value.toLowerCase();
     setSearchTerm(e.target.value);
@@ -58,25 +54,20 @@ const SearchLocation = ({ placeholder, onSelect }) => {
     setShow(true);
   };
 
-  // Handle city selection
   const SelectLocation = (city) => {
     setSelectedCity(city);
     setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
-
-    console.log("Selected city object:", city);
 
     const dataToSend = {
       label: `${city.name}, ${city.stateCode}, ${city.countryCode}`,
       latitude: parseFloat(city.latitude),
       longitude: parseFloat(city.longitude),
     };
-
-    console.log("Sending to parent:", dataToSend);
+console.log("senddddddddddddddddddddddddddddddd", dataToSend);
 
     onSelect(dataToSend);
     setShow(false);
   };
-
 
   return (
     <div className="relative">
@@ -89,9 +80,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
         onChange={handleSearch}
       />
 
-      {isLoading && (
-        <p className="text-sm text-gray-500 mt-2">Loading cities...</p>
-      )}
+      {isLoading && <p className="text-sm text-gray-500 mt-2">Loading cities...</p>}
 
       {show && results.length > 0 && (
         <ul
@@ -107,11 +96,12 @@ const SearchLocation = ({ placeholder, onSelect }) => {
                 selectedCity?.name === city.name &&
                 selectedCity?.stateCode === city.stateCode
               }
-              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${selectedCity?.name === city.name &&
-                  selectedCity?.stateCode === city.stateCode
+              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${
+                selectedCity?.name === city.name &&
+                selectedCity?.stateCode === city.stateCode
                   ? "bg-blue-100"
                   : "bg-gray-50 hover:bg-gray-100"
-                }`}
+              }`}
               onClick={() => SelectLocation(city)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

@@ -4,9 +4,7 @@ const nextConfig = {
   images: {
     domains: ['json.astrologyapi.com'],
   },
-  experimental: {
-   turbo: {},
-  },
+  turbopack: {}, // ✅ updated key
 };
 
 export default nextConfig;
