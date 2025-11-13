@@ -10,7 +10,6 @@ import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/navbarcomp/Blogcomp";
 import Panchangmain from "@/components/navbarcomp/Panchang/Panchangmain";
-
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
@@ -119,7 +118,7 @@ export default function ServicePage() {
 
     const getKundlibtn = {
         getKundlipage: <Kuninter />,
-   
+
         inblog: <Inblog />,
         chat: <RequestForm />,
         repack: <RePack />,

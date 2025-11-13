@@ -44,7 +44,7 @@ export default function RootLayout({ children }) {
                 {/* <Navbarmob /> */}
                   <main className="flex justify-center w-full pt-12 lg:pt-37 md:pt-37">
                     {children}
-                    <div id="modal-root"></div> {/* for portal modals */}
+                    <div id="modal-root"></div> 
                     <ChatToast />
                   </main>
                   <Footerlinks />

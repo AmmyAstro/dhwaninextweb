@@ -22,9 +22,9 @@
         "name": "next"
       }
     ],
-    "baseUrl": ".",  // Add baseUrl
+    "baseUrl": ".",  
     "paths": {
-      "@/*": ["./*"]  // Add path alias
+      "@/*": ["./*"]  
     }
   },
   "include": [

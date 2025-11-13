@@ -6,56 +6,37 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import { useState, useEffect } from "react";
+
+const slides = [
+  { desktop: "/frame-banner.webp", mobile: "/ds-img/mobvw.png" },
+  { desktop: "/dhwaniastro.webp", mobile: "/ds-img/mobvw.png" },
+  { desktop: "/ds-img/banner2.webp", mobile: "/ds-img/mobvw.png" },
+  { desktop: "/ds-img/banner3.webp", mobile: "/ds-img/mobvw.png" },
+];
 
 export default function Banner() {
-  const [swiperInstance, setSwiperInstance] = useState(null);
-  const [isMobile, setIsMobile] = useState(false);
-
-  const handleImageLoad = () => {
-    if (swiperInstance) swiperInstance.update();
-  };
-
-
-  useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth <= 640);
-    checkMobile();
-    window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
-  }, []);
-
-
-  const slides = [
-    { desktop: "/frame-banner.webp", mobile: "/ds-img/mobvw.png" },
-    { desktop: "/dhwaniastro.webp", mobile: "/ds-img/mobvw.png" },
-    { desktop: "/ds-img/banner2.webp", mobile: "/ds-img/mobvw.png" },
-    { desktop: "/ds-img/banner3.webp", mobile: "/ds-img/mobvw.png" },
-  ];
-
   return (
     <div className="slider-banner-home w-full flex items-center justify-center">
       <Swiper
-        onSwiper={setSwiperInstance}
         modules={[Navigation, Pagination, Autoplay]}
         spaceBetween={20}
         slidesPerView={1}
         pagination={{ clickable: true }}
         loop={true}
-        observer={true}
-        observeParents={true}
         autoplay={{ delay: 3000, disableOnInteraction: false }}
-        className="mySwiper flex items-center justify-center"
+        className="mySwiper"
       >
-        {slides?.map((slide, i) => (
+        {slides.map((slide, i) => (
           <SwiperSlide key={i}>
             <Image
-              src={isMobile ? slide?.mobile : slide?.desktop}
-              alt={`Slide ${i + 1}`}
+              src={slide.desktop}
+              alt=""
               width={1000}
               height={450}
-              className="w-full h-[230px] sm:h-[215px] lg:h-[450px] object-cover"
-              onLoad={handleImageLoad}
+              sizes="100vw"
               priority={i === 0}
+              loading={i === 0 ? "eager" : "lazy"}
+              className="w-full h-[230px] sm:h-[215px] lg:h-[450px] object-cover"
             />
           </SwiperSlide>
         ))}

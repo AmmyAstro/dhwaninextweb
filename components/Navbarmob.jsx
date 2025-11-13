@@ -54,7 +54,7 @@ export default function Navbarmob() {
 
   return (
     <>
-      <button className="sm:hidden fixed top-3 left-3 z-50 text-[#fff]" onClick={() => setIsOpen(true)}>
+      <button className="sm:hidden fixed top-3 left-3 z-50 text-white" onClick={() => setIsOpen(true)}>
         <HiMiniBars3BottomLeft size={25} />
       </button>
 
@@ -140,13 +140,13 @@ export default function Navbarmob() {
       {/* navbar color  */}
       {/* bg-[#f5f5a8] */}
 
-      <nav className="hidden sm:block   bg-gradient-to-r from-yellow-100 to-yellow-200 w-full transition-transform duration-300 ease-in-out">
+      <nav className="hidden sm:block   bg-linear-to-r from-yellow-100 to-yellow-200 w-full transition-transform duration-300 ease-in-out">
         <ul className="flex items-center justify-evenly">
           {navbaritems.map((navit) => (
             <li key={navit.id} className="desk-nav-li hover:scale-108">
               <Link href={navit.href} className="flex flex-col head-wrap items-center gap-1">
                 <Image className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9" src={navit.src} width={35} height={35} alt={navit.alt} />
-                <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</span>
+                <span className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</span>
               </Link>
             </li>
           ))}
@@ -160,7 +160,7 @@ export default function Navbarmob() {
                 loading="lazy"
                 alt="navbar-image"
               />
-              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n18}</span>
+              <span className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n18}</span>
             </Link>
             <ul className="free-service-drop-n">
               <li>
@@ -172,7 +172,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs"> {t.navbar.n7}</p>
+                  <p className="free-ser-spn text-black text-xs"> {t.navbar.n7}</p>
                 </Link>
               </li>
               <li>
@@ -196,7 +196,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs">{t.navbar.n9}</p>
+                  <p className="free-ser-spn text-black text-xs">{t.navbar.n9}</p>
                 </Link>
               </li>
               <li>
@@ -208,7 +208,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs">{t.navbar.n10}</p>
+                  <p className="free-ser-spn text-black text-xs">{t.navbar.n10}</p>
                 </Link>
               </li>
               <li>
@@ -220,15 +220,15 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs">{t.navbar.n11}</p>
+                  <p className="free-ser-spn text-black text-xs">{t.navbar.n11}</p>
                 </Link>
               </li>
               <li>
                 <Link
                   href="https://shop.dhwaniastro.com/" target="_"
-                  className="free-drp-a a-wh flex items-center px-4 text-[#000] text-[14px] justify-center">
+                  className="free-drp-a a-wh flex items-center px-4 text-black text-[14px] justify-center">
                   <FaArrowRightLong />
-                  <span className="text-[#000] text-xs">{t.navbar.n20}</span>
+                  <span className="text-black text-xs">{t.navbar.n20}</span>
                 </Link>
               </li>
             </ul>
@@ -246,7 +246,7 @@ export default function Navbarmob() {
                 loading="lazy"
                 alt="navbar-image"
               />
-              <span className="head-spn text-[#000] text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n19}</span>
+              <span className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n19}</span>
             </Link>
             <ul className="free-service-drop-n ">
               {serdrop?.map((sdrp) => (
@@ -264,7 +264,7 @@ export default function Navbarmob() {
                       height={35}
                       alt="free image"
                     />
-                    <p className="free-ser-spn text-[#000] text-xs">{sdrp.name}</p>
+                    <p className="free-ser-spn text-black text-xs">{sdrp.name}</p>
                   </Link>
                 </li>
               ))
