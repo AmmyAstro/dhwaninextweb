@@ -7,10 +7,7 @@ import { useDispatch, useSelector } from "react-redux";
 import SocketContext from "../context/socketContext";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
-import {
-  resetChatAlertData,
-  setOpenCode,
-} from "../redux/reducer/chat/ChatAlertSlice";
+import {  resetChatAlertData,  setOpenCode,} from "../redux/reducer/chat/ChatAlertSlice";
 import UserChat from "../ChatComponent/UserChat";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { showChatButton, hideChatButton } from "../redux/reducer/chat/chatButton";

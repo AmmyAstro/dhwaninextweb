@@ -77,7 +77,7 @@ const RePack = ({ setShowProDetail }) => {
                 key={idx}
                 className="relative flex flex-col justify-between p-5 overflow-hidden bg-white border border-gray-200 shadow-lg rounded-xl"
               >
-                <span className="rotate-[-42deg] w-28 text-center absolute top-[17px] left-[-27px] bg-gradient-to-r from-yellow-400 to-orange-400 text-[0.6rem]  text-white px-2 py-1 rounded-tr-lg rounded-bl-lg shadow">
+                <span className="rotate-[-42deg] w-28 text-center absolute top-[17px] left-[-27px] bg-linear-to-r from-yellow-400 to-orange-400 text-[0.6rem]  text-white px-2 py-1 rounded-tr-lg rounded-bl-lg shadow">
                {t?.astrocard?.offer || "Special Offer"}
                 </span>
                 <div className="text-center">
@@ -91,10 +91,10 @@ const RePack = ({ setShowProDetail }) => {
 
 
                 <CustomButton aria-label={`Select Pack ${pack?.package_name} for ₹${pack.package_amount}`}
-                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
+                  className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-linear-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
                   variant="green"
                   onClick={() => handleSelect(pack?.id)}>
-                  <h5 className="text-[#fff]"> {t?.astrocard?.pack || "Select Pack"}</h5>
+                  <h5 className="text-white"> {t?.astrocard?.pack || "Select Pack"}</h5>
                 </CustomButton>
 
 

@@ -75,8 +75,8 @@ export default function Consulque() {
               <h3 className=" absolute text-sm sm:text-base lg:text-lg text-[#2f1254] font-semibold">
                 {conque.ulname}
               </h3>
-              <div className="consul-box absolute z-40 sm:left-[1rem] left-[-5px] lg:left-[8rem]">
-                <span className="font-semibold md:text-sm text-[.7rem] text-[#000]"> Session Starts :  {conque.pri}</span>
+              <div className="consul-box absolute z-40 sm:left-4 left-[-5px] lg:left-32">
+                <span className="font-semibold md:text-sm text-[.7rem] text-black"> Session Starts :  {conque.pri}</span>
               </div>
               <img
                 className=" w-15 sm:w-25 opacity-40"

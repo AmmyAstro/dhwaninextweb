@@ -4,8 +4,13 @@ import { useState } from "react";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import CustomButton from "@/components/Custom/CustomButton";
 import Image from "next/image";
-import { IoCall } from "react-icons/io5";
 import Forminp from "@/components/Homepagecomp/Consultations/Concompo/Forminp";
+
+
+const loadioo = (name) =>
+  dynamic(() => import("react-icons/io5").then((mod) => mod[name]));
+
+const IoCall = loadioo("IoCall");
 
 export default function Consultcompo({ data }) {
     const [formDat, setformDat] = useState({

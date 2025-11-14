@@ -1,11 +1,19 @@
 import { useState, useRef, useEffect, useContext } from "react";
-import { FaCheck, FaTimes, FaUser } from "react-icons/fa";
+// import { FaCheck, FaUser } from "react-icons/fa";
+// const FaCheck = dynamic(() => import("react-icons/fa").then(mod => mod.FaHome));
+
 import SocketContext from "../context/socketContext";
 import toast from "react-hot-toast";
 import Router, { useRouter } from "next/navigation";
 import UserChat from "../ChatComponent/UserChat";
 import JoinRoom from "./JoinRoom";
 import Image from "next/image";
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+
+const FaCheck = loadIcon("FaCheck");
+const FaUser = loadIcon("FaUser");
+
 
 
 const CallRequestCard = ({
@@ -27,7 +35,7 @@ const CallRequestCard = ({
   const timerRef = useRef(null);
 
 
-  
+
   useEffect(() => {
     if (!socket) return;
     timerRef.current = setInterval(() => {
@@ -92,7 +100,7 @@ const CallRequestCard = ({
       "chat_rejected_user",
       { room_id: room_Id, astroid: astro_id },
       (res) =>
-         console.log("Rejected response:", res)
+        console.log("Rejected response:", res)
     );
   };
 

@@ -134,11 +134,11 @@ export default function Blogsection() {
                     </div>
                     <div className="bldate gap-2 py-1  items-center justify-between ">
                       <span className="bldat1 gap-1 flex items-center flex-col xl:flex-row">
-                        <span className="bl-d-t flex items-center text-[#000]">
+                        <span className="bl-d-t flex items-center text-black">
                           <FaCalendarAlt />&nbsp;
                           {blgsec.dat}
                         </span>
-                        <span className="bl-d-c text-[#000]">
+                        <span className="bl-d-c text-black">
                           •&nbsp;&nbsp;Posted By DhwaniAstro{" "}
                         </span>
                       </span>

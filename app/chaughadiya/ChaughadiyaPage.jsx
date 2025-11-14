@@ -2,11 +2,20 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { fetchChaughadiya } from "../api/astroFetch";
-import { FaSun, FaMoon, FaSearch } from "react-icons/fa";
-import { SlCalender } from "react-icons/sl";
-import { FaLocationDot } from "react-icons/fa6";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import AbhijitPage from "../panchang/AbhijitPage";
+
+
+const loadIcon = (name) =>  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+const loadSL = (name) =>  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
+const loadfaa = (name) =>  dynamic(() => import("react-icons/fa6").then((mod) => mod[name]));
+const loadio = (name) =>  dynamic(() => import("react-icons/io").then((mod) => mod[name]));
+const FaSun = loadIcon("FaSun");
+const FaMoon = loadIcon("FaMoon");
+const FaSearch = loadIcon("FaSearch");
+const SlCalender = loadSL("SlCalender");
+const FaLocationDot = loadfaa("FaLocationDot");
+const IoIosArrowBack = loadio("IoIosArrowBack");
+const IoIosArrowForward = loadio("IoIosArrowForward");
 
 const debounce = (fn, delay = 400) => {
   let timer;

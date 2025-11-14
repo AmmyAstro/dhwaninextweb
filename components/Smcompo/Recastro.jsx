@@ -71,10 +71,10 @@ export default function Recastro() {
             </div>
             <div className="slider-recastro  w-full relative">
                 {/* Custom Navigation Buttons */}
-                <div className="absolute top-1/2 left-[-2px] md:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-10">
+                <div className="absolute top-1/2 -left-0.5 md:-left-2.5 lg:-left-12 transform -translate-y-1/2 z-10">
                     <button aria-label="Previous Slide" className="swiper-button-prev-rec">‹</button>
                 </div>
-                <div className="absolute top-1/2 right-[-2px] md:right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-10">
+                <div className="absolute top-1/2 -right-0.5 md:-right-2.5 lg:-right-12 transform -translate-y-1/2 z-10">
                     <button aria-label="Next Slide" className="swiper-button-next-rec">›</button>
                 </div>
                 <Swiper
@@ -88,7 +88,7 @@ export default function Recastro() {
                     // pagination={{ clickable: true }}
                     autoplay={false}
                     loop={true}
-                    className="mySiperrecastro w-[22rem] md:w-full"
+                    className="mySiperrecastro w-88 md:w-full"
                     style={{
                         "--swiper-navigation-color": "#fff",
                         "--swiper-navigation-size": "25px",
@@ -119,15 +119,15 @@ export default function Recastro() {
                 >
                     {astrologerlist.map((reca) => (
                         <SwiperSlide key={reca.id} style={{ width: "100%" }}>
-                            <div className="border-1 border-purple-200 shadow-lg  rounded-lg p-2 flex flex-col gap-3 ">
+                            <div className="border border-purple-200 shadow-lg  rounded-lg p-2 flex flex-col gap-3 ">
                                 <div className="flex flex-col md:flex-row  items-center justify-center gap-3">
                                     <Image className="md:w-16 md:h-16 w-12 h-12" width={50} height={50} src={`/ds-img/${reca.profile_image}`}
                                         alt={reca?.full_name} />
 
                                     <div className="flex flex-col gap-1 justify-center items-center">
-                                        <h5 className="text-center text-[#000] ">  {reca?.full_name}</h5>
-                                        <span className="flex items-center gap-2 text-[#000] text-xs"><FaLanguage className="text-xl" />   {reca?.languages}</span>
-                                        <span className="flex items-center gap-2 text-[#000] text-xs"><FaBriefcase className="text-base" /> Experience : {reca?.experience} years</span>
+                                        <h5 className="text-center text-black ">  {reca?.full_name}</h5>
+                                        <span className="flex items-center gap-2 text-black text-xs"><FaLanguage className="text-xl" />   {reca?.languages}</span>
+                                        <span className="flex items-center gap-2 text-black text-xs"><FaBriefcase className="text-base" /> Experience : {reca?.experience} years</span>
                                     </div>
                                 </div>
                                 <div className="w-full md:px-10 flex items-center justify-between ">

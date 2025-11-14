@@ -35,7 +35,7 @@ export default function Aboutdirect() {
             {t?.about?.tagline || "Our tagline here"}
           </p>
 
-          <p className="text-sm text-[#000]">
+          <p className="text-sm text-black">
             <span dangerouslySetInnerHTML={{ __html: t?.about?.paragraph || "About paragraph goes here." }} />
           </p>
 

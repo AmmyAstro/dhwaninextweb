@@ -156,7 +156,7 @@ export default function Booking({ amount, generateid }) {
                     <button aria-label={`Pay with ${method.name}`}
                         onClick={handleCheckout}
                         key={idx}
-                        className="bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)] rounded-lg p-2  flex flex-col gap-1 items-center hover:scale-105 transition-transform shadow"
+                        className="bg-[linear-gradient(to_right,#a65ed677_54%,#ba38cb67_100%)] rounded-lg p-2  flex flex-col gap-1 items-center hover:scale-105 transition-transform shadow"
                     >
                         <Image
                             src={method.icon}

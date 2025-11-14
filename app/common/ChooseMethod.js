@@ -5,25 +5,14 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import AlertLoading from "./AlertLoading";
-
-
-import {
-  resetCallingCode,
-  StartCalling,
-} from "../redux/reducer/Calling/CallingSlice";
-import {
-  getCallingRequest,
-  resetCallingState,
-} from "../redux/reducer/Calling/CallingResponse";
+import {  resetCallingCode,  StartCalling,} from "../redux/reducer/Calling/CallingSlice";
+import {  getCallingRequest,  resetCallingState,} from "../redux/reducer/Calling/CallingResponse";
 import {
   callCode_Reset,
   sendRequestCall,
 } from "../redux/reducer/Calling/callCompletSlice";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
-import {
-  phonecallStarted,
-  resetPhonecode,
-} from "../redux/reducer/Calling/phonecallSlice";
+import {  phonecallStarted,  resetPhonecode,} from "../redux/reducer/Calling/phonecallSlice";
 import SocketContext from "../context/socketContext";
 
 export default function ChooseMethod({ onSelect, sessionId, expert_id, astro_amount }) {

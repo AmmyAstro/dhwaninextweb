@@ -2,11 +2,17 @@
 
 'use client';
 import Image from "next/image";
-import { MdDoneAll, MdAttachment } from "react-icons/md";
-import { FiSend } from "react-icons/fi";
+
 import { useState } from "react";
 import CustomButton from "../Custom/CustomButton";
-
+import dynamic from "next/dynamic";
+const loadfi = (name) =>
+  dynamic(() => import("react-icons/fi").then((mod) => mod[name]));
+const loadmd = (name) =>
+  dynamic(() => import("react-icons/md").then((mod) => mod[name]));
+const FiSend = loadfi("FiSend");
+const MdDoneAll = loadmd("MdDoneAll");
+const MdAttachment = loadmd("MdAttachment");
 export default function Userchatscr() {
     const [message, setMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -34,7 +40,7 @@ export default function Userchatscr() {
     };
 
     return (
-        <div className="md:w-3/5 w-full top-0 bg-white shadow-lg rounded-lg md:p-4 p-2 flex flex-col md:h-[81vh] h-[100vh] pt-5 mx-auto">
+        <div className="md:w-3/5 w-full top-0 bg-white shadow-lg rounded-lg md:p-4 p-2 flex flex-col md:h-[81vh] h-screen pt-5 mx-auto">
             {/* Header */}
             <div className="flex flex-col">
                 <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-t-lg">
@@ -55,7 +61,7 @@ export default function Userchatscr() {
                         </button>
                     </div>
                 </div>
-                <div className="flex items-cenyer text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
+                <div className="flex items-center text-black justify-between w-full bg-linear-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
                     <div className="flex flex-col gap">
                         <span className="text-[12px] text-red-500 font-semibold ">Your balance is running low (under 5 mins). Recharge quickly?</span>
                         <span className="text-[11px] text-black font-light "><b>Note:</b> Majority of users recharge with at least 10 minutes.</span>
@@ -72,7 +78,7 @@ export default function Userchatscr() {
             </div>
 
             {/* Chat Body */}
-            <div className="relative flex-grow overflow-y-auto">
+            <div className="relative grow overflow-y-auto">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
                         className="w-full h-full bg-center bg-cover opacity-50"
@@ -82,7 +88,7 @@ export default function Userchatscr() {
                 <div className="relative p-4 space-y-2">
                     <div className="flex flex-col gap-2 msgs-boxs">
                         {/* User Message */}
-                        <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1">
+                        <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-1">
                             <div className="flex flex-col gap-1 msgs-det">
                                 <span className="flex items-center gap-2">
                                     <span>Name : </span> <span>Happy</span>
@@ -109,7 +115,7 @@ export default function Userchatscr() {
                         {/* Astrologer Messages */}
                         <div className="flex flex-col gap-2 astro-msgs-left">
                             {["Welcome to Dhwani Astro", "Astrologer will join in 10 secs.", "Please share your questions in the meanwhile."].map((msg, idx) => (
-                                <div key={idx} className="flex flex-col self-start bg-yellow-100 rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-0">
+                                <div key={idx} className="flex flex-col self-start bg-yellow-100 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-0">
                                     <div className="flex flex-col gap-1 msgs-det">
                                         <span>{msg}</span>
                                     </div>
@@ -147,7 +153,7 @@ export default function Userchatscr() {
                     <input
                         type="text"
                         placeholder="Type your message..."
-                        className="flex-grow px-2 py-1 border-none md:py-2 focus:outline-none "
+                        className="grow px-2 py-1 border-none md:py-2 focus:outline-none "
                         value={message}
                         onChange={e => setMessage(e.target.value)}
                         onKeyDown={e => e.key === "Enter" && handleSend()}

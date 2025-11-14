@@ -184,7 +184,7 @@ export default function Navbarmob() {
                     height="35"
                     alt="free image"
                   />
-                  <p className="free-ser-spn text-[#000] text-xs"> {t.navbar.n8}</p>
+                  <p className="free-ser-spn text-black text-xs"> {t.navbar.n8}</p>
                 </Link>
               </li>
               <li>

@@ -2,21 +2,20 @@
 
 import { useSelector } from "react-redux";
 import { useGetGemSuggMutation } from "@/app/redux/services/astrologyAPI";
-import CustomButton from "@/components/Custom/CustomButton"; // Assuming this is used elsewhere or will be re-enabled
+import CustomButton from "@/components/Custom/CustomButton"; 
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
-// No need for useMemo here as we are not using extraTriggersMap
 
 export default function Gemsugg() {
-  const formData = useSelector((state) => state.daUserForm); // Hook 1
+  const formData = useSelector((state) => state.daUserForm); 
 
   
 
-  const [getGemSugg] = useGetGemSuggMutation(); // Hook 2
+  const [getGemSugg] = useGetGemSuggMutation(); 
 
-  // Call useAPIFetchMHook unconditionally
+
   const { mainData: gemData, loading, error } = useAPIFetchMHook(getGemSugg, formData);
 
-  // --- Conditional Renders MUST come AFTER all hooks have been called ---
+
   const isFormEmpty = (
     !formData?.day ||
     !formData?.month ||
@@ -41,23 +40,22 @@ export default function Gemsugg() {
     );
   }
 
-  if (error) { // Check for error first
+  if (error) { 
     return <p className="text-center text-red-500">{error}</p>;
   }
 
-  // Check if gemData is actually received and not null
+
   if (!gemData) return <p className="text-center text-red-500">No gemstone data available.</p>;
 
 
   return (
-    <div className="text-[#000] w-full flex flex-col gap-5 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
+    <div className="text-black w-full flex flex-col gap-5 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
       <span className="text-center font-semibold text-2xl text-purple-700">
         Gemstone Suggestions
       </span>
       <p className="text-center text-sm">Gemstones hold unique energies that can influence your life, health, and destiny. Based on your astrological chart, the following gemstones are suggested to enhance positivity, balance your energies, and attract success, prosperity, and well-being. Each gem comes with guidance on the right metal, finger, and day to wear for maximum benefit.</p>
 
       <section className="basic-details-main w-full flex flex-col gap-5">
-        {/* Ensure gemData is an object before calling Object.entries */}
         {gemData && Object.entries(gemData).map(([type, details], index) => (
           <div
             key={index}

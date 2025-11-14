@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { SlCalender } from "react-icons/sl";
 import Image from "next/image";
 import { fetchAdvPanchang } from "../api/astroFetch";
 import ChaughadiyaPage from "../chaughadiya/ChaughadiyaPage";
 import HoraPage from "./HoraPage";
+const loadSL = (name) =>  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
+
+const SlCalender = loadSL("SlCalender");
 
 const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
 

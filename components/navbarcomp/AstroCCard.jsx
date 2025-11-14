@@ -2,18 +2,18 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useState, useEffect, useRef, useContext } from "react";
-import { FaStarHalfAlt, FaLanguage } from "react-icons/fa";
 import CustomButton from "../Custom/CustomButton";
-
 import { useDispatch, useSelector } from "react-redux";
-
-
 import toast from "react-hot-toast";
-
 import { AlertLoading, AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../../app/context/LangContext";
+import dynamic from "next/dynamic";
 
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+
+const FaStarHalfAlt = loadIcon("FaStarHalfAlt");
 
 
 export default function AstroCCard({ mode = "chat", data = [], loading }) {
@@ -35,7 +35,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
   const [astroId, setAstroId] = useState(0);
   const [busyastro, setBusyAstro] = useState(null);
   const [sameUser, setSameUser] = useState(0);
-  const [alert,setAlert] = useState(false);
+  const [alert, setAlert] = useState(false);
 
 
   const { userData } = useSelector((state) => state.getuserDetail);
@@ -168,13 +168,13 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
 
 
- const astrologerprofile = (id) => {
-  setAlert(true);
-  setTimeout(() => {
-    setAlert(false);
-    router.push(`/astrologerprofile/${id}`);
-  }, 1500); 
-};
+  const astrologerprofile = (id) => {
+    setAlert(true);
+    setTimeout(() => {
+      setAlert(false);
+      router.push(`/astrologerprofile/${id}`);
+    }, 1500);
+  };
 
 
 
@@ -206,12 +206,12 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                       height={50}
                       loading="lazy"
                       alt="Astro Image"
-                      onClick={()=>astrologerprofile(astro?.id)}
+                      onClick={() => astrologerprofile(astro?.id)}
                     />
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
                       {sameUser === astro?.id ? (
-                        <CustomButton aria-label={`Select Astrologer ${astro.full_name}`} 
+                        <CustomButton aria-label={`Select Astrologer ${astro.full_name}`}
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
@@ -246,7 +246,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                   <div className="md:w-[70%] flex flex-col items-center justify-center md:p-1 rounded-lg astrologer-price-skill from-violet-200 to-purple-200">
                     <div className="flex flex-col items-center md:gap-1.5 gap-1 astro-name-exp">
                       <h2
-                         onClick={()=>astrologerprofile(astro?.id)}
+                        onClick={() => astrologerprofile(astro?.id)}
                         className="text-[17px] font-semibold text-black sm:mt-1 sm:text-[18px]"
                       >
                         {astro.full_name}

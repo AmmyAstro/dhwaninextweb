@@ -87,7 +87,7 @@ export default function Pujaupcom() {
               </div>
 
               <div className="puja-sec-detail d-flex flex-column py-2">
-                <h1 className="puja-card-h mb-0 text-[#000] text-xs sm:text-md">
+                <h1 className="puja-card-h mb-0 text-black text-xs sm:text-md">
                   {pujup.pujaname}
                 </h1>
                 <span className="puja-des-home text-xs sm:text-md">
@@ -103,7 +103,7 @@ export default function Pujaupcom() {
                         height={6}
                         width={6} unoptimized
                       />
-                      <h6 className="pu-add-h text-[10px] text-[#000] sm:text-md">
+                      <h6 className="pu-add-h text-[10px] text-black sm:text-md">
                         {pujup.pujaadd}
                       </h6>
                     </div>

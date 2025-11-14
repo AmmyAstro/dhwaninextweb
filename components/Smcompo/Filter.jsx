@@ -5,7 +5,6 @@ import { HiOutlineSortDescending } from "react-icons/hi";
 import { useRouter } from "next/navigation";
 import { callAstroData, chatAstroData } from "../navbarcomp/ccastrodata";
 export const astroData = [...chatAstroData, ...callAstroData];
-import { RxCrossCircled } from "react-icons/rx";
 
 import { useState } from "react";
 import CustomButton from "../Custom/CustomButton";

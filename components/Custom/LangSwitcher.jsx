@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import { useLanguage } from "../../app/context/LangContext";
-import { FiChevronDown } from "react-icons/fi";
+import dynamic from "next/dynamic";
+const loadfi = (name) =>
+  dynamic(() => import("react-icons/fi").then((mod) => mod[name]));
+
+const FiChevronDown = loadfi("FiChevronDown");
 
 export default function LanguageSwitcher() {
   const { lang, setLang } = useLanguage();

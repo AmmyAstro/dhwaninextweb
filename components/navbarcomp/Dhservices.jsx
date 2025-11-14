@@ -2,9 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
-import { IoFilterOutline, IoSearch } from "react-icons/io5";
-import CustomInput from "../Custom/CustomInput";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Searchtop from "../Smcompo/Searchtop";
 import { useLanguage } from "@/app/context/LangContext";

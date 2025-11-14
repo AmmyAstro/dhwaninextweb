@@ -9,7 +9,12 @@ import { addGiftRequest, clearGiftState } from "@/app/redux/reducer/giftSlice/gi
 import { useRouter } from 'next/navigation';
 import Script from "next/script";
 import { sendPaymentDetail, resetStatusCode } from "@/app/redux/reducer/payment/rechargeSlice";
+import dynamic from "next/dynamic";
 
+const loadioo = (name) =>
+  dynamic(() => import("react-icons/io5").then((mod) => mod[name]));
+
+const IoClose = loadioo("IoClose");
 
 
 const gifts = [

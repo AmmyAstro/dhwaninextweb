@@ -1,17 +1,22 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { FaXTwitter } from "react-icons/fa6";
-import {
-    FaGrinHearts,
-    FaRegCommentDots,
-    FaEye,
-    FaCalendarAlt,
-    FaHeart,
-} from "react-icons/fa";
+
 import Callchatsec from "../Smcompo/Callchatsec";
 import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
+import dynamic from "next/dynamic";
+
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+const loadfaa = (name) =>
+  dynamic(() => import("react-icons/fa6").then((mod) => mod[name]));
+const FaRegCommentDots = loadIcon("FaRegCommentDots");
+const FaCalendarAlt = loadIcon("FaCalendarAlt");
+const FaHeart = loadIcon("FaHeart");
+const FaXTwitter = loadfaa("FaXTwitter");
+
+
 
 const categories = [
     { name: "Horoscope", smanme: "H" },

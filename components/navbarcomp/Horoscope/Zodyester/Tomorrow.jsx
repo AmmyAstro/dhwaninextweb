@@ -64,7 +64,7 @@ export default function Tomorrow() {
           <div key={category.id} className="zod-det-mob-card">
           <p
               onClick={() => setActiveCategory(category.id)}
-              className={`bg-gradient-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-2xl gap-2 cursor-pointer transition-all ${
+              className={`bg-linear-to-r from-[#8d5c9c8b] to-[#5a35b3aa] flex items-center justify-center md:w-48 w-38  py-2 rounded-2xl gap-2 cursor-pointer transition-all ${
                 activeCategory === category.id
                   ? "border border-white shadow-lg bg-linear-to-r from-[#8d5c9cec] to-[#5b35b3f9] "
                   : ""
@@ -98,12 +98,12 @@ export default function Tomorrow() {
               />
             </div>
             <div className="horoscope_single_title">
-              <h3 className="text-[#000] md:text-base text-xs">
+              <h3 className="text-black md:text-base text-xs">
                 {categories[activeCategory].name}
               </h3>
             </div>
           </div>
-          <div className="text-[#000] md:text-base text-xs mt-2">
+          <div className="text-black md:text-base text-xs mt-2">
             {isLoading
               ? "Loading..."
               : isError

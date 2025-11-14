@@ -9,7 +9,6 @@ import Dhservices from "@/components/navbarcomp/Dhservices";
 import Healing from "@/components/Healing/Healing";
 import Kuninter from "@/components/Kundli/Kundliinter/Kuninter";
 import Blogcomp from "@/components/navbarcomp/Blogcomp";
-import Panchangmain from "@/components/navbarcomp/Panchang/Panchangmain";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
@@ -55,7 +54,6 @@ import RequestForm from "../chatrequest/[chatid]/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
-import Chaugadiya from "@/components/navbarcomp/Panchang/Chaugadiya";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
 import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
@@ -75,8 +73,6 @@ export default function ServicePage() {
         inKundli: <Kundlimain />,
         blogComp: <Blogcomp />,
         problemLove: <Loveproblem />,
-        panchangmain: <Panchangmain />,
-        chaughadiyamuhurat: <Chaugadiya />,
         numerohome: <Numerohome />,
         formdcalc: <Formdcalc />,
         formscalc: <Formscalc />,

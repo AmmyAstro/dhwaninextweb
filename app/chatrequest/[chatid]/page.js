@@ -1,27 +1,14 @@
 "use client";
 import React, { useEffect, useState, useContext } from "react";
-
 import CustomInput from "@/components/Custom/CustomInput";
 import CustomSelect from "@/components/Custom/CustomSelect";
 import { useDispatch, useSelector } from "react-redux";
-
-
 import { CustomerRequest, AlertLoading, LocationSelector } from "@/app/common";
 import toast from "react-hot-toast";
 import { ChatRequestCard } from "@/app/ChatComponent";
 import SocketContext from "@/app/context/socketContext";
-
-
 import { useParams } from "next/navigation";
-
-
-
-import {
-  resetCode,
-  sendChatRequest,
-} from "../../redux/reducer/chat/sendRequestSlice";
-
-
+import {  resetCode,  sendChatRequest,} from "../../redux/reducer/chat/sendRequestSlice";
 import { resetChatAlertData, setChatAlertLoading } from "../../redux/reducer/chat/ChatAlertSlice";
 import { useRouter } from "next/navigation";
 import { IntakeFromRequest } from "@/app/redux/reducer/auth/intakeStoreSlice";

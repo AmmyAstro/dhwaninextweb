@@ -2,9 +2,15 @@
 
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { fetchAdvPanchang } from "@/app/api/astroFetch";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import Image from "next/image";
 import dayjs from "dayjs";
+
+
+const loadio = (name) =>
+  dynamic(() => import("react-icons/io").then((mod) => mod[name]));
+
+const IoIosArrowBack = loadio("IoIosArrowBack");
+const IoIosArrowForward = loadio("IoIosArrowForward");
 
 // debounce helper
 const debounce = (fn, delay) => {

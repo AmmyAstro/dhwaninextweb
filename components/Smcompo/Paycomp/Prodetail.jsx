@@ -69,7 +69,7 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10,amount })
           </div>
           
         </div>
-           <span className="text-xs text-white px-3 py-1 rounded-lg  sm:hidden place-self-center my-2 bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)]">
+           <span className="text-xs text-white px-3 py-1 rounded-lg  sm:hidden place-self-center my-2 bg-[linear-gradient(to_right,#a65ed677_54%,#ba38cb67_100%)]">
                 Selected Astrologer : Healer Gauri
               </span>
       </div>

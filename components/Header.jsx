@@ -91,7 +91,7 @@ export default function Header({ openSignInModal }) {
         <LanguageSwitcher />
         <Link
           href="/blogComp"
-          className="max-md:hidden p-1.5 text-[13.5px] sm:w-15 sm:text-xs font-medium text-[#000] rounded-md bg-[#f5f5a8]"
+          className="max-md:hidden px-3 py-1 text-sm  sm:w-15  font-medium text-black rounded-md bg-[#f5f5a8]"
         >
           {t?.header?.blogs || "Blogs"}
         </Link>
@@ -101,7 +101,7 @@ export default function Header({ openSignInModal }) {
         {!isLoggedIn && (
           <button aria-label="Sign In"
             onClick={openSignInModal}
-            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
+            className="px-3 py-1  cursor-pointer text-xs sm:text-sm sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#b92c3a] text-[#FFD70a]"
           >
             {t?.header?.signIn || "Sign In"}
           </button>
@@ -110,7 +110,7 @@ export default function Header({ openSignInModal }) {
         {isLoggedIn && (
           <button aria-label="Sign Out"
             onClick={LogOut}
-            className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
+            className="px-3 py-1  cursor-pointer text-xs sm:text-sm sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#b92c3a] text-[#ffd70a]"
           >
             {t?.header?.signOut || "Sign Out"}
           </button>
@@ -133,13 +133,13 @@ export default function Header({ openSignInModal }) {
             </div>
 
             {isUserOpen && (
-              <div className="absolute left-[-9rem] z-30 w-50 p-3 mt-2 space-y-3 bg-[#000000ae] bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 rounded-lg shadow-lg top-full">
+              <div className="absolute -left-36 z-30 w-50 p-3 mt-2 space-y-3 bg-[#000000ae] bg-linear-to-r from-purple-900 via-purple-800 to-purple-900 rounded-lg shadow-lg top-full">
                 <ul className="user-profile-dropdown gap-4 space-y-3 bg-[#ffffff29] shadow-xl rounded-lg p-2">
                   <li className="hover:bg-[#ffffffce] px-3 py-2 rounded-lg user-drp-hvr">
                   <Link href={`https://customer-dashboard-1-1piy.onrender.com/dashboard/${token}`}
                     className="free-drp-a flex items-center">
                       <RxDashboard className="user-drp-img text-xl text-purple-900 font-semibold" />
-                      <p className="user-drp-txt text-[#fff] text-sm font-semibold">
+                      <p className="user-drp-txt text-white text-sm font-semibold">
                         {t?.header?.dashboard || "Dashboard"}
                       </p>
                     </Link>
@@ -163,13 +163,13 @@ export default function Header({ openSignInModal }) {
       <div className="flex items-center justify-end gap-2 sm:hidden sm:pr-5">
         <Link
           href="/blogComp"
-          className="p-1 text-[10px] cursor-pointer rounded-sm text-[#000] bg-[#f5f5a8]"
+          className="p-1 text-[10px] cursor-pointer rounded-sm text-black bg-[#f5f5a8]"
         >
           {t?.header?.blogs || "Blogs"}
         </Link>
         <button aria-label="Sign In"
           onClick={openSignInModal}
-          className="p-1 text-[10px] cursor-pointer w-13 font-medium rounded-sm bg-[#dc3545] text-[#ffd70a]"
+          className="p-1 text-[10px] cursor-pointer w-13 font-medium rounded-sm bg-[#b92c3a] text-[#ffd70a]"
         >
           {t?.header?.signIn || "Sign In"}
         </button>

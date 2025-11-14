@@ -1,8 +1,5 @@
 "use client";
 import React, { useState } from 'react'
-import { FiMessageCircle } from "react-icons/fi";
-
-import { BiSolidBadgeCheck, BiSolidPhoneCall } from "react-icons/bi";
 import toast from 'react-hot-toast';
 import AlertLoading from './AlertLoading';
 import { useRouter } from "next/navigation";
@@ -10,7 +7,15 @@ import { useSelector } from 'react-redux';
 import { useEffect } from 'react';
 import { cookieHelper } from '@/src/helpers/cookieHelper';
 import { useLanguage } from '../context/LangContext';
+import dynamic from 'next/dynamic';
 
+
+const loadfi = (name) =>
+    dynamic(() => import("react-icons/fi").then((mod) => mod[name]));
+const loadbi = (name) =>
+    dynamic(() => import("react-icons/bi").then((mod) => mod[name]));
+const BiSolidPhoneCall = loadbi("BiSolidPhoneCall");
+const FiMessageCircle = loadfi("FiMessageCircle");
 
 
 
@@ -22,23 +27,23 @@ export default function SingleButton({ astro_charge_chat, availability, astro_ch
     const router = useRouter();
 
     const { userData } = useSelector((state) => state.getuserDetail);
-     const [isMounted, setIsMounted] = useState(false);
-  const { messages: t } = useLanguage();
-const token = cookieHelper.get("access_token");
-   useEffect(() => {
-  setIsMounted(!!token);
- }, [token]);
+    const [isMounted, setIsMounted] = useState(false);
+    const { messages: t } = useLanguage();
+    const token = cookieHelper.get("access_token");
+    useEffect(() => {
+        setIsMounted(!!token);
+    }, [token]);
     useEffect(() => {
 
     }, [userData])
 
 
-     const chatredirect = () => {
+    const chatredirect = () => {
 
-           if (!token) {
-      toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
-    return; 
-         }
+        if (!token) {
+            toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
+            return;
+        }
         setAlert(true);
         setTimeout(() => {
             setAlert(false);
@@ -48,10 +53,10 @@ const token = cookieHelper.get("access_token");
 
     const callredirect = () => {
 
-         if (!token) {
-      toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
-    return; 
-         }
+        if (!token) {
+            toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
+            return;
+        }
         setAlert(true);
         setTimeout(() => {
             setAlert(false);
@@ -71,7 +76,7 @@ const token = cookieHelper.get("access_token");
         );
     };
 
-   
+
 
 
 
@@ -136,7 +141,7 @@ const token = cookieHelper.get("access_token");
             {
                 availability == 1 &&
 
-                <button aria-label="Start Chat" className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-green-600 rounded-full shadow md:py-3" 
+                <button aria-label="Start Chat" className="flex items-center gap-3 px-6  sm:px-8 py-2 text-white bg-green-600 rounded-full shadow md:py-3"
                     onClick={() => chatredirect()}>
                     <div className="flex flex-col gap-1">
 

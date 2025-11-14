@@ -1,41 +1,37 @@
 'use client';
 
 import useScrollZoom from '@/app/Hooks/scrollZoom';
-import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook'; // Assuming this path is correct
+import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook'; 
 import {
   useGetGenAscRepMutation,
   useGetGenNakRepMutation,
 } from '@/app/redux/services/astrologyAPI';
 import { useSelector } from 'react-redux';
-import { useMemo } from 'react'; // Make sure useMemo is imported
+import { useMemo } from 'react'; 
 
 export default function AscendantReport() {
-  useScrollZoom('.head-wrap'); // Hook 1
+  useScrollZoom('.head-wrap'); 
 
-  const formData = useSelector((state) => state.daUserForm); // Hook 2
+  const formData = useSelector((state) => state.daUserForm); 
 
-  const [getGenAscRep] = useGetGenAscRepMutation(); // Hook 3
-  const [getGenNakRep] = useGetGenNakRepMutation(); // Hook 4
+  const [getGenAscRep] = useGetGenAscRepMutation(); 
+  const [getGenNakRep] = useGetGenNakRepMutation(); 
 
-  // Create a stable object for extraTriggersMap
   const extraTriggersMap = useMemo(() => ({
-    nak: getGenNakRep, // Assign a meaningful key, e.g., 'nak' for nakshatra
+    nak: getGenNakRep, 
   }), [getGenNakRep]);
 
-  // Use the object-based extraTriggersMap
   const { mainData: ascData, extraData, loading, error } = useAPIFetchMHook(
     getGenAscRep,
     formData,
     null,
     true,
     '',
-    extraTriggersMap // Pass the object here
+    extraTriggersMap 
   );
 
-  // Directly access nakData from the extraData object
-  const nakData = extraData.nak; // extraData will now be { nak: response_from_getGenNakRep }
+  const nakData = extraData.nak; 
 
-  // Conditional rendering must come AFTER all hooks are called.
   const isFormEmpty = (
     !formData?.day ||
     !formData?.month ||
@@ -67,11 +63,11 @@ export default function AscendantReport() {
 
   return (
     <section className="w-full px-4 py-3 text-black">
-      <h5 className="text-sm mb-3 text-center md:text-xl text-[#000] font-semibold head-wrap">
+      <h5 className="text-sm mb-3 text-center md:text-xl text-black font-semibold head-wrap">
         <span className="text-red-500">"General Ascendant: </span> Report"
       </h5>
       <div className=" bg-purple-100 rounded-2xl text-sm md:text-base px-5 py-3 shadow-lg mb-5">
-        <h5 className="text-center md:text-xl text-[#000] font-semibold">
+        <h5 className="text-center md:text-xl text-black font-semibold">
           <span className="text-red-500 text-xl">General Ascendant </span>
         </h5>
         <div className="flex flex-col gap-1 mt-3">
@@ -83,15 +79,13 @@ export default function AscendantReport() {
         </div>
       </div>
 
-      {/* Nakshatra Report */}
       <div className=" bg-purple-100 rounded-2xl px-5 py-3 shadow-lg text-sm md:text-base">
-        <h5 className="text-center md:text-xl text-[#000] font-semibold mb-2">
+        <h5 className="text-center md:text-xl text-black font-semibold mb-2">
           <span className="text-red-500 text-xl">General Nakshatra: </span>Report
         </h5>
         {['physical', 'character', 'education', 'family', 'health'].map((key) => (
           <div key={key} className="mb-4">
             <h2 className="font-semibold capitalize">{key}:</h2>
-            {/* nakData is now the direct response for Nakshatra */}
             {nakData[key]?.map((item, idx) => (
               <p key={idx}>{item}</p>
             ))}

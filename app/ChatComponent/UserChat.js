@@ -11,24 +11,14 @@ import { AlertLoading } from "../common";
 import Script from "next/script";
 import { useDispatch, useSelector } from "react-redux";
 import "react-medium-image-zoom/dist/styles.css";
-import {
-  sendPaymentDetail,
-  resetStatusCode,
-} from "../redux/reducer/payment/rechargeSlice";
+import {  sendPaymentDetail,  resetStatusCode,} from "../redux/reducer/payment/rechargeSlice";
 
 import toast from "react-hot-toast";
 import CustomButton from "../../components/Custom/CustomButton";
 import Zoom from "react-medium-image-zoom";
-import {
-  sendTempChatRequest,
-  StatusCodereset,
-} from "../redux/reducer/chat/TempSlice";
+import {  sendTempChatRequest,  StatusCodereset,} from "../redux/reducer/chat/TempSlice";
 import { useRouter } from "next/navigation";
-import { FaCheckDouble, FaUpload } from "react-icons/fa";
-import {
-  sendRequestChat,
-  chatCode_Reset,
-} from "../redux/reducer/chat/chatCompletSlice";
+import {  sendRequestChat,  chatCode_Reset,} from "../redux/reducer/chat/chatCompletSlice";
 import { resetChatAlertData, resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import { getUserFetch } from "../redux/reducer/auth/userSlice";
 import imageCompression from "browser-image-compression";
@@ -37,8 +27,13 @@ import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { hideChatButton } from "../redux/reducer/chat/chatButton";
 import Image from "next/image";
 import { createReviewRequest, resetReviewState } from "../redux/reducer/auth/reviewSlice";
+import dynamic from "next/dynamic";
 
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
 
+const FaCheckDouble = loadIcon("FaCheckDouble");
+const FaUpload = loadIcon("FaUpload");
 
 const UserChat = ({
   room_Id,
@@ -70,11 +65,11 @@ const UserChat = ({
   const intakerecord = intake_data.find(item => item.id === userIntakeId);
 
   const { data: getintake } = useSelector((state) => state.getintakedata);
-  const {loading:reviewloading,success,error} = useSelector((state) =>state.review);
+  const { loading: reviewloading, success, error } = useSelector((state) => state.review);
 
   useEffect(() => {
 
-   
+
 
   }, [intakerecord])
   useEffect(() => {
@@ -238,22 +233,22 @@ const UserChat = ({
       dispatch(resetChatAlertData());
       dispatch(setIdRequest(astroid));
       dispatch(hideChatButton());
-  
+
       toast.success("Chat End successfully!");
-      
+
 
     }
   }, [chatCode, dispatch, router, astroid]);
 
 
- useEffect(() => {
+  useEffect(() => {
     if (success === true) {
       dispatch(resetOpenCode());
       setReview(false);
       dispatch(resetReviewState());
       toast.success("Your FeedBack Has Been Submitted! Thank you!");
-      }
-  }, [success,dispatch]);
+    }
+  }, [success, dispatch]);
 
 
   useEffect(() => {
@@ -456,18 +451,18 @@ const UserChat = ({
 
 
 
-  const handleSubmitReview = () =>{
-     const payload = {
-      astro_id:parseInt(astro_id),
-      type:"chat",
+  const handleSubmitReview = () => {
+    const payload = {
+      astro_id: parseInt(astro_id),
+      type: "chat",
       review_id: String(roomId),
       star: rating || 0,
       comment: reviewText || "",
-       user_name: intakerecord?.name || "",
-       astro_name: astroName || ""
+      user_name: intakerecord?.name || "",
+      astro_name: astroName || ""
     }
-   dispatch(createReviewRequest(payload));
-    
+    dispatch(createReviewRequest(payload));
+
 
   }
 
@@ -475,7 +470,7 @@ const UserChat = ({
   const closereview = () => {
     setReview(false);
     dispatch(resetOpenCode());
-      dispatch(resetReviewState());
+    dispatch(resetReviewState());
     toast.success("Chat End successfully!");
 
     router.push("/chat-with-astrologer");
@@ -901,7 +896,7 @@ const UserChat = ({
               {
                 (userChatData?.user_status === 1 || userChatData?.user_status === 2) &&
                 <div className="flex justify-center gap-4 mt-4">
-                  <button aria-label="Acknowledge Low Balance" 
+                  <button aria-label="Acknowledge Low Balance"
                     className="px-4 py-2 text-white bg-green-500 rounded-md"
                     onClick={lowBalance}
                   >
@@ -974,7 +969,7 @@ const UserChat = ({
         {review && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000a3] backdrop-blur-sm bg-opacity-50">
             <div className="relative w-full max-w-md p-6 text-center bg-white rounded-lg shadow-lg">
-           
+
               <button aria-label="Close Review"
                 onClick={closereview}
                 className="absolute text-xl font-bold text-gray-500 top-2 right-2 hover:text-red-500"
@@ -1017,8 +1012,8 @@ const UserChat = ({
       </div>
       <AlertLoading show={chatloading} title="Please Waiting..." />
       <AlertLoading show={tempLoading} title="Please Waiting..." />
-<AlertLoading show={reviewloading} title="Please Waiting ..." />
-      
+      <AlertLoading show={reviewloading} title="Please Waiting ..." />
+
     </div>
   );
 };

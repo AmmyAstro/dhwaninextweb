@@ -5,7 +5,6 @@ import CustomInput from "@/components/Custom/CustomInput";
 import Searchtop from "@/components/Smcompo/Searchtop";
 import Image from "next/image";
 import Link from "next/link";
-import { IoFilterOutline, IoSearch } from "react-icons/io5";
 
 export default function Spelling() {
     useScrollZoom(".head-wrap");

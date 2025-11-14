@@ -243,7 +243,7 @@ export default function Astronewcard() {
                 >
                   <div className="absolute inset-0 bg-[#00000030] bg-opacity-0"></div>
 
-                  <div className="relative h-[100%] p-2 flex rounded-lg flex-col backdrop-blur-none  items-center text-white bg-gradient-to-r  from-[#f4eaffc9] via-[#e1e7fda8] to-[#f3e8ffb8]">
+                  <div className="relative h-full p-2 flex rounded-lg flex-col backdrop-blur-none  items-center text-white bg-linear-to-r  from-[#f4eaffc9] via-[#e1e7fda8] to-[#f3e8ffb8]">
                     <div className="flex flex-col items-start justify-start gap-2 astro-image-price-box ">
                       <div className="flex items-center justify-between gap-1 astro-image-name sm:flex-row place-self-center sm:gap-2">
                         <Image
@@ -261,7 +261,7 @@ export default function Astronewcard() {
                         />
                       </div>
 
-                      <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill md:p-2 bg-gradient-to-r from-violet-200 to-purple-200">
+                      <div className="flex flex-col items-center justify-center p-1 rounded-lg astrologer-price-skill md:p-2 bg-linear-to-r from-violet-200 to-purple-200">
                         <div className="flex flex-col items-center gap-1 astro-name-exp">
                           <h2 className="text-sm font-bold text-black  sm:text-base"   onClick={() =>
                         router.push(
@@ -275,7 +275,7 @@ export default function Astronewcard() {
                             {astro?.specialisation}
                           </p>
                           <div className="flex items-center gap-2 lang-bar">
-                            <FaLanguage className="text-[#000] text-xl" />
+                            <FaLanguage className="text-black text-xl" />
                             <p className="text-[10px] md:text-xs text-black  whitespace-nowrap overflow-hidden text-ellipsis">
                               {astro?.languages}
                             </p>

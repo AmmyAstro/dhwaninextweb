@@ -3,10 +3,17 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
-import { FaEye, } from "react-icons/fa";
 import Callchatsec from "../Smcompo/Callchatsec";
 import CustomButton from "../Custom/CustomButton";
 import Searchtop from "../Smcompo/Searchtop";
+import dynamic from "next/dynamic";
+
+
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+
+const FaEye = loadIcon("FaEye");
+
 
 export default function Blogcomp() {
     useEffect(() => {

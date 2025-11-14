@@ -32,7 +32,7 @@ export default function Downapp() {
           </div>
 
           <div className="down-app-scan   rounded-lg p-1 md:p-5  flex flex-col gap-1 items-center justify-between">
-            <h1 dangerouslySetInnerHTML={{ __html: t?.download?.tagline || "about download" }} className="text-[#000] head-wrap text-[20px] align-center"/> 
+            <h1 dangerouslySetInnerHTML={{ __html: t?.download?.tagline || "about download" }} className="text-black head-wrap text-[20px] align-center"/> 
 
             <div className="grid grid-cols-2 gap-10 z-10">
               <div className="flex flex-col items-center justify-center">

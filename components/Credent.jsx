@@ -90,7 +90,7 @@ export default function Credent() {
             {glances.map((glan) => (
               <div
                 key={glan.id}
-                className=" pro-card-top flex-col justify-between gap-1 head-wrap bg-[#fff]  rounded-2xl shadow-lg p-2 text-center flex items-center "
+                className=" pro-card-top flex-col justify-between gap-1 head-wrap bg-white  rounded-2xl shadow-lg p-2 text-center flex items-center "
               >
                 <Image
                   src={glan.src}

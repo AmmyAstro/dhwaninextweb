@@ -3,7 +3,6 @@
 import Image from "next/image";
 import React, { useState, useRef, useEffect } from "react";
 import toast from "react-hot-toast";
-import { RxCrossCircled } from "react-icons/rx";
 import { useDispatch, useSelector } from "react-redux";
 import {
   sendOtpRequest,
@@ -16,7 +15,14 @@ import { useLanguage } from "@/app/context/LangContext";
 import { useRouter } from "next/navigation";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
 import { AlertLoading } from "@/app/common";
+import dynamic from "next/dynamic";
 
+
+const loadrx = (name) =>
+  dynamic(() => import("react-icons/rx").then((mod) => mod[name]));
+
+const RxCrossCircled = loadrx("RxCrossCircled");
+  
 const SignInModal = ({ onClose }) => {
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();

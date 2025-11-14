@@ -61,10 +61,10 @@ export default function Freereport() {
             </div>
             <div className="slider-freereport  w-full relative">
 
-                <div className="absolute top-1/2 left-[-2px] sm:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-10">
+                <div className="absolute top-1/2 -left-0.5 sm:-left-2.5 lg:-left-12 transform -translate-y-1/2 z-10">
                     <button aria-label="Previous Slide" className="swiper-button-prev-free rounded-lg">‹</button>
                 </div>
-                <div className="absolute top-1/2 right-[-0px] sm:right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-10">
+                <div className="absolute top-1/2 right-0 sm:-right-2.5 lg:-right-12 transform -translate-y-1/2 z-10">
                     <button aria-label="Next Slide" className="swiper-button-next-free rounded-lg">›</button>
                 </div>
                 <Swiper
@@ -78,7 +78,7 @@ export default function Freereport() {
                     // pagination={{ clickable: true }}
                     autoplay={true}
                     loop={true}
-                    className="mySiperfree w-[21rem] md:w-full"
+                    className="mySiperfree w-84 md:w-full"
                     style={{
                         "--swiper-navigation-color": "#fff",
                         "--swiper-navigation-size": "25px",
@@ -118,7 +118,7 @@ export default function Freereport() {
                                 <Image className=" w-15 h-15 md:w-20 md:h-20" width={50} height={50} src={freere.src} alt="report images" unoptimized />
 
                                 <div className="">
-                                    <h5 className="text-center text-[#000] text-sm md:text-base">{freere.name}</h5>
+                                    <h5 className="text-center text-black text-sm md:text-base">{freere.name}</h5>
                                 </div>
                             </Link>
                         </SwiperSlide>

@@ -21,7 +21,7 @@ export default function CallOptionModal({ isOpen, onClose, onSelect }) {
         <div className="grid grid-cols-2 justify-around gap-10 px-5">
           <button aria-label="Select Web Call"
             onClick={() => onSelect("web")}
-            className="flex flex-col hover:scale-102  cursor-pointer items-center p-5 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl shadow-xl transition"
+            className="flex flex-col hover:scale-102  cursor-pointer items-center p-5 bg-linear-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl shadow-xl transition"
           >
             <img
               src="/prblm/video-conference.gif"
@@ -33,7 +33,7 @@ export default function CallOptionModal({ isOpen, onClose, onSelect }) {
 
           <button aria-label="Select Mobile Call"
             onClick={() => onSelect("mobile")}
-            className="flex flex-col items-center hover:scale-102 cursor-pointer p-5 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl shadow-md transition"
+            className="flex flex-col items-center hover:scale-102 cursor-pointer p-5 bg-linear-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl shadow-md transition"
           >
             <img
               src="/prblm/phone-contact.gif"

@@ -1,9 +1,6 @@
 "use client";
 
-
-
 import React, { useEffect, useState } from 'react'
-import { MdCancel } from 'react-icons/md';
 import { useDispatch, useSelector } from 'react-redux';
 import AlertLoading from './AlertLoading';
 import { useRouter } from 'next/navigation';
@@ -11,12 +8,13 @@ import { sendPaymentDetail, resetStatusCode } from '../redux/reducer/payment/rec
 
 import Script from "next/script";
 import toast from 'react-hot-toast';
+import dynamic from 'next/dynamic';
 
 
+const loadmd = (name) =>
+  dynamic(() => import("react-icons/md").then((mod) => mod[name]));
 
-
-
-
+const MdCancel = loadmd("MdCancel");
 
 
 export default function IntentRechage({ showrecharge = false, astro_id, reqmode }) {

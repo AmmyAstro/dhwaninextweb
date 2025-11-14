@@ -2,8 +2,6 @@
 import { API_ENDPOINTS } from "@/app/redux/config/apiConfig";
 import CallAstrologer from "./CallAstrologer";
 
-
-
 export default async function astrologerPage() {
   const page = 1;
   const limit = 24;
