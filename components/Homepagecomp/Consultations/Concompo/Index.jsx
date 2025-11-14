@@ -87,12 +87,12 @@ const Index = ({ pageName }) => {
                         <Forminp data={pageContent.fifthSection} />
 
                         <div className="flex justify-between items-center pt-4 text-sm md:text-sm place-self-end gap-10">
-                            <CustomButton variant={"red"}
+                            <CustomButton aria-label="Go Back" variant={"red"} 
                                 onClick={handleGoBack}
                                 className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
                                 ← Go Back
                             </CustomButton>
-                            <CustomButton variant={"gcircle"}
+                            <CustomButton aria-label="Next to Summary" variant={"gcircle"}
                                 onClick={handleNextToSummary}
                                 className="bg-green-600 text-white px-6 py-2  font-semibold hover:bg-green-900 flex items-center gap-1">
                                 Next: <span className="font-bold">Summary</span> →

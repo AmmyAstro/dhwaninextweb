@@ -197,7 +197,7 @@ export default function AbhijitClient({ initialData }) {
               </ul>
             )}
           </div>
-          <button type="submit" className="bg-purple-500 text-white px-4 py-2 rounded-full">
+          <button aria-label="Search Abhijit Muhurat" type="submit" className="bg-purple-500 text-white px-4 py-2 rounded-full">
             Search
           </button>
         </form>

@@ -62,10 +62,10 @@ export default function Testimon() {
       <div className="slider-astrocard-home  w-full relative">
         {/* Custom Navigation Buttons */}
         <div className="absolute top-1/2 sm:-left-0px -left-2 lg:left-[-50px] transform -translate-y-1/2 z-10">
-          <button className="swiper-button-prev-tst">‹</button>
+          <button aria-label="Previous Testimonial" className="swiper-button-prev-tst">‹</button>
         </div>
         <div className="absolute top-1/2 sm:-right-0px -right-2 lg:right-[-50px] transform -translate-y-1/2 z-10">
-          <button className="swiper-button-next-tst">›</button>
+          <button aria-label="Next Testimonial" className="swiper-button-next-tst">›</button>
         </div>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}

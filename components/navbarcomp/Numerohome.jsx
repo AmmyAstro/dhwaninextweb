@@ -121,10 +121,10 @@ export default function Numerohome() {
                             </div>
 
                             <div className="flex space-x-4 justify-center">
-                                <CustomButton type="submit" variant={"purple"} className='p-2'>
+                                <CustomButton aria-label="Submit Ruling Number Predictions" type="submit" variant={"purple"} className='p-2'>
                                     SUBMIT
                                 </CustomButton>
-                                <CustomButton type="button" onClick={handleReset} variant={"purple"} className='p-2'>
+                                <CustomButton aria-label="Reset Ruling Number Predictions" type="button" onClick={handleReset} variant={"purple"} className='p-2'>
                                     RESET
                                 </CustomButton>
                             </div>

@@ -3,8 +3,8 @@ import CustomButton from "@/components/Custom/CustomButton";
 import React from "react";
 
 
-function CustomerRequest({ name, dob, location, index,onClick,disabled  }) {
- const bgColors = [
+function CustomerRequest({ name, dob, location, index, onClick, disabled }) {
+  const bgColors = [
     "bg-blue-500",
     "bg-fuchsia-500",
     "bg-red-500",
@@ -35,16 +35,16 @@ function CustomerRequest({ name, dob, location, index,onClick,disabled  }) {
               {location}
             </span>
           </div>
-                                  <CustomButton
-                                    className="  text-white transition bg-blue-500 rounded selct-btn hover:bg-blue-600"
-                                    variant="green"
-                                    onClick={onClick}
-                                     disabled={disabled}
-                                  >
+          <CustomButton aria-label={`Select Customer ${name}`}
+            className="  text-white transition bg-blue-500 rounded selct-btn hover:bg-blue-600"
+            variant="green"
+            onClick={onClick}
+            disabled={disabled}
+          >
 
-  <h5 className="text-[#fff]">Select</h5>
+            <h5 className="text-[#fff]">Select</h5>
 
-                                  </CustomButton>
+          </CustomButton>
         </div>
       </div>
     </div>

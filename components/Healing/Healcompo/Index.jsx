@@ -124,7 +124,7 @@ const Heal = ({ pageName }) => {
            </>
           }
           {healData &&
-            <CustomButton variant={"gcircle"}
+            <CustomButton aria-label="Book Healing Session" variant={"gcircle"} 
               className="mt-5    duration-300 place-self-center w-[50%]"
               onClick={handleBooking}>
               Book Now

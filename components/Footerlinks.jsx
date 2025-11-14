@@ -303,7 +303,7 @@ export default function Footerlinks() {
               Unlock more features by downloading the Dhwani Astro app today!
             </span>
             <div className="dwn-btn-open">
-              <button className="open-btn">App</button>
+              <button aria-label="Open App" className="open-btn">App</button>
             </div>
             <span className="dwn-icon">
               <i className="text-white fa-regular fa-circle-xmark"></i>

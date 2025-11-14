@@ -22,7 +22,7 @@ export default function LanguageSwitcher() {
 
   return (
     <div className="relative">
-      <button
+      <button aria-label="Toggle Language Switcher"
         onClick={() => setIsOpen(!isOpen)}
         className="flex items-center gap-2 px-3 py-1 bg-[#f5f5a8] cursor-pointer text-sm text-black rounded-md transition-all hover:bg-[#f5e78a]"
       >

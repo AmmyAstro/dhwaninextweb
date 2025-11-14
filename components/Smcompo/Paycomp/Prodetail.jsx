@@ -50,7 +50,7 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10,amount })
                 value={totalQuantity}
               />
 
-              <button
+              <button aria-label="Decrease quantity" 
                 onClick={minusQty}
                 className="w-4 h-4 text-sm font-semibold bg-purple-100 rounded-xl sm:w-6 sm:h-6 hover:bg-purple-200 sm:text-lg sm:font-bold"> - </button>
 
@@ -58,7 +58,7 @@ export default function Prodetail({ initialQty = 1, totalQuantity = 10,amount })
                 id="viewQtys"
                 className="px-2 py-1 text-xs text-center text-gray-700 bg-gray-100 border border-gray-200 rounded-xl sm:px-4 sm:text-sm"> {qty} </span>
 
-              <button
+              <button aria-label="Increase quantity"
                 onClick={plusQty}
                 className="w-4 h-4 text-sm font-semibold bg-purple-100 rounded-xl sm:w-6 sm:h-6 hover:bg-purple-200 sm:text-lg sm:font-bold"> + </button>
             </div>

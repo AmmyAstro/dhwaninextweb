@@ -80,7 +80,8 @@ export default function Muhurata() {
                 <p className='text-start'>This is the service which can be taken in cases where any important work needs to be started.</p>
               </div>
             </div>
-            <button
+            <button 
+              aria-label="Continue to Muhurata Consultation"
               onClick={handleContinue}
               className="mt-4 bg-green-600 hover:bg-green-700 text-white font-semibold px-3 text-sm md:px-6 py-2 rounded-lg shadow"
             >
@@ -141,14 +142,14 @@ export default function Muhurata() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-5">
-                  <CustomButton
+                  <CustomButton aria-label="Book your Audio consultation"
                     onClick={handleNextClick}
                     className=" flex items-center gap-2  next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
                   ><IoCall className="text-2xl" />
 
                     <span className='text-xs md:text-sm'>Book your Audio <br /> consultation</span>
                   </CustomButton>
-                  <CustomButton
+                  <CustomButton aria-label="Book your Video consultation"
                     onClick={handleNextClick}
                     className="flex items-center gap-2 next-cont mt-4  place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 rounded-lg shadow"
                   ><IoVideocam className="text-2xl" />
@@ -169,10 +170,10 @@ export default function Muhurata() {
 
 
                 <div className="flex justify-between items-center pt-4 border-t text-sm md:text-sm place-self-end gap-10">
-                  <CustomButton variant={"red"} onClick={handleGoBack} className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
+                  <CustomButton aria-label="Go Back" variant={"red"} onClick={handleGoBack} className="text-blue-800 font-semibold flex items-center gap-1 hover:underline">
                     ← Go Back
                   </CustomButton>
-                  <CustomButton variant={"green"} onClick={handleNextToSummary} className="px-2 py-2 text-xl">
+                  <CustomButton aria-label="Next to Summary" variant={"green"} onClick={handleNextToSummary} className="px-2 py-2 text-xl">
                     Next: <span className="font-bold">Summary</span> →
                   </CustomButton>
 

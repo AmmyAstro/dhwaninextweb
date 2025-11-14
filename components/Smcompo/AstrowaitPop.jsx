@@ -46,14 +46,14 @@ export default function AstrowaitPop({
         </div>
 
         <div className="flex flex-col gap-2">
-          <CustomButton
+          <CustomButton aria-label={`Accept call from ${name}`}
             variant="green"
             onClick={onAccept}
             className="bg-green-500 text-sm w-20 hover:bg-green-700 text-white px-4 py-2 rounded-full font-medium shadow"
           >
             Accept
           </CustomButton>
-          <CustomButton
+          <CustomButton aria-label={`Reject call from ${name}`}
             variant="redo"
             onClick={onReject}
             className="bg-red-500 text-sm w-20 hover:bg-red-700 text-white px-5 py-2 rounded-full font-medium shadow"

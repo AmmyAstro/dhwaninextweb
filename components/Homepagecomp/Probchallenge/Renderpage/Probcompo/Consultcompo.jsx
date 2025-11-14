@@ -56,7 +56,8 @@ export default function Consultcompo({ data }) {
                     </div>
 
                     <div className=" grid md:grid-cols-1 grid-cols-1 items-center justify-center gap-5">
-                        <CustomButton
+                        <CustomButton 
+                            aria-label="Book your Audio consultation"
                             variant={"gcircle"}
                             onClick={() => setShowModal(true)} 
                             className="flex items-center gap-2 next-cont justify-center w-[40%] mt-4 place-self-center bg-green-500 hover:bg-green-700 text-white font-semibold px-6 py-2 shadow"

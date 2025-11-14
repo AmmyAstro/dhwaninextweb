@@ -17,7 +17,7 @@ import CustomButton from "./Custom/CustomButton";
 import useScrollZoom from "@/app/Hooks/scrollZoom";
 
 export default function Blogsection() {
-  const { messages : t} = useLanguage();
+  const { messages: t } = useLanguage();
   useScrollZoom(".head-wrap");
   const blogcardarray = [
     {
@@ -60,19 +60,19 @@ export default function Blogsection() {
   return (
     <section className="flex flex-col gap-4 w-full items-center self-center sm:max-w-7xl sm:my-4 p-3 ">
       <div className="py-3 flex flex-col gap-2">
-        <h1 dangerouslySetInnerHTML={{__html: t?.hblog?.head || "Latest Blogs"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"/>
-          
- 
+        <h1 dangerouslySetInnerHTML={{ __html: t?.hblog?.head || "Latest Blogs" }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold" />
+
+
         <span className="relative head-wrap text-[#2f1254] text-xs sm:text-sm text-center  ">{t?.hblog?.tag || "Tag line"}</span>
 
       </div>
       <div className="slider-astrocard-home  w-full relative">
         {/* Custom Navigation Buttons */}
         <div className="absolute top-[59%] sm:left-[-5px] -left-2 lg:left-[-50px] transform -translate-y-1/2 z-10">
-          <button className="swiper-button-prev-blg">‹</button>
+          <button aria-label="Previous Blog" className="swiper-button-prev-blg">‹</button>
         </div>
         <div className="absolute top-[59%] sm:right-[-5px] -right-2 lg:right-[-50px] transform -translate-y-1/2 z-10">
-          <button className="swiper-button-next-blg">›</button>
+          <button aria-label="Next Blog" className="swiper-button-next-blg">›</button>
         </div>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
@@ -143,7 +143,9 @@ export default function Blogsection() {
                         </span>
                       </span>
                     </div>
-                    <CustomButton variant={"purple"} className="text-xs w-fit px-5 rounded-full place-self-center hover:scale-102">Read Blog</CustomButton>
+                    <CustomButton
+                      aria-label="Read Blog"
+                      variant={"purple"} className="text-xs w-fit px-5 rounded-full place-self-center hover:scale-102">Read Blog</CustomButton>
                   </div>
 
                   <div className="review_upper_image">

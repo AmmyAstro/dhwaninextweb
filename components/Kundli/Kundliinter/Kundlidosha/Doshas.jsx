@@ -169,7 +169,7 @@ export default function Doshas() {
                             <span className="w-[70%] text-xs bg-white rounded-full px-2 py-1 text-gray-800">
                                 Present: <span className="font-semibold text-xs"> {isPresent === undefined ? "Loading..." : isPresent ? "Yes" : "No"} </span>
                             </span>
-                            <button
+                            <button aria-label={`View details for ${d.name}`}
                                 onClick={() => handleTabChange(d.id)}
                                 className={`flex items-center gap-2 border rounded-full px-4 py-1 text-xs font-semibold transition-all duration-300 ${
                                     active === d.id
@@ -186,7 +186,7 @@ export default function Doshas() {
 
             <div className="p-4 bg-purple-50 shadow-md rounded-lg border-2 border-violet-300">
                 {renderDetails()}
-                <CustomButton
+                <CustomButton aria-label="Check Remedies and Suggestions"
                     onClick={goToRem}
                     className="px-4 py-1 bg-purple-400 text-white hover:bg-purple-500 text-sm place-self-center rounded-full"
                 >

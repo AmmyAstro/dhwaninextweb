@@ -99,7 +99,7 @@ export default function Inblog() {
                                     <div className=" flex  sm:flex-col w-full gap-2">
                                         <Link href={"/homepage/callAstro"}>
 
-                                            <button
+                                            <button aria-label="Talk To Astrologers"
                                                 type="button"
                                                 className="rounded-full hover:scale-102 cursor-pointer w-full bg-green-600 p-3 text-xs"
                                             >
@@ -108,7 +108,7 @@ export default function Inblog() {
                                         </Link>
                                         <Link href={"/homepage/chatAstro"}>
 
-                                            <button
+                                            <button aria-label="Chat With Astrologers"
                                                 type="button"
                                                 className="rounded-full hover:scale-102 w-full cursor-pointer bg-green-600 p-3 text-xs"
                                             >

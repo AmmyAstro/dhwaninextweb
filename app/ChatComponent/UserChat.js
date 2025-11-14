@@ -697,7 +697,7 @@ const UserChat = ({
                   </span>
                 )}
               </div>
-              <button
+              <button aria-label="End Chat"
                 className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg"
                 onClick={endChat}
               >
@@ -717,10 +717,10 @@ const UserChat = ({
                 </span>
               </div>
               <div className="flex justify-center gap-3 items-center">
-                <CustomButton variant="redc" onClick={() => handleCheckout(50)}>₹ 50</CustomButton>
-                <CustomButton variant="redc" onClick={() => handleCheckout(100)}>₹ 100</CustomButton>
-                <CustomButton variant="redc" onClick={() => handleCheckout(200)}>₹ 200</CustomButton>
-                <CustomButton variant="redc" onClick={() => handleCheckout(500)}>₹ 500</CustomButton>
+                <CustomButton aria-label="Recharge ₹50" variant="redc" onClick={() => handleCheckout(50)}>₹ 50</CustomButton>
+                <CustomButton aria-label="Recharge ₹100" variant="redc" onClick={() => handleCheckout(100)}>₹ 100</CustomButton>
+                <CustomButton aria-label="Recharge ₹200" variant="redc" onClick={() => handleCheckout(200)}>₹ 200</CustomButton>
+                <CustomButton aria-label="Recharge ₹500" variant="redc" onClick={() => handleCheckout(500)}>₹ 500</CustomButton>
               </div>
             </div>
           )}
@@ -830,7 +830,7 @@ const UserChat = ({
               className="image-preview" />
 
 
-            <button
+            <button aria-label="Remove Image Preview"
               onClick={() => {
                 setImagePreview(null);
                 setImageFile(null);
@@ -870,7 +870,7 @@ const UserChat = ({
             </label>
           </div>
 
-          <button
+          <button aria-label="Send Message"
             onClick={sendMessage}
             className="px-6 py-0 text-xs text-white bg-pink-500 rounded-full bold-full"
           >
@@ -892,7 +892,7 @@ const UserChat = ({
               {
                 userChatData?.user_status === 0 &&
                 <div className="flex justify-center gap-3 items-center mt-4">
-                  <button className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={lowBalance}>
+                  <button aria-label="Acknowledge Low Balance" className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={lowBalance}>
                     Ok
                   </button>
                 </div>
@@ -901,7 +901,7 @@ const UserChat = ({
               {
                 (userChatData?.user_status === 1 || userChatData?.user_status === 2) &&
                 <div className="flex justify-center gap-4 mt-4">
-                  <button
+                  <button aria-label="Acknowledge Low Balance" 
                     className="px-4 py-2 text-white bg-green-500 rounded-md"
                     onClick={lowBalance}
                   >
@@ -925,13 +925,13 @@ const UserChat = ({
                 Are you sure you want to end the chat?
               </p>
               <div className="flex justify-center gap-4 mt-4">
-                <button
+                <button aria-label="Confirm End Chat"
                   className="px-4 py-2 text-white bg-green-500 rounded-md"
                   onClick={() => handleConfirmEndChat(true)}
                 >
                   Yes
                 </button>
-                <button
+                <button aria-label="Cancel End Chat"
                   className="px-4 py-2 text-white bg-red-500 rounded-md"
                   onClick={() => handleConfirmEndChat(false)}
                 >
@@ -975,10 +975,9 @@ const UserChat = ({
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000a3] backdrop-blur-sm bg-opacity-50">
             <div className="relative w-full max-w-md p-6 text-center bg-white rounded-lg shadow-lg">
            
-              <button
+              <button aria-label="Close Review"
                 onClick={closereview}
                 className="absolute text-xl font-bold text-gray-500 top-2 right-2 hover:text-red-500"
-                aria-label="Close"
               >
                 &times;
               </button>
@@ -1008,7 +1007,7 @@ const UserChat = ({
                 onChange={(e) => setReviewText(e.target.value)} />
 
               <div className="flex flex-col gap-3 mt-4" onClick={handleSubmitReview}>
-                <button className="px-4 py-2 font-semibold text-white bg-pink-500 rounded hover:bg-pink-500">
+                <button aria-label="Submit Review" className="px-4 py-2 font-semibold text-white bg-pink-500 rounded hover:bg-pink-500">
                   Submit Review
                 </button>
               </div>

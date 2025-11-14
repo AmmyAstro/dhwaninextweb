@@ -176,7 +176,7 @@ export default function CallOptionModal({
                 selectedMethod ? "grid-cols-1.5" : "grid-cols-2"
               } gap-10 px-5 mt-5`}
             >
-              <button
+              <button aria-label="Select Web Call"
                 onClick={() => handleSelect("Web Call")}
                 className="flex flex-col items-center p-5 transition shadow-xl cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
               >
@@ -193,7 +193,7 @@ export default function CallOptionModal({
               </button>
 
               {callMethod && (
-                <button
+                <button aria-label="Select Mobile Call"
                   onClick={() => handleSelect("Call")}
                   className="flex flex-col items-center p-5 transition shadow-md cursor-pointer hover:scale-102 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 hover:bg-purple-200 rounded-xl"
                 >

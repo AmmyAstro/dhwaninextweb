@@ -228,7 +228,7 @@ const SignInModal = ({ onClose }) => {
                   />
                 </div>
 
-                <button
+                <button aria-label="Get OTP"
                   className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
                     ? "bg-yellow-300 cursor-not-allowed"
                     : "bg-yellow-400 hover:bg-yellow-500"
@@ -276,7 +276,7 @@ const SignInModal = ({ onClose }) => {
                   ))}
                 </div>
 
-                <button
+                <button aria-label="Verify OTP"
                   className={`mt-4 w-[70%] text-black font-semibold py-2 rounded-full ${loading
                     ? "bg-yellow-300 cursor-not-allowed"
                     : "bg-yellow-400 hover:bg-yellow-500"
@@ -311,7 +311,7 @@ const SignInModal = ({ onClose }) => {
               <p className="text-gray-600 mb-6">
                 Thanks for choosing us again 🌟
               </p>
-              <button
+              <button aria-label="Continue Welcome Back"
                 onClick={continuepop}
                 className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-6 py-2 rounded-full"
               >
@@ -339,8 +339,8 @@ const SignInModal = ({ onClose }) => {
                 placeholder="Enter your name"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
-              />
-              <button
+              /> 
+              <button aria-label="Submit Name"
                 onClick={() => {
                   handleupdatename()
 

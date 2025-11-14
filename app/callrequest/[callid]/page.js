@@ -367,7 +367,7 @@ export default function RequestForm({ params }) {
               </div>
 
               <div className="mt-4 text-center md:col-span-3">
-                <button
+                <button aria-label="Send Call Request"
                   onClick={sendRequest}
                   className="px-6 py-2 font-semibold text-black transition bg-yellow-400 rounded-full shadow-md hover:bg-yellow-500"
                   disabled={disabled}

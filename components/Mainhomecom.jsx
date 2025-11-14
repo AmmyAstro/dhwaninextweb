@@ -1,51 +1,40 @@
-"use client";
-import Header from "./Header";
 import Banner from "./Banner";
-import Astroserv from "./Astroserv";
-import Remecalc from "./Remecalc";
-
-import Downapp from "./Downapp";
-import Astrostore from "./Astrostore";
-import Consulque from "./Consulque";
-import Aboutdirect from "./Aboutdirect";
-import Credent from "./Credent";
-import Blogsection from "./Blogsection";
-import FAQue from "./FAQue";
-import Testimon from "./Testimon";
-import AboutUs from "./AboutUs";
-
-import Navbarmob from "./Navbarmob";
 import Astronewcard from "./Astronewcard";
-import Problembase from "./Problembase";
+
+
+// Lazy islands
+import ProblembaseLazy from "./Custom/Problembase.lazy";
+import RemecalcLazy from "./Custom/Remecalc.lazy";
+import AstrostoreLazy from "./Custom/Astrostore.lazy";
+import DownappLazy from "./Custom/Downapp.lazy";
+import AboutdirectLazy from "./Custom/Aboutdirect.lazy";
+import CredentLazy from "./Custom/Credent.lazy";
+import BlogsectionLazy from "./Custom/Blogsection.lazy";
+import FAQueLazy from "./Custom/FAQue.lazy";
+import TestimonLazy from "./Custom/Testimon.lazy";
+import AboutUsLazy from "./Custom/AboutUs.lazy";
 
 export default function Mainhomecom() {
   return (
-    <div className="w-full dawebnew">
-      <div className="fixed top-0 left-0 head_nav_top_all z-333">
-        {/* <Header />
-    <Navbarmob/> */}
-      </div>
-      <div className="flex flex-col gap-5 pt-0 main_body-content">
-        <Banner />
-        <Astronewcard />
+    <div className="flex flex-col gap-5 pt-0 main_body-content w-full">
 
-        <Problembase />
-        <Remecalc />
-        {/* <Astroserv /> */}
+      {/* SERVER (fast!) */}
+      <Banner />
+      <Astronewcard />
 
-        {/* <Pujahome/> */}
-        {/* <Pujaupcom/> */}
-        <Astrostore />
-        <Downapp />
 
-        {/* <Consulque /> */}
-        <Aboutdirect />
-        <Credent />
-        <Blogsection />
-        <FAQue />
-        <Testimon />
-        <AboutUs />
-      </div>
+      {/* CLIENT lazy islands */}
+      <ProblembaseLazy />
+      <RemecalcLazy />
+      <AstrostoreLazy />
+      <DownappLazy />
+      <AboutdirectLazy />
+      <CredentLazy />
+      <BlogsectionLazy />
+      <FAQueLazy />
+      <TestimonLazy />
+      <AboutUsLazy />
+
     </div>
   );
 }

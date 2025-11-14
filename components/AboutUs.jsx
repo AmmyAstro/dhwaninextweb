@@ -23,7 +23,7 @@ export default function AboutUs() {
           <h5 className="text-white text-sm sm:text-base font-bold">{t?.us?.subs || "SUBSCRIBE TO OUR NEWSLETTER"}</h5>
           <p className="text-white  text-sm sm:text-base">{t?.us?.tag || "Get Astrology Updates delivered to your doorstep."}</p>
           <div className="flex w-full input-search">
-            <input className="input-email bg-white py-2 px-5 w-2/3" type="mail" placeholder="Enter E-mail ID" /> <button
+            <input className="input-email bg-white py-2 px-5 w-2/3" type="mail" placeholder="Enter E-mail ID" /> <button aria-label="Submit Email" 
               className="submit-email bg-[#ffd70a] text-xs text-black py-2 px-5 w-1/3" type="submit">{t?.us?.subbtn || "SUBMIT"}</button>
           </div>
         </div>

@@ -153,7 +153,7 @@ export default function Booking({ amount, generateid }) {
                     { name: "PhonePay", icon: "/prblm/ph-a.png" },
                     { name: "Bhim UPI", icon: "/prblm/bh-a.png" },
                 ].map((method, idx) => (
-                    <button
+                    <button aria-label={`Pay with ${method.name}`}
                         onClick={handleCheckout}
                         key={idx}
                         className="bg-[linear-gradient(to_right,_#a65ed677_54%,_#ba38cb67_100%)] rounded-lg p-2  flex flex-col gap-1 items-center hover:scale-105 transition-transform shadow"

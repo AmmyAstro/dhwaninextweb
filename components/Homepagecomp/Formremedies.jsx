@@ -201,7 +201,7 @@ export default function Formremedies({ slug }) {
                 />
 
                 <div className="flex justify-center">
-                  <CustomButton type="submit" className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex  rounded-full shadow-lg">
+                  <CustomButton aria-label="Submit Kundli Details" type="submit" className="bg-purple-600 hover:bg-purple-700 w-40 text-white px-4 py-2 justify-center place-self-center self-center flex  rounded-full shadow-lg">
                     {t?.kform?.submit || "SUBMIT"}
                   </CustomButton>
                 </div>

@@ -62,10 +62,10 @@ export default function Userchatscr() {
 
                     </div>
                     <div className="flex justify-center gap-3 items-cener">
-                        <CustomButton variant={"redc"}>₹ 50</CustomButton>
-                        <CustomButton variant={"redc"}>100</CustomButton>
-                        <CustomButton variant={"redc"} className="">200</CustomButton>
-                        <CustomButton variant={"redc"} className="">500</CustomButton>
+                        <CustomButton aria-label="Recharge ₹50" variant={"redc"}>₹ 50</CustomButton>
+                        <CustomButton aria-label="Recharge ₹100" variant={"redc"}>100</CustomButton>
+                        <CustomButton aria-label="Recharge ₹200" variant={"redc"} className="">200</CustomButton>
+                        <CustomButton aria-label="Recharge ₹500" variant={"redc"} className="">500</CustomButton>
 
                     </div>
                 </div>
@@ -158,7 +158,7 @@ export default function Userchatscr() {
                         <MdAttachment className="text-purple-300 rotate-140" size={22} />
                     </div>
                 </div>
-                <button
+                <button aria-label="Send Message"
                     className="px-6 py-0 text-xs text-white bg-green-500 rounded-full hover:bg-green-600"
                     onClick={handleSend}
                     disabled={isLoading}

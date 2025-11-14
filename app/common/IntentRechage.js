@@ -143,7 +143,7 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
                 showrecharge &&
                 <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50">
                     <div className="bg-white rounded-2xl flex flex-col gap-1 shadow-lg w-full max-w-xl p-6 relative">
-                        <button className="justify-end place-self-end">
+                        <button aria-label="Close Recharge Modal" className="justify-end place-self-end">
                             <MdCancel className=" text-2xl text-gray-800 hover:text-red-500" />
                         </button>
                         <h2 className="text-2xl my-2  text-center font-bold text-red-600 mb-1">
@@ -153,7 +153,7 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
 
                         <div className="grid grid-cols-1 sm:grid-cols-4 mt-4 gap-6 w-full max-w-3xl">
                             {offers.map((amount, index) => (
-                                <button
+                                <button aria-label={`Recharge with amount ${amount}`}
                                     key={index}
                                     className="bg-purple-200 relative rounded-full shadow-lg px-6 py-2 flex flex-col items-center justify-center hover:scale-105 transition-transform cursor-pointer border border-gray-200"
                                     onClick={() => handleCheckout(amount)}>

@@ -49,7 +49,7 @@ export default function FAQue() {
               key={index}
               className="border-b-purple-100 head-wrap border-b pb-0 sm:pb-2 w-full"
             >
-              <button
+              <button aria-label={`Toggle FAQ: ${faq.question}`}
                 className={`rounded-lg p-3 flex justify-between w-full text-xs sm:text-sm lg:text-base font-medium focus:outline-none toggle-faq ${faq.bgColor}`}
                 onClick={() => toggleFAQ(index)}
               >

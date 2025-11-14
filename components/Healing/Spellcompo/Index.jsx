@@ -40,7 +40,7 @@ const Spell = ({ pageName }) => {
         <div className="md:w-1/2 w-full py-4 px-3  sm:pr-8 flex flex-col justify-between">
           <Healdetail data={pageContent.secondSection} pkgId={pkgId} setPkgId={setPkgId} />
 
-          <CustomButton variant={"purple"}
+          <CustomButton aria-label="Book Spell Session" variant={"purple"} 
             className="mt-5  rounded-xl  duration-300 place-self-center w-[50%]"
             onClick={handleBooking}>
             Book Now

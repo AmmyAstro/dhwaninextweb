@@ -136,7 +136,7 @@ export default function Formscalc({ slug }) {
           />
 
           <div className="flex justify-center">
-            <CustomButton variant="purple" type="submit" className="w-[40%]">
+            <CustomButton aria-label="Submit Kundli Details" variant="purple" type="submit" className="w-[40%]">
               SUBMIT
             </CustomButton>
           </div>

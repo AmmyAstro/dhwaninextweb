@@ -72,10 +72,10 @@ export default function Recastro() {
             <div className="slider-recastro  w-full relative">
                 {/* Custom Navigation Buttons */}
                 <div className="absolute top-1/2 left-[-2px] md:left-[-10px] lg:left-[-50px] transform -translate-y-1/2 z-10">
-                    <button className="swiper-button-prev-rec">‹</button>
+                    <button aria-label="Previous Slide" className="swiper-button-prev-rec">‹</button>
                 </div>
                 <div className="absolute top-1/2 right-[-2px] md:right-[-10px] lg:right-[-50px] transform -translate-y-1/2 z-10">
-                    <button className="swiper-button-next-rec">›</button>
+                    <button aria-label="Next Slide" className="swiper-button-next-rec">›</button>
                 </div>
                 <Swiper
                     modules={[Navigation, Pagination, Autoplay]}
@@ -134,8 +134,8 @@ export default function Recastro() {
 
 
 
-                                    <><CustomButton type="button" variant={"green"}
-                                        onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton><CustomButton type="button" variant={"green"}
+                                    <><CustomButton aria-label={`Chat with ${reca?.full_name}`} type="button" variant={"green"}
+                                        onClick={() => chatredirect(reca?.id)} className=""> Chat</CustomButton><CustomButton aria-label={`Call ${reca?.full_name}`} type="button" variant={"green"}
                                             onClick={() => callredirect(reca?.id)} className=""> Call</CustomButton></>
 
 

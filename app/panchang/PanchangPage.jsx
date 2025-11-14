@@ -245,7 +245,7 @@ const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
               </ul>
             )}
           </div>
-          <button
+          <button aria-label="Get Panchang"
             type="submit"
             className="flex items-center gap-2 bg-purple-500 hover:bg-purple-600 px-4 py-2 rounded-full text-white transition-all"
           >

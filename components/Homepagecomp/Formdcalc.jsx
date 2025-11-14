@@ -125,7 +125,7 @@ console.log("Current matchData:", matchData);
             />
           </div>
 
-          <button
+          <button aria-label="Show Match Details"
             type="submit"
             className="w-[40%] cursor-pointer place-self-center mx-auto bg-purple-600 hover:bg-purple-700 text-white py-2 rounded-full shadow-lg">
             {t?.comfree?.kumatch || "Show Match Details"}

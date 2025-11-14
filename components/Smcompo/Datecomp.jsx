@@ -156,7 +156,7 @@ export default function Datecomp() {
               className="flex w-full flex-col rounded-xl bg-white p-4 shadow-four sm:p-[30px] dark:bg-dark-2 dark:shadow-box-dark"
             >
               <div className="flex items-center justify-between pb-4">
-                <button
+                <button aria-label="Previous Month"
                   id="prevMonth"
                   className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-[7px] border-[.5px] border-stroke bg-gray-2 text-dark hover:border-primary hover:bg-primary hover:text-black sm:h-[46px] sm:w-[46px] dark:border-dark-3 dark:bg-dark dark:text-black"
                   onClick={handlePrevMonth}>
@@ -182,7 +182,7 @@ export default function Datecomp() {
                   })}
                 </span>
 
-                <button
+                <button aria-label="Next Month"
                   id="nextMonth"
                   className="flex h-[38px] w-[38px] cursor-pointer items-center justify-center rounded-[7px] border-[.5px] border-stroke bg-gray-2 text-dark hover:border-primary hover:bg-primary hover:text-black sm:h-[46px] sm:w-[46px] dark:border-dark-3 dark:bg-dark dark:text-black"
                   onClick={handleNextMonth}
@@ -238,14 +238,14 @@ export default function Datecomp() {
               </div>
 
               <div className="flex items-center space-x-3 pt-4 sm:space-x-5">
-                <button
+                <button aria-label="Remove Date"
                   id="cancelBtn"
                   className="flex h-[50px] w-full items-center justify-center rounded-md bg-dark text-base font-medium text-black hover:bg-opacity-90"
                   onClick={handleCancel}
                 >
                   Remove
                 </button>
-                <button
+                <button aria-label="Apply Selected Date"
                   id="cancelBtn"
                   className="flex h-[50px] w-full items-center justify-center rounded-md bg-primary text-base font-medium text-black hover:bg-blue-dark"
                   onClick={handleApply}

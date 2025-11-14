@@ -153,7 +153,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
 
             {astrofollow === 1 ? (
 
-              <CustomButton variant="yellow" onClick={useunfollow}
+              <CustomButton variant="yellow" onClick={useunfollow} aria-label="Unfollow Astrologer"
                 className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit">
                 <h5 className="text-white ">Following</h5>
               </CustomButton>
@@ -161,17 +161,17 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
             ) : (
 
 
-              <CustomButton variant="yellow" onClick={follow}
+              <CustomButton variant="yellow" onClick={follow} aria-label="Follow Astrologer"
                 className="px-4 py-2 mt-1 text-sm text-black bg-yellow-400 rounded-full shadow w-fit">
                 <h5 className="text-white">Follow</h5>
               </CustomButton>
             )}
 
-            <button
+            <button 
               onClick={() => setShowGiftPopup(true)}
               className="relative shine-text mt-7 px-5 py-2 rounded-full text-white font-medium
              bg-linear-to-r from-pink-500 to-red-500 shadow-[4px_4px_8px_rgba(0,0,0,0.2)]
-             overflow-hidden transition-transform duration-300 hover:scale-105">
+             overflow-hidden transition-transform duration-300 hover:scale-105" aria-label="Send Gift to Astrologer">
               🎁 Send Gift
 
             </button>
@@ -389,7 +389,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
 
                   {!showAll && serverreviewdata?.length > 2 && (
                     <div className="mt-5">
-                      <button
+                      <button aria-label="View More Reviews"
                         onClick={() => setShowAll(true)}
                         className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm transition-all"
                       >
@@ -413,13 +413,13 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
               Are you sure you want to unfollow {astro?.full_name}?
             </p>
             <div className="flex justify-center gap-4 mt-4">
-              <button
+              <button aria-label="Confirm Unfollow"
                 className="px-4 py-2 text-white bg-green-500 rounded-md"
                 onClick={() => unfollow(true)}
               >
                 Yes
               </button>
-              <button
+              <button aria-label="Cancel Unfollow"
                 className="px-4 py-2 text-white bg-red-500 rounded-md"
                 onClick={() => setShowConfirmModal(false)}
               >

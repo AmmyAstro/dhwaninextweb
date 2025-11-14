@@ -60,7 +60,7 @@ export default function CustomButton({
   return (
     <>
       {isMounted ? (
-        <button
+        <button aria-label={t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}
           type={type}
           onClick={onClick}
           {...props}
@@ -69,7 +69,7 @@ export default function CustomButton({
           {children}
         </button>
       ) : (
-        <button
+        <button aria-label={t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}
           type={type}
           {...props}
           onClick={loginpopup}

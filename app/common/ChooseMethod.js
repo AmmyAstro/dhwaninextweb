@@ -120,7 +120,7 @@ socket.emit("allastrologerfree", { astro_id: expert_id });
           Status: {response ? "Call successfully placed" : "Calling Start"}
         </h6>
         <div className="grid justify-around gap-10 px-5">
-          <button className="flex flex-col items-center p-5 shadow-md hover:scale-105 bg-gradient-to-r from-purple-500 via-purple-300 to-purple-500 rounded-xl">
+          <button aria-label="Select Mobile Call" className="flex flex-col items-center p-5 shadow-md hover:scale-105 bg-linear-to-r from-purple-500 via-purple-300 to-purple-500 rounded-xl">
             <Image src="/prblm/phone-contact.gif" alt="Mobile Call" width={64} height={64} className="rounded-lg mb-2" />
             <span className="text-xl font-semibold text-purple-800">Mobile Call</span>
           </button>

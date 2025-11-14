@@ -187,7 +187,7 @@ console.log("aSAs",error?.message);
         strategy="afterInteractive"
       />
       <div className="relative w-[70%] max-w-md sm:max-w-xl rounded-3xl p-6 bg-white backdrop-blur-lg border border-white/30 shadow-[8px_8px_20px_#bebebe,-8px_-8px_20px_#ffffff1a]">
-        <button
+        <button aria-label="Close Gift Popup"
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-800 hover:text-red-600 transition-all"
         >
@@ -229,7 +229,7 @@ console.log("aSAs",error?.message);
           </p>
           <div className="flex flex-wrap justify-center gap-2">
             {rechargeOptions.map((amt) => (
-              <button
+              <button aria-label={`Recharge ₹${amt}`}
                 onClick={() => handleCheckout(amt)}
                 key={amt}
                 className="px-3 py-2 text-xs sm:text-sm rounded-full bg-yellow-100 hover:bg-yellow-300 text-[#2f1254] font-semibold shadow-[2px_2px_6px_#b9b9b9]"
@@ -257,7 +257,7 @@ console.log("aSAs",error?.message);
 
             <p className="text-xs text-gray-500">Wallet Balance</p>
           </div>
-          <button
+          <button aria-label="Send Gift"
             className="px-6 py-2 bg-yellow-400 hover:bg-yellow-500 text-black font-semibold 
           rounded-full shadow-[4px_4px_10px_#b9b9b9,-4px_-4px_10px_#ffffffa0] transition-all"
             onClick={sendGift}>

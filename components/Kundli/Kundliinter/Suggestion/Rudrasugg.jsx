@@ -82,7 +82,7 @@ export default function Rudrasugg() {
           </div>
 
           <div className="mt-4">
-            {/* <CustomButton
+            {/* <CustomButton aria-label={`Buy ${rudraData.name} Rudraksha`}
               variant="purple"
               className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition w-fit"
             >

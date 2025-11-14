@@ -68,7 +68,7 @@ export default function Pujasugg() {
               </div>
 
               <div className="mt-2 flex justify-center">
-                <CustomButton
+                <CustomButton aria-label={`Book ${sug.title} Puja`}
                   variant="purple"
                   className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2 transition"
                   onClick={() => {

@@ -99,7 +99,7 @@ export default function Header({ openSignInModal }) {
 
 
         {!isLoggedIn && (
-          <button
+          <button aria-label="Sign In"
             onClick={openSignInModal}
             className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#dc3545] text-[#FFD70a]"
           >
@@ -108,7 +108,7 @@ export default function Header({ openSignInModal }) {
         )}
 
         {isLoggedIn && (
-          <button
+          <button aria-label="Sign Out"
             onClick={LogOut}
             className="p-1.5 text-[13.5px] cursor-pointer sm:text-xs sm:w-fit lg:text-[13.5px] lg:w-fit font-medium rounded-md bg-[#dc3545] text-[#ffd70a]"
           >
@@ -167,7 +167,7 @@ export default function Header({ openSignInModal }) {
         >
           {t?.header?.blogs || "Blogs"}
         </Link>
-        <button
+        <button aria-label="Sign In"
           onClick={openSignInModal}
           className="p-1 text-[10px] cursor-pointer w-13 font-medium rounded-sm bg-[#dc3545] text-[#ffd70a]"
         >

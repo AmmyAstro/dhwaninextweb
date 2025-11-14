@@ -235,7 +235,7 @@ export default function Chaughadiya() {
                 </ul>
               )}
             </div>
-            <button type="submit" className="bg-purple-500 text-white px-4 py-2 rounded-full flex items-center gap-2">
+            <button aria-label="Search Chaughadiya" type="submit" className="bg-purple-500 text-white px-4 py-2 rounded-full flex items-center gap-2">
               <FaSearch /> Search
             </button>
           </form>

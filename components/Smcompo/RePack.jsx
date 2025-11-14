@@ -90,7 +90,7 @@ const RePack = ({ setShowProDetail }) => {
                 </div>
 
 
-                <CustomButton
+                <CustomButton aria-label={`Select Pack ${pack?.package_name} for ₹${pack.package_amount}`}
                   className="w-full px-4 py-2 mt-4 text-sm font-medium text-white transition-colors rounded-lg cursor-pointer bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700"
                   variant="green"
                   onClick={() => handleSelect(pack?.id)}>

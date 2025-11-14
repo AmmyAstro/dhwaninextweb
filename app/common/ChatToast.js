@@ -222,14 +222,14 @@ return (
 
             {isVisible && (
               <div className="flex flex-col gap-1 mt-2">
-                <CustomButton
+                <CustomButton aria-label="Accept Chat Request"
                   variant="green"
                   onClick={handleAccept}
                   className="w-20 px-4 py-2 text-sm font-medium text-white bg-green-500 rounded-full shadow hover:bg-green-700"
                 >
                   Accept
                 </CustomButton>
-                <CustomButton
+                <CustomButton aria-label="Reject Chat Request"
                   variant="redo"
                   onClick={handleReject}
                   className="w-20 px-5 py-2 text-sm font-medium text-white bg-red-500 rounded-full shadow hover:bg-red-700"

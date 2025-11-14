@@ -190,7 +190,7 @@ export default function WebCallComponent() {
               Please recharge your wallet to continue chatting with the
               astrologer.
             </p>
-            <button
+            <button aria-label="Close Low Balance Alert"
               className="mt-4 px-4 py-2 text-white bg-green-500 rounded-md hover:bg-green-600"
               onClick={() => setLowAlert(false)}
             >

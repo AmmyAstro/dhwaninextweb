@@ -75,7 +75,7 @@ export default function Gemsugg() {
               <li><strong>Deity{" "} :{" "} </strong> {details.gem_deity}</li>
             </ul>
             <div className="mt-4">
-              {/* <CustomButton
+              {/* <CustomButton aria-label={`Buy ${details.name} Gemstone`}
                 variant="purple"
                 className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm px-4 py-2 transition">
                 Buy Now

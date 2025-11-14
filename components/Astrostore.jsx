@@ -69,10 +69,10 @@ export default function Astrostore() {
 
         <div className="relative w-full">
           <div className="absolute top-[55%] sm:left-[-5px] -left-2.5 lg:left-[-50px] transform -translate-y-1/2 z-10">
-            <button className="swiper-button-prev-str">‹</button>
+            <button aria-label="Previous Store Item" className="swiper-button-prev-str">‹</button>
           </div>
           <div className="absolute top-[55%] sm:right-[-5px] -right-2.5 lg:right-[-50px] transform -translate-y-1/2 z-10">
-            <button className="swiper-button-next-str">›</button>
+            <button aria-label="Next Store Item" className="swiper-button-next-str">›</button>
           </div>
 
           <Swiper

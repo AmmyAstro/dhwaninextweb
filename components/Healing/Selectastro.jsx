@@ -109,7 +109,7 @@ export default function Selectastro() {
                                 </div>
 
                                 <div className="mt-1">
-                                    <CustomButton onClick={payNow} variant={"green"}
+                                    <CustomButton aria-label="Select Astrologer" onClick={payNow} variant={"green"}
                                         className=" transition">
                                         Select
                                     </CustomButton>

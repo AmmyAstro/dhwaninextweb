@@ -64,7 +64,7 @@ scrollToTop();
                 </h5>
                 <div className="flex gap-2 flex-wrap">
                     {Object.keys(SESSION_LENGTHS).map((key) => (
-                        <button
+                        <button aria-label={`Select session length ${SESSION_LENGTHS[key].label}`}
                             key={key}
                             onClick={() => setLengthKey(key)}
                             className={`px-4 md:text-sm text-[12px] font-semibold py-2 rounded-lg border border-gray-300 ${lengthKey === key
@@ -108,7 +108,7 @@ scrollToTop();
                 <span className="text-sm font-normal"> incl. GST</span>
             </div>
 
-            <CustomButton variant={"purple"} onClick={onNext} className="w-full bg-purple-500 hover:bg-purple-700 text-white md:py-3 py-2 rounded-xl">
+            <CustomButton aria-label="Book Now" variant={"purple"} onClick={onNext} className="w-full bg-purple-500 hover:bg-purple-700 text-white md:py-3 py-2 rounded-xl">
                 Book Now
             </CustomButton>
         </div>

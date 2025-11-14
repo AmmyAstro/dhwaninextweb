@@ -19,11 +19,11 @@ export default function Callchatsec() {
       </div>
       <div className="flex items-center justify-center gap-5">
         <Link href="/chat-with-astrologer" className="head-wrap">
-          <CustomButton type="button" variant={"red"} className="" >  <IoIosChatbubbles className="text-xl hidden text-rose-600 md:block" />
+          <CustomButton aria-label="Chat With Astrologers" type="button" variant={"red"} className="" >  <IoIosChatbubbles className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> {t?.comfree?.btn1 || "Chat With Astrologers"}</span></CustomButton></Link>
 
         <Link href="/talk-to-astrologer" className="head-wrap">
-          <CustomButton type="button" variant={"red"} className="" >  <IoCall className="text-xl hidden text-rose-600 md:block" />
+          <CustomButton aria-label="Talk To Astrologers" type="button" variant={"red"} className="" >  <IoCall className="text-xl hidden text-rose-600 md:block" />
             <span className="text-xs text-rose-600"> {t?.comfree?.btn2 || "Talk To Astrologers"}</span></CustomButton>
         </Link>
       </div>

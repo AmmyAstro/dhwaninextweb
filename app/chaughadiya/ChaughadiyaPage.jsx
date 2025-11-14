@@ -218,7 +218,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
               )}
             </div>
 
-            <button
+            <button aria-label="Search Chaughadiya"
               type="submit"
               className="bg-purple-500 text-white px-4 py-2 rounded-full flex items-center gap-2"
             >
@@ -236,19 +236,19 @@ export default function ChaughadiyaPage({ data, initialData }) {
           </div>
 
           <div className="flex items-center gap-1">
-            <button
+            <button aria-label="Previous Date"
               onClick={() => changeDate(-1)}
               className="flex items-center gap-1 rounded-l-2xl bg-yellow-300 px-5 py-2 cursor-pointer"
             >
               <IoIosArrowBack /> <h6 className="font-semibold text-xs md:text-sm">Previous</h6>
             </button>
-            <button
+            <button aria-label="Current Date"
               onClick={setToday}
               className="flex items-center gap-1 bg-yellow-300 px-5 py-2 cursor-pointer rounded-lg"
             >
               <h6 className="font-semibold text-xs md:text-sm">Current</h6>
             </button>
-            <button
+            <button aria-label="Next Date"
               onClick={() => changeDate(1)}
               className="flex items-center gap-1 rounded-r-2xl bg-yellow-300 px-5 py-2 cursor-pointer"
             >

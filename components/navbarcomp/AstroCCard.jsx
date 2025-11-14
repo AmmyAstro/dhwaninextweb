@@ -211,29 +211,30 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                     <div className="hidden md:flex space-x-4 justify-around w-[80%]">
 
                       {sameUser === astro?.id ? (
-                        <CustomButton
+                        <CustomButton aria-label={`Select Astrologer ${astro.full_name}`} 
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
                           <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
                       ) : busyAstros.includes(astro?.id) ? (
-                        <CustomButton variant="yellow" onClick={astrologerbusy}>
+                        <CustomButton aria-label={`Astrologer ${astro.full_name} is busy`} variant="yellow" onClick={astrologerbusy}>
                           <h5 className="text-white">{t?.astrocard?.busy || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 0 ? (
-                        <CustomButton variant="redo" onClick={astrologeroffline}>
+                        <CustomButton aria-label={`Astrologer ${astro.full_name} is offline`} variant="redo" onClick={astrologeroffline}>
                           <h5 className="text-white">{t?.astrocard?.off || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 1 ? (
                         <CustomButton
+                          aria-label={`Select Astrologer ${astro.full_name}`}
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
                           <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
                       ) : astro?.availability === 2 ? (
-                        <CustomButton variant="yellow" onClick={astrologerbusy}>
+                        <CustomButton aria-label={`Astrologer ${astro.full_name} is busy`} variant="yellow" onClick={astrologerbusy}>
                           <h5 className="text-white">{t?.astrocard?.busy}</h5>
                         </CustomButton>
                       ) : null}
@@ -287,29 +288,29 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                     <div className="sm:hidden space-x-4 justify-around w-[80%]">
 
                       {sameUser === astro?.id ? (
-                        <CustomButton className="w-full"
+                        <CustomButton aria-label={`Select Astrologer ${astro.full_name}`} className="w-full"
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
                           <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
                       ) : busyAstros.includes(astro?.id) ? (
-                        <CustomButton variant="yellow" onClick={astrologerbusy} className="w-full">
+                        <CustomButton aria-label={`Astrologer ${astro.full_name} is busy`} variant="yellow" onClick={astrologerbusy} className="w-full">
                           <h5 className="text-white">{t?.astrocard?.busy || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 0 ? (
-                        <CustomButton variant="redo" onClick={astrologeroffline} className="w-full">
+                        <CustomButton aria-label={`Astrologer ${astro.full_name} is offline`} variant="redo" onClick={astrologeroffline} className="w-full">
                           <h5 className="text-white">{t?.astrocard?.off || ""}</h5>
                         </CustomButton>
                       ) : astro?.availability === 1 ? (
-                        <CustomButton className="w-full"
+                        <CustomButton aria-label={`Select Astrologer ${astro.full_name}`} className="w-full"
                           variant="green"
                           onClick={() => handleClick(astro?.id, mode === "chat" ? astro?.disc_chat_charge : astro?.disc_call_charge)}
                         >
                           <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
                       ) : astro?.availability === 2 ? (
-                        <CustomButton variant="yellow" onClick={astrologerbusy} className="w-full">
+                        <CustomButton aria-label={`Astrologer ${astro.full_name} is busy`} variant="yellow" onClick={astrologerbusy} className="w-full">
                           <h5 className="text-white">{t?.astrocard?.busy}</h5>
                         </CustomButton>
                       ) : null}

@@ -122,7 +122,7 @@ export default function Pujaupcom() {
                       </div>
                       <div className="book-btn flex items-center justifycenter">
                         <Link href="#">
-                          <button className="book-puja-hm text-white bg-[#e62375]">
+                          <button aria-label={`Book Now for ${pujup.pujaname}`} className="book-puja-hm text-white bg-[#e62375]">
                             Book Now
                           </button>
                         </Link>

@@ -54,7 +54,7 @@ export default function Navbarmob() {
 
   return (
     <>
-      <button className="sm:hidden fixed top-3 left-3 z-50 text-white" onClick={() => setIsOpen(true)}>
+      <button aria-label="Open Menu" className="sm:hidden fixed top-3 left-3 z-50 text-white" onClick={() => setIsOpen(true)}>
         <HiMiniBars3BottomLeft size={25} />
       </button>
 
@@ -66,7 +66,7 @@ export default function Navbarmob() {
               <Image src={"/ds-img/user2.png"} width={40} height={40} alt="user image" />
               <span className="text-sm font-bold text-black">Hello User</span>
             </div>
-            <button className=" text-[#8334e4]" onClick={() => setIsOpen(false)}>
+            <button aria-label="Close Menu" className=" text-[#8334e4]" onClick={() => setIsOpen(false)}>
               <FaTimes size={20} />
             </button>
           </div>
@@ -82,7 +82,7 @@ export default function Navbarmob() {
             ))}
 
             <li className="w-full">
-              <button
+              <button aria-label="Toggle Dhwani Store Menu"
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
                 onClick={() => setIsDhwaniOpen(!isDhwaniOpen)}
               >
@@ -107,7 +107,7 @@ export default function Navbarmob() {
             </li>
 
             <li className="w-full">
-              <button
+              <button aria-label="Toggle Free Services Menu"
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
                 onClick={() => setIsFreeOpen(!isFreeOpen)}
               >

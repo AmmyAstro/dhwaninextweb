@@ -190,10 +190,10 @@ export default function Astronewcard() {
       <div className="relative p-4 astrocard-swipe sm:max-w-7xl">
         {/* Custom Navigation Buttons */}
         <div className="absolute top-1/2 left-0 sm:-left-1px lg:left-[-50px] transform -translate-y-1/2 z-10">
-          <button className="swiper-button-prev-astro">‹</button>
+          <button aria-label="Previous Astrologer" className="swiper-button-prev-astro">‹</button>
         </div>
         <div className="absolute top-1/2 right-0  sm:-right-1px lg:right-[-50px] transform -translate-y-1/2 z-10">
-          <button className="swiper-button-next-astro">›</button>
+          <button aria-label="Next Astrologer" className="swiper-button-next-astro">›</button>
         </div>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
@@ -311,12 +311,14 @@ export default function Astronewcard() {
                     </div>
                     <div className="flex justify-around w-full mt-1 space-x-4 md:mt-1">
                       {busyAstros.includes(astro?.id) ? (
-                        <CustomButton variant="yellow" onClick={astrologerbusy}>
-                          <h5 className="text-[#fff]">Busy</h5>
+                        <CustomButton
+                         variant="yellow" onClick={astrologerbusy} aria-label="Astrologer Busy">
+                          <h5 className="text-white">Busy</h5>
                         </CustomButton>
                       ) : (
                         astro?.availability === 1 && (
                           <CustomButton
+                          aria-label="Call Astrologer"
                             variant="gcircle"
                             className=""
                             onClick={() => callredirect(astro?.id)}
@@ -327,6 +329,7 @@ export default function Astronewcard() {
                       )}
 
                       <CustomButton
+                        aria-label="Chat with Astrologer"
                         variant={"gcircle"}
                         className=""
                         onClick={() => chatredirect(astro?.id)}

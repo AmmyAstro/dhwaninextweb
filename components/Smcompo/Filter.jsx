@@ -133,7 +133,7 @@ export default function FilterBar({
 
   return (
     <div className="flex flex-col sm:flex-col lg:flex-row justify-between items-center sm:w-[95%] w-full gap-2 sm:gap-1">
-      <button
+      <button aria-label={`Filter by ${title}`}
         className="text-[#2f1254] text-md sm:text-xl py-1 text-center font-bold cursor-pointer"
       >
         {title}
@@ -153,7 +153,7 @@ export default function FilterBar({
             )}
           </div>
           <div className="recharge-btn">
-            <button
+            <button aria-label="Recharge Account"
               className="cursor-pointer text-xs sm:text-sm py-2 px-4 rounded-full border border-b-green-600 text-green-600"
               onClick={onRecharge}
             >
@@ -248,7 +248,7 @@ export default function FilterBar({
 
 
             <div className="relative sort-btn">
-              <button
+              <button aria-label="Sort Options"
                 className="sort-button cursor-pointer text-xs sm:text-sm py-2 px-8 w-fit bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={() => setIsSortOpen((prev) => !prev)}
               >
@@ -279,7 +279,7 @@ export default function FilterBar({
             </div>
 
             <div className="relative reset-btn">
-              <button
+              <button aria-label="Reset Sort Options"
                 className="cursor-pointer text-xs sm:text-sm py-2 px-8 w-fit bg-[#ffd70a] flex items-center justify-center gap-1 rounded-full border border-[#ffd70a]"
                 onClick={handleReset}
               >

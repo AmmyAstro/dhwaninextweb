@@ -96,7 +96,7 @@ const dispatch= useDispatch();
             <div className="flex items-center justify-between ">
                 <h5 className="text-xl place-self-center  font-semibold text-black justify-center text-center py-2">Basic Details :</h5>
                 <div className="flex ">
-                    <button type="button" onClick={onClose}>
+                    <button aria-label="Close Form" type="button" onClick={onClose}> 
                         <IoMdCloseCircle className="text-2xl text-red-500 hover:text-red-700" />
                     </button>
                 </div>
@@ -238,7 +238,7 @@ const dispatch= useDispatch();
                     </div>
                 </div>
 
-                <CustomButton
+                <CustomButton aria-label="Continue to Next Step"
                     variant={"gcircle"}
                     type="submit"
                     className="mt-5 duration-300 place-self-center w-[30%]"

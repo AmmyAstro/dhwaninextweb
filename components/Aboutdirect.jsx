@@ -4,9 +4,13 @@ import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import { useLanguage } from "../app/context/LangContext";
 
+// ⭐ correct imports
+import LiteYouTubeEmbed from "react-lite-youtube-embed";
+import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
+
 export default function Aboutdirect() {
   useScrollZoom(".head-wrap");
-  const { messages: t } = useLanguage(); 
+  const { messages: t } = useLanguage();
 
   return (
     <div className="about-director-section py-5 px-4 max-w-7xl flex flex-col gap-4 items-center justify-center self-center">
@@ -15,18 +19,15 @@ export default function Aboutdirect() {
       </h1>
 
       <div className="relative head-wrap py-3 px-0 items-center justify-center flex flex-col sm:flex-row sm:gap-6 gap-4 z-10">
-        <div className="founder-video-frame">
-          <iframe
-            width="350"
-            height="280"
-            className="rounded-lg"
-            src="https://www.youtube.com/embed/Z1xtQkosANM?si=NFC7Ayx8lCwE0eBy"
-            title="YouTube video player"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          ></iframe>
+
+        {/* ⭐ Lite YouTube embed */}
+        <div className="founder-video-frame w-[350px] h-[280px] rounded-lg overflow-hidden">
+          <LiteYouTubeEmbed
+            id="Z1xtQkosANM"
+            title="Founder Video"
+            poster="hqdefault"
+            noCookie={true}  // ⭐ forces youtube-nocookie mode
+          />
         </div>
 
         <div className="director-box flex flex-col px-3 py-2 rounded-lg">
@@ -58,6 +59,7 @@ export default function Aboutdirect() {
             </span>
           </div>
         </div>
+
       </div>
     </div>
   );
