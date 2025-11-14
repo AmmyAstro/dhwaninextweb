@@ -5,20 +5,21 @@ import Image from "next/image";
 import { fetchAdvPanchang } from "../api/astroFetch";
 import ChaughadiyaPage from "../chaughadiya/ChaughadiyaPage";
 import HoraPage from "./HoraPage";
-const loadSL = (name) =>  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
+import dynamic from "next/dynamic";
+
+const loadSL = (name) =>
+  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
 
 const SlCalender = loadSL("SlCalender");
 
-const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
-
-
-  useEffect(() => {
-    // console.log("Client Panchang qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq Data:", abhijitData);
-  }, [data, chaughadiyaData, horaData]);
-
-  const [panchangData, setPanchangData] = useState(data || null);
-
+const PanchangPage = ({
+  initialPanchang,
+  initialChaughadiya,
+  initialHora,
+}) => {
+  const [panchangData, setPanchangData] = useState(initialPanchang || null);
   const [panchTab, setPanchTab] = useState("chaugadiya");
+
   const [date, setDate] = useState("");
   const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
   const [searchText, setSearchText] = useState("New Delhi");
@@ -34,7 +35,6 @@ const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
     (customDate = date) => {
       const d = new Date(customDate || new Date());
       const now = new Date();
-
       return {
         day: d.getDate(),
         month: d.getMonth() + 1,
@@ -50,9 +50,8 @@ const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
   );
 
   const fetchPanchang = async (params) => {
-    console.log("📡 Panchang Params:", params);
+    setLoading(true);
     try {
-      setLoading(true);
       const res = await fetchAdvPanchang(params);
       setPanchangData(res?.data || res);
     } catch (err) {
@@ -65,25 +64,7 @@ const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
   useEffect(() => {
     const today = getToday();
     setDate(today);
-
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude, longitude } = pos.coords;
-          setCoords({ lat: latitude, lon: longitude });
-          if (!userTyped) {
-            setLocationName("Current Location");
-            setSearchText("Current Location");
-          }
-        },
-        (err) => console.warn("⚠️ Geolocation denied:", err)
-      );
-    }
   }, []);
-
-  useEffect(() => {
-    if (date && coords.lat && coords.lon) fetchPanchang(getParams());
-  }, [date, coords, getParams]);
 
   const debounce = (fn, delay) => {
     let timer;
@@ -102,75 +83,35 @@ const PanchangPage = ({ data, chaughadiyaData, horaData }) => {
       const res = await fetch(url);
       const json = await res.json();
       setSuggestions(json);
-    } catch (error) {
-      console.error("Error fetching location suggestions:", error);
+    } catch {
+      setSuggestions([]);
     }
   };
 
-  const debouncedFetchSuggestions = useMemo(
+  const debouncedSuggestions = useMemo(
     () => debounce(fetchSuggestions, 400),
     []
-  );
-
-  const handleInputChange = (e) => {
-    const val = e.target.value;
-    setSearchText(val);
-    setShowSuggestions(true);
-    setUserTyped(true);
-    debouncedFetchSuggestions(val);
-  };
-
-  const handleSuggestionClick = (item) => {
-    setCoords({ lat: parseFloat(item.lat), lon: parseFloat(item.lon) });
-    setSearchText(item.display_name);
-    setLocationName(item.display_name);
-    setShowSuggestions(false);
-    setUserTyped(true);
-  };
-
-  const handleSearch = (e) => {
-    e.preventDefault();
-    fetchPanchang(getParams());
-    setLocationName(searchText);
-    setShowSuggestions(false);
-  };
-
-
-  const SectionBlock = ({ title, data }) => (
-    <div className="w-full shadow-lg border-gray-300 rounded-lg px-5 py-3 bg-purple-50">
-      <h2 className="font-semibold text-center text-lg text-purple-700 mb-2">
-        {title}
-      </h2>
-      <div className="space-y-2">
-        {Object.entries(data).map(([key, value]) => (
-          <div
-            key={key}
-            className="grid grid-cols-2 text-sm bg-purple-100 rounded px-2 py-1"
-          >
-            <div className="font-semibold text-purple-600 text-center capitalize">
-              {key.replace(/_/g, " ")}
-            </div>
-            <div className="text-center">
-              {typeof value === "boolean" ? (value ? "Yes" : "No") : value || "—"}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 
   const panchArray = [
     {
       id: "chaugadiya",
       label: "Chaughadiya Muhurata",
-      src: "/ds-img/kundli.webp",
-      component: <ChaughadiyaPage inputParams={getParams()} initialData={chaughadiyaData} data={data} />,
+      component: (
+        <ChaughadiyaPage
+          inputParams={getParams()}
+          initialChaughadiya={initialChaughadiya}
+          initialPanchang={initialPanchang}
+          initialHora={initialHora}
+        />
+      ),
     },
     {
       id: "hora",
       label: "Hora Muhurata",
-      src: "/ds-img/compass.png",
-      component: <HoraPage inputParams={getParams()} initialData={horaData} />,
+      component: (
+        <HoraPage inputParams={getParams()} initialHora={horaData?.data || horaData} />
+      ),
     },
   ];
 

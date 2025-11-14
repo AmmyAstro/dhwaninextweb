@@ -1,6 +1,5 @@
 'use client'
 import Image from "next/image";
-import { IoClose } from "react-icons/io5";
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";

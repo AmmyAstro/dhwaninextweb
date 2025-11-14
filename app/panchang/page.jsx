@@ -1,6 +1,9 @@
 import PanchangPage from "./PanchangPage";
 import { fetchAdvPanchang, fetchChaughadiya, fetchHoraMuhurat } from "../api/astroFetch";
 
+// 🚀 REQUIRED FIXES
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export const metadata = {
   title: "Today’s Panchang | Hindu Calendar & Muhurta",
@@ -26,10 +29,11 @@ export default async function Panchang() {
   const chaughadiyaData = await fetchChaughadiya(params);
   const horaData = await fetchHoraMuhurat(params);
 
-
-  // console.log("SSR Panchang Data:", data);
-  // console.log("SSR Chaughadiya Data:", chaughadiyaData);
-  // console.log("SSR Hora Data:", horaData);
-
-  return <PanchangPage data={data?.data || data} chaughadiyaData={chaughadiyaData?.data || chaughadiyaData} horaData={horaData?.data || horaData} />;
+  return (
+    <PanchangPage
+      initialPanchang={data?.data || data}
+      initialChaughadiya={chaughadiyaData?.data || chaughadiyaData}
+      initialHora={horaData?.data || horaData}
+    />
+  );
 }

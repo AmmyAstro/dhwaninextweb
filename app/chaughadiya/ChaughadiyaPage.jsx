@@ -3,12 +3,18 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { fetchChaughadiya } from "../api/astroFetch";
 import AbhijitPage from "../panchang/AbhijitPage";
+import dynamic from "next/dynamic";
 
+// ICONS (optimized dynamic loads)
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+const loadSL = (name) =>
+  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
+const loadfaa = (name) =>
+  dynamic(() => import("react-icons/fa6").then((mod) => mod[name]));
+const loadio = (name) =>
+  dynamic(() => import("react-icons/io").then((mod) => mod[name]));
 
-const loadIcon = (name) =>  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
-const loadSL = (name) =>  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
-const loadfaa = (name) =>  dynamic(() => import("react-icons/fa6").then((mod) => mod[name]));
-const loadio = (name) =>  dynamic(() => import("react-icons/io").then((mod) => mod[name]));
 const FaSun = loadIcon("FaSun");
 const FaMoon = loadIcon("FaMoon");
 const FaSearch = loadIcon("FaSearch");
@@ -17,6 +23,7 @@ const FaLocationDot = loadfaa("FaLocationDot");
 const IoIosArrowBack = loadio("IoIosArrowBack");
 const IoIosArrowForward = loadio("IoIosArrowForward");
 
+// Debounce function
 const debounce = (fn, delay = 400) => {
   let timer;
   return (...args) => {
@@ -25,7 +32,11 @@ const debounce = (fn, delay = 400) => {
   };
 };
 
-export default function ChaughadiyaPage({ data, initialData }) {
+export default function ChaughadiyaPage({
+  initialPanchang,
+  initialChaughadiya,
+  initialHora,
+}) {
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
   const [date, setDate] = useState(today);
   const [locationName, setLocationName] = useState("New Delhi");
@@ -33,10 +44,16 @@ export default function ChaughadiyaPage({ data, initialData }) {
   const [searchText, setSearchText] = useState("New Delhi");
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [chaughadiyaData, setChaughadiyaData] = useState(initialData || null);
+
+  // 👍 Correct server data as initial state
+  const [chaughadiyaData, setChaughadiyaData] = useState(
+    initialChaughadiya || null
+  );
+
   const [loading, setLoading] = useState(false);
   const [isUserSearch, setIsUserSearch] = useState(false);
 
+  // Prepare input params based on date/coords
   const getParams = useCallback(
     (customDate) => {
       const targetDate = new Date(customDate || date);
@@ -55,6 +72,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
     [coords, date]
   );
 
+  // Fetch Chaughadiya (client-side only when needed)
   const getChaughadiyaData = useCallback(async (params) => {
     try {
       setLoading(true);
@@ -67,6 +85,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
     }
   }, []);
 
+  // Search suggestions
   const fetchSuggestions = useMemo(
     () =>
       debounce(async (query) => {
@@ -86,6 +105,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
     []
   );
 
+  // Input changes
   const handleInputChange = (e) => {
     const val = e.target.value;
     setSearchText(val);
@@ -107,6 +127,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
     await getChaughadiyaData(params);
   };
 
+  // Geolocation auto-load
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -125,6 +146,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
     }
   }, [today, getParams, getChaughadiyaData, isUserSearch]);
 
+  // Update when date or coords change
   useEffect(() => {
     if (date) {
       const params = getParams(date);
@@ -142,6 +164,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
 
   const setToday = () => setDate(today);
 
+  // Compute current chaughadiya
   const getCurrentChaughadiya = useCallback(() => {
     if (!chaughadiyaData?.chaughadiya) return "Loading...";
     const now = new Date();
@@ -149,18 +172,22 @@ export default function ChaughadiyaPage({ data, initialData }) {
       const [h, m, s = 0] = t.replace(/\s/g, "").split(":").map(Number);
       return h * 3600 + m * 60 + s;
     };
-    const currSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+    const currSecs =
+      now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+
     const all = [
       ...(chaughadiyaData.chaughadiya.day || []),
       ...(chaughadiyaData.chaughadiya.night || []),
     ];
+
     for (const { time, muhurta } of all) {
       const [start, end] = time.split(" - ").map(toSecs);
       if (
         (start < end && currSecs >= start && currSecs < end) ||
         (start > end && (currSecs >= start || currSecs < end))
-      )
+      ) {
         return muhurta;
+      }
     }
     return "No muhurta found";
   }, [chaughadiyaData]);
@@ -173,10 +200,11 @@ export default function ChaughadiyaPage({ data, initialData }) {
             <span className="text-red-500">"CHAUGHADIYA CHART:"</span> (AAJ KA CHAUGHADIYA)
           </h5>
           <p className="text-sm text-center">
-   nooooooooooooooooooooooooooooooooooooooooooooo
+            nooooooooooooooooooooooooooooooooooooooooooooo
           </p>
         </div>
 
+        {/* HEADER SECTION */}
         <div
           className="h-40 rounded-2xl flex flex-col sm:flex-row items-center justify-between relative w-full mx-auto py-2 sm:py-10 px-3 md:px-6 bg-cover bg-center"
           style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
@@ -227,7 +255,8 @@ export default function ChaughadiyaPage({ data, initialData }) {
               )}
             </div>
 
-            <button aria-label="Search Chaughadiya"
+            <button
+              aria-label="Search Chaughadiya"
               type="submit"
               className="bg-purple-500 text-white px-4 py-2 rounded-full flex items-center gap-2"
             >
@@ -236,6 +265,7 @@ export default function ChaughadiyaPage({ data, initialData }) {
           </form>
         </div>
 
+        {/* CURRENT MUHURTA */}
         <div className="flex flex-col gap-3 md:flex-row items-center bg-linear-to-r from-pink-100 to-yellow-100 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full rounded-2xl">
           <div className="flex items-center gap-2">
             <h3 className="font-bold">Current Chaughadiya:</h3>
@@ -245,27 +275,33 @@ export default function ChaughadiyaPage({ data, initialData }) {
           </div>
 
           <div className="flex items-center gap-1">
-            <button aria-label="Previous Date"
+            <button
+              aria-label="Previous Date"
               onClick={() => changeDate(-1)}
               className="flex items-center gap-1 rounded-l-2xl bg-yellow-300 px-5 py-2 cursor-pointer"
             >
-              <IoIosArrowBack /> <h6 className="font-semibold text-xs md:text-sm">Previous</h6>
+              <IoIosArrowBack />{" "}
+              <h6 className="font-semibold text-xs md:text-sm">Previous</h6>
             </button>
-            <button aria-label="Current Date"
+            <button
+              aria-label="Current Date"
               onClick={setToday}
               className="flex items-center gap-1 bg-yellow-300 px-5 py-2 cursor-pointer rounded-lg"
             >
               <h6 className="font-semibold text-xs md:text-sm">Current</h6>
             </button>
-            <button aria-label="Next Date"
+            <button
+              aria-label="Next Date"
               onClick={() => changeDate(1)}
               className="flex items-center gap-1 rounded-r-2xl bg-yellow-300 px-5 py-2 cursor-pointer"
             >
-              <h6 className="font-semibold text-xs md:text-sm">Next</h6> <IoIosArrowForward />
+              <h6 className="font-semibold text-xs md:text-sm">Next</h6>{" "}
+              <IoIosArrowForward />
             </button>
           </div>
         </div>
 
+        {/* MAIN CONTENT */}
         {loading ? (
           <p className="text-center py-5 animate-pulse">Loading Chaughadiya...</p>
         ) : (
@@ -282,35 +318,40 @@ export default function ChaughadiyaPage({ data, initialData }) {
                       )}{" "}
                       {type === "day" ? "Day" : "Night"} Chaughadiya
                     </h4>
-                    {chaughadiyaData?.chaughadiya?.[type]?.map(({ muhurta, time }, i) => {
-                      let bg = "bg-green-300";
-                      if (["Kaal", "Udveg", "Rog"].includes(muhurta)) bg = "bg-red-400";
-                      if (muhurta === "Char") bg = "bg-violet-400";
-                      if (muhurta === "Amrit") bg = "bg-green-500";
-                      return (
-                        <div
-                          key={i}
-                          className={`grid grid-cols-2 text-sm ${bg} rounded-xl my-2`}
-                        >
-                          <p className="px-3 py-2 text-center">{muhurta}</p>
-                          <p className="px-3 py-2 text-center">{time}</p>
-                        </div>
-                      );
-                    })}
+                    {chaughadiyaData?.chaughadiya?.[type]?.map(
+                      ({ muhurta, time }, i) => {
+                        let bg = "bg-green-300";
+                        if (["Kaal", "Udveg", "Rog"].includes(muhurta))
+                          bg = "bg-red-400";
+                        if (muhurta === "Char") bg = "bg-violet-400";
+                        if (muhurta === "Amrit") bg = "bg-green-500";
+
+                        return (
+                          <div
+                            key={i}
+                            className={`grid grid-cols-2 text-sm ${bg} rounded-xl my-2`}
+                          >
+                            <p className="px-3 py-2 text-center">{muhurta}</p>
+                            <p className="px-3 py-2 text-center">{time}</p>
+                          </div>
+                        );
+                      }
+                    )}
                   </div>
                 ))}
               </div>
 
               <div className="text-xs md:text-sm text-red-400 text-center">
-                <span className="font-semibold">Note:</span> Timings are in 12-hour local time.
-                In Panchang, day starts & ends at sunrise.
+                <span className="font-semibold">Note:</span> Timings are in
+                12-hour local time. In Panchang, day starts & ends at sunrise.
               </div>
             </div>
           )
         )}
       </div>
 
-      <AbhijitPage inputParams={getParams(date)} initialData={data} />
+      {/* PASSING CORRECT PANCHANG DATA NOW */}
+      <AbhijitPage inputParams={getParams(date)} initialPanchang={data?.data || data} />
     </div>
   );
 }

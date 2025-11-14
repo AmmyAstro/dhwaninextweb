@@ -1,16 +1,17 @@
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
 import { fetchAdvPanchang, fetchChaughadiya, fetchHoraMuhurat } from "../api/astroFetch";
 import ChaughadiyaPage from "./ChaughadiyaPage";
-
 
 export const metadata = {
   title: "Today’s Chaughadiya | Hindu Calendar & Muhurta",
   description:
-    "Get today’s Chaughadiya with tithi, nakshatra, yoga, karan, and auspicious muhurats. Know sunrise, sunset, and daily Hindu calendar timings.",
+    "Get today’s Chaughadiya with tithi, nakshatra, yoga, karan, and auspicious muhurats.",
 };
 
 export default async function Chaughadiya() {
   const now = new Date();
-
   const params = {
     day: now.getDate(),
     month: now.getMonth() + 1,
@@ -22,14 +23,15 @@ export default async function Chaughadiya() {
     min: now.getMinutes(),
   };
 
-  const data = await fetchAdvPanchang(params);
-  const chaughadiyaData = await fetchChaughadiya(params);
-  const horaData = await fetchHoraMuhurat(params);
+  const panchang = await fetchAdvPanchang(params);
+  const chaughadiya = await fetchChaughadiya(params);
+  const hora = await fetchHoraMuhurat(params);
 
-
-  // console.log("SSR Panchang Data:", data);
-  // console.log("SSR Chaughadiya Data:", chaughadiyaData);
-  // console.log("SSR Hora Data:", horaData);
-
-  return <ChaughadiyaPage data={data?.data || data} chaughadiyaData={chaughadiyaData?.data || chaughadiyaData} horaData={horaData?.data || horaData} />;
+  return (
+    <ChaughadiyaPage
+      initialPanchang={panchang?.data || panchang}
+      initialChaughadiya={chaughadiya?.data || chaughadiya}
+      initialHora={hora?.data || hora}
+    />
+  );
 }

@@ -1,13 +1,20 @@
 "use client";
 
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { fetchHoraMuhurat } from "../api/astroFetch";
+import dynamic from "next/dynamic";
 import dayjs from "dayjs";
+import { fetchHoraMuhurat } from "../api/astroFetch";
 
-const loadIcon = (name) =>  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
-const loadSL = (name) =>  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
-const loadfaa = (name) =>  dynamic(() => import("react-icons/fa6").then((mod) => mod[name]));
-const loadio = (name) =>  dynamic(() => import("react-icons/io").then((mod) => mod[name]));
+// dynamic icon loaders
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
+const loadSL = (name) =>
+  dynamic(() => import("react-icons/sl").then((mod) => mod[name]));
+const loadfaa = (name) =>
+  dynamic(() => import("react-icons/fa6").then((mod) => mod[name]));
+const loadio = (name) =>
+  dynamic(() => import("react-icons/io").then((mod) => mod[name]));
+
 const FaSun = loadIcon("FaSun");
 const FaMoon = loadIcon("FaMoon");
 const FaSearch = loadIcon("FaSearch");
@@ -16,6 +23,7 @@ const FaLocationDot = loadfaa("FaLocationDot");
 const IoIosArrowBack = loadio("IoIosArrowBack");
 const IoIosArrowForward = loadio("IoIosArrowForward");
 
+// debounce helper
 const debounce = (fn, delay = 400) => {
   let timer;
   return (...args) => {
@@ -24,22 +32,30 @@ const debounce = (fn, delay = 400) => {
   };
 };
 
-export default function HoraPage({ initialData }) {
+export default function HoraPage({ initialHora }) {
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
   const [date, setDate] = useState(today);
-  const [locationName, setLocationName] = useState("New Delhi");
+
   const [coords, setCoords] = useState({ lat: 28.6139, lon: 77.209 });
+  const [locationName, setLocationName] = useState("New Delhi");
   const [searchText, setSearchText] = useState("New Delhi");
+
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [horaData, setHoraData] = useState(initialData || null);
+
   const [loading, setLoading] = useState(false);
-  const [isUserSearch, setIsUserSearch] = useState(false);
+  const [userTyped, setUserTyped] = useState(false);
+
+  // load server-provided data
+  const [horaData, setHoraData] = useState(
+    initialHora?.hora ? initialHora : initialHora?.data || initialHora
+  );
 
   const getParams = useCallback(
     (customDate = date, customCoords = coords) => {
       const d = new Date(customDate);
       const now = new Date();
+
       return {
         day: d.getDate(),
         month: d.getMonth() + 1,
@@ -54,59 +70,21 @@ export default function HoraPage({ initialData }) {
     [coords, date]
   );
 
-  const getHoraData = useCallback(async (params) => {
+  const getHoraData = async (params) => {
     try {
       setLoading(true);
       const res = await fetchHoraMuhurat(params);
-      setHoraData(res?.data || res);
+
+      const normalized = res?.data || res;
+      setHoraData(normalized);
     } catch (err) {
       console.error("❌ Error fetching Hora:", err);
     } finally {
       setLoading(false);
     }
-  }, []);
-
-  const fetchSuggestions = useMemo(
-    () =>
-      debounce(async (query) => {
-        if (query.length < 2) return setSuggestions([]);
-        try {
-          const res = await fetch(
-            `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
-              query
-            )}&addressdetails=1&limit=5`
-          );
-          const data = await res.json();
-          setSuggestions(data);
-        } catch {
-          setSuggestions([]);
-        }
-      }),
-    []
-  );
-
-  const handleInputChange = (e) => {
-    const val = e.target.value;
-    setSearchText(val);
-    setIsUserSearch(true);
-    setShowSuggestions(true);
-    fetchSuggestions(val);
   };
 
-  const handleSuggestionClick = async (item) => {
-    const newCoords = { lat: parseFloat(item.lat), lon: parseFloat(item.lon) };
-    setSearchText(item.display_name);
-    setCoords(newCoords);
-    setLocationName(item.display_name);
-    setShowSuggestions(false);
-    await getHoraData(getParams(date, newCoords));
-  };
-
-  const handleSearch = async (e) => {
-    e.preventDefault();
-    await getHoraData(getParams());
-  };
-
+  // Geolocation only updates coords — does not trigger fetch again
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -116,62 +94,120 @@ export default function HoraPage({ initialData }) {
             lon: pos.coords.longitude,
           };
           setCoords(newCoords);
-          if (!isUserSearch) {
-            setLocationName("Current Location");
+          if (!userTyped && !initialHora) {
             getHoraData(getParams(today, newCoords));
           }
         },
-        () => console.warn("⚠️ Geolocation denied.")
+        () => {}
       );
     }
-  }, [today, getParams, getHoraData, isUserSearch]);
+  }, []);
+
+  // Only fetch when user changes date or location AND no server data
+  useEffect(() => {
+    if (!initialHora && coords.lat) {
+      getHoraData(getParams());
+    }
+  }, [date, coords]);
+
+  const fetchSuggestions = async (query) => {
+    if (query.length < 2) return setSuggestions([]);
+
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+        query
+      )}&limit=5`;
+      const res = await fetch(url);
+      const json = await res.json();
+      setSuggestions(json);
+    } catch (e) {
+      setSuggestions([]);
+    }
+  };
+
+  const debouncedFetchSuggestions = useMemo(
+    () => debounce(fetchSuggestions, 400),
+    []
+  );
+
+  const handleInputChange = (e) => {
+    const val = e.target.value;
+    setSearchText(val);
+    setUserTyped(true);
+    setShowSuggestions(true);
+    debouncedFetchSuggestions(val);
+  };
+
+  const handleSuggestionClick = async (item) => {
+    const newCoords = {
+      lat: parseFloat(item.lat),
+      lon: parseFloat(item.lon),
+    };
+
+    setCoords(newCoords);
+    setLocationName(item.display_name);
+    setSearchText(item.display_name);
+    setShowSuggestions(false);
+
+    await getHoraData(getParams(date, newCoords));
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    getHoraData(getParams());
+  };
+
+  const changeDate = async (offset) => {
+    const d = new Date(date);
+    d.setDate(d.getDate() + offset);
+    const newDate = d.toISOString().split("T")[0];
+
+    setDate(newDate);
+    await getHoraData(getParams(newDate, coords));
+  };
+
+  const setToday = () => changeDate(0);
 
   const getCurrentHora = useCallback(() => {
     if (!horaData?.hora) return "Loading...";
+
     const now = dayjs();
-    const all = [...(horaData.hora.day || []), ...(horaData.hora.night || [])];
-    for (const item of all) {
+    const entries = [...(horaData.hora.day || []), ...(horaData.hora.night || [])];
+
+    for (const item of entries) {
       const [start, , end] = item.time.split(" ");
       const startTime = dayjs(`${date} ${start}`, "YYYY-MM-DD HH:mm");
       const endTime = dayjs(`${date} ${end}`, "YYYY-MM-DD HH:mm");
+
       if (now.isAfter(startTime) && now.isBefore(endTime)) return item.hora;
     }
+
     return "No running hora";
   }, [horaData, date]);
 
-  const changeDate = async (offset) => {
-    const newDate = new Date(date);
-    newDate.setDate(newDate.getDate() + offset);
-    const newDateStr = newDate.toISOString().split("T")[0];
-    setDate(newDateStr);
-    await getHoraData(getParams(newDateStr, coords));
-  };
-
-  const setToday = async () => {
-    setDate(today);
-    await getHoraData(getParams(today, coords));
-  };
-
   return (
     <div className="kundli-page w-full md:max-w-7xl flex flex-col p-5 gap-5 rounded-2xl shadow-lg items-center my-2 text-black">
-      <div className="flex flex-col gap-5 items-center md:w-[95%] w-full sm:pb-8">
-        <div className="flex w-full flex-col gap-4 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-2 sm:p-5">
+      <div className="flex flex-col gap-5 items-center md:w-[95%] w-full">
+        {/* HEADER */}
+        <div className="flex flex-col gap-4 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-4">
           <h5 className="text-sm md:text-xl text-black font-semibold text-center">
             <span className="text-purple-600">"HORA MUHURAT CHART:"</span> (AAJ KA HORA)
           </h5>
           <p className="text-sm text-center">
-            Hora divides the day & night into 24 planetary hours. Each hour is ruled by a planet influencing that time’s energy. 🌞🌑
+            Hora divides the day & night into 24 planetary hours. 🌞🌑
           </p>
         </div>
 
+        {/* LOCATION + SEARCH */}
         <div
-          className="h-40 rounded-2xl flex flex-col sm:flex-row items-center justify-between relative w-full mx-auto py-2 sm:py-10 px-3 md:px-6 bg-cover bg-center"
+          className="h-40 rounded-2xl flex flex-col sm:flex-row items-center justify-between relative w-full py-8 px-4 bg-cover bg-center"
           style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}
         >
-          <div className="flex sm:flex-col w-full justify-between relative items-start text-sm gap-3 font-semibold text-white">
+          <div className="flex sm:flex-col w-full justify-between text-sm font-semibold text-white">
             <span className="flex items-center gap-2 text-base">
               <FaLocationDot /> {locationName}
             </span>
+
             <span className="flex items-center gap-2 text-base">
               <SlCalender /> {new Date(date).toLocaleDateString("en-GB")}
             </span>
@@ -179,28 +215,29 @@ export default function HoraPage({ initialData }) {
 
           <form
             onSubmit={handleSearch}
-            className="flex sm:flex-col gap-4 z-10 bg-[#0000007b] p-3 rounded-xl items-center"
+            className="flex sm:flex-col gap-3 bg-[#0000007b] p-3 rounded-xl"
           >
             <input
               type="date"
               value={date}
               max={today}
               onChange={(e) => setDate(e.target.value)}
-              className="border-gray-200 p-1 bg-white px-3 text-sm flex-1 rounded-full"
+              className="bg-white text-black px-3 py-1 rounded-full"
             />
 
-            <div className="relative flex-1">
+            <div className="relative">
               <input
                 type="text"
                 value={searchText}
                 onChange={handleInputChange}
                 placeholder="Enter city name"
-                className="border-gray-200 p-1 px-3 text-sm w-full rounded-full"
+                className="bg-white text-black px-3 py-1 rounded-full"
                 onFocus={() => setShowSuggestions(true)}
                 onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
               />
+
               {showSuggestions && suggestions.length > 0 && (
-                <ul className="absolute z-50 bg-white border max-h-48 overflow-auto w-full rounded shadow-md mt-1">
+                <ul className="absolute z-50 bg-white border max-h-48 overflow-auto w-full rounded shadow-md mt-1 text-black">
                   {suggestions.map((item) => (
                     <li
                       key={item.place_id}
@@ -214,45 +251,43 @@ export default function HoraPage({ initialData }) {
               )}
             </div>
 
-            <button aria-label="Search Hora Muhurat"
-              type="submit"
-              className="bg-purple-500 text-white px-4 py-2 rounded-full flex items-center gap-2"
-            >
+            <button className="bg-purple-500 text-white px-4 py-2 rounded-full flex items-center gap-2">
               <FaSearch /> Search
             </button>
           </form>
         </div>
 
-        <div className="flex flex-col gap-3 md:flex-row items-center bg-linear-to-r from-pink-100 to-yellow-100 justify-between py-6 shadow-lg px-1 sm:px-6 mt-2 sm:mt-4 w-full rounded-2xl">
+        {/* CURRENT HORA */}
+        <div className="flex flex-col md:flex-row items-center bg-linear-to-r from-pink-100 to-yellow-100 justify-between py-6 px-4 rounded-2xl shadow-lg w-full">
           <div className="flex items-center gap-2">
             <h3 className="font-bold">Current Hora:</h3>
-            <p className="px-3 py-2 bg-green-300 rounded-2xl shadow-lg font-bold">
+            <p className="px-3 py-2 bg-green-300 rounded-xl shadow font-bold">
               {getCurrentHora()}
             </p>
           </div>
 
           <div className="flex items-center gap-1">
-            <button aria-label="Previous Date"
+            <button
               onClick={() => changeDate(-1)}
-              className="flex items-center gap-1 rounded-l-2xl bg-yellow-300 px-5 py-2 cursor-pointer"
+              className="flex items-center bg-yellow-300 px-4 py-2 rounded-l-xl cursor-pointer"
             >
-              <IoIosArrowBack /> <h6 className="font-semibold text-xs md:text-sm">Previous</h6>
+              <IoIosArrowBack /> Previous
             </button>
-            <button aria-label="Current Date"
-              onClick={setToday}
-              className="flex items-center gap-1 bg-yellow-300 px-5 py-2 cursor-pointer rounded-lg"
-            >
-              <h6 className="font-semibold text-xs md:text-sm">Current</h6>
+
+            <button onClick={setToday} className="bg-yellow-300 px-4 py-2">
+              Current
             </button>
-            <button aria-label="Next Date"
+
+            <button
               onClick={() => changeDate(1)}
-              className="flex items-center gap-1 rounded-r-2xl bg-yellow-300 px-5 py-2 cursor-pointer"
+              className="flex items-center bg-yellow-300 px-4 py-2 rounded-r-xl cursor-pointer"
             >
-              <h6 className="font-semibold text-xs md:text-sm">Next</h6> <IoIosArrowForward />
+              Next <IoIosArrowForward />
             </button>
           </div>
         </div>
 
+        {/* MAIN DATA */}
         {loading ? (
           <p className="text-center py-5">Loading Hora Chart...</p>
         ) : (
@@ -287,7 +322,8 @@ export default function HoraPage({ initialData }) {
                         >
                           <p className="px-3 py-2 text-center">{item.hora}</p>
                           <p className="px-3 py-2 text-center">
-                            {startTime.format("hh:mm A")} - {endTime.format("hh:mm A")}
+                            {startTime.format("hh:mm A")} -{" "}
+                            {endTime.format("hh:mm A")}
                           </p>
                         </div>
                       );
@@ -297,7 +333,8 @@ export default function HoraPage({ initialData }) {
               </div>
 
               <div className="text-xs md:text-sm text-red-400 text-center">
-                <span className="font-semibold">Note:</span> Timings are in local time (12-hour format).
+                <span className="font-semibold">Note:</span> Timings are in local
+                time (12-hour format).
               </div>
             </div>
           )
