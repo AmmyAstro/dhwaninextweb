@@ -35,7 +35,6 @@ const debounce = (fn, delay = 400) => {
 export default function ChaughadiyaPage({
   initialPanchang,
   initialChaughadiya,
-  initialHora,
 }) {
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
   const [date, setDate] = useState(today);
@@ -72,7 +71,6 @@ export default function ChaughadiyaPage({
     [coords, date]
   );
 
-  // Fetch Chaughadiya (client-side only when needed)
   const getChaughadiyaData = useCallback(async (params) => {
     try {
       setLoading(true);
@@ -164,7 +162,6 @@ export default function ChaughadiyaPage({
 
   const setToday = () => setDate(today);
 
-  // Compute current chaughadiya
   const getCurrentChaughadiya = useCallback(() => {
     if (!chaughadiyaData?.chaughadiya) return "Loading...";
     const now = new Date();
@@ -351,7 +348,8 @@ export default function ChaughadiyaPage({
       </div>
 
       {/* PASSING CORRECT PANCHANG DATA NOW */}
-      <AbhijitPage inputParams={getParams(date)} initialPanchang={data?.data || data} />
+<AbhijitPage inputParams={getParams(date)} initialPanchang={initialPanchang} />
+ 
     </div>
   );
 }

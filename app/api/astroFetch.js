@@ -8,7 +8,7 @@ async function astroPost(endpoint, params) {
 
   try {
 
-    console.log("Params sent to Astro API:", USER_ID,API_KEY);
+    console.log("Params sent to Astro API:", USER_ID, API_KEY);
     const res = await fetch(`${BASE_URL}${endpoint}`, {
       method: "POST",
       headers: {
@@ -24,23 +24,23 @@ async function astroPost(endpoint, params) {
     }
 
     // console.log("xxxxxxxxxxxxxxxxxxx", await res.json());
-    
 
-    const response= await res.json();
+
+    const response = await res.json();
 
     console.log("Response from Astro APIiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii:", response);
 
     return response;
   } catch (err) {
     console.error("❌ Astro API Fetch Error:", err?.message);
-    
+
   }
 }
 
 
 
 // Panchang
-export async function fetchAdvPanchang(params) {    
+export async function fetchAdvPanchang(params) {
   return astroPost(ASTRO_ENDPOINTS.ADV_PANCHANG, params);
 }
 
@@ -49,13 +49,7 @@ export async function fetchChaughadiya(params) {
   return astroPost(ASTRO_ENDPOINTS.CHAUGHADIYA, params);
 }
 
-// Abhijit Muhurat
-// export async function fetchAbhijitMuhurat(params) { 
-//   console.log("gfhgdjjfdgfdhfdshgfshgfsgfsjsfjgsf", params);
-  
-//   return astroPost(ASTRO_ENDPOINTS.ABHIJIT_MUHURTA, params);
-// }
-// Hora muhurta 
+
 export async function fetchHoraMuhurat(params) {
   return astroPost(ASTRO_ENDPOINTS.HORA_MUHURTA, params);
 }

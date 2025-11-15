@@ -93,24 +93,74 @@ const PanchangPage = ({
     []
   );
 
+    const handleInputChange = (e) => {
+    const val = e.target.value;
+    setSearchText(val);
+    setShowSuggestions(true);
+    setUserTyped(true);
+    debouncedFetchSuggestions(val);
+  };
+
+  const handleSuggestionClick = (item) => {
+    setCoords({ lat: parseFloat(item.lat), lon: parseFloat(item.lon) });
+    setSearchText(item.display_name);
+    setLocationName(item.display_name);
+    setShowSuggestions(false);
+    setUserTyped(true);
+  };
+
+  const handleSearch = (e) => {
+    e.preventDefault();
+    fetchPanchang(getParams());
+    setLocationName(searchText);
+    setShowSuggestions(false);
+  };
+
+
+  const SectionBlock = ({ title, data }) => (
+    <div className="w-full shadow-lg border-gray-300 rounded-lg px-5 py-3 bg-purple-50">
+      <h2 className="font-semibold text-center text-lg text-purple-700 mb-2">
+        {title}
+      </h2>
+      <div className="space-y-2">
+        {Object.entries(data).map(([key, value]) => (
+          <div
+            key={key}
+            className="grid grid-cols-2 text-sm bg-purple-100 rounded px-2 py-1"
+          >
+            <div className="font-semibold text-purple-600 text-center capitalize">
+              {key.replace(/_/g, " ")}
+            </div>
+            <div className="text-center">
+              {typeof value === "boolean" ? (value ? "Yes" : "No") : value || "—"}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+
   const panchArray = [
     {
       id: "chaugadiya",
-      label: "Chaughadiya Muhurata",
+      label: "Chaughadiya Muhurata",           src: "/ds-img/kundli.webp",
+
       component: (
         <ChaughadiyaPage
           inputParams={getParams()}
           initialChaughadiya={initialChaughadiya}
           initialPanchang={initialPanchang}
-          initialHora={initialHora}
+        
         />
       ),
     },
+    
     {
       id: "hora",
-      label: "Hora Muhurata",
+      label: "Hora Muhurata",       src: "/ds-img/compass.png",
+
       component: (
-        <HoraPage inputParams={getParams()} initialHora={horaData?.data || horaData} />
+        <HoraPage inputParams={getParams()}   initialHora={initialHora}/>
       ),
     },
   ];

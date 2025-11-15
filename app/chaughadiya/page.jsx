@@ -25,13 +25,11 @@ export default async function Chaughadiya() {
 
   const panchang = await fetchAdvPanchang(params);
   const chaughadiya = await fetchChaughadiya(params);
-  const hora = await fetchHoraMuhurat(params);
 
   return (
     <ChaughadiyaPage
       initialPanchang={panchang?.data || panchang}
       initialChaughadiya={chaughadiya?.data || chaughadiya}
-      initialHora={hora?.data || hora}
     />
   );
 }
