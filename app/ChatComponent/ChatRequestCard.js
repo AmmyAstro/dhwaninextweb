@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import Router, { useRouter } from "next/navigation";
 import UserChat from "./UserChat";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 
 const loadIcon = (name) =>
   dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
@@ -29,12 +30,12 @@ const ChatRequestCard = ({
   const socket = useContext(SocketContext);
   const [status, setStatus] = useState("pending");
   const [isChatStarted, setIsChatStarted] = useState(false);
-const [timeLeft, setTimeLeft] = useState(60);
-const [showchat,setShowChat]=useState(false);
-const timerRef = useRef(null);
+  const [timeLeft, setTimeLeft] = useState(60);
+  const [showchat, setShowChat] = useState(false);
+  const timerRef = useRef(null);
   useEffect(() => {
-if (!socket) return;
-timerRef.current = setInterval(() => {
+    if (!socket) return;
+    timerRef.current = setInterval(() => {
       setTimeLeft((prevTime) => {
         if (prevTime <= 1) {
           clearInterval(timerRef.current);
@@ -110,16 +111,16 @@ timerRef.current = setInterval(() => {
     socket.on("user_conformation_chat", (data) => {
       if (data.roomid === room_Id) {
         // console.log("Chat started received:", data);
-         stopTimer();
+        stopTimer();
 
-         setTimeout(() => {
+        setTimeout(() => {
           setShowChat(true);
         }, 500);
 
-        
+
       }
     });
-    
+
 
     return () => {
       stopTimer();
@@ -129,7 +130,7 @@ timerRef.current = setInterval(() => {
       socket.off("chat_rejected");
       socket.off("user_conformation_chat");
     };
-  }, [socket, room_Id,route]);
+  }, [socket, room_Id, route]);
 
 
 
@@ -159,97 +160,97 @@ timerRef.current = setInterval(() => {
 
   return (
     <div className="flex items-center justify-center w-full px-10">
-{
-  showchat ? 
+      {
+        showchat ?
 
-<UserChat 
-  room_Id={room_Id} 
-  astro_Name={astro_Name} 
-  astro_Image={astroimage} 
-  chattime={chat_time}
-  user_Id={user_Id} 
-  astroid={astro_id} 
-  astro_price={experts_price}
-/>
+          <UserChat
+            room_Id={room_Id}
+            astro_Name={astro_Name}
+            astro_Image={astroimage}
+            chattime={chat_time}
+            user_Id={user_Id}
+            astroid={astro_id}
+            astro_price={experts_price}
+          />
 
-:
- <div className="h-[60vh] flex items-center justify-center">
-   <div className="w-full max-w-[450px] border border-gray-200 bg-white rounded-xl shadow-lg p-6 space-y-6 transform transition-all duration-300 hover:shadow-xl">
-        <div className="flex items-start space-x-4">
-          <div className="relative">
-            {astrologerData.avatar ? (
-            <Image
-  src={`/ds-img/${astroimage}`}
-  alt={astrologerData?.name || "Astrologer Image"}
-  width={64}
-  height={64}
-  className="object-cover rounded-full"
-  onError={(e) => {
-    e.target.src = "/default-avatar.png";
-  }}
-/>
-            ) : (
-              <div className="flex items-center justify-center w-16 h-16 bg-gray-200 rounded-full">
-                <FaUser className="w-8 h-8 text-gray-400" />
+          :
+          <div className="h-[60vh] flex items-center justify-center">
+            <div className="w-full max-w-[450px] border border-gray-200 bg-white rounded-xl shadow-lg p-6 space-y-6 transform transition-all duration-300 hover:shadow-xl">
+              <div className="flex items-start space-x-4">
+                <div className="relative">
+                  {astrologerData.avatar ? (
+                    <Image
+                      src={`/ds-img/${astroimage}`}
+                      alt={astrologerData?.name || "Astrologer Image"}
+                      width={64}
+                      height={64}
+                      className="object-cover rounded-full"
+                      onError={(e) => {
+                        e.target.src = "/default-avatar.png";
+                      }}
+                    />
+                  ) : (
+                    <div className="flex items-center justify-center w-16 h-16 bg-gray-200 rounded-full">
+                      <FaUser className="w-8 h-8 text-gray-400" />
+                    </div>
+                  )}
+                  <div className="absolute w-4 h-4 bg-green-500 border-2 border-white rounded-full -bottom-1 -right-1"></div>
+                </div>
+
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-gray-800">
+                    {astrologerData.name}
+                  </h3>
+                  <p className="text-sm text-gray-500">
+                    Type: {astrologerData.subtitle}
+                  </p>
+                  <p className="mt-1 text-xs text-gray-400">
+                    Wait Time: {formatTime(timeLeft)}
+                  </p>
+                </div>
               </div>
-            )}
-            <div className="absolute w-4 h-4 bg-green-500 border-2 border-white rounded-full -bottom-1 -right-1"></div>
+
+              <p className="text-sm text-gray-600">{astrologerData.message}</p>
+
+              {isChatStarted ? (
+                <div className="flex space-x-3">
+                  <button
+                    onClick={handleAccept}
+                    aria-label="Accept chat request"
+                    className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 transform bg-green-700 rounded-lg hover:bg-yellow-500 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
+                  >
+                    <FaCheck className="w-4 h-4" />
+                    <span>Accept</span>
+                  </button>
+
+                  <button
+                    onClick={handleReject}
+                    aria-label="Reject chat request"
+                    className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 bg-red-400 rounded-lg hover:bg-gray-200 hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
+                  >
+                    <FaTimes className="w-4 h-4" />
+                    <span>Decline</span>
+                  </button>
+                </div>
+              ) : (
+                <></>
+              )}
+            </div>
           </div>
 
-          <div className="flex-1">
-            <h3 className="text-lg font-semibold text-gray-800">
-              {astrologerData.name}
-            </h3>
-            <p className="text-sm text-gray-500">
-              Type: {astrologerData.subtitle}
-            </p>
-            <p className="mt-1 text-xs text-gray-400">
-              Wait Time: {formatTime(timeLeft)}
-            </p>
-          </div>
-        </div>
 
-        <p className="text-sm text-gray-600">{astrologerData.message}</p>
 
-        {isChatStarted ? (
-          <div className="flex space-x-3">
-            <button
-              onClick={handleAccept}
-              aria-label="Accept chat request"
-              className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 transform bg-green-700 rounded-lg hover:bg-yellow-500 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50"
-            >
-              <FaCheck className="w-4 h-4" />
-              <span>Accept</span>
-            </button>
-
-            <button
-              onClick={handleReject}
-              aria-label="Reject chat request"
-              className="flex items-center justify-center flex-1 px-4 py-2 space-x-2 font-medium text-white transition-all duration-200 bg-red-400 rounded-lg hover:bg-gray-200 hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-opacity-50"
-            >
-              <FaTimes className="w-4 h-4" />
-              <span>Decline</span>
-            </button>
-          </div>
-        ) : (
-          <></>
-        )}
-      </div>
- </div>
+      }
 
 
 
-}
 
-    
 
- 
-  
 
 
     </div>
-    
-         
+
+
   );
 };
 
