@@ -1,6 +1,6 @@
 "use client";
 
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import Image from "next/image";
 import { useLanguage } from "../app/context/LangContext";
 
@@ -18,19 +18,20 @@ export default function Aboutdirect() {
         <span dangerouslySetInnerHTML={{ __html: t?.about?.heading || "About Heading" }} />
       </h1>
 
-      <div className="relative head-wrap py-3 px-0 items-center justify-center flex flex-col sm:flex-row sm:gap-6 gap-4 z-10">
+      <div className="relative head-wrap py-3 px-0 items-center justify-center grid grid-cols-7 sm:flex-row sm:gap-6 gap-4 z-10">
 
-        {/* ⭐ Lite YouTube embed */}
-        <div className="founder-video-frame w-[350px] h-[280px] rounded-lg overflow-hidden">
+      
+        <div className="founder-video-frame  rounded-lg overflow-hidden col-span-2">
           <LiteYouTubeEmbed
+            className="w-full h-full"
             id="Z1xtQkosANM"
             title="Founder Video"
             poster="hqdefault"
-            noCookie={true}  // ⭐ forces youtube-nocookie mode
+            noCookie={true} 
           />
         </div>
 
-        <div className="director-box flex flex-col px-3 py-2 rounded-lg">
+        <div className="director-box flex flex-col px-3 py-2 rounded-lg  col-span-5">
           <p className="text-[#2f1254] text-md sm:text-xl font-semibold">
             {t?.about?.tagline || "Our tagline here"}
           </p>

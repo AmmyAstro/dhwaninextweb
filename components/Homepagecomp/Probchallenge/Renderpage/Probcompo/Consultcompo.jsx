@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import CustomButton from "@/components/Custom/CustomButton";
 import Image from "next/image";
 import Forminp from "@/components/Homepagecomp/Consultations/Concompo/Forminp";

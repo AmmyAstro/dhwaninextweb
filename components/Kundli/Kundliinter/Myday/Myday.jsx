@@ -1,7 +1,7 @@
 "use client";
 
 import { useSelector } from "react-redux";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 import {
   useGetDailyPredMutation,

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { FaArrowRightLong, FaClock } from "react-icons/fa6";
 import { HiMiniBars3BottomLeft } from "react-icons/hi2";
 import { FaTimes, FaChevronDown } from "react-icons/fa";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import { useLanguage } from "../app/context/LangContext";
 export default function Navbarmob() {
   useScrollZoom(".head-wrap")

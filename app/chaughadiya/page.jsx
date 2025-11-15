@@ -1,13 +1,12 @@
+import ChaughadiyaPage from "./ChaughadiyaPage";
+import { fetchAdvPanchang, fetchChaughadiya } from "../api/astroFetch";
+
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
-import { fetchAdvPanchang, fetchChaughadiya, fetchHoraMuhurat } from "../api/astroFetch";
-import ChaughadiyaPage from "./ChaughadiyaPage";
-
 export const metadata = {
   title: "Today’s Chaughadiya | Hindu Calendar & Muhurta",
-  description:
-    "Get today’s Chaughadiya with tithi, nakshatra, yoga, karan, and auspicious muhurats.",
+  description: "Get today’s Chaughadiya with tithi, nakshatra, yoga, karan, and auspicious muhurats.",
 };
 
 export default async function Chaughadiya() {

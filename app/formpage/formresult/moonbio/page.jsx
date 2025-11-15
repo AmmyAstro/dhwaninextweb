@@ -1,6 +1,6 @@
 'use client';
 import { useSelector } from 'react-redux';
-import useScrollZoom from '@/app/Hooks/scrollZoom';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 import { useGetMoonBioMutation } from '@/app/redux/services/astrologyAPI';
 import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import Searchtop from "../Smcompo/Searchtop";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import { Healdata } from "./Healcompo/healdata";
 import { useState } from "react";
 import Freereport from "../Smcompo/Freereport";

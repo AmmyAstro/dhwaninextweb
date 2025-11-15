@@ -47,6 +47,11 @@
   animation: shine-slide 2s ease-in-out infinite;
 }
 
+.yt-lite{
+  width: 100% !important;
+  height:100% !important;
+}
+
 @keyframes shine-slide {
   0% {
     left: -100%;

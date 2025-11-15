@@ -14,7 +14,7 @@ import { useLanguage } from "@/app/context/LangContext";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import CustomButton from "./Custom/CustomButton";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Blogsection() {
   const { messages: t } = useLanguage();
