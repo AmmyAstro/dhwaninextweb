@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import Router, { useRouter } from "next/navigation";
 import UserChat from "./UserChat";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 
 const loadIcon = (name) =>
   dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
