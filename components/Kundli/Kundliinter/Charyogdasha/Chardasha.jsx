@@ -1,12 +1,12 @@
 "use client";
 
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import {
   useGetCharDashaMutation,
   useGetCurrentDMutation,
 } from "@/app/redux/services/astrologyAPI";
 import { useSelector } from "react-redux";
 import { useEffect, useState } from "react";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Chardasha() {
   useScrollZoom(".head-wrap");

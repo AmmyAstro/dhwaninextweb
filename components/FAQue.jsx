@@ -2,8 +2,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 
 export default function FAQue() {

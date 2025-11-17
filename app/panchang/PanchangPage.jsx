@@ -40,11 +40,10 @@ const debounce = (fn, delay = 350) => {
   };
 };
 
-// SectionBlock: generic key => value renderer
+
 function SectionBlock({ title, obj }) {
   if (!obj) return null;
 
-  // Map object entries to rows; if value is object, format sensibly
   const entries = Object.entries(obj);
 
   return (
@@ -79,7 +78,7 @@ function SectionBlock({ title, obj }) {
               <div className="font-semibold text-purple-600 text-center capitalize">
                 {k.replace(/_/g, " ")}
               </div>
-              <div className="text-center break-words">{display}</div>
+              <div className="text-center wrap-break-word">{display}</div>
             </div>
           );
         })}

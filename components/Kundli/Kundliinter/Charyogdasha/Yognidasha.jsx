@@ -1,9 +1,9 @@
 'use client';
 
-import useScrollZoom from '@/app/hooks/scrollZoom';
 import { useGetYogDashaMutation, useGetCrtYogDMutation } from '@/app/redux/services/astrologyAPI';
 import { useSelector } from 'react-redux';
 import { useEffect, useState, useCallback } from 'react';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 
 export default function Yoginidasha() {
   useScrollZoom('.head-wrap');

@@ -1,6 +1,5 @@
 "use client";
 
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "../app/context/LangContext";
@@ -9,6 +8,7 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Astrostore() {
   useScrollZoom(".head-wrap");

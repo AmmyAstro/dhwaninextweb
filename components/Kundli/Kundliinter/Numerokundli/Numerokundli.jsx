@@ -1,5 +1,4 @@
 'use client';
-import useScrollZoom from '@/app/hooks/scrollZoom';
 import { useAPIFetchMHook } from '../../../../Hooks/useAPIFetchMHook';
 import {
   useGetNumeroDetMutation,
@@ -13,6 +12,7 @@ import {
 } from '@/app/redux/services/astrologyAPI';
 import { useSelector } from 'react-redux';
 import { useMemo } from 'react';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 
 export default function Numerokundli() {
   useScrollZoom('.head-wrap');

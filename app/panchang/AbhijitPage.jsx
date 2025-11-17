@@ -4,11 +4,11 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import dayjs from "dayjs";
-import usePanchHook from "@/app/hooks/usePanchHook";
 import { fetchAdvPanchang } from "../api/astroFetch";
 
 
 import { IoIosArrowBack, IoIosArrowForward } from "@/app/icons/icons";
+import usePanchHook from "../hooks/usePanchHook";
 
 export default function AbhijitPage({ initialPanchang = null, inputParams = null }) {
   const {

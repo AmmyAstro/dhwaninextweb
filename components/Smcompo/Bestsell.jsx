@@ -1,9 +1,8 @@
 'use client';
-import useScrollZoom from "@/app/hooks/scrollZoom";
-import { link } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 
 export default function Bestsell() {

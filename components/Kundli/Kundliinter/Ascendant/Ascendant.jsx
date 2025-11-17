@@ -1,6 +1,5 @@
 'use client';
 
-import useScrollZoom from '@/app/hooks/scrollZoom';
 import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook'; 
 import {
   useGetGenAscRepMutation,
@@ -8,6 +7,7 @@ import {
 } from '@/app/redux/services/astrologyAPI';
 import { useSelector } from 'react-redux';
 import { useMemo } from 'react'; 
+import useScrollZoom from '@/app/hooks/scrollZoom';
 
 export default function AscendantReport() {
   useScrollZoom('.head-wrap'); 

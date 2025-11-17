@@ -2,10 +2,6 @@
 
 import { useState, useMemo, useCallback } from "react";
 
-/**
- * Shared hook for date/location/search handling used by multiple pages.
- * - defaultLat/defaultLon can be overridden when calling the hook.
- */
 export default function usePanchHook(defaultLat = 28.6139, defaultLon = 77.209) {
   const today = useMemo(() => new Date().toISOString().split("T")[0], []);
 

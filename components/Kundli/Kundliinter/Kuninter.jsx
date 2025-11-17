@@ -4,8 +4,8 @@ import { useRouter } from 'next/navigation';
 import { useSelector, shallowEqual } from 'react-redux';
 import Image from 'next/image';
 import Personal from '@/components/Smcompo/Personal';
-import useScrollZoom from '@/app/hooks/scrollZoom';
 import Callchatsec from '@/components/Smcompo/Callchatsec';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 
 export default function Kuninter() {
   useScrollZoom(".head-wrap");

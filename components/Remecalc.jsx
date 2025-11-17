@@ -1,9 +1,9 @@
 "use client";
 
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "../app/context/LangContext";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Remecalc() {
   useScrollZoom(".head-wrap");

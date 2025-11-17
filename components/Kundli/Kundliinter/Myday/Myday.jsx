@@ -1,12 +1,12 @@
 "use client";
 
 import { useSelector } from "react-redux";
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 import {
   useGetDailyPredMutation,
   useGetNumeroPredMutation,
 } from "@/app/redux/services/astrologyAPI";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Myday() {
   useScrollZoom(".head-wrap");
