@@ -1,30 +1,38 @@
-'use client';
+"use client";
 import { useEffect } from "react";
 
-/**
- * @param {string} selector 
- * @param {number} threshold 
- */
-const useScrollZoom = (selector, threshold = 0.4) => {
+export default function useScrollZoom(selector, threshold = 0.4) {
   useEffect(() => {
-    const elements = document.querySelectorAll(selector);
-    if (!elements.length) return;
+    if (typeof window === "undefined") return; // SSR safety
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle("in-view", entry.isIntersecting);
-        });
-      },
-      { threshold }
-    );
+    let observer;
 
-    elements.forEach((el) => observer.observe(el));
+    const init = () => {
+      const elements = document.querySelectorAll(selector);
+      if (!elements || elements.length === 0) return;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target) {
+              entry.target.classList.toggle("in-view", entry.isIntersecting);
+            }
+          });
+        },
+        { threshold }
+      );
+
+      elements.forEach((el) => observer.observe(el));
+    };
+
+    // Wait for DOM to be fully ready (prevents hydration errors)
+    const raf = requestAnimationFrame(() => {
+      setTimeout(init, 50);
+    });
 
     return () => {
-      elements.forEach((el) => observer.unobserve(el));
+      cancelAnimationFrame(raf);
+      if (observer) observer.disconnect();
     };
   }, [selector, threshold]);
-};
-
-export default useScrollZoom;
+}
