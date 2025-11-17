@@ -11,7 +11,7 @@ useScrollZoom(".head-wrap");
         <section>
             <div className="">
                 <Link className="head-wrap flex items-center justify-center" href="/chat-with-astrologer"> 
-                <Image src="/ds-img/d.jpg" className="md:w-[100%] md:h-[100%] w-80 h-60 rounded-lg" width={100} unoptimized height={100} alt="banner free chat" />
+                <Image src="/ds-img/d.jpg" className="md:w-full md:h-full w-80 h-60 rounded-lg" width={100} unoptimized height={100} alt="banner free chat" />
                 </Link>
             </div>
         </section>

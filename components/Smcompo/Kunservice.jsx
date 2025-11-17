@@ -33,9 +33,9 @@ const kunser = [
     },
 
 ];
+useScrollZoom(".head-wrap");
 
 export default function Kunservice() {
-useScrollZoom(".head-wrap");
     return (
         <section>
             <div className=" p-3 flex flex-col gap-3 border-2 rounded-lg">

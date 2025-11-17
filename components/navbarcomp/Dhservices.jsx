@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import Searchtop from "../Smcompo/Searchtop";
 import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 export default function Dhservices() {
   const {messages:t} = useLanguage();
   useScrollZoom(".head-wrap");

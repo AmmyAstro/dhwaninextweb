@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
-import usePanchHook from "@/app/hooks/usePanchHook";
 import { fetchChaughadiya } from "../api/astroFetch";
 import AbhijitPage from "../panchang/AbhijitPage";
 
@@ -15,6 +14,7 @@ import {
   IoIosArrowBack,
   IoIosArrowForward,
 } from "@/app/icons/icons";
+import usePanchHook from "../hooks/usePanchHook";
 
 
 export default function ChaughadiyaPage({ initialPanchang = null, initialChaughadiya = null }) {

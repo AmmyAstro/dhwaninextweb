@@ -1,9 +1,9 @@
 'use client';
 
 import { useSelector } from 'react-redux';
-import useScrollZoom from '@/app/hooks/scrollZoom';
 import { useGetDailyPredMutation } from '@/app/redux/services/astrologyAPI';
 import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 
 export default function Nakscalc() {
   useScrollZoom('.head-wrap');

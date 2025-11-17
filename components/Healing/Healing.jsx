@@ -4,11 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 
 import Searchtop from "../Smcompo/Searchtop";
-import useScrollZoom from "@/app/hooks/scrollZoom";
 import { Healdata } from "./Healcompo/healdata";
 import { useState } from "react";
 import Freereport from "../Smcompo/Freereport";
 import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Healing() {
   const [search, setSearch] = useState("");
