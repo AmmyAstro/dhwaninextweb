@@ -1,6 +1,6 @@
 "use client";
 
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"

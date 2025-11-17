@@ -1,5 +1,5 @@
 'use client';
-import useScrollZoom from '@/app/Hooks/scrollZoom';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 import { useAPIFetchMHook } from '../../../../Hooks/useAPIFetchMHook';
 import {
   useGetNumeroDetMutation,

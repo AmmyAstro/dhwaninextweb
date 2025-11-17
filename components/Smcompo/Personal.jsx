@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { IoCall, IoMail } from "react-icons/io5";
 import CustomButton from "../Custom/CustomButton";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 
 export default function Personal() {
   useScrollZoom(".head-wrap");

@@ -27,7 +27,7 @@ import { fetchAstrologers } from "../app/redux/reducer/astrologer/astrlogerSlice
 
 import { useEffect, useState, useContext } from "react";
 
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import { AlertLoading, AstrologerPrice } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../app/context/LangContext";

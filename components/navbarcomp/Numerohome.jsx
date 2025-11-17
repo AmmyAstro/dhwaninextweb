@@ -8,7 +8,7 @@ import { useRouter } from "next/navigation";
 import CustomInput from '../Custom/CustomInput';
 import CustomButton from '../Custom/CustomButton';
 import CustomSelect from '../Custom/CustomSelect';
-import useScrollZoom from '@/app/Hooks/scrollZoom';
+import useScrollZoom from '@/app/hooks/scrollZoom';
 
 
 

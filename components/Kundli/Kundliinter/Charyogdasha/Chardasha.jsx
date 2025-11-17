@@ -1,6 +1,6 @@
 "use client";
 
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import {
   useGetCharDashaMutation,
   useGetCurrentDMutation,

@@ -1,12 +1,10 @@
-
-
+"use client";
 
 import Callchatsec from "@/components/Smcompo/Callchatsec";
 import { allmaindata } from "../Alldata/Reusedata";
 import Consultcompo from "./Consultcompo";
 import Procards from "./Procards";
 import Pujacards from "./Pujacards";
-import Personal from "@/components/Smcompo/Personal";
 
 const Index = ({ pageName }) => {
     const pageData = allmaindata.find(item => item[pageName]); 
@@ -28,4 +26,4 @@ const Index = ({ pageName }) => {
     );
 };
 
-export default Index;   
+export default Index;

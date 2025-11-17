@@ -1,5 +1,5 @@
 'use client';
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/app/hooks/scrollZoom";
 import { link } from "@heroui/react";
 import Image from "next/image";
 import Link from "next/link";
