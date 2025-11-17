@@ -11,4 +11,5 @@ export { FaLocationDot } from "react-icons/fa6";
 // IO icons
 export { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
-// Add more icons here if needed...
+// Io5 icons
+export { IoCall } from "react-icons/io5";

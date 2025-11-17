@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { SlCalender } from "../icons/icons"; // your icons.js
+import { SlCalender } from "../icons/icons"; 
 import { fetchAdvPanchang } from "../api/astroFetch";
 
 // dynamic child pages (client-only)
