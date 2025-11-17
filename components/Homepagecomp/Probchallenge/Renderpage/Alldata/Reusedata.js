@@ -3,7 +3,7 @@
 export const allmaindata = [
   {
     love: {
-      fiirstSection: {
+      firstSection: {
         name1: "Love & Relationship",
         name2: "Related Upayas by Dhwani Astro",
         src: "/prblm/love1.jpeg",
@@ -114,7 +114,7 @@ export const allmaindata = [
 
   {
     job: {
-      fiirstSection: {
+      firstSection: {
         name1: "Job Related",
         name2: " Upayas by Dhwani Astro",
         src: "/prblm/jobb.jpeg",
@@ -221,7 +221,7 @@ export const allmaindata = [
 
   {
     money: {
-      fiirstSection: {
+      firstSection: {
         name1: "Money Related",
         name2: "Upayas by Dhwani Astro",
         src: "/prblm/moneyy.jpeg",
@@ -395,7 +395,7 @@ export const allmaindata = [
 
   {
     health: {
-      fiirstSection: {
+      firstSection: {
         name1: "Health Related",
         name2: " Upayas by Dhwani Astro",
         src: "/prblm/healthpr.jpeg",
@@ -534,7 +534,7 @@ export const allmaindata = [
 
   {
     pregnancy: {
-      fiirstSection: {
+      firstSection: {
         name1: "Pregnancy Related",
         name2: " Upayas by Dhwani Astro",
         src: "/prblm/pregg.jpeg",
@@ -632,7 +632,7 @@ export const allmaindata = [
 
   {
     education: {
-      fiirstSection: {
+      firstSection: {
         name1: "Education Related",
         name2: " Upayas by Dhwani Astro",
         src: "/prblm/educat.jpeg",
@@ -756,7 +756,7 @@ export const allmaindata = [
 
   {
     marriage: {
-      fiirstSection: {
+      firstSection: {
         name1: "Marriage Related",
         name2: " Upayas by Dhwani Astro",
         src: "/prblm/marriage.jpeg",

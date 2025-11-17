@@ -39,7 +39,7 @@ export default function Consultcompo({ data }) {
                         alt="love image"
                         height={100}
                         width={100}
-                        className="rounded-lg md:w-40 w-[100%] h-50"
+                        className="rounded-lg md:w-40 w-full h-50"
                     />
                 </div>
                 <div className="flex flex-col col-span-4">

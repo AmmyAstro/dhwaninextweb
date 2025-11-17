@@ -51,18 +51,18 @@ export default function Dhservices() {
    <Searchtop/>
 
 
-      <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-[100%] xl:w-[90%]">
+      <div className="healing-card-main grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 py-5 xl:p-5 w-full xl:w-[90%]">
         {dhservice.map((dhser, index) => (
           <div
             key={index}
-            className="element-item head-wrap cat-Service  rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
+            className="element-item head-wrap cat-Service  rounded-4xl overflow-hidden bg-[#892be226] shadow-xl text-center"
             data-category="cat-Service"
           >
             <div className="block">
               <div className="relative w-full sm:h-50 h-35 overflow-hidden">
                 <Image
                   src={dhser.img}
-                  alt="Dhwani Astro services image"
+                  alt={`Image of ${dhser.name} service`}
                   className="w-full h-full object-cover"
                   width={300}
                   height={160}
