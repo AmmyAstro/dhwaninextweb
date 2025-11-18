@@ -38,7 +38,7 @@ export default function HoraPage({ initialHora = null }) {
     handleSuggestionClick,
     getParams,
   } = usePanchHook();
-
+// testing
   const [horaData, setHoraData] = useState(initialHora?.hora ? initialHora : initialHora?.data || initialHora);
   const [loading, setLoading] = useState(false);
 
