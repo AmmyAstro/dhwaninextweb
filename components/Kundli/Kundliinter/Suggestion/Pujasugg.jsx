@@ -38,7 +38,8 @@ export default function Pujasugg() {
 
   return (
     <div className="basic-kundli-charts flex flex-col gap-2 md:col-span-4 items-center px-4">
-      <section className="text-[#000] w-full flex flex-col gap-4 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
+      <section className="text-black w-full flex flex-col gap-4 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
+   
         <span className="text-center font-semibold text-2xl text-purple-700">Puja Suggestions</span>
 
         <div className="text-sm text-gray-800 leading-relaxed">

@@ -50,6 +50,7 @@ export default function Gemsugg() {
 
   return (
     <div className="text-black w-full flex flex-col gap-5 border border-purple-100 rounded-2xl px-4 py-3 shadow-md">
+      
       <span className="text-center font-semibold text-2xl text-purple-700">
         Gemstone Suggestions
       </span>

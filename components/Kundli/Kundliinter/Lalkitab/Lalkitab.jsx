@@ -10,7 +10,6 @@ import {
 } from "@/app/redux/services/astrologyAPI";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook"; 
 import { useMemo } from "react"; 
-
 export default function Lalkitab() {
   const formData = useSelector(
     (state) => state.daUserForm ?? state.form ?? state.formInput ?? null
@@ -68,13 +67,14 @@ export default function Lalkitab() {
 
   return (
     <div className="px-4 pb-10  flex flex-col items-center gap-3">
-      <h5 className="text-sm md:text-2xl text-[#000] place-self-center font-semibold">
+      
+      <h5 className="text-sm md:text-2xl text-black place-self-center font-semibold">
         <span className="text-red-500">"Lal Kitab </span> Prediction and Remedies"
       </h5>
 
       <Section title="Lal Kitab Predictions">
-        <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
-          <div className="basic-box flex flex-col gap-1 w-[40rem] md:w-full">
+        <div className="overflow-x-auto w-88 md:w-full text-black text-xs md:text-sm">
+          <div className="basic-box flex flex-col gap-1 w-160 md:w-full">
             <div className="grid grid-cols-5 bg-purple-400 text-white font-semibold px-4 py-2 rounded-t-lg">
               <span>Sign</span>
               <span>Sign Name</span>
