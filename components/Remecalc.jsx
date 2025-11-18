@@ -18,10 +18,10 @@ export default function Remecalc() {
 
   ];
   const remdosha = [
-    { id: 1, ulname: `${t.doshas.dosha1 || 'Mangal Dosha'}`, src: "/ds-img/saturn.png", link: "/formpage", slug: "sadesati" },
+    { id: 1, ulname: `${t.doshas.dosha1 || 'Mangal Dosha'}`, src: "/ds-img/saturn.png", link: "/formpage", slug: "manglik" },
     { id: 2, ulname: `${t.doshas.dosha2 || 'Kaal Sarp Dosha'}`, src: "/ds-img/king.png", link: "/formpage", slug: "kalsharp" },
-    { id: 3, ulname: `${t.doshas.dosha3 || 'Pitra Dosha'}`, src: "/ds-img/heterosexual.png", link: "/formpage", slug: "manglik" },
-    { id: 4, ulname: `${t.doshas.dosha4 || 'Sadhe Sati Dosha'}`, src: "/ds-img/pitradosha.png", link: "/formpage", slug: "pitra" },
+    { id: 3, ulname: `${t.doshas.dosha3 || 'Pitra Dosha'}`, src: "/ds-img/heterosexual.png", link: "/formpage", slug: "pitra" },
+    { id: 4, ulname: `${t.doshas.dosha4 || 'Sadhe Sati Dosha'}`, src: "/ds-img/pitradosha.png", link: "/formpage", slug: "sadesati" },
   ];
   const calbox = [
     { id: 3, ulname: `${t.calculator.calc1 || 'Numerology Calculator'}`, src: "/ds-img/number-blocks.webp", link: "/formpage", slug: "numeroform" },
