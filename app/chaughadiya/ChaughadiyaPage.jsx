@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import dynamic from "next/dynamic";
 import { fetchChaughadiya } from "../api/astroFetch";
 import AbhijitPage from "../panchang/AbhijitPage";
 
@@ -14,7 +13,7 @@ import {
   IoIosArrowBack,
   IoIosArrowForward,
 } from "@/app/icons/icons";
-import usePanchHook from "../hooks/usePanchHook";
+import usePanchHook from "../../Hooks/usePanchHook";
 
 
 export default function ChaughadiyaPage({ initialPanchang = null, initialChaughadiya = null }) {

@@ -30,7 +30,7 @@ import { useEffect, useState, useContext } from "react";
 import { AlertLoading, AstrologerPrice } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../app/context/LangContext";
-import useScrollZoom from "@/app/hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Astronewcard() {
   const { messages: t } = useLanguage();

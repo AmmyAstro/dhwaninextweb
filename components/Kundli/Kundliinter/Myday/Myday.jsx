@@ -6,7 +6,7 @@ import {
   useGetDailyPredMutation,
   useGetNumeroPredMutation,
 } from "@/app/redux/services/astrologyAPI";
-import useScrollZoom from "@/app/hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Myday() {
   useScrollZoom(".head-wrap");

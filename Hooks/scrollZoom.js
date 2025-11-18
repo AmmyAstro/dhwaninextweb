@@ -3,7 +3,7 @@ import { useEffect } from "react";
 
 export default function useScrollZoom(selector, threshold = 0.4) {
   useEffect(() => {
-    if (typeof window === "undefined") return; // SSR safety
+    if (typeof window === "undefined") return; 
 
     let observer;
 

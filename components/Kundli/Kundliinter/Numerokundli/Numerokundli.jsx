@@ -12,7 +12,7 @@ import {
 } from '@/app/redux/services/astrologyAPI';
 import { useSelector } from 'react-redux';
 import { useMemo } from 'react';
-import useScrollZoom from '@/app/hooks/scrollZoom';
+import useScrollZoom from '@/Hooks/scrollZoom';
 
 export default function Numerokundli() {
   useScrollZoom('.head-wrap');

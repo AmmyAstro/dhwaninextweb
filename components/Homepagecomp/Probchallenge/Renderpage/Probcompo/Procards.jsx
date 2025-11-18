@@ -1,6 +1,6 @@
 "use client";
 
-import useScrollZoom from "@/app/hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 import Image from "next/image";
 
 import Link from "next/link";

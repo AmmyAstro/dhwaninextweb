@@ -8,8 +8,8 @@ import { Healdata } from "./Healcompo/healdata";
 import { useState } from "react";
 import Freereport from "../Smcompo/Freereport";
 import { useLanguage } from "@/app/context/LangContext";
-import useScrollZoom from "@/app/hooks/scrollZoom";
-
+import useScrollZoom from "@/Hooks/scrollZoom";
+ 
 export default function Healing() {
   const [search, setSearch] = useState("");
   const { messages: t } = useLanguage();
@@ -20,7 +20,7 @@ export default function Healing() {
     heal.secondSection.hnm.toLowerCase().includes(search.toLowerCase()));
 
   return (
-    <section className="relative flex flex-col items-center self-center p-2 sm:p-5 w-[100%] xl:w-[90%]">
+    <section className="relative flex flex-col items-center self-center p-2 sm:p-5 w-full xl:w-[90%]">
 
       <Searchtop
         searchPlaceholder
@@ -34,7 +34,7 @@ export default function Healing() {
           filteredData.map(([key, heal]) => (
             <div
               key={key}
-              className="element-item head-wrap cat-Service rounded-[2rem] overflow-hidden bg-[#892be226] shadow-xl text-center"
+              className="element-item head-wrap cat-Service rounded-4xl overflow-hidden bg-[#892be226] shadow-xl text-center"
             >
               <div className="relative w-full overflow-hidden sm:h-50 h-35">
                 <Image
