@@ -2,7 +2,7 @@
 import { useSelector } from 'react-redux';
 import { useGetMoonBioMutation } from '@/app/redux/services/astrologyAPI';
 import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
-import useScrollZoom from '@/app/hooks/scrollZoom';
+import useScrollZoom from '@/Hooks/scrollZoom';
 
 export default function Moonbio() {
   useScrollZoom('.head-wrap');

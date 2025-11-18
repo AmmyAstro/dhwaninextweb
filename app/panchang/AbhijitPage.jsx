@@ -8,7 +8,7 @@ import { fetchAdvPanchang } from "../api/astroFetch";
 
 
 import { IoIosArrowBack, IoIosArrowForward } from "@/app/icons/icons";
-import usePanchHook from "../hooks/usePanchHook";
+import usePanchHook from "../../Hooks/usePanchHook";
 
 export default function AbhijitPage({ initialPanchang = null, inputParams = null }) {
   const {

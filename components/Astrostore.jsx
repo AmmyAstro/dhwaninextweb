@@ -8,7 +8,7 @@ import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import useScrollZoom from "@/app/hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Astrostore() {
   useScrollZoom(".head-wrap");

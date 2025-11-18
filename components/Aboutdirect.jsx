@@ -6,7 +6,7 @@ import { useLanguage } from "../app/context/LangContext";
 // ⭐ correct imports
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
-import useScrollZoom from "@/app/hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Aboutdirect() {
   useScrollZoom(".head-wrap");

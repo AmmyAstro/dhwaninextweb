@@ -14,8 +14,7 @@ import {
   IoIosArrowBack,
   IoIosArrowForward,
 } from "@/app/icons/icons";
-
-
+import usePanchHook from "../../Hooks/usePanchHook";
 
 
 export default function HoraPage({ initialHora = null }) {

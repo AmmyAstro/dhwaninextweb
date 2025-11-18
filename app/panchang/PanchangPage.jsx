@@ -6,17 +6,13 @@ import dynamic from "next/dynamic";
 import { SlCalender } from "../icons/icons"; 
 import { fetchAdvPanchang } from "../api/astroFetch";
 
-// dynamic child pages (client-only)
 const ChaughadiyaPage = dynamic(() => import("../chaughadiya/ChaughadiyaPage"), { ssr: false });
 const HoraPage = dynamic(() => import("./HoraPage"), { ssr: false });
 
-// small helpers
 const pad = (n) => String(n ?? 0).padStart(2, "0");
 
 const formatTimeObj = (t) => {
-  // expects { hour, minute, second } or similar
   if (!t) return "—";
-  // if it's already string, return it
   if (typeof t === "string") return t;
   const { hour, minute, second } = t;
   return `${pad(hour)}:${pad(minute ?? 0)}:${pad(second ?? 0)}`;
@@ -52,16 +48,14 @@ function SectionBlock({ title, obj }) {
       <div className="space-y-2">
         {entries.map(([k, v]) => {
           let display;
-          // common nested objects with time info
           if (k === "end_time" || k === "start" || /time/i.test(k) && typeof v === "object") {
             display = formatTimeObj(v);
           } else if (k === "end_time_ms" || k === "start_time_ms" || /_ms$/.test(k)) {
             display = formatMs(v);
           } else if (typeof v === "object" && v !== null) {
-            // render small object summary: join key:val on one line (for details)
+
             display = Object.entries(v)
               .map(([kk, vv]) => {
-                // if nested time inside details (rare) format
                 if (typeof vv === "object") {
                   if ("hour" in vv || "minute" in vv) return `${kk}: ${formatTimeObj(vv)}`;
                   return `${kk}: ${JSON.stringify(vv)}`;
@@ -97,10 +91,8 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
   const [suggestions, setSuggestions] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  // panchang state (normalized)
   const [panchangData, setPanchangData] = useState(initialPanchang || null);
 
-  // params builder
   const getParams = useCallback(
     (d = date, c = coords) => {
       const D = new Date(d);

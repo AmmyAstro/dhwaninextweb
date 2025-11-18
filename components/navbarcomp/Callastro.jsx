@@ -2,7 +2,7 @@
 import FilterBar from "../Smcompo/Filter";
 import AstroCCard from "./AstroCCard";
 import { useLanguage } from "@/app/context/LangContext";
-import { useAstroList } from "@/app/hooks/useAstroList ";
+import { useAstroList } from "@/Hooks/useAstroList ";
 export default function Callastro() {
   const { messages: t } = useLanguage();
   const {

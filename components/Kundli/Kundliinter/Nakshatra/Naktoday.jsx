@@ -3,7 +3,7 @@
 import { useSelector } from 'react-redux';
 import { useGetDailyPredMutation } from '@/app/redux/services/astrologyAPI';
 import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
-import useScrollZoom from '@/app/hooks/scrollZoom';
+import useScrollZoom from '@/Hooks/scrollZoom';
 
 export default function Naktoday() {
   useScrollZoom('.head-wrap');
