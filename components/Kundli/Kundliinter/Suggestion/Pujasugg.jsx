@@ -10,10 +10,9 @@ export default function Pujasugg() {
 
   const [getPujaSugg] = useGetPujaSuggMutation(); 
 
-  // Call the hook
   const { mainData: pujaData, loading, error } = useAPIFetchMHook(getPujaSugg, formData);
 
-  const isFormEmpty = (
+  if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -22,9 +21,9 @@ export default function Pujasugg() {
     !formData?.lat ||
     !formData?.lon ||
     !formData?.tzone
-  );
-
-  if (isFormEmpty) return <p className="text-center text-gray-400">Waiting for user data...</p>;
+  ) {
+    return <p className="text-center text-gray-400">Waiting for user data...</p>;
+  }
   if (loading) return (
     <div className="flex justify-center flex-col gap-4 items-center h-32">
       <span className="loader-all"></span>

@@ -7,16 +7,14 @@ import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 export default function Gemsugg() {
   const formData = useSelector((state) => state.daUserForm); 
-
-  
+console.log("qwqwwqwqwqwqwq", formData);  
 
   const [getGemSugg] = useGetGemSuggMutation(); 
-
 
   const { mainData: gemData, loading, error } = useAPIFetchMHook(getGemSugg, formData);
 
 
-  const isFormEmpty = (
+   if (
     !formData?.day ||
     !formData?.month ||
     !formData?.year ||
@@ -25,9 +23,7 @@ export default function Gemsugg() {
     !formData?.lat ||
     !formData?.lon ||
     !formData?.tzone
-  );
-
-  if (isFormEmpty) {
+  ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
 

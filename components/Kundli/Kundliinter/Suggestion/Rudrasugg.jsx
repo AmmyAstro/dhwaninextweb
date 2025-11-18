@@ -3,17 +3,13 @@
 import Image from "next/image";
 import { useSelector } from "react-redux";
 import { useGetRudraSuggMutation } from "@/app/redux/services/astrologyAPI";
-import CustomButton from "@/components/Custom/CustomButton";
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 export default function Rudrasugg() {
   const formData = useSelector((state) => state.daUserForm);
 
-
-
   const [getRudraSugg] = useGetRudraSuggMutation();
   const { mainData: rudraData, loading, error } = useAPIFetchMHook(getRudraSugg, formData);
-  console.log("klklklklkkkkkkkkkkkkkkkkkkkkkkkkkk", rudraData, formData);
   
   if (
     !formData?.day ||
@@ -27,6 +23,7 @@ export default function Rudrasugg() {
   ) {
     return <p className="text-center text-gray-400">Waiting for user data...</p>;
   }
+  console.log("rudradataaaaaaaaaaaaaaaaaa", rudraData, formData);
 
   if (loading) {
     return (
