@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import dynamic from "next/dynamic";
 import dayjs from "dayjs";
 import { fetchHoraMuhurat } from "../api/astroFetch";
-import usePanchHook from "../hooks/usePanchHook";
+
 import {
   FaSun,
   FaMoon,
