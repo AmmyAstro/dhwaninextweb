@@ -1,19 +1,16 @@
 import PanchangPage from "./PanchangPage";
 import { fetchAdvPanchang, fetchChaughadiya, fetchHoraMuhurat } from "../api/astroFetch";
 
-// 🚀 REQUIRED FIXES
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 export const metadata = {
   title: "Today’s Panchang | Hindu Calendar & Muhurta",
-  description:
-    "Get today’s Panchang with tithi, nakshatra, yoga, karan, and auspicious muhurats. Know sunrise, sunset, and daily Hindu calendar timings.",
+  description: "Get today’s Panchang with tithi, nakshatra, yoga, karan, and auspicious muhurats.",
 };
 
 export default async function Panchang() {
   const now = new Date();
-
   const params = {
     day: now.getDate(),
     month: now.getMonth() + 1,

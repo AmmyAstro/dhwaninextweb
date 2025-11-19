@@ -12,9 +12,8 @@ import Freereport from "@/components/Smcompo/Freereport";
 import Recastro from "@/components/Smcompo/Recastro";
 import Sidebanner from "@/components/Smcompo/Sidebanner";
 import Ytvideo from "@/components/Smcompo/Ytvideo";
-import { ImBackward } from "react-icons/im";
 import Link from "next/link";
-
+import { ImBackward } from "../../app/icons/icons";
 export default function KundliLayout({ children }) {
 
     const pathname = usePathname();

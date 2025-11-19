@@ -9,8 +9,8 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { SiComma } from "react-icons/si";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Testimon() {
   const {messages:t} = useLanguage();

@@ -45,7 +45,8 @@ export default function Rudrasugg() {
 
   return (
     <section className="basic-details-main w-full flex flex-col gap-5">
-      <div className="flex flex-col gap-5 text-[#000] border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3 bg-purple-100">
+      <div className="flex flex-col gap-5 text-black border border-purple-200 rounded-lg shadow-lg md:px-5 px-2 py-3 bg-purple-100">
+    
         <span className="text-center text-2xl font-semibold text-purple-700">
           Rudraksha Suggestion
         </span>

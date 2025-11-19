@@ -1,8 +1,8 @@
 "use client";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "../app/context/LangContext";
+import useScrollZoom from "@/Hooks/scrollZoom";
 export default function AboutUs() {
   const { messages: t } = useLanguage();
   useScrollZoom(".head-wrap");

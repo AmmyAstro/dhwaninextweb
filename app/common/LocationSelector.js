@@ -59,7 +59,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
     setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
 
     const dataToSend = {
-      label: `${city.name}, ${city.stateCode}, ${city.countryCode}`,
+    city: `${city.name}, ${city.stateCode}, ${city.countryCode}`,
       latitude: parseFloat(city.latitude),
       longitude: parseFloat(city.longitude),
     };

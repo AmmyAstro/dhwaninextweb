@@ -23,7 +23,7 @@ export default function Footerlinks() {
     { id: 5, ulname: `${t.footer.li5}`, link: "/numerohome" },
     { id: 6, ulname: `${t.footer.li6}`, link: "/blogComp" },
     { id: 7, ulname: `${t.footer.li7}`, link: "/" },
-    { id: 8, ulname: `${t.footer.li8}`, link: "/panchangmain" },
+    { id: 8, ulname: `${t.footer.li8}`, link: "/panchang" },
   ];
   const problink = [
     { id: 1, ulname: `${t.footer.p1}`, link: "/problemLove" },
@@ -183,15 +183,15 @@ export default function Footerlinks() {
                 <ul className="flex flex-col items-start footer_head">
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/aboutp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.about || "About Us"}</a>
+                    <Link href="/aboutp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.about || "About Us"}</Link>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/privacyp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.privacy || "Privacy Policy"}</a>
+                    <Link href="/privacyp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.privacy || "Privacy Policy"}</Link>
                   </li>
                   <li className="flex items-center gap-0.5">
                     <RiArrowRightSLine className="text-yellow-400 " />
-                    <a href="/refundp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.refund || "Refund Policy"}</a>
+                    <Link href="/refundp" className="text-xs sm:text-sm lg:text-sm">{t?.footer?.refund || "Refund Policy"}</Link>
                   </li>
                 </ul>
               </div>

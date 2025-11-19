@@ -1,9 +1,9 @@
 "use client";
 import React, { useRef, useEffect } from "react";
 import Image from "next/image";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useZodiac } from "../../../app/context/ZodiacContext";
 import Zodhoro from "@/components/navbarcomp/Horoscope/Zodhoro/Zodhoro";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 const HoroscopeClient = ({ horoscopezod }) => {
   const { zodiac, setZodiac } = useZodiac();

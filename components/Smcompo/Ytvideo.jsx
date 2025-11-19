@@ -1,5 +1,5 @@
 'use client';
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 import Image from "next/image";
 // import Link from "next/link";
 
@@ -10,7 +10,7 @@ useScrollZoom(".head-wrap");
     return (
         <section>
             <div className="head-wrap ytvideo flex flex-col gap-2 p-2 shadow-lg rounded-lg">
-                <div className="founder-video-frame w-[100%] rounded-lg"><iframe width={300} height={280} className="w-[100%] rounded-lg"
+                <div className="founder-video-frame w-full rounded-lg"><iframe width={300} height={280} className="w-[100%] rounded-lg"
                     src="https://www.youtube.com/embed/Z1xtQkosANM?si=NFC7Ayx8lCwE0eBy" title="YouTube video player"
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

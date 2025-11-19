@@ -7,9 +7,9 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/Hooks/scrollZoom";
 export default function Problembase() {
   useScrollZoom(".head-wrap, .prob-wrap");
   const { messages: t } = useLanguage();

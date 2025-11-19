@@ -4,7 +4,7 @@ import { useZodiac } from "../../../../app/context/ZodiacContext";
 import Today from "@/components/navbarcomp/Horoscope/Zodyester/Today";
 import Tomorrow from "@/components/navbarcomp/Horoscope/Zodyester/Tomorrow";
 import Yesterday from "@/components/navbarcomp/Horoscope/Zodyester/Yesterday";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 const tabs = [
   { id: "yesterday", label: "Yesterday", component: <Yesterday /> },

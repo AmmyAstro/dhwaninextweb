@@ -3,9 +3,9 @@ import Link from "next/link";
 
 
 import CustomButton from "../Custom/CustomButton";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
 import { useLanguage } from "@/app/context/LangContext";
 import dynamic from "next/dynamic";
+import useScrollZoom from "@/Hooks/scrollZoom";
 
 
 const loadio = (name) =>

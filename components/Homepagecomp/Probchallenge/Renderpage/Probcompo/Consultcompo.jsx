@@ -1,16 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 import CustomButton from "@/components/Custom/CustomButton";
 import Image from "next/image";
 import Forminp from "@/components/Homepagecomp/Consultations/Concompo/Forminp";
+import { IoCall } from "../../../../../app/icons/icons"; 
 
 
-const loadioo = (name) =>
-  dynamic(() => import("react-icons/io5").then((mod) => mod[name]));
 
-const IoCall = loadioo("IoCall");
 
 export default function Consultcompo({ data }) {
     const [formDat, setformDat] = useState({
@@ -41,7 +39,7 @@ export default function Consultcompo({ data }) {
                         alt="love image"
                         height={100}
                         width={100}
-                        className="rounded-lg md:w-40 w-[100%] h-50"
+                        className="rounded-lg md:w-40 w-full h-50"
                     />
                 </div>
                 <div className="flex flex-col col-span-4">

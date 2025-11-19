@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect, useContext } from "react";
-// import { FaCheck, FaUser } from "react-icons/fa";
-// const FaCheck = dynamic(() => import("react-icons/fa").then(mod => mod.FaHome));
+
 
 import SocketContext from "../context/socketContext";
 import toast from "react-hot-toast";
@@ -8,6 +7,7 @@ import Router, { useRouter } from "next/navigation";
 import UserChat from "../ChatComponent/UserChat";
 import JoinRoom from "./JoinRoom";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 const loadIcon = (name) =>
   dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
 

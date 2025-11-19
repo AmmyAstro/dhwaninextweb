@@ -47,24 +47,24 @@ const KundliMilanPage = () => {
 
     const handleBoyChange = e => setBoyData({ ...boyData, [e.target.name]: e.target.value });
     const handleGirlChange = e => setGirlData({ ...girlData, [e.target.name]: e.target.value });
+    const handleBoyLocationSelect = (dataToSend) => {
+        setBoyData(prev => ({
+            ...prev,
+            birthPlace: dataToSend.city,
+            lat: Number(dataToSend.latitude),
+            lon: Number(dataToSend.longitude),
+        }));
+    };
 
-const handleBoyLocationSelect = (locationObj) => {
-  setBoyData((prev) => ({
-    ...prev,
-    birthPlace: locationObj.city,
-         lat: Number(locationObj.latitude),
-      lon: Number(locationObj.longitude),
-  }));
-};
 
-const handleGirlLocationSelect = (locationObj) => {
-  setGirlData((prev) => ({
-    ...prev,
-    birthPlace: locationObj.city,
-        lat: Number(locationObj.latitude),
-      lon: Number(locationObj.longitude),
-  }));
-};
+    const handleGirlLocationSelect = (dataToSend) => {
+        setGirlData((prev) => ({
+            ...prev,
+            birthPlace: dataToSend.city,
+            lat: Number(dataToSend.latitude),
+            lon: Number(dataToSend.longitude),
+        }));
+    };
 
 
     const handleSubmit = async e => {
@@ -164,7 +164,7 @@ const handleGirlLocationSelect = (locationObj) => {
 
     return (
         <div className="min-h-screen flex flex-col items-center py-4 px-4">
-            <h1 className="text-xl md:text-xl text-[#000] font-semibold">
+            <h1 className="text-xl md:text-xl text-black font-semibold">
                 <span className="text-red-500">Free Match Making - Kundli Milan</span> Report
             </h1>
 
@@ -186,9 +186,9 @@ const handleGirlLocationSelect = (locationObj) => {
                         </button>
                     </form>
 
-                    <div className="result-compat border border-gray-400 rounded-lg p-5 text-[#000] flex flex-col gap-5 mt-5">
+                    <div className="result-compat border border-gray-400 rounded-lg p-5 text-black flex flex-col gap-5 mt-5">
                         <div className="head-wrap">
-                            <h5 className="text-center text-base text-[#000]">
+                            <h5 className="text-center text-base text-black">
                                 <span className="text-red-400 font-semibold">Kundli Milan & Gun Milan</span> to Check Possibilities of Marriage
                             </h5>
                             <span className="text-xs md:text-sm">
@@ -196,9 +196,9 @@ const handleGirlLocationSelect = (locationObj) => {
                                 <p>The online gun milan software on Astrotalk has been prepared by the top astrologers...</p>
                             </span>
                         </div>
-                        
+
                     </div>
-                    <Callchatsec/>
+                    <Callchatsec />
                 </div>
             ) : (
                 <div className="w-full max-w-4xl mx-auto mt-1 flex flex-col gap-10">
@@ -292,7 +292,7 @@ const handleGirlLocationSelect = (locationObj) => {
                                     {Object.entries(localMatchData).map(([key, val]) => {
                                         if (key === 'total' || key === 'conclusion') return null;
                                         return (
-                                            <div key={key} className="border-b bg-purple-100 border-purple-200 px-3 py-4 text-xs rounded-lg shadow-lg text-[#000] flex flex-col gap-1.5">
+                                            <div key={key} className="border-b bg-purple-100 border-purple-200 px-3 py-4 text-xs rounded-lg shadow-lg text-black flex flex-col gap-1.5">
                                                 <span className="font-semibold">{key.toUpperCase()}</span>
                                                 <div className="grid grid-cols-2 justify-between">
                                                     <div className="flex gap-1"><span className="font-semibold text-purple-400">Male:</span><span>{val.male_koot_attribute}</span></div>

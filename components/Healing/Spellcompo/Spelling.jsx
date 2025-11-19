@@ -1,6 +1,6 @@
 "use client";
 
-import useScrollZoom from "@/app/Hooks/scrollZoom";
+import useScrollZoom from "@/Hooks/scrollZoom";
 import CustomInput from "@/components/Custom/CustomInput";
 import Searchtop from "@/components/Smcompo/Searchtop";
 import Image from "next/image";

@@ -1,5 +1,4 @@
-// ❌ REMOVE "use client"
-// RootLayout should stay SERVER component for performance & SSG/ISR
+
 
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";

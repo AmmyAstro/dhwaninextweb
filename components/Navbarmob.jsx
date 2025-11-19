@@ -6,8 +6,8 @@ import Link from "next/link";
 import { FaArrowRightLong, FaClock } from "react-icons/fa6";
 import { HiMiniBars3BottomLeft } from "react-icons/hi2";
 import { FaTimes, FaChevronDown } from "react-icons/fa";
-import useScrollZoom from "@/app/Hooks/scrollZoom";
-import { useLanguage } from "../app/context/LangContext";
+import { useLanguage } from "@/app/context/LangContext";
+import useScrollZoom from "@/Hooks/scrollZoom";
 export default function Navbarmob() {
   useScrollZoom(".head-wrap")
   const { messages: t } = useLanguage();
@@ -20,7 +20,7 @@ export default function Navbarmob() {
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: `${t.navbar.n2}`, href: "/talk-to-astrologer" },
     { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchang" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: `${t.navbar.n4}`, href: "https://shop.dhwaniastro.com/collections/kavach" },
-    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/healing" },
+    { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/inHealing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
     { id: 7, src: "/prblm/social-work.png", alt: "Dhwani", ulname: `${t.navbar.n6}`, href: "/dhServices" },
   ];
@@ -33,13 +33,15 @@ export default function Navbarmob() {
     { id: 5, name: `${t.navbar.n11}`, src: "/ds-img/mala.png", href: "https://shop.dhwaniastro.com/collections/mala" },
   ];
 
-  // const freeServicesItems = [
-  //   { id: 1, name: "Horoscope", src: "/ds-img/horoscope.webp", href: "/inHoroscope" },
-  //   { id: 2, name: "Numerology", src: "/ds-img/numerology.webp", href: "/formpage" },
-  //   { id: 3, name: "Kundli", src: "/ds-img/kundli.webp", href: "/inKundli", slug: "numeroform" },
-  //   { id: 4, name: "Match Making", src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli" },
-  //   { id: 5, name: "Panchang", src: "/ds-img/panchang.webp", href: "/panchangmain" },
-  // ];
+  const freeServicesItems = [
+    { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/horoscope", slug: "" },
+    { id: 2, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
+    { id: 3, name: `${t.navbar.n14}`, src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
+    { id: 4, name: `${t.navbar.n15}`, src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
+    { id: 5, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
+    { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiya", slug: "" },
+
+  ];
   const serdrop = [
     { id: 1, name: `${t.navbar.n12}`, src: "/ds-img/horoscope.webp", href: "/horoscope", slug: "" },
     { id: 2, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
@@ -122,7 +124,7 @@ export default function Navbarmob() {
                   {freeServicesItems.map((item) => (
                     <li key={item.id}>
                       <Link href={{
-                        pathname: item.link,
+                        pathname: item.href,
                         query: { slug: item.slug },
                       }} className="flex items-center space-x-3 text-[#2f1254] hover:text-[#8334e4]">
                         <Image src={item.src} width={20} height={20} alt={item.name} />
