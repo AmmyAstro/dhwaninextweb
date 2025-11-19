@@ -6,7 +6,7 @@ export { FaSun, FaMoon, FaSearch, FaHome, FaUser } from "react-icons/fa";
 export { SlCalender } from "react-icons/sl";
 
 // FA6 icons
-export { FaLocationDot } from "react-icons/fa6";
+export { FaLocationDot, FaReplyAll } from "react-icons/fa6";
 
 // IO icons
 export { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";

@@ -66,11 +66,11 @@ export default function Moonbio() {
   return (
     <div className="basic-kundli-charts pt-3 flex flex-col gap-2 md:col-span-4 items-center">
       {/* Header */}
-      <div className="h-f-par flex flex-col gap-2 items-center justify-center place-self-center w-[95%] md:w-full lg:w-[100%] bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
-        <h5 className="text-base md:text-xl text-[#000] font-semibold">
+      <div className="h-f-par flex flex-col gap-2 items-center justify-center place-self-center w-[95%] md:w-full lg:w-full bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+        <h5 className="text-base md:text-xl text-black font-semibold">
           <span className="text-red-500">Moon Biorhythm </span> - Prediction Calculator
         </h5>
-        <span className="text-[#000] lg:text-base text-sm">
+        <span className="text-black lg:text-base text-sm">
           The response information about an individual's birth pakshi and its details, along with
           the recommended activities to perform during the day and night based on the moon's
           position.

@@ -47,7 +47,7 @@ export default function Pujasugg() {
 
         <div className="flex flex-col gap-4">
           {suggestions.length > 0 ? suggestions.map((sug, index) => (
-            <div key={index} className="flex flex-col gap-2 text-[#000] border border-purple-200 rounded-2xl shadow-lg px-5 py-4 bg-purple-100">
+            <div key={index} className="flex flex-col gap-2 text-black border border-purple-200 rounded-2xl shadow-lg px-5 py-4 bg-purple-100">
               <div className="flex items-center gap-2">
                 <h5 className="text-lg font-semibold text-purple-800">{sug.title}</h5>
               </div>

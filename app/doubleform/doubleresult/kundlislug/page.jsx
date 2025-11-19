@@ -111,7 +111,7 @@ const KundliMilan = () => {
 
     return (
         <div className="min-h-screen flex flex-col items-center py-4 px-4">
-            <h1 className="text-xl md:text-xl text-[#000] font-semibold">
+            <h1 className="text-xl md:text-xl text-black font-semibold">
                 <span className="text-red-500">Free Match Making - Kundli Milan</span> Report
             </h1>
 
@@ -147,7 +147,7 @@ const KundliMilan = () => {
                                     .map(([key, value], index) => (
                                         <div
                                             key={index}
-                                            className="px-2 py-2 rounded-lg shadow-lg point-bx flex gap-2 flex-col items-center justify-center bg-gradient-to-r from-[#c54e5a6b] to-[#7042ac98]"
+                                            className="px-2 py-2 rounded-lg shadow-lg point-bx flex gap-2 flex-col items-center justify-center bg-linear-to-r from-[#c54e5a6b] to-[#7042ac98]"
                                         >
                                             <img
                                                 src={imageMap[key] || '/assets/icons/default.png'}
@@ -207,7 +207,7 @@ const KundliMilan = () => {
                                 {Object.entries(localMatchData).map(([key, val]) => {
                                     if (key === 'total' || key === 'conclusion') return null;
                                     return (
-                                        <div key={key} className="border-b bg-purple-100 border-purple-200 px-3 py-4 text-xs rounded-lg shadow-lg text-[#000] flex flex-col gap-1.5">
+                                        <div key={key} className="border-b bg-purple-100 border-purple-200 px-3 py-4 text-xs rounded-lg shadow-lg text-black flex flex-col gap-1.5">
                                             <span className="font-semibold">{key.toUpperCase()}</span>
                                             <div className="grid grid-cols-2 justify-between">
                                                 <div className="flex gap-1"><span className="font-semibold text-purple-400">Male:</span><span>{val.male_koot_attribute}</span></div>

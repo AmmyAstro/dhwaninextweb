@@ -61,12 +61,12 @@ export default function Numerohome() {
     return (
         <section className="kundli-main-page py-5">
             <div className="kundli-page w-full md:max-w-7xl  justify-self-center flex flex-col gap-5 items-center justify-center ">
-                <div className="text-[#000] md:p-5 head-wrap bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
+                <div className="text-black md:p-5 head-wrap bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
                     <h5 className="text-[#2f1254] text-xl sm:text-2xl text-center font-semibold">• About <strong>Numerology</strong> •</h5>
-                    <p className="horo-p-mob text-[#000] text-sm">
+                    <p className="horo-p-mob text-black text-sm">
                         The divine technique of evaluating many parts of one's life and predicting the future using numbers is known as numerology. It basically builds a link between the frequency of these numbers and certain events that happen to a person. It also correlates numbers with English alphabets in order to decipher their numerological meaning and the impact of one's name, address, and other personal information on one's life.
                     </p>
-                    <p className="horo-p-mob text-[#000] text-sm">Everything in the Universe that occupies space has a frequency that can be measured in numbers. Finding out your governing number, destiny number, and life path number are all powerful numbers that can help you determine your fate. With the best Numerology predictions and expert counsel of our renowned Numerologists, you may eliminate the negative effects of any impediment in your path and live a beautiful life.</p>
+                    <p className="horo-p-mob text-black text-sm">Everything in the Universe that occupies space has a frequency that can be measured in numbers. Finding out your governing number, destiny number, and life path number are all powerful numbers that can help you determine your fate. With the best Numerology predictions and expert counsel of our renowned Numerologists, you may eliminate the negative effects of any impediment in your path and live a beautiful life.</p>
                 </div>
 
                 <div className="kundli-sec-side-item w-full  flex flex-col">

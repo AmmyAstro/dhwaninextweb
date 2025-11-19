@@ -34,7 +34,7 @@ export default function Suggestion() {
     return (
         <section className="basic-ul-main w-full">
             <div className="flex flex-col gap-1">
-                <h5 className="text-sm text-center md:text-xl text-[#000] font-semibold">
+                <h5 className="text-sm text-center md:text-xl text-black font-semibold">
                     <span className="text-red-500 text-xl">"Suggestions & Remedies  : </span>
                     according to your Kundli"
                 </h5>      

@@ -232,7 +232,7 @@ const KundliMilanPage = () => {
                                         .map(([key, value], index) => (
                                             <div
                                                 key={index}
-                                                className="px-2 py-2 rounded-lg shadow-lg point-bx flex gap-2 flex-col items-center justify-center bg-gradient-to-r from-[#c54e5a6b] to-[#7042ac98]"
+                                                className="px-2 py-2 rounded-lg shadow-lg point-bx flex gap-2 flex-col items-center justify-center bg-linear-to-r from-[#c54e5a6b] to-[#7042ac98]"
                                             >
                                                 <img
                                                     src={imageMap[key] || '/assets/icons/default.png'}
