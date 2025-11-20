@@ -152,7 +152,7 @@ export default function RequestForm({ params }) {
     "None of the Above",
   ];
   const handleLocationSelect = (locationObj) => {
-      setPlace(locationObj?.label || "");
+      setPlace(locationObj?.city || "");
 
 
 
