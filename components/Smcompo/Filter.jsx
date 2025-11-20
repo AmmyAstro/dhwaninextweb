@@ -145,13 +145,13 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
           <div className="avail-bal">
 
 
-            {loading ? (
-              <h5 className="text-black flex items-center text-sm">
-                <FaWallet className="text-xl" /> &nbsp; ₹{userData?.balance_amount}.00
-              </h5>
-            ) : (
-              <h5 className="text-black text-sm"></h5>
-            )}
+ {loading ? (
+  <h5 className="text-black flex items-center text-sm">
+    <FaWallet className="text-xl" /> &nbsp; ₹{userData?.balance_amount ?? ""}.00
+  </h5>
+) : (
+  <h5 className="text-black text-sm"></h5>
+)}
           </div>
           <div className="recharge-btn">
             <button aria-label="Recharge Account"

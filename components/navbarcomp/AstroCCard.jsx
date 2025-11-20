@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { useState, useEffect, useRef, useContext } from "react";
+import React, { useState, useEffect, useRef, useContext } from "react";
 import CustomButton from "../Custom/CustomButton";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
@@ -10,13 +10,14 @@ import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../../app/context/LangContext";
 import dynamic from "next/dynamic";
 
+
 const loadIcon = (name) =>
   dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
 
 const FaStarHalfAlt = loadIcon("FaStarHalfAlt");
 
 
-export default function AstroCCard({ mode = "chat", data = [], loading }) {
+function AstroCCard({ mode = "chat", data = [], loading }) {
   const { messages: t } = useLanguage();
   const socket = useContext(SocketContext);
   const [busyAstros, setBusyAstros] = useState([]);
@@ -354,3 +355,7 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
     </section>
   );
 }
+
+
+
+export default React.memo(AstroCCard);
