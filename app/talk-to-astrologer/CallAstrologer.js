@@ -134,9 +134,9 @@ export default function CallAstrologer({ serverdata }) {
         };
     }, [allAstrologers.length, data.total, loading]);
 
-    // -----------------------------
+
     //  HANDLE SORT CHANGE
-    // -----------------------------
+    
     const handleSortChange = (id) => {
         setSortType(id);
     };

@@ -1,19 +1,24 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
-import Callchatsec from "@/components/Smcompo/Callchatsec";
-import FAQue from "@/components/FAQue";
-import Kuninterimg from "@/components/Kundli/Kundliinter/Kunfreeimg";
-import Bestsell from "@/components/Smcompo/Bestsell";
-import Freereport from "@/components/Smcompo/Freereport";
-import Recastro from "@/components/Smcompo/Recastro";
-import Sidebanner from "@/components/Smcompo/Sidebanner";
-import Ytvideo from "@/components/Smcompo/Ytvideo";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ImBackward } from "../../app/icons/icons";
+import Kundlioth from "../Smcompo/Kundlioth";
+
+// LAZY LOADED COMPONENTS
+const Callchatsec = dynamic(() => import("@/components/Smcompo/Callchatsec"), { ssr: false,});
+const FAQue = dynamic(() => import("@/components/FAQue"), { ssr: false });
+const Kuninterimg = dynamic(  () => import("@/components/Kundli/Kundliinter/Kunfreeimg"), { ssr: false });
+const Bestsell = dynamic(() => import("@/components/Smcompo/Bestsell"), {ssr: false,});
+const Freereport = dynamic(() => import("@/components/Smcompo/Freereport"), {ssr: false,});
+const Recastro = dynamic(() => import("@/components/Smcompo/Recastro"), {ssr: false,});
+const Sidebanner = dynamic(() => import("@/components/Smcompo/Sidebanner"), {ssr: false,});
+const Ytvideo = dynamic(() => import("@/components/Smcompo/Ytvideo"), {ssr: false,});
 export default function KundliLayout({ children }) {
 
     const pathname = usePathname();
@@ -138,7 +143,7 @@ export default function KundliLayout({ children }) {
                 </div>
 
                 <div className="kundli-items-box-side flex flex-col md:grid grid-cols-4 md:px-0 lg:px-20 gap-2 lg:gap-5 py-5">
-                    <div className="kundli-items-main col-span-3 flex flex-col gap-2">
+                    <div className="kundli-items-main col-span-3 flex flex-col gap-10">
                         <Link
                             href={"/inKundli/getKundlipage"}
                             className="text-2xl flex items-center gap-2 font-bold text-[#2f1254]"
@@ -147,6 +152,7 @@ export default function KundliLayout({ children }) {
                             <small className="text-xs font-extralight">Go to main page</small>
                         </Link>
                         {children}
+                        <Kundlioth />
                     </div>
 
                     <div className="kundli-side flex flex-col gap-10 items-center justify-start ">

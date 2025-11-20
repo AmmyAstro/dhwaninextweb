@@ -50,7 +50,6 @@ export default function ChaughadiyaPage({ initialPanchang = null, initialChaugha
     }
   }, []);
 
-  // On mount: request geolocation and initial fetch if no user typed
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -60,17 +59,14 @@ export default function ChaughadiyaPage({ initialPanchang = null, initialChaugha
           if (!userTyped) getChaughadiyaData(getParams(today));
         },
         () => {
-          // permission denied - still fetch for default coords if we don't have server data
           if (!initialChaughadiya) getChaughadiyaData(getParams(today));
         }
       );
     } else {
       if (!initialChaughadiya) getChaughadiyaData(getParams(today));
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Whenever date or coords change (user triggered), fetch new data
   useEffect(() => {
     if (!date) return;
     getChaughadiyaData(getParams(date));

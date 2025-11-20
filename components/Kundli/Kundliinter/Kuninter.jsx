@@ -122,7 +122,7 @@ export default function Kuninter() {
   };
 
   return (
-    <section className="w-full flex flex-col items-center justify-between h-full md:p-5 p-2 gap-8">
+    <section className="w-full flex flex-col items-center justify-between  md:p-5 p-2 gap-8">
       <div className="w-full grid md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4">
       
         {kundlicards.map((kunca, index) => (

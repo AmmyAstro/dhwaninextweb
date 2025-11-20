@@ -88,9 +88,18 @@
   }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out forwards;
+
+/* kundli grab offer  */
+@keyframes redAlert {
+  0% { transform: scale(1); opacity: .8; }
+  50% { transform: scale(1.12); opacity: 0.7; }
+  100% { transform: scale(1); opacity: .8; }
 }
+
+.animate-alert {
+  animation: redAlert 2s infinite ease-in-out;
+}
+
 
 .animate-scaleUp {
   animation: scaleUp 0.25s ease-out forwards;
