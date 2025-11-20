@@ -181,12 +181,12 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
 
   const buttonLabel = mode === "call" ? `${t?.astrocard?.call}` : `${t?.astrocard?.chat}`
 
-  const astroData = mode === "call";
+
 
   return (
     <section className="relative flex flex-col items-center w-full p-2 sm:p-5">
       <section className="chatastro-cards-main items-center flex-wrap gap-2 sm:gap-5 grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 justify-around w-full lg:w-[95%]">
-        {data.slice(0, visibleCount).map((astro, index) => (
+        {data?.slice(0, visibleCount).map((astro, index) => (
 
           <div key={index} className="overflow-hidden cursor-pointer">
             <div className="relative w-full   bg-center bg-cover  shadow-lg h-75 md:h-51 sm:p-1 back-astro-image">
@@ -249,11 +249,11 @@ export default function AstroCCard({ mode = "chat", data = [], loading }) {
                         onClick={() => astrologerprofile(astro?.id)}
                         className="text-[17px] font-semibold text-black sm:mt-1 sm:text-[18px]"
                       >
-                        {astro.full_name}
+                        {astro?.full_name}
                       </h2>
 
                       <p className="text-xs font-semibold text-black break-all line-clamp-1">
-                        {astro.specialisation}
+                        {astro?.specialisation}
                       </p>
 
                       <div className="flex items-center gap-2 lang-bar">

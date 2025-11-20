@@ -7,12 +7,12 @@ import { callAstroData, chatAstroData } from "../navbarcomp/ccastrodata";
 export const astroData = [...chatAstroData, ...callAstroData];
 
 import { useState } from "react";
-import CustomButton from "../Custom/CustomButton";
+
 
 import { useDispatch, useSelector } from "react-redux";
 import { getUserFetch } from "../../app/redux/reducer/auth/userSlice";
 import CustomInput from "../Custom/CustomInput";
-import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice";
+
 import { useLanguage } from "@/app/context/LangContext";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
 
@@ -95,17 +95,17 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
     Price: ["0-20", "21-40", "41-60", "61-80"],
   };
 
-  const toggleFilter = (tab, item) => {
-    const current = selectedFilters[tab] || [];
-    const updated = current.includes(item)
-      ? current.filter((i) => i !== item)
-      : [...current, item];
-    setSelectedFilters((prev) => ({ ...prev, [tab]: updated }));
-  };
+  // const toggleFilter = (tab, item) => {
+  //   const current = selectedFilters[tab] || [];
+  //   const updated = current.includes(item)
+  //     ? current.filter((i) => i !== item)
+  //     : [...current, item];
+  //   setSelectedFilters((prev) => ({ ...prev, [tab]: updated }));
+  // };
 
-  const resetFilters = () => {
-    setSelectedFilters({ Skills: [], Languages: [], Rating: [] });
-  };
+  // const resetFilters = () => {
+  //   setSelectedFilters({ Skills: [], Languages: [], Rating: [] });
+  // };
 
   // Sort button
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -147,7 +147,7 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
 
             {loading ? (
               <h5 className="text-black flex items-center text-sm">
-                <FaWallet className="text-xl" /> &nbsp; ₹{userData.balance_amount}.00
+                <FaWallet className="text-xl" /> &nbsp; ₹{userData?.balance_amount}.00
               </h5>
             ) : (
               <h5 className="text-black text-sm"></h5>

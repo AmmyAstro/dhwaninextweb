@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState,memo } from "react";
 import { createPortal } from "react-dom";
 
 import toast from "react-hot-toast";
@@ -27,7 +27,7 @@ const variantClasses = {
     "bg-gradient-to-r from-[#6a4dbc] to-[#f2994a] shadow-lg px-3 py-1.5 hover:scale-102 rounded-full text-white text-sm ",
 };
 
-export default function CustomButton({
+ function CustomButton({
   type = "button",
   onClick,
   className = "",
@@ -38,6 +38,9 @@ export default function CustomButton({
   const [isMounted, setIsMounted] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const { messages: t } = useLanguage();
+
+
+
 
 
   const {token}= useSelector((state=>state.auth));
@@ -89,3 +92,7 @@ export default function CustomButton({
     </>
   );
 }
+
+
+
+export default React.memo(CustomButton);

@@ -12,17 +12,24 @@ import CartPage from "@/components/Healing/CartPage";
 
 
 
+
 const RePack = ({serverdata }) => {
   const {messages:t} = useLanguage(); 
   const dispatch = useDispatch();
   const [cart, setCart] = useState(false);
   const [pack, setPack] = useState("");
 const { packData = [], loading } = useSelector((state) => state.packrecharge);
+
+
+
 const handleSelect = (id) => {
     const singldata = packData?.find((item) => item.id === id);
     setPack(singldata);
     setCart(true);
   };
+
+
+
 useEffect(() => {
    if (serverdata && serverdata.length > 0) {
       dispatch(fetchPackSucess(serverdata));
@@ -32,6 +39,9 @@ if (!packData || packData.length === 0) {
       dispatch(fetchPack());
     }
   }, [serverdata, packData, dispatch]);
+
+
+
 
   return (
     <div className="p-6 w-7xl">

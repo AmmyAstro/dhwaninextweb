@@ -14,7 +14,7 @@ export default function astrologerPage() {
 
 async function AstrologerData() {
   const page = 1;
-  const limit = 12;
+  const limit = 16;
   const url = `${API_ENDPOINTS.ASTROLOGER_LIST}?page=${page}&limit=${limit}`;
 
   const res = await fetch(url, { cache: "no-store" });

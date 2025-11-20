@@ -4,7 +4,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { useLanguage } from "../context/LangContext";
 
 
-export default function AstrologerPrice({ mode, astro }) {
+ function AstrologerPrice({ mode, astro }) {
   const { messages: t } = useLanguage();
 
 
@@ -17,9 +17,6 @@ export default function AstrologerPrice({ mode, astro }) {
 
     setAuth((prevAuth) => (prevAuth !== loading ? loading : prevAuth));
   }, [loading]);
-
-
-
 
   return (
     <>
@@ -78,3 +75,7 @@ export default function AstrologerPrice({ mode, astro }) {
     </>
   );
 }
+
+
+
+export default React.memo(AstrologerPrice);

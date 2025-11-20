@@ -21,12 +21,7 @@ export default function ChatAstrologer({ serverdata }) {
   const limit = 12;
 
   const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
-
-
-
-
-
-    const allAstrologers= useMemo(()=>{
+ const allAstrologers= useMemo(()=>{
   const list=  Array.isArray(data.sortedAstrologers) ? data.sortedAstrologers
     : [];
   return list;
