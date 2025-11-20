@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import FilterBar from "@/components/Smcompo/Filter";
 import AstroCCard from "@/components/navbarcomp/AstroCCard";
@@ -9,6 +9,7 @@ import {
   fetchAstrologers,
   fetchAstrologersSuccess,
 } from "../redux/reducer/astrologer/astrlogerSlice";
+
 
 export default function ChatAstrologer({ serverdata }) {
   const { messages: t } = useLanguage();
@@ -19,13 +20,20 @@ export default function ChatAstrologer({ serverdata }) {
   const [page, setPage] = useState(1);
   const limit = 12;
 
-  const { data = {}, loading } = useSelector(
-    (state) => state.astrologerReducer
-  );
+  const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
 
-  const allAstrologers = Array.isArray(data.sortedAstrologers)
-    ? data.sortedAstrologers
+
+
+
+
+    const allAstrologers= useMemo(()=>{
+  const list=  Array.isArray(data.sortedAstrologers) ? data.sortedAstrologers
     : [];
+  return list;
+
+    },[data])
+
+
 
   useEffect(() => {
     if (

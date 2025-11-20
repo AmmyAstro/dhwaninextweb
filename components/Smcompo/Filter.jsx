@@ -16,7 +16,7 @@ import { fetchAstrologers } from "@/app/redux/reducer/astrologer/astrlogerSlice"
 import { useLanguage } from "@/app/context/LangContext";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
 
-export default function FilterBar({
+ function FilterBar({
   title,
   balance = 0,
   onFilter,
@@ -26,6 +26,8 @@ export default function FilterBar({
   mode,
   onSortChnage,
 }) {
+
+
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();
   const router = useRouter();
@@ -163,87 +165,7 @@ export default function FilterBar({
 
         <div className="flex items-center justify-between gap-5 filter-sort-search">
           <div className="fixed z-22 w-full bottom-0 left-0 md:relative filter-items bg-[#2f1254] p-2 py-3  md:bg-transparent flex items-center  justify-evenly sm:gap-3">
-            {/* <div className="relative hidden filter-btn">
-              <button
-                className="text-xs cursor-pointer sm:text-sm py-2 px-4 w-40 sm:w-30 xl:w-25 flex items-center bg-[#ffd70a] justify-center gap-1 rounded-full border border-[#ffd70a]"
-                onClick={() => setShowPopup(true)}
-              >
-                <IoFilterOutline className="text-[#000]" />
-                <h5 className="text-[#000]">Filter</h5>
-              </button>
-
-              {showPopup && (
-                <div className="bg-linear-to-r z-100 from-yellow-100 to-yellow-200 absolute top-full mt-2 left-[-200]  bg-white shadow-lg rounded-2xl p-4 space-y-3 w-100">
-                  <div className="bg-white w-full max-w-4xl h-[350px] rounded-lg shadow-lg flex relative overflow-hidden">
-                    <button
-                      onClick={() => setShowPopup(false)}
-                      className="absolute text-xl font-bold text-gray-500 top-2 right-3 hover:text-black"
-                    >
-                      <RxCrossCircled />
-                    </button>
-
-                    <div className="flex flex-col h-[350px] w-full ">
-                      <div className="flex items-start h-[350px] w-full ">
-                        <div className="w-1/3 p-2 space-y-1 bg-gray-100 border-r h-fit">
-                          {Object.keys(data).map((tab) => (
-                            <button
-                              key={tab}
-                              onClick={() => setActiveTab(tab)}
-                              className={`block w-full rounded-lg px-4 py-2 text-left font-medium text-sm ${activeTab === tab
-                                ? "bg-purple-900 text-white"
-                                : "text-purple-900 hover:bg-purple-100"
-                                }`}
-                            >
-                              {tab.toUpperCase()}
-                            </button>
-                          ))}
-                        </div>
-
-                        <div className="w-2/3  h-[295px] p-4 ps-7 overflow-y-auto  gap-5 content-start justify-start">
-                          {data[activeTab].map((item, index) => (
-                            <label
-                              key={index}
-                              className="flex items-start mb-2 space-x-2 cursor-pointer"
-                            >
-                              <input
-                                type="checkbox"
-                                checked={selectedFilters[activeTab].includes(
-                                  item
-                                )}
-                                onChange={() => toggleFilter(activeTab, item)}
-                                className="text-purple-400 rounded-full form-checkbox"
-                              />
-                              <span className="text-sm text-gray-800">
-                                {item}
-                              </span>
-                            </label>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="bottom-0 left-0 flex items-center justify-end w-full gap-5 px-6 py-3 bg-white border-t ">
-                        <CustomButton
-                          onClick={resetFilters}
-                          variant={"red"}
-                          className=""
-                        >
-                          Reset
-                        </CustomButton>
-
-                        <CustomButton
-                          onClick={() => {
-                            setShowPopup(false);
-                          }}
-                          variant={"green"}
-                        >
-                          Apply
-                        </CustomButton>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div> */}
+           
 
 
             <div className="relative sort-btn">
@@ -304,3 +226,8 @@ export default function FilterBar({
     </div>
   );
 }
+
+
+
+
+export default React.memo(FilterBar);

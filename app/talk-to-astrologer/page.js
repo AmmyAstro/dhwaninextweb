@@ -1,8 +1,21 @@
 
 import { API_ENDPOINTS } from "@/app/redux/config/apiConfig";
 import CallAstrologer from "./CallAstrologer";
+import { Suspense } from "react";
+import Astroskelton from "@/components/Smcompo/Astroskelton";
 
-export default async function astrologerPage() {
+
+
+
+export default function Page() {
+  return (
+    <Suspense fallback={<Astroskelton />}>
+      <AstrologerPage />
+    </Suspense>
+  );
+}
+
+ async function AstrologerPage() {
   const page = 1;
   const limit = 24;
   const url = `${API_ENDPOINTS.ASTROLOGER_LIST}?page=${page}&limit=${limit}`;

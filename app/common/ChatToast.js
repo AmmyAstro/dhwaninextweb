@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useRef, useEffect, useContext, useCallback } from "react";
+
+import React, { useState, useRef, useEffect, useContext, useCallback,memo } from "react";
 import Image from "next/image";
 import CustomButton from "../../components/Custom/CustomButton";
 import { useDispatch, useSelector } from "react-redux";
@@ -13,7 +14,7 @@ import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { showChatButton, hideChatButton } from "../redux/reducer/chat/chatButton";
 import { createPortal } from "react-dom";
 
-export default function ChatToast({
+ function ChatToast({
   name = "Astro Name",
   imgSrc = "/ds-img/a.jpg",
   onAccept,
@@ -26,6 +27,7 @@ export default function ChatToast({
   const { code, astrologerData, openCode } = useSelector(
     (state) => state.chatAlert
   );
+
 
 
 
@@ -263,3 +265,7 @@ return (
 );
 
 }
+
+
+
+export default React.memo(ChatToast);
