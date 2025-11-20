@@ -5,20 +5,20 @@ import React, {
   useCallback,
   useContext,
 } from "react";
-
+import { FaReplyAll } from "../icons/icons";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
 import { useDispatch, useSelector } from "react-redux";
 import "react-medium-image-zoom/dist/styles.css";
-import {  sendPaymentDetail,  resetStatusCode,} from "../redux/reducer/payment/rechargeSlice";
+import { sendPaymentDetail, resetStatusCode, } from "../redux/reducer/payment/rechargeSlice";
 
 import toast from "react-hot-toast";
 import CustomButton from "../../components/Custom/CustomButton";
 import Zoom from "react-medium-image-zoom";
-import {  sendTempChatRequest,  StatusCodereset,} from "../redux/reducer/chat/TempSlice";
+import { sendTempChatRequest, StatusCodereset, } from "../redux/reducer/chat/TempSlice";
 import { useRouter } from "next/navigation";
-import {  sendRequestChat,  chatCode_Reset,} from "../redux/reducer/chat/chatCompletSlice";
+import { sendRequestChat, chatCode_Reset, } from "../redux/reducer/chat/chatCompletSlice";
 import { resetChatAlertData, resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import { getUserFetch } from "../redux/reducer/auth/userSlice";
 import imageCompression from "browser-image-compression";
@@ -81,12 +81,15 @@ const UserChat = ({
   const [messages, setMessages] = useState([
     {
       sender: "Astrologer",
-      message: "नमस्ते!🙏🙏! How can I help you?",
+      message:
+        "Hey there! Welcome to Dhwani Astro 😊 Our consultant is just taking a moment to check your details. Go ahead and type your question while you wait!",
       image: null,
     },
   ]);
 
   const [showPopup, setShowPopup] = useState(false);
+  const [replyTo, setReplyTo] = useState(null);
+  const [hoveredIndex, setHoveredIndex] = useState(null);
   const [leaveMessage, setLeaveMessage] = useState("");
   const [showConfirmModal, setShowConfirmModal] = useState(false);
   const [typingStatus, setTypingStatus] = useState("");
@@ -203,6 +206,7 @@ const UserChat = ({
           message: data.message,
           time: data.time,
           image: data.image,
+          replyTo: data.replyTo || null,
         },
       ]);
     });
@@ -387,6 +391,18 @@ const UserChat = ({
 
 
 
+  const handleReply = (msg) => {
+    console.log("check", msg);
+
+    setReplyTo({
+      sender: msg.sender,
+      message: msg.message,
+      image: msg.image || null,
+    });
+    if (messageInputRef.current) {
+      messageInputRef.current.focus();
+    }
+  };
 
 
 
@@ -491,6 +507,13 @@ const UserChat = ({
           message: messageToSend,
           sender: "user",
           image: imageBase64,
+           replyTo: replyTo
+            ? {
+                sender: replyTo.sender,
+                message: replyTo.message,
+                image: replyTo.image || null,
+              }
+            : null,
         });
 
         setMessages((prevMessages) => [
@@ -500,12 +523,21 @@ const UserChat = ({
             message: messageToSend,
             time: new Date().toLocaleTimeString(),
             image: imageBase64,
+             replyTo: replyTo
+              ? {
+                  sender: replyTo.sender,
+                  message: replyTo.message,
+                  image: replyTo.image || null,
+                }
+              : null,
           },
         ]);
 
         setMessage("");
         setImageFile(null);
         setImagePreview(null);
+                setReplyTo(null);
+
       };
 
       if (imageFile) {
@@ -724,6 +756,7 @@ const UserChat = ({
 
 
 
+
         </div>
 
         {/* Header */}
@@ -774,24 +807,74 @@ const UserChat = ({
                 </div>
               )}
 
+              
+
+
               {messages.map((msg, index) => (
+
+
+
+
+
                 <div
                   key={index}
-                  className={`flex flex-col ${msg.sender === "user"
-                    ? "self-end bg-purple-200"
-                    : "self-start bg-yellow-100"} rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px] w-fit gap-1`}
+                  className={`group relative msg-reply ms-7 flex flex-col w-[55%] max-w-fit 
+                  ${msg.sender === "user"
+                      ? "self-end bg-purple-200"
+                      : "self-start bg-yellow-100"
+                    } 
+               rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px]  gap-0`}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
                 >
+
+
+                   {msg?.replyTo && (
+                    <div className="reply-context text-xs text-gray-500  flex items-center gap-2">
+                      <span>Reply to {msg?.replyTo?.sender}: </span>
+                      {msg?.replyTo?.image && (
+                       <Image
+                          width={30}
+                          height={30}
+                          unoptimized
+                           src={msg?.replyTo?.image  || ""}
+                          alt="uploaded"
+                          className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
+                      )}
+                      {msg?.replyTo?.message && (
+                        <span className="font-semibold">
+                          {msg?.replyTo?.message?.length > 30
+                            ? msg?.replyTo?.message.slice(0, 30) + "..."
+                            : msg?.replyTo?.message}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {hoveredIndex === index && index > 1 && (
+                    <button
+                      onClick={() => handleReply(msg)}
+                      className=" absolute top-[5px] left-[-22px]"
+                    >
+                      <span className="rep-i-pop relative text-blue-500 border p-2 rounded-lg border-gray-200 shadow text-xs underline self-end">
+                        <FaReplyAll />
+                        <span className="rep-pop hidden absolute border bg-gray-500 rounded-lg text-white px-2 py-1 bottom-[32px] left-[0px]">
+                          Reply
+                        </span>
+                      </span>
+                    </button>
+                  )}
                   <div className="flex flex-col gap-1 msgs-det">
-                    <span>{msg.message} </span>
+                    <span>{msg?.message} </span>
                   </div>
                   <div className="flex flex-col gap-1 msgs-det">
-                    {msg.image && (
+                    {msg?.image && (
                       <Zoom>
                         <Image
                           width={100}
                           height={100}
                           unoptimized
-                          src={msg.image}
+                          src={msg?.image}
                           alt="uploaded"
                           className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
                       </Zoom>
@@ -815,7 +898,7 @@ const UserChat = ({
 
         {/* Image Preview */}
         {imagePreview && (
-          <div className="image-preview-container absolute bottom-40 left-0 ">
+          <div className="image-preview-container  ">
             <Image
               width={100}
               height={100}
@@ -839,21 +922,59 @@ const UserChat = ({
         )}
 
         {/* Message Input */}
-        <div className="flex gap-2 p-2 border-t">
-          <div className="flex items-center w-full gap-2 border rounded-full inp-attach ps-2 pe-3">
-            <input
-              type="text"
-              ref={messageInputRef}
-              value={message}
-              onChange={handleMessageChange}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") {
-                  e.preventDefault();
-                  sendMessage();
-                }
-              }}
-              placeholder="Type your message..."
-              className="flex-grow px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-2 " />
+        <div className="flex gap-2 p-2 items-center ">
+          <div className="flex items-center w-full gap-2 border justify-between rounded-2xl inp-attach ps-2 pe-3">
+            <div className="flex flex-col py-1">
+             {replyTo && (
+                <div className="flex flex-col p-1 bg-blue-100 border-l-4 w-fit border-blue-500 text-sm rounded">
+                  <div className="flex justify-between items-center w-fit">
+                    <span className="text-gray-800 text-[11px] flex items-center">
+                      <strong>
+                        Reply to {replyTo?.sender}:&nbsp;&nbsp;
+                        {replyTo?.message && replyTo?.message.length > 30
+                          ? replyTo?.message.slice(0, 30) + "..."
+                          : replyTo?.message}
+                      </strong>
+                      {replyTo?.image && (
+                        <span className="ml-2">
+                          <Zoom>
+                            <Image
+                              width={30}
+                              height={30}
+                              unoptimized
+                              src={replyTo?.image}
+                              alt="reply-img"
+                              className="inline-block object-cover w-8 h-8 rounded-md border border-gray-300 align-middle"
+                            />
+                          </Zoom>
+                        </span>
+                      )}
+                    </span>
+                    <button
+                      onClick={() => setReplyTo(null)}
+                      className="text-red-500 text-xs ml-2"
+                    >
+                      ✖
+                    </button>
+                  </div>
+                </div>
+              )}
+         
+
+              <input
+                type="text"
+                ref={messageInputRef}
+                value={message}
+                onChange={handleMessageChange}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    sendMessage();
+                  }
+                }}
+                placeholder="Type your message..."
+                className="flex-grow text-sm px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-1 " />
+            </div>
             <input
               type="file"
               onChange={handleImageChange}
@@ -865,9 +986,13 @@ const UserChat = ({
             </label>
           </div>
 
+
+
+
+
           <button aria-label="Send Message"
             onClick={sendMessage}
-            className="px-6 py-0 text-xs text-white bg-pink-500 rounded-full bold-full"
+            className="px-6 py-2 text-xs text-white bg-pink-500 rounded-full bold-full"
           >
             Send
           </button>

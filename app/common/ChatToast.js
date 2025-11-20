@@ -244,7 +244,7 @@ return (
     {openCode === 201 &&
       createPortal(
         <div className="fixed inset-0 z-[99999] flex items-center justify-center bg-[#00000053] backdrop-blur-sm pointer-events-auto">
-          <div className="bg-white rounded-xl h-[90vh] bottom-7 shadow-lg px-0 py-0 flex gap-8 items-center min-w-[800px]">
+          <div className="bg-white rounded-xl h-[90vh] bottom-7 absolute shadow-lg px-0 py-0 flex gap-8 items-center min-w-[800px]">
             <UserChat
               room_Id={room_Id}
               astro_Name={astrologerData?.data?.astro_name}
