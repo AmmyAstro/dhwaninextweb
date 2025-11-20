@@ -92,6 +92,7 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
   useEffect(() => {
     const intakesingledata = data?.intakedata?.[0] || null;
 
+
     setName(intakesingledata?.name || userData?.name);
     setPhone(intakesingledata?.mobile || userData?.phonenumber);
     setDob(intakesingledata?.dob || "");
@@ -101,12 +102,13 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
   }, [data, userData]);
 
   const sendRequest = () => {
+  console.log(name,phone,dob,time,place,occupation);
     if (
       name == "" ||
       phone == "" ||
       dob == "" ||
       time == "" ||
-   place == ""
+   place == "" || occupation == "" || gender == ""
     ) {
       toast.error("Please enter a valid Input");
     } else {
@@ -317,11 +319,7 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
   ];
 
   const handleLocationSelect = (locationObj) => {
-
-
-
-
-    setPlace(locationObj?.label || "");
+    setPlace(locationObj?.city || "");
 
 
   };
@@ -337,7 +335,7 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
               </h2>
             </div>
 
-            <form className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 p-6 md:grid-cols-3">
               <div className="flex flex-col">
                 <CustomInput
                   label="Name"
@@ -375,7 +373,8 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
                 <CustomSelect
                   variant={"full"}
                   name="Gender"
-                  value={usergender}
+              
+                  value={"Male"}
                   // value={formData.day}
                   // onChange={handleChange}
                   options={[, ...gender]}
@@ -413,6 +412,7 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
                 <CustomSelect
                   variant={"full"}
                   name="Occupation"
+                    value={occupation || "hellllo"}
                   // value={formData.day}
                   onChange={(e) => setOccupation(e.target.value)}
                   options={[, ...occupation_list]}
@@ -440,7 +440,7 @@ const { astrologerloading, astrologerdata: astro } = useSelector((state) => stat
 
 
               </div>
-            </form>
+            </div>
           </div>
 
           {isClient && intake_data && (
