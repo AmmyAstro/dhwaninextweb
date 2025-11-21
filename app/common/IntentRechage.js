@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, memo } from 'react'
 import { useDispatch, useSelector } from 'react-redux';
 import AlertLoading from './AlertLoading';
 import { useRouter } from 'next/navigation';
@@ -12,23 +12,23 @@ import dynamic from 'next/dynamic';
 
 
 const loadmd = (name) =>
-  dynamic(() => import("react-icons/md").then((mod) => mod[name]));
+    dynamic(() => import("react-icons/md").then((mod) => mod[name]));
 
 const MdCancel = loadmd("MdCancel");
 
 
-export default function IntentRechage({ showrecharge = false, astro_id, reqmode }) {
+function IntentRechage({ showrecharge = false, astro_id, reqmode }) {
 
     const offers = [50, 100, 200, 500];
     const dispatch = useDispatch();
 
     const [user, setUserData] = useState("");
 
-   
-    
-      const { userData } = useSelector((state) => state.getuserDetail);
 
-          const { statusCode } = useSelector((state) => state.recharge_payment);
+
+    const { userData } = useSelector((state) => state.getuserDetail);
+
+    const { statusCode } = useSelector((state) => state.recharge_payment);
 
     useEffect(() => {
 
@@ -169,3 +169,6 @@ export default function IntentRechage({ showrecharge = false, astro_id, reqmode 
         </div>
     )
 }
+
+
+export default React.memo(IntentRechage);

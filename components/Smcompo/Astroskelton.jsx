@@ -8,7 +8,7 @@ export default function Astroskelton() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {Array.from({ length: 8 }).map((_, i) => (
+          {Array.from({ length: 12 }).map((_, i) => (
             <div
               key={i}
               className="p-4 border border-gray-200 dark:border-gray-200 rounded-2xl bg-gray-100 dark:bg-gray-200"

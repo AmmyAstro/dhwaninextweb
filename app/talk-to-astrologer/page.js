@@ -4,16 +4,18 @@ import CallAstrologer from "./CallAstrologer";
 import { Suspense } from "react";
 import Astroskelton from "@/components/Smcompo/Astroskelton";
 
-export default function astrologerPage() {
+
+
+
+export default function Page() {
   return (
     <Suspense fallback={<Astroskelton />}>
-      <AstrologerData />
+      <AstrologerPage />
     </Suspense>
   );
 }
 
-async function AstrologerData() {
-
+ async function AstrologerPage() {
   const page = 1;
   const limit = 24;
   const url = `${API_ENDPOINTS.ASTROLOGER_LIST}?page=${page}&limit=${limit}`;

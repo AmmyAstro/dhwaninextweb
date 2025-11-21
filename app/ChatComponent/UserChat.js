@@ -5,45 +5,35 @@ import React, {
   useCallback,
   useContext,
 } from "react";
-import axios from "axios";
-import { FaReplyAll } from "react-icons/fa";
+import { FaReplyAll } from "../icons/icons";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
 import { useDispatch, useSelector } from "react-redux";
 import "react-medium-image-zoom/dist/styles.css";
-import imageCompression from "browser-image-compression";
-import Image from "next/image";
-import Zoom from "react-medium-image-zoom";
+import { sendPaymentDetail, resetStatusCode, } from "../redux/reducer/payment/rechargeSlice";
+
 import toast from "react-hot-toast";
-
 import CustomButton from "../../components/Custom/CustomButton";
-
-/* Redux actions (kept as in your original file) */
-import {
-  sendPaymentDetail,
-  resetStatusCode,
-} from "../redux/reducer/payment/rechargeSlice";
-import { sendTempChatRequest, StatusCodereset } from "../redux/reducer/chat/TempSlice";
+import Zoom from "react-medium-image-zoom";
+import { sendTempChatRequest, StatusCodereset, } from "../redux/reducer/chat/TempSlice";
 import { useRouter } from "next/navigation";
-import { sendRequestChat, chatCode_Reset } from "../redux/reducer/chat/chatCompletSlice";
+import { sendRequestChat, chatCode_Reset, } from "../redux/reducer/chat/chatCompletSlice";
 import { resetChatAlertData, resetOpenCode } from "../redux/reducer/chat/ChatAlertSlice";
 import { getUserFetch } from "../redux/reducer/auth/userSlice";
+import imageCompression from "browser-image-compression";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
 import { setIdRequest } from "../redux/reducer/chat/idSlice";
 import { hideChatButton } from "../redux/reducer/chat/chatButton";
+import Image from "next/image";
 import { createReviewRequest, resetReviewState } from "../redux/reducer/auth/reviewSlice";
+import dynamic from "next/dynamic";
 
+const loadIcon = (name) =>
+  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
 
-// import { chathistoryurl, snederImgUrl, recieverImgUrl } from "../context/api";
-
-const WELCOME_MESSAGES = [
-  {
-    sender: "Astrologer",
-    message: "नमस्ते!🙏🙏! How can I help you?",
-    image: null,
-  },
-];
+const FaCheckDouble = loadIcon("FaCheckDouble");
+const FaUpload = loadIcon("FaUpload");
 
 const UserChat = ({
   room_Id,
@@ -53,54 +43,73 @@ const UserChat = ({
   user_Id,
   astroid,
   astro_price,
-  userIntakeId,
+  userIntakeId
 }) => {
   const router = useRouter();
   const dispatch = useDispatch();
+  const { statusCode } = useSelector((state) => state.recharge_payment);
 
-  /* Redux slices */
-  const { statusCode } = useSelector((s) => s.recharge_payment);
-  const { responseData, chatCode, loading: chatloading } = useSelector((s) => s.chat_completed);
-  const { status_Code, dueTime } = useSelector((s) => s.temp_chat);
-  const { userData: userChatData } = useSelector((s) => s.getuserDetail);
-  const { data = [] } = useSelector((s) => s.intake);
-  const intake_data = data?.intakedata || [];
-  const intakerecord = intake_data.find((item) => item.id === userIntakeId) || {};
-  const { data: getintake } = useSelector((s) => s.getintakedata);
-  const { loading: reviewloading, success } = useSelector((s) => s.review);
+  const { responseData, chatCode, loading: chatloading } = useSelector(
+    (state) => state.chat_completed
+  );
 
-  /* Context */
-  const socket = useContext(SocketContext);
 
-  /* Refs */
-  const messageInputRef = useRef(null);
-  const messageEndRef = useRef(null);
-  const typingTimeoutRef = useRef(null);
-  const intervalRef = useRef(null);
+  const { status_Code, dueTime, loading: tempLoading } = useSelector((state) => state.temp_chat);
+
+
+
   const hasToasted = useRef(false);
-  const userChatDataRef = useRef(userChatData);
+  const { userData: userChatData } = useSelector((state) => state.getuserDetail);
+  const { data = [] } = useSelector((state) => state.intake);
+  const intake_data = data?.intakedata;
+  const intakerecord = intake_data.find(item => item.id === userIntakeId);
 
-  /* Local state */
+  const { data: getintake } = useSelector((state) => state.getintakedata);
+  const { loading: reviewloading, success, error } = useSelector((state) => state.review);
+
+  useEffect(() => {
+
+
+
+  }, [intakerecord])
+  useEffect(() => {
+
+  }, [getintake])
+
+  const socket = useContext(SocketContext);
   const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState(WELCOME_MESSAGES);
+  const [messages, setMessages] = useState([
+    {
+      sender: "Astrologer",
+      message:
+        "Hey there! Welcome to Dhwani Astro 😊 Our consultant is just taking a moment to check your details. Go ahead and type your question while you wait!",
+      image: null,
+    },
+  ]);
+
+  const [showPopup, setShowPopup] = useState(false);
   const [replyTo, setReplyTo] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState(null);
-
-  const [typingStatus, setTypingStatus] = useState("");
-  const [showConfirmModal, setShowConfirmModal] = useState(false);
-  const [showPopup, setShowPopup] = useState(false);
   const [leaveMessage, setLeaveMessage] = useState("");
+  const [showConfirmModal, setShowConfirmModal] = useState(false);
+  const [typingStatus, setTypingStatus] = useState("");
+
   const [review, setReview] = useState(false);
   const [rating, setRating] = useState(5);
   const [reviewText, setReviewText] = useState("");
   const [reviewmsg, setReviewmsg] = useState(false);
   const [hide, setHide] = useState(false);
-  const [completedChat, setCompletedChat] = useState(false);
-  const [loading, setLoading] = useState(false);
 
-  /* Props mapping */
+  const [completedChat, setCompletedChat] = useState(false);
+  const messageInputRef = useRef(null);
+
+  const messageEndRef = useRef(null);
+  const typingTimeoutRef = useRef(null);
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+
+
+
   const roomId = room_Id;
   const astroName = astro_Name;
   const astroImage = astro_Image;
@@ -108,72 +117,50 @@ const UserChat = ({
   const userId = user_Id;
   const astro_id = astroid;
 
-  const initialTime = parseInt(time, 10) || 0;
+  const [user, setUserData] = useState("");
+  const intervalRef = useRef(null);
+
+  const [loading, setLoading] = useState(false);
+
+  const initialTime = time || 0;
   const [timeLeft, setTimeLeft] = useState(initialTime);
   const [amount, setAmount] = useState(0);
   const [lowalert, setLowAlert] = useState(false);
 
-  /* Keep userChatDataRef in sync */
-  useEffect(() => {
-    userChatDataRef.current = userChatData;
-  }, [userChatData]);
+  // time
 
-  /* ---------- Helpers ---------- */
   const formatTime = (seconds) => {
     const minutes = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    return `${String(minutes).padStart(2, "0")}:${String(secs).padStart(
+      2,
+      "0"
+    )}`;
   };
 
   const chatOpenPopup = useCallback(() => {
     setLowAlert(true);
   }, []);
 
-  /* ---------- Fetch chat history (with replyTo) ---------- */
+
+
+
+
+
+  //   end
+
+
   useEffect(() => {
-    if (!roomId) return;
+    if (userChatData) {
+      setUserData(userChatData);
+    }
+  }, [userChatData]);
 
-    const fetchChatHistory = async () => {
-      try {
-        const { data } = await axios.get(chathistoryurl, {
-          params: { session_id: roomId },
-        });
-
-        if (Array.isArray(data)) {
-          const formattedHistory = data.map((msg) => {
-            let imageUrl = null;
-            const sender = (msg.sender || "").toLowerCase();
-
-            if (msg.image) {
-              imageUrl = sender === "astrologer" ? `${recieverImgUrl}/${msg.image}` : `${snederImgUrl}/${msg.image}`;
-            }
-
-            return {
-              msg_id: msg.msg_id,
-              message: msg.message,
-              time: msg.time,
-              image: imageUrl,
-              sender: msg.sender,
-              replyTo: msg.replyTo || null,
-            };
-          });
-
-          setMessages([...WELCOME_MESSAGES, ...formattedHistory]);
-        } else {
-          setMessages(WELCOME_MESSAGES);
-        }
-      } catch (err) {
-        console.error("Failed to fetch chat history:", err);
-        setMessages(WELCOME_MESSAGES);
-      }
-    };
-
-    fetchChatHistory();
-  }, [roomId]);
-
-  /* ---------- Socket event handling ---------- */
   useEffect(() => {
-    if (!socket) return;
+    if (!socket) {
+
+      return;
+    }
 
     if (socket.connected) {
       socket.emit("joinChat", {
@@ -181,9 +168,13 @@ const UserChat = ({
         room_id: roomId,
         joinpersonid: userId,
       });
+    } else {
+      socket.on("connect", () => {
+
+      });
     }
 
-    const onLeave = (data) => {
+    socket.on("leave_chat", (data) => {
       if (data.roomId === roomId) {
         setLeaveMessage("This chat has been Left");
         setShowPopup(true);
@@ -192,22 +183,24 @@ const UserChat = ({
           router.push("/chat-with-astrologer");
         }, 3000);
       }
-    };
+    });
 
-    const onComplted = (data) => {
+    socket.on("complted_chat", async (data) => {
       if (data.roomId === roomId) {
         const sessionId = roomId;
         const expert_id = astro_id;
         const astro_amount = astro_price;
-        const is_promotional = parseInt(userChatData?.user_status || 0, 10);
-
+        const is_promotional = parseInt(userChatData?.user_status);
         dispatch(sendRequestChat({ sessionId, astro_amount, expert_id, is_promotional }));
-      }
-    };
 
-    const onReceive = (data) => {
-      setMessages((prev) => [
-        ...prev,
+
+      }
+    });
+
+    socket.on("receive_message", (data) => {
+      setMessages((prevMessages) => [
+        ...prevMessages,
+
         {
           sender: data.sender,
           message: data.message,
@@ -216,321 +209,41 @@ const UserChat = ({
           replyTo: data.replyTo || null,
         },
       ]);
-    };
-
-    const onTyping = (data) => {
-      // if incoming typing is from astrologer or others, display it
+    });
+    socket.on("typing", (data) => {
       setTypingStatus(data.typing ? `${data.user_name} is typing...` : "");
-    };
-
-    socket.on("leave_chat", onLeave);
-    socket.on("complted_chat", onComplted);
-    socket.on("receive_message", onReceive);
-    socket.on("typing", onTyping);
-
-    return () => {
-      socket.off("leave_chat", onLeave);
-      socket.off("complted_chat", onComplted);
-      socket.off("receive_message", onReceive);
-      socket.off("typing", onTyping);
-    };
-  }, [socket, roomId, userId, astro_id, astro_price, dispatch, router, userChatData]);
-
-  /* ---------- Scroll to bottom on messages ---------- */
-  useEffect(() => {
-    if (messageEndRef.current) {
-      messageEndRef.current.scrollIntoView({ behavior: "smooth", block: "end" });
-    }
-  }, [messages]);
-
-  /* ---------- Typing indicator & input ---------- */
-  const handleMessageChange = (e) => {
-    setMessage(e.target.value);
-
-    if (socket) {
-      socket.emit("typing", {
-        room_id: roomId,
-        typing: e.target.value.length > 0,
-        user_name: "User",
-      });
-    }
-
-    if (typingTimeoutRef.current) clearTimeout(typingTimeoutRef.current);
-
-    typingTimeoutRef.current = setTimeout(() => {
-      if (socket) {
-        socket.emit("typing", { room_id: roomId, typing: false, user_name: "User" });
-      }
-    }, 2000);
-  };
-
-  /* ---------- Reply handler (global) ---------- */
-  const handleReply = (msg) => {
-    setReplyTo({
-      sender: msg.sender,
-      message: msg.message,
-      image: msg.image || null,
     });
 
-    if (messageInputRef.current) {
-      messageInputRef.current.focus();
-    }
-  };
-
-  /* ---------- Send message (includes replyTo) ---------- */
-  const sendMessage = () => {
-    if (!message.trim() && !imageFile) return;
-
-    const sender_id = userId;
-    const received_id = astro_id;
-    const messageToSend = message;
-    const replyPayload = replyTo
-      ? {
-          sender: replyTo.sender,
-          message: replyTo.message,
-          image: replyTo.image || null,
-        }
-      : null;
-
-    const sendPayload = (imageBase64 = null) => {
-      if (!socket) {
-        console.warn("Socket not available. message not sent.");
-        return;
-      }
-
-      socket.emit("send_message", {
-        sender_id,
-        room_id: roomId,
-        received_id,
-        message: messageToSend,
-        sender: "user",
-        image: imageBase64,
-        replyTo: replyPayload,
-      });
-
-      setMessages((prev) => [
-        ...prev,
-        {
-          sender: "user",
-          message: messageToSend,
-          time: new Date().toLocaleTimeString(),
-          image: imageBase64,
-          replyTo: replyPayload,
-        },
-      ]);
-
-      setMessage("");
-      setImageFile(null);
-      setImagePreview(null);
-      setReplyTo(null);
-    };
-
-    if (imageFile) {
-      const reader = new FileReader();
-      reader.onloadend = () => sendPayload(reader.result);
-      reader.readAsDataURL(imageFile);
-    } else {
-      sendPayload();
-    }
-  };
-
-  /* ---------- Image handling ---------- */
-  const handleImageChange = async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      alert("Please select an image file.");
-      return;
-    }
-
-    const maxAllowedBytes = 1 * 1024 * 1024;
-    if (file.size > maxAllowedBytes) {
-      alert("Image size must be less than 1MB.");
-      return;
-    }
-
-    try {
-      const options = { maxSizeMB: 1, maxWidthOrHeight: 1080, useWebWorker: true };
-      const compressed = await imageCompression(file, options);
-
-      const reader = new FileReader();
-      reader.onloadend = () => setImagePreview(reader.result);
-      reader.readAsDataURL(compressed);
-
-      setImageFile(compressed);
-    } catch (err) {
-      console.error("Image compression failed:", err);
-    }
-  };
-
-  /* ---------- Timer and payment flows (kept from original) ---------- */
-  useEffect(() => {
-    userChatDataRef.current = userChatData;
-  }, [userChatData]);
-
-  const startTimer = useCallback(() => {
-    if (intervalRef.current) return;
-    intervalRef.current = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(intervalRef.current);
-          intervalRef.current = null;
-          if (socket) {
-            socket.emit("complted_chat", { room_id: roomId, astroId: astro_id, userId }, () => {});
-          }
-          return 0;
-        }
-
-        const userStatus = userChatDataRef.current?.user_status;
-        if (userStatus === 0) {
-          if (prev === 10) chatOpenPopup();
-        } else {
-          if (prev === 90 || prev === 60) chatOpenPopup();
-        }
-        return prev - 1;
-      });
-    }, 1000);
-  }, [chatOpenPopup, roomId, astro_id, userId, socket]);
-
-  useEffect(() => {
-    startTimer();
     return () => {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
+      socket.off("receive_message");
+      socket.off("leave_chat");
+      socket.off("typing");
+      socket.off("complted_chat");
     };
-  }, [startTimer]);
-
-  const lowBalance = () => {
-    setLowAlert(false);
-    startTimer();
-  };
-
-  const stopTime = () => {
-    clearInterval(intervalRef.current);
-    intervalRef.current = null;
-  };
-
-  const customer_recharge = () => {
-    if (socket) socket.emit("customer_recharge", { room_id: roomId }, () => {});
-  };
-
-  async function handleCheckout(amountParam) {
-    try {
-      setLoading(true);
-      stopTime();
-      setAmount(amountParam);
-      customer_recharge();
-
-      const res = await fetch("/api/createOrder", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ amount: amountParam }),
-      });
-
-      const order = await res.json();
-      if (order.error) {
-        alert("Error creating order");
-        setLoading(false);
-        return;
-      }
-
-      const options = {
-        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-        amount: order.amount,
-        currency: order.currency,
-        name: "Dhwani Astro LLp",
-        description: "Recharge Payment",
-        order_id: order.id,
-        handler: async function (response) {
-          setLoading(true);
-          const verifyRes = await fetch("/api/verifypayment", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              razorpay_payment_id: response.razorpay_payment_id,
-              razorpay_order_id: response.razorpay_order_id,
-              razorpay_signature: response.razorpay_signature,
-            }),
-          });
-
-          const verify = await verifyRes.json();
-          if (verify.success) {
-            const userIdLocal = user?.id;
-            const paymentId = verify.payment_id;
-            const totalamount = amountParam;
-            const method = verify.paymentmethod;
-            dispatch(sendPaymentDetail({ userId: userIdLocal, paymentId, totalamount, method }));
-          } else {
-            alert("Payment verification failed");
-          }
-        },
-        prefill: { name: "", email: "", contact: "" },
-        theme: { color: "#fff49e" },
-      };
-
-      setLoading(false);
-      /* Open Razorpay */
-      if (typeof window !== "undefined" && window.Razorpay) {
-        const rzp = new window.Razorpay(options);
-        rzp.open();
-      } else {
-        // Fallback: load script then open
-        const s = document.createElement("script");
-        s.src = "https://checkout.razorpay.com/v1/checkout.js";
-        s.onload = () => {
-          const rzp = new window.Razorpay(options);
-          rzp.open();
-        };
-        s.onerror = () => {
-          alert("Payment SDK failed to load");
-        };
-        document.body.appendChild(s);
-      }
-    } catch (err) {
-      alert("Error processing payment: " + err.message);
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  /* ---------- Responses from Redux flows ---------- */
-  useEffect(() => {
-    if (statusCode === 200) {
-      // send temp chat info
-      const chat_id = room_Id;
-      const astro_id_local = astroid;
-      const chat_time = timeLeft || 0;
-      const full_chat_time = parseInt(time, 10) * 60 || 0;
-      const payment_amount = amount || 0;
-
-      dispatch(sendTempChatRequest({
-        chat_id,
-        astro_id: astro_id_local,
-        chat_time,
-        astro_price,
-        full_chat_time,
-        payment_amount,
-      }));
-
-      setLoading(false);
-    }
-  }, [statusCode, astro_price, room_Id, astroid, amount, dispatch, time, timeLeft]);
+  }, [roomId, astro_price, astro_id, dispatch, router, socket, userChatData, userId]);
 
   useEffect(() => {
     if (chatCode === 200) {
+
+
       setReview(true);
       setHide(true);
       dispatch(chatCode_Reset());
+
+      // dispatch(resetOpenCode());
+
       dispatch(resetStatusCode());
       dispatch(getUserFetch());
       dispatch(resetChatAlertData());
       dispatch(setIdRequest(astroid));
       dispatch(hideChatButton());
+
       toast.success("Chat End successfully!");
+
+
     }
   }, [chatCode, dispatch, router, astroid]);
+
 
   useEffect(() => {
     if (success === true) {
@@ -541,13 +254,199 @@ const UserChat = ({
     }
   }, [success, dispatch]);
 
+
   useEffect(() => {
+    if (messageEndRef.current) {
+      messageEndRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "end",
+      });
+    }
+  }, [messages]);
+
+  const handleMessageChange = (e) => {
+    setMessage(e.target.value);
+    socket.emit("typing", {
+      room_id: roomId,
+      typing: e.target.value.length > 0,
+      user_name: "User",
+    });
+
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
+    }
+
+    typingTimeoutRef.current = setTimeout(() => {
+      socket.emit("typing", {
+        room_id: roomId,
+        typing: false,
+        user_name: "User",
+      });
+    }, 2000);
+  };
+
+  useEffect(() => {
+    if (statusCode === 200) {
+      const chat_id = room_Id;
+      const astro_id = astroid;
+      const chat_time = timeLeft || 0;
+      const full_chat_time = parseInt(time, 10) * 60 || 0;
+      const payment_amount = amount || 0;
+
+      dispatch(
+        sendTempChatRequest({
+          chat_id,
+          astro_id,
+          chat_time,
+          astro_price,
+          full_chat_time,
+          payment_amount,
+        })
+      );
+
+
+
+      setLoading(false);
+    }
+  }, [statusCode, astro_price, room_Id, astroid, amount, dispatch, time, timeLeft]);
+
+  const endChat = () => {
+    setShowConfirmModal(true);
+  };
+
+  const handleConfirmEndChat = useCallback(
+    (confirm) => {
+      if (confirm) {
+        socket.emit(
+          "complted_chat",
+          { room_id: roomId, astroId: astro_id, userId: userId },
+          (response) => {
+
+            if (response.status !== "leave") {
+              alert("Failed to end the chat. Please try again.");
+            }
+          }
+        );
+      }
+
+      setShowConfirmModal(false);
+    },
+    [socket, roomId, astro_id, userId, setShowConfirmModal]
+
+
+  );
+
+
+
+  const userChatDataRef = useRef(userChatData);
+  useEffect(() => {
+    userChatDataRef.current = userChatData;
+  }, [userChatData]);
+
+
+  const startTimer = useCallback(() => {
+    if (intervalRef.current) return;
+
+    intervalRef.current = setInterval(() => {
+      setTimeLeft((prevTime) => {
+        if (prevTime <= 1) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+
+          socket.emit(
+            "complted_chat",
+            { room_id: roomId, astroId: astro_id, userId: userId },
+            (response) => {
+              if (response.status !== "leave") {
+                alert("Failed to end the chat. Please try again.");
+              }
+            }
+          );
+
+          return 0;
+        }
+
+        const userStatus = userChatDataRef.current?.user_status;
+
+        switch (userStatus) {
+          case 0:
+            if (prevTime === 10) chatOpenPopup();
+            break;
+          case 1:
+          case 2:
+            if (prevTime === 90 || prevTime === 60) chatOpenPopup();
+            break;
+          default:
+            break;
+        }
+
+        return prevTime - 1;
+      });
+    }, 1000);
+  }, [chatOpenPopup, roomId, astro_id, userId, socket]);
+
+  useEffect(() => {
+    return () => clearInterval(intervalRef.current);
+  }, []);
+
+
+
+  const handleReply = (msg) => {
+    console.log("check", msg);
+
+    setReplyTo({
+      sender: msg.sender,
+      message: msg.message,
+      image: msg.image || null,
+    });
+    if (messageInputRef.current) {
+      messageInputRef.current.focus();
+    }
+  };
+
+
+
+  const lowBalance = () => {
+    setLowAlert(false);
+    startTimer();
+  };
+
+  const stopTime = () => {
+    clearInterval(intervalRef.current);
+
+    intervalRef.current = null;
+  };
+
+  useEffect(() => {
+    startTimer();
+
+    return () => {
+      clearInterval(intervalRef.current);
+    };
+  }, [startTimer]);
+
+  const customer_recharge_complted = useCallback(() => {
+    socket.emit(
+      "customer_recharge_complted",
+      { room_id: roomId, due_time: dueTime },
+      (response) => { }
+    );
+  }, [roomId, dueTime, socket]);
+
+
+
+
+
+
+
+  useEffect(() => {
+
     if (status_Code === 201 && !hasToasted.current) {
       startTimer();
       setLoading(false);
       setTimeLeft(dueTime);
 
-      if (socket) socket.emit("customer_recharge_complted", { room_id: roomId, due_time: dueTime }, () => {});
+      customer_recharge_complted();
 
       dispatch(resetStatusCode());
       dispatch(StatusCodereset());
@@ -555,12 +454,18 @@ const UserChat = ({
 
       toast.success("Payment Add successfully! Enjoy Chat ");
       hasToasted.current = true;
+
     }
-  }, [status_Code, startTimer, dispatch, dueTime, socket]);
+  }, [status_Code, customer_recharge_complted, startTimer, dispatch, dueTime]);
 
   useEffect(() => {
-    if (status_Code !== 201) hasToasted.current = false;
+    if (status_Code !== 201) {
+      hasToasted.current = false;
+    }
   }, [status_Code]);
+
+
+
 
   const handleSubmitReview = () => {
     const payload = {
@@ -570,47 +475,259 @@ const UserChat = ({
       star: rating || 0,
       comment: reviewText || "",
       user_name: intakerecord?.name || "",
-      astro_name: astroName || "",
-    };
+      astro_name: astroName || ""
+    }
     dispatch(createReviewRequest(payload));
-  };
+
+
+  }
+
 
   const closereview = () => {
     setReview(false);
     dispatch(resetOpenCode());
     dispatch(resetReviewState());
     toast.success("Chat End successfully!");
+
     router.push("/chat-with-astrologer");
   };
 
-  /* ---------- JSX ---------- */
-  return (
-    <div className="flex items-center justify-center h-full w-full">
-      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
+  const sendMessage = () => {
+    if (message.trim() !== "" || imageFile) {
+      const sender_id = userId;
+      const received_id = astro_id;
+      const messageToSend = message;
+      let imageToSend = null;
 
-      <div className="w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col h-[100%]">
-        {/* Header */}
+      const handleSend = (imageBase64 = null) => {
+        socket.emit("send_message", {
+          sender_id,
+          room_id: roomId,
+          received_id,
+          message: messageToSend,
+          sender: "user",
+          image: imageBase64,
+           replyTo: replyTo
+            ? {
+                sender: replyTo.sender,
+                message: replyTo.message,
+                image: replyTo.image || null,
+              }
+            : null,
+        });
+
+        setMessages((prevMessages) => [
+          ...prevMessages,
+          {
+            sender: "user",
+            message: messageToSend,
+            time: new Date().toLocaleTimeString(),
+            image: imageBase64,
+             replyTo: replyTo
+              ? {
+                  sender: replyTo.sender,
+                  message: replyTo.message,
+                  image: replyTo.image || null,
+                }
+              : null,
+          },
+        ]);
+
+        setMessage("");
+        setImageFile(null);
+        setImagePreview(null);
+                setReplyTo(null);
+
+      };
+
+      if (imageFile) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          imageToSend = reader.result;
+          handleSend(imageToSend);
+        };
+        reader.readAsDataURL(imageFile);
+      } else {
+        handleSend();
+      }
+    }
+  };
+
+
+
+
+  const handleImageChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file || !file.type.startsWith('image/')) {
+      alert('Please select an image only!');
+      return;
+    }
+
+    const maxAllowedSizeMB = 1;
+    const maxAllowedSizeBytes = maxAllowedSizeMB * 1024 * 1024;
+    if (file.size > maxAllowedSizeBytes) {
+      alert(`Image size exceeds ${maxAllowedSizeMB} MB. Please choose a smaller image.`);
+      return;
+    }
+
+    const options = {
+      maxSizeMB: 1,
+      maxWidthOrHeight: 1080,
+      useWebWorker: true,
+    };
+
+    try {
+      const resizedImageBlob = await imageCompression(file, options);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+        if (messageInputRef.current) {
+          messageInputRef.current.focus();
+        }
+      };
+      reader.readAsDataURL(resizedImageBlob);
+      setImageFile(resizedImageBlob);
+    } catch (error) {
+      console.error('Error resizing image:', error);
+    }
+  };
+
+
+
+
+  // payment user
+
+  const customer_recharge = () => {
+    socket.emit("customer_recharge", { room_id: roomId }, (response) => { });
+  };
+
+
+
+
+
+
+  async function handleCheckout(amount) {
+    try {
+      setLoading(true);
+      stopTime();
+      setAmount(amount);
+      customer_recharge();
+      const res = await fetch("/api/createOrder", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: amount }),
+      });
+
+      const order = await res.json();
+
+      if (order.error) {
+        alert("Error creating order");
+        setLoading(false);
+
+        return;
+      }
+      const options = {
+        key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+        amount: order.amount,
+        currency: order.currency,
+        name: "Dhwani Astro LLp",
+        description: "Recharge Payment",
+        order_id: order.id,
+        handler: async function (response) {
+          setLoading(true);
+
+          const res = await fetch("/api/verifypayment", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_signature: response.razorpay_signature,
+            }),
+          });
+          const order = await res.json();
+
+          if (order.success) {
+            const userId = user?.id;
+            const paymentId = order.payment_id;
+            const totalamount = amount;
+            const method = order.paymentmethod;
+
+            dispatch(
+              sendPaymentDetail({ userId, paymentId, totalamount, method })
+            );
+          } else {
+            alert(order);
+          }
+        },
+        prefill: {
+          name: "",
+          email: "",
+          contact: "",
+        },
+        theme: {
+          color: "#fff49e",
+        },
+      };
+
+      setLoading(false);
+
+      const razor = new window.Razorpay(options);
+      razor.open();
+    } catch (error) {
+      alert("Error processing payment: " + error.message);
+    } finally {
+    }
+  }
+
+
+
+  return (
+    <div className="flex items-center justify-center h-full w-full ">
+      <Script
+        src="https://checkout.razorpay.com/v1/checkout.js"
+        strategy="afterInteractive" />
+
+      <div className=" w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col  h-[100%]">
         <div className="flex flex-col">
           <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
             <div className="flex items-center gap-2 md:gap-4">
-              <Image src={`/ds-img/${astroImage}`} alt="Logo" className="h-auto md:w-10 w-7" width={50} height={50} />
+              <Image
+                src={`/ds-img/${astroImage}`}
+                alt="Logo"
+                className="h-auto md:w-10 w-7"
+                width={50}
+                height={50} />
               <div className="flex flex-col text-sm text-white">
-                <span className="md:text-[14px] text-[12px] font-semibold">{astroName}</span>
-                <span className="text-yellow-400 text-[10px]">{typingStatus || "Online"}</span>
+                <span className="md:text-[14px] text-[12px] font-semibold">
+                  {astroName}
+                </span>
+
+                <span className="text-yellow-400 text-[10px]">
+                  {typingStatus || "Online"}
+                </span>
               </div>
             </div>
-
             <div className="flex items-center gap-3 time-end">
               <div className="flex items-center gap-2">
-                <span className="text-yellow-400 font-semibold text-[10px]">Time :</span>
+                <span className="text-yellow-400 font-semibold text-[10px]">
+                  Time :
+                </span>
+
                 {hide ? (
-                  <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">Stop</span>
+                  <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">
+                    Stop
+                  </span>
                 ) : (
-                  <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">{formatTime(timeLeft)} Sec</span>
+                  <span className="border border-yellow-400 text-yellow-400 rounded-md px-2 py-1 text-[10px]">
+                    {formatTime(timeLeft)} Sec
+                  </span>
                 )}
               </div>
-
-              <button aria-label="End Chat" className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg" onClick={() => setShowConfirmModal(true)}>
+              <button aria-label="End Chat"
+                className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg"
+                onClick={endChat}
+              >
                 End
               </button>
             </div>
@@ -619,8 +736,12 @@ const UserChat = ({
           {(userChatData?.user_status === 1 || userChatData?.user_status === 2) && (
             <div className="flex items-center text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
               <div className="flex flex-col gap">
-                <span className="text-[12px] text-red-500 font-semibold">Your balance is running low (under 5 mins). Recharge quickly?</span>
-                <span className="text-[11px] text-black font-light"><b>Note:</b> Majority of users recharge with at least 10 minutes.</span>
+                <span className="text-[12px] text-red-500 font-semibold">
+                  Your balance is running low (under 5 mins). Recharge quickly?
+                </span>
+                <span className="text-[11px] text-black font-light">
+                  <b>Note:</b> Majority of users recharge with at least 10 minutes.
+                </span>
               </div>
               <div className="flex justify-center gap-3 items-center">
                 <CustomButton aria-label="Recharge ₹50" variant="redc" onClick={() => handleCheckout(50)}>₹ 50</CustomButton>
@@ -630,12 +751,23 @@ const UserChat = ({
               </div>
             </div>
           )}
+
+
+
+
+
+
         </div>
 
+        {/* Header */}
+
         {/* Chat Messages */}
-        <div className="relative grow">
+        <div className="relative flex-grow">
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-full h-full bg-center bg-cover opacity-50" style={{ backgroundImage: "url('../bg-dsw.webp')" }} />
+            <div
+              className="w-full h-full bg-center bg-cover opacity-50"
+              style={{ backgroundImage: "url('../bg-dsw.webp')" }}
+            ></div>
           </div>
 
           <div className="relative p-2 space-y-2 overflow-y-scroll h-[60vh]">
@@ -643,57 +775,122 @@ const UserChat = ({
               {getintake && Object.keys(getintake).length > 0 && (
                 <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-1">
                   <div className="flex flex-col gap-1 msgs-det">
-                    <span className="flex items-center gap-2"><span>Name :</span><span>{getintake?.name || ""}</span></span>
-                    <span className="flex items-center gap-2"><span>Gender :</span><span>{getintake?.gender || ""}</span></span>
-                    <span className="flex items-center gap-2"><span>B-time :</span><span>{getintake?.btime || ""}</span></span>
-                    <span className="flex items-center gap-2"><span>Place :</span><span>{getintake?.birth_place || ""}</span></span>
-                    <span className="flex items-center gap-2"><span>Dob :</span><span>{getintake?.dob || ""}</span></span>
-                    <span className="flex items-center gap-2"><span>Occupation :</span><span>{getintake?.occupation || ""}</span></span>
+                    <span className="flex items-center gap-2">
+                      <span>Name :</span>
+                      <span>{getintake?.name || ""}</span>
+                    </span>
+
+                    <span className="flex items-center gap-2">
+                      <span>Gender :</span>
+                      <span>{getintake?.gender || ""}</span>
+                    </span>
+
+                    <span className="flex items-center gap-2">
+                      <span>B-time :</span>
+                      <span>{getintake?.btime || ""}</span>
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <span>Place :</span>
+                      <span>{getintake?.birth_place || ""}</span>
+                    </span>
+
+                    <span className="flex items-center gap-2">
+                      <span>Dob :</span>
+                      <span>{getintake?.dob || ""}</span>
+                    </span>
+
+                    <span className="flex items-center gap-2">
+                      <span>Occupation :</span>
+                      <span>{getintake?.occupation || ""}</span>
+                    </span>
                   </div>
                 </div>
               )}
 
-              {[...messages].map((msg, index) => (
+              
+
+
+              {messages.map((msg, index) => (
+
+
+
+
+
                 <div
                   key={index}
-                  className={`group relative msg-reply flex flex-col w-[60%] max-w-fit ${msg.sender === "user" ? "self-end bg-purple-200" : "self-start bg-yellow-100 ml-10"} rounded-lg px-3 pt-2 text-[#000] md:text-xs text-[10px]`}
+                  className={`group relative msg-reply ms-7 flex flex-col w-[55%] max-w-fit 
+                  ${msg.sender === "user"
+                      ? "self-end bg-purple-200"
+                      : "self-start bg-yellow-100"
+                    } 
+               rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px]  gap-0`}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
-                  {msg.replyTo && (
-                    <div className="reply-context text-xs text-gray-500 mb-1 flex items-center gap-2">
-                      <span>Reply to {msg.replyTo.sender}: </span>
-                      {msg.replyTo.image && <img src={msg.replyTo.image} alt="reply-img" className="w-8 h-8 rounded object-cover border mr-1" />}
-                      {msg.replyTo.message && <span className="font-semibold">{msg.replyTo.message.length > 30 ? msg.replyTo.message.slice(0, 30) + "..." : msg.replyTo.message}</span>}
+
+
+                   {msg?.replyTo && (
+                    <div className="reply-context text-xs text-gray-500  flex items-center gap-2">
+                      <span>Reply to {msg?.replyTo?.sender}: </span>
+                      {msg?.replyTo?.image && (
+                       <Image
+                          width={30}
+                          height={30}
+                          unoptimized
+                           src={msg?.replyTo?.image  || ""}
+                          alt="uploaded"
+                          className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
+                      )}
+                      {msg?.replyTo?.message && (
+                        <span className="font-semibold">
+                          {msg?.replyTo?.message?.length > 30
+                            ? msg?.replyTo?.message.slice(0, 30) + "..."
+                            : msg?.replyTo?.message}
+                        </span>
+                      )}
                     </div>
                   )}
 
-                  {hoveredIndex === index && index > 0 && (
-                    <button onClick={() => handleReply(msg)} className="absolute top-[5px] left-[-20px]">
+                  {hoveredIndex === index && index > 1 && (
+                    <button
+                      onClick={() => handleReply(msg)}
+                      className=" absolute top-[5px] left-[-22px]"
+                    >
                       <span className="rep-i-pop relative text-blue-500 border p-2 rounded-lg border-gray-200 shadow text-xs underline self-end">
                         <FaReplyAll />
-                        <span className="rep-pop hidden absolute border bg-gray-500 rounded-lg text-white px-2 py-1 bottom-8 left-0">Reply</span>
+                        <span className="rep-pop hidden absolute border bg-gray-500 rounded-lg text-white px-2 py-1 bottom-[32px] left-[0px]">
+                          Reply
+                        </span>
                       </span>
                     </button>
                   )}
-
-                  <span className="font-light break-all w-fit">{msg.message}</span>
-
-                  {msg.image && (
-                    <div className="msgs-det flex flex-col gap-1">
+                  <div className="flex flex-col gap-1 msgs-det">
+                    <span>{msg?.message} </span>
+                  </div>
+                  <div className="flex flex-col gap-1 msgs-det">
+                    {msg?.image && (
                       <Zoom>
-                        <Image src={msg.image} alt="uploaded" width={128} height={128} className="w-32 h-32 rounded-lg object-cover cursor-zoom-in" />
+                        <Image
+                          width={100}
+                          height={100}
+                          unoptimized
+                          src={msg?.image}
+                          alt="uploaded"
+                          className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
                       </Zoom>
-                    </div>
-                  )}
-
-                  <div className="time-check flex items-center gap-1 self-end">
-                    <span className="text-gray-500 text-[10px]">{msg.time}</span>
-                    <span className="text-gray-500 text-[10px]"><i className="fa-solid text-blue-400 fa-check-double" /></span>
+                    )}
+                  </div>
+                  <div className="flex items-center self-end gap-1 time-check">
+                    <span className="text-gray-500 text-[10px]">
+                      {msg.time}
+                    </span>
+                    <span className="text-gray-500 text-[10px]">
+                      <i className="text-blue-400 fa-solid fa-check-double"></i>
+                      <FaCheckDouble size={8} style={{ color: "#32CD32" }} />
+                    </span>
                   </div>
                 </div>
               ))}
-
               <div ref={messageEndRef} />
             </div>
           </div>
@@ -701,100 +898,182 @@ const UserChat = ({
 
         {/* Image Preview */}
         {imagePreview && (
-          <div className="image-preview-container absolute bottom-40 left-0">
-            <Image width={100} height={100} unoptimized src={imagePreview} alt="Image preview" className="image-preview" />
-            <button aria-label="Remove Image Preview" onClick={() => { setImagePreview(null); setImageFile(null); }} className="remove-image-preview">✖</button>
+          <div className="image-preview-container  ">
+            <Image
+              width={100}
+              height={100}
+              unoptimized
+              src={imagePreview}
+              alt="Image preview"
+              className="image-preview" />
+
+
+            <button aria-label="Remove Image Preview"
+              onClick={() => {
+                setImagePreview(null);
+                setImageFile(null);
+              }}
+              className="remove-image-preview"
+            >
+              ✖
+
+            </button>
           </div>
         )}
 
         {/* Message Input */}
-        <div className="flex gap-2 p-2 items-center">
-          <div className="flex gap-2 items-center flex ps-10 pe-3 w-full">
-            <div className="inp-attach border border-gray-300 shadow flex-col rounded-full items-start flex pt-1 ps-6 pe-3 w-full">
-              {replyTo && (
+        <div className="flex gap-2 p-2 items-center ">
+          <div className="flex items-center w-full gap-2 border justify-between rounded-2xl inp-attach ps-2 pe-3">
+            <div className="flex flex-col py-1">
+             {replyTo && (
                 <div className="flex flex-col p-1 bg-blue-100 border-l-4 w-fit border-blue-500 text-sm rounded">
                   <div className="flex justify-between items-center w-fit">
                     <span className="text-gray-800 text-[11px] flex items-center">
                       <strong>
-                        Reply to {replyTo.sender}:&nbsp;&nbsp;
-                        {replyTo.message && replyTo.message.length > 30 ? replyTo.message.slice(0, 30) + "..." : replyTo.message}
+                        Reply to {replyTo?.sender}:&nbsp;&nbsp;
+                        {replyTo?.message && replyTo?.message.length > 30
+                          ? replyTo?.message.slice(0, 30) + "..."
+                          : replyTo?.message}
                       </strong>
-                      {replyTo.image && (
+                      {replyTo?.image && (
                         <span className="ml-2">
                           <Zoom>
-                            <Image src={replyTo.image} alt="reply-img" className="inline-block object-cover w-8 h-8 rounded-md border border-gray-300 align-middle" width={32} height={32} />
+                            <Image
+                              width={30}
+                              height={30}
+                              unoptimized
+                              src={replyTo?.image}
+                              alt="reply-img"
+                              className="inline-block object-cover w-8 h-8 rounded-md border border-gray-300 align-middle"
+                            />
                           </Zoom>
                         </span>
                       )}
                     </span>
-
-                    <button onClick={() => setReplyTo(null)} className="text-red-500 text-xs ml-2">✖</button>
+                    <button
+                      onClick={() => setReplyTo(null)}
+                      className="text-red-500 text-xs ml-2"
+                    >
+                      ✖
+                    </button>
                   </div>
                 </div>
               )}
+         
 
-              <textarea
+              <input
+                type="text"
                 ref={messageInputRef}
                 value={message}
                 onChange={handleMessageChange}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
+                  if (e.key === "Enter") {
                     e.preventDefault();
                     sendMessage();
                   }
                 }}
                 placeholder="Type your message..."
-                className="flex-grow rounded-full text-place px-2 w-full md:py-2 py-1 focus:outline-none bg-white outline-none border-0 resize-none"
-                rows={2}
-              />
+                className="flex-grow text-sm px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-1 " />
             </div>
-
-            <input type="file" onChange={handleImageChange} accept="image/*" className="hidden" id="image-upload" />
-            <label htmlFor="image-upload" className="cursor-pointer"><i className="fa-solid text-purple-400 fa-paperclip" /></label>
+            <input
+              type="file"
+              onChange={handleImageChange}
+              accept="image/*"
+              className="hidden"
+              id="image-upload" />
+            <label htmlFor="image-upload" className="cursor-pointer">
+              <FaUpload size={18} style={{ color: "#2f1254" }} />
+            </label>
           </div>
 
-          <button onClick={sendMessage} className="bg-green-500 text-white px-6 py-2 text-xs rounded-full hover:bg-green-600">
-            <i className="fa-regular text-white fa-paper-plane" />
+
+
+
+
+          <button aria-label="Send Message"
+            onClick={sendMessage}
+            className="px-6 py-2 text-xs text-white bg-pink-500 rounded-full bold-full"
+          >
+            Send
           </button>
         </div>
 
-        {/* Low balance / Confirm / Review overlays */}
         {lowalert && (
           <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
             <div className="p-6 bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">Your wallet balance is low.</h2>
-              <p className="mt-2 text-gray-600">Please recharge your wallet to continue chatting with the astrologer.</p>
+              <h2 className="text-xl font-semibold text-red-500">
+                Your wallet balance is low.
+              </h2>
+              <p className="mt-2 text-gray-600">
+                Please recharge your wallet to continue chatting with the
+                astrologer.
+              </p>
 
-              {userChatData?.user_status === 0 ? (
+              {
+                userChatData?.user_status === 0 &&
                 <div className="flex justify-center gap-3 items-center mt-4">
-                  <button aria-label="Acknowledge Low Balance" className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={lowBalance}>Ok</button>
+                  <button aria-label="Acknowledge Low Balance" className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={lowBalance}>
+                    Ok
+                  </button>
                 </div>
-              ) : (
+              }
+
+              {
+                (userChatData?.user_status === 1 || userChatData?.user_status === 2) &&
                 <div className="flex justify-center gap-4 mt-4">
-                  <button aria-label="Recharge" className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={lowBalance}>Ok</button>
+                  <button aria-label="Acknowledge Low Balance"
+                    className="px-4 py-2 text-white bg-green-500 rounded-md"
+                    onClick={lowBalance}
+                  >
+                    Ok
+                  </button>
                 </div>
-              )}
+              }
+
+
+
+
             </div>
           </div>
         )}
 
+        {/* End Chat Confirmation Modal */}
         {showConfirmModal && (
           <div className="fixed inset-0 flex items-center justify-center bg-[#00000060] bg-opacity-50">
             <div className="p-6 bg-white rounded-lg shadow-lg">
-              <p className="text-sm text-center text-black">Are you sure you want to end the chat?</p>
+              <p className="text-sm text-center text-black">
+                Are you sure you want to end the chat?
+              </p>
               <div className="flex justify-center gap-4 mt-4">
-                <button aria-label="Confirm End Chat" className="px-4 py-2 text-white bg-green-500 rounded-md" onClick={() => { socket && socket.emit("complted_chat", { room_id: roomId, astroId: astro_id, userId }); setShowConfirmModal(false); }}>Yes</button>
-                <button aria-label="Cancel End Chat" className="px-4 py-2 text-white bg-red-500 rounded-md" onClick={() => setShowConfirmModal(false)}>No</button>
+                <button aria-label="Confirm End Chat"
+                  className="px-4 py-2 text-white bg-green-500 rounded-md"
+                  onClick={() => handleConfirmEndChat(true)}
+                >
+                  Yes
+                </button>
+                <button aria-label="Cancel End Chat"
+                  className="px-4 py-2 text-white bg-red-500 rounded-md"
+                  onClick={() => handleConfirmEndChat(false)}
+                >
+                  No
+                </button>
               </div>
             </div>
           </div>
         )}
 
+        {/* Popup for leave_chat */}
+
         {completedChat && (
           <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
             <div className="p-6 text-center bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">Chat Completed!</h2>
-              <p className="mt-2 text-gray-600">Your session ended. Please recharge your wallet to reconnect, Thank you!</p>
+              <h2 className="text-xl font-semibold text-red-500">
+                Chat Completed!{" "}
+              </h2>
+              <p className="mt-2 text-gray-600">
+                Your session ended. Please recharge your wallet to reconnect,
+                Thank you!
+              </p>
             </div>
           </div>
         )}
@@ -802,35 +1081,64 @@ const UserChat = ({
         {reviewmsg && (
           <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
             <div className="p-6 text-center bg-white rounded-lg shadow-lg">
-              <h2 className="text-xl font-semibold text-red-500">Chat Review!</h2>
-              <p className="mt-2 text-gray-600">Your FeedBack Has Been Submitted! Thank you!</p>
+              <h2 className="text-xl font-semibold text-red-500">
+                Chat Review!{" "}
+              </h2>
+              <p className="mt-2 text-gray-600">
+                Your FeedBack Has Been Submitted! Thank you!
+              </p>
             </div>
           </div>
         )}
 
         {review && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000a3] backdrop-blur-sm">
-            <div className="relative w-full max-w-md p-6 bg-white rounded-lg shadow-lg text-center">
-              <button aria-label="Close Review" onClick={closereview} className="absolute top-2 right-2 text-xl font-bold text-gray-500 hover:text-red-500">&times;</button>
-              <h2 className="mb-4 text-2xl font-bold text-red-500">{astroName} Review</h2>
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#000000a3] backdrop-blur-sm bg-opacity-50">
+            <div className="relative w-full max-w-md p-6 text-center bg-white rounded-lg shadow-lg">
 
+              <button aria-label="Close Review"
+                onClick={closereview}
+                className="absolute text-xl font-bold text-gray-500 top-2 right-2 hover:text-red-500"
+              >
+                &times;
+              </button>
+
+              <h2 className="mb-4 text-2xl font-bold text-red-500">
+                {astroName} Review
+              </h2>
+
+              {/* Star Rating */}
               <div className="flex justify-center mb-4">
                 {[1, 2, 3, 4, 5].map((star) => (
-                  <span key={star} className={`text-2xl cursor-pointer ${star <= rating ? "text-yellow-400" : "text-gray-300"}`} onClick={() => setRating(star)}>★</span>
+                  <span
+                    key={star}
+                    className={`text-2xl cursor-pointer ${star <= rating ? "text-yellow-400" : "text-gray-300"}`}
+                    onClick={() => setRating(star)}
+                  >
+                    ★
+                  </span>
                 ))}
               </div>
 
-              <textarea className="w-full p-2 mb-4 border border-gray-300 rounded-md resize-none" rows={3} placeholder="Write your review here..." value={reviewText} onChange={(e) => setReviewText(e.target.value)} />
+              <textarea
+                className="w-full p-2 mb-4 text-gray-800 border border-gray-300 rounded-md resize-none placeholder:text-gray-600 focus:outline-none focus:ring-2 "
+                rows="3"
+                placeholder="Write your review here..."
+                value={reviewText}
+                onChange={(e) => setReviewText(e.target.value)} />
 
-              <div className="flex flex-col gap-3 mt-4">
-                <button aria-label="Submit Review" onClick={handleSubmitReview} className="px-4 py-2 font-semibold text-white bg-pink-500 rounded hover:bg-pink-500">Submit Review</button>
+              <div className="flex flex-col gap-3 mt-4" onClick={handleSubmitReview}>
+                <button aria-label="Submit Review" className="px-4 py-2 font-semibold text-white bg-pink-500 rounded hover:bg-pink-500">
+                  Submit Review
+                </button>
               </div>
             </div>
           </div>
         )}
       </div>
+      <AlertLoading show={chatloading} title="Please Waiting..." />
+      <AlertLoading show={tempLoading} title="Please Waiting..." />
+      <AlertLoading show={reviewloading} title="Please Waiting ..." />
 
-      <AlertLoading show={chatloading} title="Please waiting..." />
     </div>
   );
 };

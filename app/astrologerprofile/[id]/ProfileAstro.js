@@ -5,7 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { BiSolidBadgeCheck } from "react-icons/bi";
 import StarRating from "@/components/Homepagecomp/Remedosha/StarRating";
 import { AlertLoading, SingleButton } from "@/app/common";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import toast from "react-hot-toast";
 import { fetchUsersRequest } from "@/app/redux/reducer/astrologer/UserFollowSlice";
@@ -23,10 +23,14 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
   const router = useRouter();
   const { id } = useParams();
   const dispatch = useDispatch();
-  const {messages: t} = useLanguage();
+  const { messages: t } = useLanguage();
 
 
   const astrologerdetail = serverData?.profile;
+
+
+
+
 
   const [showGiftPopup, setShowGiftPopup] = useState(false);
 
@@ -49,7 +53,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
 
   useEffect(() => {
 
-
+    console.log("hello", serverreviewdata);
 
   }, [serverreviewdata])
 
@@ -64,6 +68,8 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
     if (!astro || astro.length === 0) {
       dispatch(RequestAstrologerDetail({ astro_id: parseInt(id) }));
     }
+
+
 
 
   }, [dispatch, id, astrologerdetail, astro]);
@@ -98,14 +104,24 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
       dispatch(fetchAstrologers({ page: 1, limit: 6 }));
     }
   }, [dispatch, data.sortedAstrologers, data]);
-  const astrologersData = Array.isArray(data?.sortedAstrologers)
-    ? data.sortedAstrologers
-    : Array.isArray(data?.astrologers)
-      ? data.astrologers
-      : [];
-  const astrologerlist = astrologersData
-    .filter(item => item.availability === 1)
-    .slice(0, 6);
+
+
+
+
+
+
+  const astrologersData = useMemo(() => {
+    if (Array.isArray(data?.sortedAstrologers)) {
+      return data.sortedAstrologers;
+    }
+  }, [data])
+
+
+  const astrologerlist = useMemo(() => {
+    const list = astrologersData?.filter((item) => item.availability === 1);
+    return list;
+  }, [astrologersData])
+
   const useunfollow = () => setShowConfirmModal(true);
 
   const unfollow = (confirm) => {
@@ -137,11 +153,11 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
     <div className="w-full p-3 pt-5 md:pt-5">
       <div className="max-w-7xl p-3 mx-auto rounded-lg shadow-md  md:p-6">
         <div className="flex items-start relative overflow-hidden justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
-           <div className="celeb-tag absolute -rotate-45 top-4 left-[-35px] z-20">
-                  <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
-                    {t?.astrocard?.top || "Top ranking"}
-                  </span>
-                </div>
+          <div className="celeb-tag absolute -rotate-45 top-4 left-[-35px] z-20">
+            <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
+              {t?.astrocard?.top || "Top ranking"}
+            </span>
+          </div>
           <div className="flex flex-col items-center justify-center gap-2">
             <Image
               src={`/ds-img/${astrologerdetail?.profile_image}`}
@@ -167,7 +183,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
               </CustomButton>
             )}
 
-            <button 
+            <button
               onClick={() => setShowGiftPopup(true)}
               className="relative shine-text mt-7 px-5 py-2 rounded-full text-white font-medium
              bg-linear-to-r from-pink-500 to-red-500 shadow-[4px_4px_8px_rgba(0,0,0,0.2)]
@@ -208,7 +224,7 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
               </span>
 
 
-                <div className="flex flex-col mt-0 text-sm text-gray-700 sm:gap-1 lg:gap-1">
+              <div className="flex flex-col mt-0 text-sm text-gray-700 sm:gap-1 lg:gap-1">
                 <span className="font-semibold">Call/Chat Charges:</span>
                 <span className="font-bold charge-price flex items-center gap-2">
                   {astro?.disc_chat_charge ? (

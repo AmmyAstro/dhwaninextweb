@@ -110,7 +110,7 @@
     filter: brightness(0) invert(1);
 }
 
-/* reply button for chat  */
+/* reply  */
 .rep-i-pop {
     height: 22px;
     width: 22px;
@@ -141,7 +141,7 @@ h1 strong {
   border-radius: 8px;
   border: 2px solid #ddd;
   overflow: hidden;
-  bottom: 80px !important;
+  bottom: 70px !important;
 }
 
 .image-preview {

@@ -1,6 +1,14 @@
 // components/LoadingPopup.js
 "use client";
-export default function AlertLoading({ show = false, title }) {
+
+import React,{memo} from "react";
+
+
+ function AlertLoading({ show = false, title }) {
+
+
+
+  console.log("re-render compotent");
   if (!show) return null;
 
 
@@ -35,3 +43,7 @@ export default function AlertLoading({ show = false, title }) {
     </div>
   );
 }
+
+
+
+export default React.memo(AlertLoading);
