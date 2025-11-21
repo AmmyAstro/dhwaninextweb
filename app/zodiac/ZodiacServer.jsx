@@ -40,9 +40,8 @@ const rashiData = [
 ];
 
 export default async function ZodiacServer() {
-  // This runs on the server before render — crawlers see full HTML
   return (
-    <section className="unc-zod-sign w-full flex flex-col items-center bg-gradient-to-r from-purple-400 to-purple-600 p-8 rounded-3xl text-white gap-4 mx-auto">
+    <section className="unc-zod-sign w-full flex flex-col items-center bg-linear-to-r from-purple-400 to-purple-600 p-8 rounded-3xl text-white gap-4 mx-auto">
       <h2 className="text-2xl font-semibold">🔮 Uncover Your Zodiac or Rashi</h2>
       <p className="text-center text-sm max-w-2xl text-white/90">
         Use your birth date or name to find your Zodiac sign and its traits instantly.

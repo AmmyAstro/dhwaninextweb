@@ -38,7 +38,6 @@ import {
 
 import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
-// Same meta list
 const DOSHAS = [
     { id: "manglik", name: "Manglik Dosha", img: "/ds-img/mars.gif" },
     { id: "kal", name: "Kaal Sarp Dosha", img: "/ds-img/k7.png" },
@@ -49,7 +48,6 @@ const DOSHAS = [
 export default function PresentDoshaOffers() {
     const daUserForm = useSelector((state) => state.daUserForm);
 const router = useRouter();
-    // Duplicate same API logic
     const [getManglik] = useGetManglikDoshaMutation();
     const [getKal] = useGetKalDoshaMutation();
     const [getPitra] = useGetPitraDoshaMutation();
@@ -64,7 +62,6 @@ const router = useRouter();
         [getKal, getPitra, getSade]
     );
 
-    // Build dataMap same as your main file
     const dataMap = {
         manglik: mainData,
         kal: extraData[0],
@@ -72,7 +69,6 @@ const router = useRouter();
         sade: extraData[2],
     };
 
-    // Extract only present doshas
     const presentDoshas = DOSHAS.filter(({ id }) => {
         const d = dataMap[id];
         if (!d) return false;
@@ -88,7 +84,6 @@ const router = useRouter();
         return isPresent === true;
     });
 
-    // Timer logic
     const [timeLeft, setTimeLeft] = useState(60);
     const [expired, setExpired] = useState(false);
 
@@ -101,7 +96,6 @@ const router = useRouter();
         return () => clearInterval(timer);
     }, [timeLeft]);
 
-    // Click handler
     const handleFreeChat = () => {
         if (expired) return alert("Time up!");
         router.push("/chat-with-astrologer")
@@ -111,7 +105,6 @@ const router = useRouter();
         return <p className="text-center text-purple-600">Loading dosha offers...</p>;
     }
 
-    // CASE 2 — No dosha present
     if (presentDoshas.length === 0) {
         return (
             <div className="p-4 bg-white border border-red-400 rounded-2xl shadow-lg max-w-xl mx-auto">
@@ -143,7 +136,6 @@ const router = useRouter();
         );
     }
 
-    // CASE 1 — Doshas present (normal logic)
     return (
         <div className="p-4 bg-white border border-red-200 rounded-2xl shadow-lg max-w-xl mx-auto">
             <h4 className="text-red-600 font-bold text-lg text-center">Dosha detcted in your Kundli</h4>

@@ -19,7 +19,7 @@ export default function Zodhoro() {
 
   return (
     <section className="zodiac-main-box flex flex-col items-center justify-center head-wrap">
-      <h5 className="text-center md:text-2xl text-base text-[#000] font-semibold">
+      <h5 className="text-center md:text-2xl text-base text-black font-semibold">
         {zodiac ? `${zodiac}` : "Select Zodiac"}
       </h5>
       <section className="zod-days w-[90%] m-5 justify-self-center">

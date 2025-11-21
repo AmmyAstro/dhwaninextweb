@@ -243,9 +243,7 @@ body {
   text-align: center;
 }
 
-.desk-nav-li:hover .head-spn {
-  /* color: #fff; */
-}
+
 
 .navbar-ul-head span {
   font-size: 12px;
@@ -1181,9 +1179,7 @@ body {
 
 
 /* Global styles for the application */
-.kundli-page {
-  /* padding: 2rem 0; */
-}
+
 
 
 /* Css for chat request section side profile card  */

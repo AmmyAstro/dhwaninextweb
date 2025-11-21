@@ -45,7 +45,7 @@ export default function Kundlioth() {
                         }} className="head-wrap rounded-2xl kundli-other-item  ">
                             <div className="  flex flex-col items-center justify-center gap-3">
                                 <Image src={kuoth.src} height={40} width={40} alt="kundli images" className="kunoth-img" />
-                                <div className="w-full rounded-full py-1 text-[#000] bg-white text-center text-xs">
+                                <div className="w-full rounded-full py-1 text-black bg-white text-center text-xs">
                                     {kuoth.name}
                                 </div>
                             </div>
