@@ -312,7 +312,7 @@ export default function Astronewcard() {
                     <div className="flex justify-around w-full mt-1 space-x-4 md:mt-1">
                       {busyAstros.includes(astro?.id) ? (
                         <CustomButton
-                         variant="yellow" onClick={astrologerbusy} aria-label="Astrologer Busy">
+                         variant="yellow" onClick={""} aria-label="Astrologer Busy">
                           <h5 className="text-white">Busy</h5>
                         </CustomButton>
                       ) : (
