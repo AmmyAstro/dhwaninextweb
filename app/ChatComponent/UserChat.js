@@ -5,7 +5,7 @@ import React, {
   useCallback,
   useContext,
 } from "react";
-import { FaReplyAll } from "../icons/icons";
+import { FaHeart, FaReplyAll, HiEllipsisVertical, ImAttachment, IoEllipsisHorizontal, IoIosArrowDown, MdDelete } from "../icons/icons";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
@@ -56,6 +56,7 @@ const UserChat = ({
 
   const { status_Code, dueTime, loading: tempLoading } = useSelector((state) => state.temp_chat);
 
+  const [openEllipsisIndex, setOpenEllipsisIndex] = useState(null);
 
 
   const hasToasted = useRef(false);
@@ -89,6 +90,10 @@ const UserChat = ({
 
   const [showPopup, setShowPopup] = useState(false);
   const [replyTo, setReplyTo] = useState(null);
+
+  const [likedMessages, setLikedMessages] = useState({});
+  const [deleteMessage, setDeleteMessage] = useState({});
+
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [leaveMessage, setLeaveMessage] = useState("");
   const [showConfirmModal, setShowConfirmModal] = useState(false);
@@ -107,6 +112,10 @@ const UserChat = ({
   const typingTimeoutRef = useRef(null);
   const [imageFile, setImageFile] = useState(null);
   const [imagePreview, setImagePreview] = useState(null);
+
+
+  const [like, setLike] = useState([]);
+  const [delete_msg, setDelete_Msg] = useState([]);
 
 
 
@@ -210,6 +219,38 @@ const UserChat = ({
         },
       ]);
     });
+
+
+    socket.on('receive_like_message', (data) => {
+
+
+      setLikedMessages(prev => {
+        const id = data?.likemessage;
+        if (!id) return prev;
+        if (prev[id] === data.isLiked) {
+
+          return prev;
+        }
+
+
+        return {
+          ...prev,
+          [id]: data.isLiked
+        };
+      });
+    });
+
+
+
+    socket.on('receive_delete_message', (data) => {
+      console.log("SasaS", data);
+      setDeleteMessage(prev => ({
+        ...prev,
+        [data?.deletemessge]: data?.deletemessge
+      }));
+
+    })
+
     socket.on("typing", (data) => {
       setTypingStatus(data.typing ? `${data.user_name} is typing...` : "");
     });
@@ -219,6 +260,8 @@ const UserChat = ({
       socket.off("leave_chat");
       socket.off("typing");
       socket.off("complted_chat");
+      socket.off("receive_like_message");
+      socket.off("receive_delete_message");
     };
   }, [roomId, astro_price, astro_id, dispatch, router, socket, userChatData, userId]);
 
@@ -392,17 +435,66 @@ const UserChat = ({
 
 
   const handleReply = (msg) => {
-    console.log("check", msg);
+    // console.log("check", msg);
 
     setReplyTo({
       sender: msg.sender,
-      message: msg.message,
+      message: msg?.message,
+
       image: msg.image || null,
     });
     if (messageInputRef.current) {
       messageInputRef.current.focus();
     }
   };
+
+
+
+  const applyHeart = (id) => {
+    setOpenEllipsisIndex(false);
+
+    setLikedMessages(prev => {
+      const newState = !prev[id];
+
+      socket.emit("like_message", {
+        message_id: id,
+        isLiked: newState,
+        room_id: roomId,
+      });
+
+      return {
+        ...prev,
+        [id]: newState
+      };
+    });
+
+    messageInputRef.current?.focus();
+  };
+
+
+
+  const handleDelete = (id) => {
+    setOpenEllipsisIndex(false);
+    setDeleteMessage(prev => {
+      const del_id = !prev[id];
+      socket.emit("delete_message", {
+        message_id: id,
+        room_id: roomId,
+      })
+      return {
+        ...prev,
+        [id]: del_id
+      };
+    })
+
+
+
+    if (messageInputRef.current) {
+      messageInputRef.current.focus();
+    }
+
+  }
+
 
 
 
@@ -507,13 +599,15 @@ const UserChat = ({
           message: messageToSend,
           sender: "user",
           image: imageBase64,
-           replyTo: replyTo
+          replyTo: replyTo
             ? {
-                sender: replyTo.sender,
-                message: replyTo.message,
-                image: replyTo.image || null,
-              }
+              sender: replyTo.sender,
+              message: replyTo.message,
+              image: replyTo.image || null,
+            }
             : null,
+
+
         });
 
         setMessages((prevMessages) => [
@@ -523,12 +617,12 @@ const UserChat = ({
             message: messageToSend,
             time: new Date().toLocaleTimeString(),
             image: imageBase64,
-             replyTo: replyTo
+            replyTo: replyTo
               ? {
-                  sender: replyTo.sender,
-                  message: replyTo.message,
-                  image: replyTo.image || null,
-                }
+                sender: replyTo.sender,
+                message: replyTo.message,
+                image: replyTo.image || null,
+              }
               : null,
           },
         ]);
@@ -536,7 +630,7 @@ const UserChat = ({
         setMessage("");
         setImageFile(null);
         setImagePreview(null);
-                setReplyTo(null);
+        setReplyTo(null);
 
       };
 
@@ -680,15 +774,14 @@ const UserChat = ({
     }
   }
 
-
-
   return (
     <div className="flex items-center justify-center h-full w-full ">
       <Script
         src="https://checkout.razorpay.com/v1/checkout.js"
         strategy="afterInteractive" />
 
-      <div className=" w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col  h-[100%]">
+      <div className=" w-full bg-white shadow-lg rounded-lg md:p-4 flex flex-col  h-full">
+
         <div className="flex flex-col">
           <div className="flex justify-between items-center p-2 md:px-4 px-2 bg-[#2f1254] rounded-lg">
             <div className="flex items-center gap-2 md:gap-4">
@@ -726,15 +819,14 @@ const UserChat = ({
               </div>
               <button aria-label="End Chat"
                 className="px-3 py-1 text-xs font-semibold text-black bg-yellow-400 border border-red-500 rounded-lg"
-                onClick={endChat}
-              >
+                onClick={endChat}>
                 End
               </button>
             </div>
           </div>
 
           {(userChatData?.user_status === 1 || userChatData?.user_status === 2) && (
-            <div className="flex items-center text-[#000] justify-between w-full bg-gradient-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
+            <div className="flex items-center text-black justify-between w-full bg-linear-to-r from-yellow-100 to-yellow-200 rounded-b-lg px-10 py-2">
               <div className="flex flex-col gap">
                 <span className="text-[12px] text-red-500 font-semibold">
                   Your balance is running low (under 5 mins). Recharge quickly?
@@ -752,17 +844,12 @@ const UserChat = ({
             </div>
           )}
 
-
-
-
-
-
         </div>
 
         {/* Header */}
 
         {/* Chat Messages */}
-        <div className="relative flex-grow">
+        <div className="relative grow">
           <div className="absolute inset-0 flex items-center justify-center">
             <div
               className="w-full h-full bg-center bg-cover opacity-50"
@@ -772,6 +859,7 @@ const UserChat = ({
 
           <div className="relative p-2 space-y-2 overflow-y-scroll h-[60vh]">
             <div className="flex flex-col gap-2 msgs-boxs">
+
               {getintake && Object.keys(getintake).length > 0 && (
                 <div className="flex flex-col self-end bg-purple-200 rounded-lg px-3 py-2 text-black md:text-xs text-[10px] w-fit gap-1">
                   <div className="flex flex-col gap-1 msgs-det">
@@ -807,13 +895,10 @@ const UserChat = ({
                 </div>
               )}
 
-              
-
-
-              {messages.map((msg, index) => (
 
 
 
+              {messages?.map((msg, index) => (
 
 
                 <div
@@ -823,23 +908,20 @@ const UserChat = ({
                       ? "self-end bg-purple-200"
                       : "self-start bg-yellow-100"
                     } 
-               rounded-lg px-3 py-2 text-[#000] md:text-xs text-[10px]  gap-0`}
-                  onMouseEnter={() => setHoveredIndex(index)}
-                  onMouseLeave={() => setHoveredIndex(null)}
-                >
+                  rounded-lg px-3 py-2 text-black md:text-xs text-[10px]  gap-0`}
+                  onMouseEnter={() => setHoveredIndex(index)} onMouseLeave={() => setHoveredIndex(null)} >
 
-
-                   {msg?.replyTo && (
+                  {msg?.replyTo && (
                     <div className="reply-context text-xs text-gray-500  flex items-center gap-2">
                       <span>Reply to {msg?.replyTo?.sender}: </span>
                       {msg?.replyTo?.image && (
-                       <Image
+                        <Image
                           width={30}
                           height={30}
                           unoptimized
-                           src={msg?.replyTo?.image  || ""}
+                          src={msg?.replyTo?.image || ""}
                           alt="uploaded"
-                          className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
+                          className="object-cover w-10 h-10 rounded-lg cursor-zoom-in" />
                       )}
                       {msg?.replyTo?.message && (
                         <span className="font-semibold">
@@ -851,44 +933,110 @@ const UserChat = ({
                     </div>
                   )}
 
-                  {hoveredIndex === index && index > 1 && (
-                    <button
-                      onClick={() => handleReply(msg)}
-                      className=" absolute top-[5px] left-[-22px]"
-                    >
-                      <span className="rep-i-pop relative text-blue-500 border p-2 rounded-lg border-gray-200 shadow text-xs underline self-end">
-                        <FaReplyAll />
-                        <span className="rep-pop hidden absolute border bg-gray-500 rounded-lg text-white px-2 py-1 bottom-[32px] left-[0px]">
-                          Reply
+
+                  <div className="relative">
+
+                    {hoveredIndex === index && index > 1 && (
+                      <button
+                        onClick={() =>
+                          setOpenEllipsisIndex(openEllipsisIndex === index ? null : index)
+                        }
+                        className="absolute -top-2 -right-1 cursor-pointer">
+                        <span className="relative text-black text-base font-bold">
+                          <IoEllipsisHorizontal />
                         </span>
-                      </span>
-                    </button>
-                  )}
-                  <div className="flex flex-col gap-1 msgs-det">
-                    <span>{msg?.message} </span>
-                  </div>
-                  <div className="flex flex-col gap-1 msgs-det">
-                    {msg?.image && (
-                      <Zoom>
-                        <Image
-                          width={100}
-                          height={100}
-                          unoptimized
-                          src={msg?.image}
-                          alt="uploaded"
-                          className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
-                      </Zoom>
+                      </button>
                     )}
+
+                    {openEllipsisIndex === index && (
+                      <div className="absolute -top-10 right-0 bg-white shadow-lg rounded-lg p-2 flex gap-3 z-50 elip-opt">
+                        <button onClick={() => applyHeart(index)} className="cursor-pointer">
+                          <FaHeart />
+                        </button>
+                        <button onClick={() => handleReply(msg)} className="cursor-pointer">
+                          <FaReplyAll />
+                        </button>
+
+
+                        {
+                          deleteMessage[index] ?
+                            <></>
+
+                            :
+                            <button onClick={() => handleDelete(index)} className="cursor-pointer">
+                              <MdDelete />
+                            </button>
+
+                        }
+
+                      </div>
+                    )}
+
                   </div>
+
+
+
+
+
+                  {
+                    deleteMessage[index] ?
+
+
+                      deleteMessage[index] &&
+
+                      <div className="flex flex-col gap-1 text-gray-400 msgs-det">
+                        <span>This message was deleted!.. </span>
+
+                      </div>
+
+                      :
+
+                      <div className="flex flex-col gap-1 msgs-det">
+                        <span>{msg?.message} </span>
+                        <div className="flex flex-col gap-1 msgs-det">
+                          {msg?.image && (
+                            <Zoom>
+                              <Image
+                                width={100}
+                                height={100}
+                                unoptimized
+                                src={msg?.image}
+                                alt="uploaded"
+                                className="object-cover w-32 h-32 rounded-lg cursor-zoom-in" />
+                            </Zoom>
+                          )}
+                        </div>
+
+                        {likedMessages[index] && (
+                          <span className="absolute -bottom-1 right-1 text-[10px] text-red-500">
+                            <FaHeart />
+                          </span>
+                        )}
+
+                      </div>
+
+                  }
+
+
+
+
+
+
+
+
+
+
                   <div className="flex items-center self-end gap-1 time-check">
                     <span className="text-gray-500 text-[10px]">
                       {msg.time}
                     </span>
                     <span className="text-gray-500 text-[10px]">
-                      <i className="text-blue-400 fa-solid fa-check-double"></i>
                       <FaCheckDouble size={8} style={{ color: "#32CD32" }} />
                     </span>
                   </div>
+
+
+
                 </div>
               ))}
               <div ref={messageEndRef} />
@@ -907,16 +1055,9 @@ const UserChat = ({
               alt="Image preview"
               className="image-preview" />
 
-
             <button aria-label="Remove Image Preview"
-              onClick={() => {
-                setImagePreview(null);
-                setImageFile(null);
-              }}
-              className="remove-image-preview"
-            >
+              onClick={() => { setImagePreview(null); setImageFile(null); }} className="remove-image-preview" >
               ✖
-
             </button>
           </div>
         )}
@@ -924,8 +1065,8 @@ const UserChat = ({
         {/* Message Input */}
         <div className="flex gap-2 p-2 items-center ">
           <div className="flex items-center w-full gap-2 border justify-between rounded-2xl inp-attach ps-2 pe-3">
-            <div className="flex flex-col py-1">
-             {replyTo && (
+            <div className="flex flex-col py-1 w-full">
+              {replyTo && (
                 <div className="flex flex-col p-1 bg-blue-100 border-l-4 w-fit border-blue-500 text-sm rounded">
                   <div className="flex justify-between items-center w-fit">
                     <span className="text-gray-800 text-[11px] flex items-center">
@@ -959,7 +1100,7 @@ const UserChat = ({
                   </div>
                 </div>
               )}
-         
+
 
               <input
                 type="text"
@@ -973,7 +1114,7 @@ const UserChat = ({
                   }
                 }}
                 placeholder="Type your message..."
-                className="flex-grow text-sm px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-1 " />
+                className="grow text-sm break-all px-2 py-1 text-black bg-white border-0 rounded-full outline-none focus:outline-none focus:ring-0 placeholder:text-gray-400 md:py-1 " />
             </div>
             <input
               type="file"
@@ -982,18 +1123,13 @@ const UserChat = ({
               className="hidden"
               id="image-upload" />
             <label htmlFor="image-upload" className="cursor-pointer">
-              <FaUpload size={18} style={{ color: "#2f1254" }} />
+              {/* <FaUpload /> */}
+              <ImAttachment size={18} style={{ color: "#2f1254" }} />
             </label>
           </div>
-
-
-
-
-
           <button aria-label="Send Message"
             onClick={sendMessage}
-            className="px-6 py-2 text-xs text-white bg-pink-500 rounded-full bold-full"
-          >
+            className="px-6 py-2 text-xs text-white bg-pink-500 rounded-full bold-full">
             Send
           </button>
         </div>
@@ -1029,10 +1165,6 @@ const UserChat = ({
                   </button>
                 </div>
               }
-
-
-
-
             </div>
           </div>
         )}

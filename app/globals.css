@@ -88,9 +88,18 @@
   }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out forwards;
+
+/* kundli grab offer  */
+@keyframes redAlert {
+  0% { transform: scale(1); opacity: .8; }
+  50% { transform: scale(1.12); opacity: 0.7; }
+  100% { transform: scale(1); opacity: .8; }
 }
+
+.animate-alert {
+  animation: redAlert 2s infinite ease-in-out;
+}
+
 
 .animate-scaleUp {
   animation: scaleUp 0.25s ease-out forwards;
@@ -113,7 +122,6 @@
     align-items: center;
     justify-content: center;
 }
-
 
 h1 span strong {
   font-weight: 700;
@@ -235,9 +243,7 @@ body {
   text-align: center;
 }
 
-.desk-nav-li:hover .head-spn {
-  /* color: #fff; */
-}
+
 
 .navbar-ul-head span {
   font-size: 12px;
@@ -1173,9 +1179,7 @@ body {
 
 
 /* Global styles for the application */
-.kundli-page {
-  /* padding: 2rem 0; */
-}
+
 
 
 /* Css for chat request section side profile card  */

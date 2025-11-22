@@ -119,7 +119,7 @@ const Kundlimain = () => {
 
   return (
     <section className="kundli-main-page py-5">
-      <div className="kundli-img-txt col-span-2 flex md:max-w-7xl  items-center justify-center bg-gradient-to-r from-pink-100 to-yellow-100 shadow-xl rounded-2xl p-5">
+      <div className="kundli-img-txt col-span-2 flex md:max-w-7xl  items-center justify-center bg-linear-to-r from-pink-100 to-yellow-100 shadow-xl rounded-2xl p-5">
         {/* <Image
           alt="ganesh ji image"
           className="kundli-imgs hidden md:block w-30 h-30 rounded-full object-contain"
@@ -144,7 +144,7 @@ const Kundlimain = () => {
 
           <div className="  grid grid-cols-6 gap-5 text-black kundloi-top   ">
 
-            <div className="kundli-img-txt col-span-2 flex flex-col items-center  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
+            <div className="kundli-img-txt col-span-2 flex flex-col items-center  bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
               <Image
                 alt="ganesh ji image"
                 className="kundli-imgs hidden md:block w-58 h-52 "

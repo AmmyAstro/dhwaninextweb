@@ -59,11 +59,11 @@ const SearchLocation = ({ placeholder, onSelect }) => {
     setSearchTerm(`${city.name}, ${city.stateCode}, ${city.countryCode}`);
 
     const dataToSend = {
-    city: `${city.name}, ${city.stateCode}, ${city.countryCode}`,
+      city: `${city.name}, ${city.stateCode}, ${city.countryCode}`,
       latitude: parseFloat(city.latitude),
       longitude: parseFloat(city.longitude),
     };
-console.log("senddddddddddddddddddddddddddddddd", dataToSend);
+    console.log("senddddddddddddddddddddddddddddddd", dataToSend);
 
     onSelect(dataToSend);
     setShow(false);
@@ -96,12 +96,11 @@ console.log("senddddddddddddddddddddddddddddddd", dataToSend);
                 selectedCity?.name === city.name &&
                 selectedCity?.stateCode === city.stateCode
               }
-              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${
-                selectedCity?.name === city.name &&
-                selectedCity?.stateCode === city.stateCode
+              className={`text-black mt-1 cursor-pointer px-2 py-1 rounded-lg ${selectedCity?.name === city.name &&
+                  selectedCity?.stateCode === city.stateCode
                   ? "bg-blue-100"
                   : "bg-gray-50 hover:bg-gray-100"
-              }`}
+                }`}
               onClick={() => SelectLocation(city)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {

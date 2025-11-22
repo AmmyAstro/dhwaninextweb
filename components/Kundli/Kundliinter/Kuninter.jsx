@@ -122,12 +122,12 @@ export default function Kuninter() {
   };
 
   return (
-    <section className="w-full flex flex-col items-center justify-between h-full md:p-5 p-2 gap-8">
+    <section className="w-full flex flex-col items-center justify-between  md:p-5 p-2 gap-8">
       <div className="w-full grid md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4">
       
         {kundlicards.map((kunca, index) => (
 
-          <button aria-label={`Navigate to ${kunca.name}`} key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-[#000] shadow-lg rounded-2xl hover:scale-102 gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
+          <button aria-label={`Navigate to ${kunca.name}`} key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-black shadow-lg rounded-2xl hover:scale-102 gap-2 md:p-3 p-2 flex flex-col items-center justify-center">
             <h5 className="text-xs md:text-xs text-center font-normal">{kunca.name}</h5>
             <Image src={kunca.img} alt={kunca.name} width={50} height={50} className="w-10 h-10 md:w-15 md:h-15 rounded-full" />
             <span className="text-center md:text-xs  text-[10px]">{kunca.named}</span>

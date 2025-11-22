@@ -88,7 +88,7 @@ console.log("Current matchData:", matchData);
 
   return (
     <div className="basic-kundli-charts pt-3 max-w-7xl flex flex-col gap-3 md:col-span-4 items-center">
-      <div className="kundli-img-txt  flex  items-center  bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
+      <div className="kundli-img-txt  flex  items-center  bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5">
         <Image
           alt="ganesh ji image"
           className="kundli-imgs hidden md:block w-45 h-42 "

@@ -12,7 +12,6 @@ import Blogcomp from "@/components/navbarcomp/Blogcomp";
 import Numerohome from "@/components/navbarcomp/Numerohome";
 import Inblog from "@/components/navbarcomp/Inblog";
 import Formdcalc from "@/components/Homepagecomp/Formdcalc";
-import Formscalc from "@/components/Homepagecomp/Formscalc";
 import Muhurata from "@/components/Homepagecomp/Perastroserv/Muhurata";
 import Yearlyy from "@/components/Homepagecomp/Perastroserv/Yearly";
 import Child from "@/components/Homepagecomp/Perastroserv/Child";
@@ -75,7 +74,6 @@ export default function ServicePage() {
         problemLove: <Loveproblem />,
         numerohome: <Numerohome />,
         formdcalc: <Formdcalc />,
-        formscalc: <Formscalc />,
         muhurata: <Muhurata />,
         yearlyy: <Yearlyy />,
         child: <Child />,

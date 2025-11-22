@@ -87,6 +87,7 @@ export default function Doshas() {
         }
 
         const dosha = dataMap[active];
+        
 
         switch (active) {
             case "manglik":
@@ -115,7 +116,7 @@ export default function Doshas() {
             case "pitra":
                 return (
                     <>
-                        <Info label="Pitra Dosha Present" value={dosha.is_present ?? dosha.present ? "Yes" : "No"} />
+                        <Info label="Pitra Dosha Present" value={dosha.is_pitri_dosha_present?? dosha.is_pitri_dosha_present ? "Yes" : "No"} />
                         <Info label="What is it?" value={dosha.what_is_pitri_dosha} block />
                         <Info label="Causes" value={dosha.rules_matched} block />
                         <Info label="Conclusion" value={dosha.conclusion} block />
@@ -126,7 +127,7 @@ export default function Doshas() {
             case "sade":
                 return (
                     <>
-                        <Info label="SadeSati Present" value={dosha.is_present ?? dosha.present ? "Yes" : "No"} />
+                        <Info label="SadeSati Present" value={dosha.sadhesati_status ?? dosha.sadhesati_status ? "Yes" : "No"} />
                         <Info label="Saturn Retrograde" value={dosha.is_saturn_retrograde} />
                         <Info label="Saturn Sign" value={dosha.saturn_sign} />
                         <Info label="Moon Sign" value={dosha.moon_sign} />
@@ -154,7 +155,7 @@ export default function Doshas() {
                     return (
                         <div
                             key={d.id}
-                            className="bg-gradient-to-r from-[#c54e5a6b] to-[#7042ac98] w-full justify-self-center rounded-xl gap-1 shadow-lg p-3 py-3 text-center flex flex-col items-center justify-center"
+                            className="bg-linear-to-r from-[#c54e5a6b] to-[#7042ac98] w-full justify-self-center rounded-xl gap-1 shadow-lg p-3 py-3 text-center flex flex-col items-center justify-center"
                         >
                             <Image
                                 src={d.img}
@@ -163,7 +164,7 @@ export default function Doshas() {
                                 height={30} unoptimized
                                 className="w-10 h-10 sm:w-14 sm:h-14 mb-0 rounded-full"
                             />
-                            <span className="sm:text-xs xl:text-base text-[12px] text-[#fff] font-semibold w-full rounded-full px-3 py-0">
+                            <span className="sm:text-xs xl:text-base text-[12px] text-white font-semibold w-full rounded-full px-3 py-0">
                                 {d.name}
                             </span>
                             <span className="w-[70%] text-xs bg-white rounded-full px-2 py-1 text-gray-800">
