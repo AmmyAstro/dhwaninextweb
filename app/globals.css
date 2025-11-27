@@ -1384,18 +1384,30 @@ body {
 
 
 
-/* Datepicker  */
-.datepicker-dropdown {
-  @apply bg-white text-black rounded-xl shadow-lg p-2;
+/* coupon css */
+.CouponsSection_mainD{    padding: 10px;
+    background: #dfc7fd6b;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    border-left: 15px solid #2f1254;
+    position: relative;
 }
 
-.datepicker-dropdown .datepicker-cell.selected {
-  @apply bg-purple-600 text-white rounded-full;
+.CouponsSection_mainD::before {
+    left: -19px;
+    top: 45%;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    background: #fff;
+    height: 15px;
+    width: 12px;
+    content: "";
+    position: absolute;
 }
 
-.datepicker-dropdown .datepicker-cell:hover {
-  @apply bg-purple-200;
-}
+
 
 
 

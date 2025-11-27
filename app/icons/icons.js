@@ -19,4 +19,5 @@ export { ImBackward, ImAttachment  } from "react-icons/im";
 
 
 export { HiEllipsisVertical } from "react-icons/hi2";
-export { MdDelete } from "react-icons/md";
+export { MdDelete, MdCancel  } from "react-icons/md";
+export { RiCoupon2Fill } from "react-icons/ri";
