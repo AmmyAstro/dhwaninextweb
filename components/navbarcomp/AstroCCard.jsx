@@ -192,11 +192,18 @@ function AstroCCard({ mode = "chat", data = [], loading }) {
           <div key={index} className="overflow-hidden cursor-pointer">
             <div className="relative w-full   bg-center bg-cover  shadow-lg h-75 md:h-51 sm:p-1 back-astro-image">
               <div className="relative h-full p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-linear-to-r from-purple-100 via-indigo-100 to-purple-100">
-                <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
+                {
+!astro?.astro_tag ?
+<></>
+:
+
+     <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
                   <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
-                    {t?.astrocard?.top || "Top ranking"}
+                    {astro?.astro_tag}
                   </span>
-                </div>
+                </div>               
+                }
+              
 
                 <div className="flex flex-col items-center justify-between w-full gap-2 astro-image-price-box md:flex-row md:gap-3">
                   <div className="md:w-[30%] flex flex-col items-center justify-between gap-1 md:pt-5 astro-image-name place-self-center sm:gap-2">
