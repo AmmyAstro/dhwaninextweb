@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import { FaWallet } from "react-icons/fa";
 import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { HiOutlineSortDescending } from "react-icons/hi";
@@ -32,32 +32,38 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
   const dispatch = useDispatch();
   const router = useRouter();
 
-  const { loading, userData } = useSelector((state) => state.getuserDetail);
+   const {userData } = useSelector((state) => state.getuserDetail);
+   const [user, setUser] = useState(false);
+   const {token}= useSelector((state=>state.auth));
 
-  const [user, setUser] = useState("");
+
+  
+     useEffect(() => {
+      const cookieToken = cookieHelper.get("access_token"); 
+      if (token || cookieToken) {
+         dispatch(getUserFetch());
+        setUser(true);
+      }
+    }, [token]);
+
+ 
   const onRecharge = () => {
     router.push('add-wallet-money/price-list');
   };
 
-  useEffect(() => {
-    const token = cookieHelper.get("access_token");
 
-    if (token) {
-      dispatch(getUserFetch());
-      setUser(token);
-    } else {
-      setUser(null);
-    }
-  }, []);
+  const userbalance=useMemo(()=>{
+    return userData?.balance_amount
 
-  useEffect(() => {
-    if (userData) {
-    }
-  }, [userData]);
+  },[userData])
+
+
+
+
+
 
   // Filter button
-  const [showPopup, setShowPopup] = useState(false);
-  const [activeTab, setActiveTab] = useState("Skills");
+
   const [selectedFilters, setSelectedFilters] = useState({
     Skills: [],
     Languages: [],
@@ -95,17 +101,7 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
     Price: ["0-20", "21-40", "41-60", "61-80"],
   };
 
-  // const toggleFilter = (tab, item) => {
-  //   const current = selectedFilters[tab] || [];
-  //   const updated = current.includes(item)
-  //     ? current.filter((i) => i !== item)
-  //     : [...current, item];
-  //   setSelectedFilters((prev) => ({ ...prev, [tab]: updated }));
-  // };
-
-  // const resetFilters = () => {
-  //   setSelectedFilters({ Skills: [], Languages: [], Rating: [] });
-  // };
+  
 
   // Sort button
   const [isSortOpen, setIsSortOpen] = useState(false);
@@ -145,9 +141,9 @@ import { cookieHelper } from "@/src/helpers/cookieHelper";
           <div className="avail-bal">
 
 
- {loading ? (
+ {user ? (
   <h5 className="text-black flex items-center text-sm">
-    <FaWallet className="text-xl" /> &nbsp; ₹{userData?.balance_amount ?? ""}.00
+    <FaWallet className="text-xl" /> &nbsp; ₹{userbalance || ""}.00
   </h5>
 ) : (
   <h5 className="text-black text-sm"></h5>

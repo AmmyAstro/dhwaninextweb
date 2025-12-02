@@ -10,10 +10,16 @@ import {
   sendPaymentDetail,
   resetStatusCode,
 } from "../../../app/redux/reducer/payment/rechargeSlice";
-import { localStorageHelper } from "@/src/helpers/localStorageHelper";
+
 import { useSearchParams } from 'next/navigation';
 
-export default function PayOPT({ amount,oriamount }) {
+export default function PayOPT({ amount,oriamount,coupon_id,couponprice }) {
+
+
+
+ 
+
+
 
 
 
@@ -102,7 +108,7 @@ export default function PayOPT({ amount,oriamount }) {
             const totalamount=oriamount || 0;
 
             const res = dispatch(
-              sendPaymentDetail({ userId, paymentId, totalamount, method })
+              sendPaymentDetail({ userId, paymentId, totalamount, method,coupon_id,couponprice })
             );
           } else {
             alert(order);

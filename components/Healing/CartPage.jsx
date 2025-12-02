@@ -1,8 +1,14 @@
 import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import PayOPT from "../Smcompo/Paycomp/PayOPT";
-import { gst, totalAmount } from "../../app/helper/helper";
+import { formatDate, gst, rechargepercentage, totalAmount } from "../../app/helper/helper";
 import { MdCancel, RiCoupon2Fill } from "../../app/icons/icons";
+import { useDispatch, useSelector } from "react-redux";
+import {sendRequestCoupon} from "../../app/redux/reducer/coupon/getCouponList";
+
+
+
+
 
 export default function CartPage({ rechargedata }) {
   const searchParams = useSearchParams();
@@ -11,10 +17,28 @@ export default function CartPage({ rechargedata }) {
 
   const [gstamount, setGstAmount] = useState(gst(rechargedata?.package_amount));
   const total = totalAmount(gstamount, rechargedata?.package_amount);
+  const {loading,couponlist,error}= useSelector((state)=>state.getcoupon);
+
+
+
+
+  const listcoupon= useMemo(()=>{
+  return couponlist?.data;
+  },[couponlist])
+
+
+
+
+
+  
+
+const dispatch= useDispatch();
+
 
   const [coupon, setCoupon] = useState({
     couponname: null,
     couponprice: 0,
+    coupon_id:0,
   });
   useEffect(() => {
     if (searchParams.get("showProDetail") === "false") {
@@ -29,12 +53,13 @@ export default function CartPage({ rechargedata }) {
     setOpenCoup(false);
   };
 
-  const apply_coupon = (coupon, price) => {
-    // console.log("hjkjh", coupon, price);
+  const apply_coupon = (coupon, price,id) => {
 
-    setCoupon({
+    const percentage=rechargepercentage(rechargedata?.package_amount,price);
+     setCoupon({
       couponname: coupon,
-      couponprice: price,
+      couponprice: percentage || 0,
+      coupon_id:id,
     });
     setOpenCoup(false);
   };
@@ -43,9 +68,14 @@ export default function CartPage({ rechargedata }) {
     setOpenCoup(true);
   };
 
-  const noCoupon = () => {
-    coupon?.couponname = null;
-  };
+  useEffect(()=>{
+    dispatch(sendRequestCoupon());
+
+  },[dispatch])
+
+  // const noCoupon = () => {
+  //   coupon?.couponname = null;
+  // };
 
   return (
     <div className="text-gray-500 lg:w-[80%] w-full   md:p-4 p-2 bg-white rounded-xl shadow-md flex flex-col gap-3 my-2 md:my-8 place-self-center">
@@ -117,57 +147,51 @@ export default function CartPage({ rechargedata }) {
                   <div className="flex flex-col items-center justify-center gap-2  p-5">
                     <div className="CouponsSection_mainD flex items-center justify-between w-70">
                       <span  >Continue without Coupon</span>     
-                      <button onClick={noCoupon}
+                      <button 
                         className="flex px-2 cursor-pointer py-0.5 rounded-full border border-gray-300 bg-purple-400 text-[12px] text-white">
                         Click
                       </button>
                     </div>
 
-                    <div className="CouponsSection_mainD flex flex-col gap-0 w-70">
-                      <div className=" flex items-center justify-between  ">
-                        <span className="CouponsSection_couponCodeTitle">
-                          <h6 className="font-bold text-purple-500">
-                            {" "}
-                            DHWAST10{" "}
-                          </h6>
-                        </span>
-                        <button
-                          onClick={() => apply_coupon("DHWAST10", 10)}
-                          className="flex px-2 cursor-pointer py-1 rounded-full border border-gray-300 bg-purple-400 text-sm text-white"
-                          data-coupon="DHWAST10"
-                        >
-                          Apply
-                        </button>
-                      </div>
-                      <div className="text-sm font-semibold">
-                        {" "}
-                        Cashback of ₹ 10{" "}
-                      </div>
-                      <small> Expires on : 31st December 2025 </small>
-                    </div>
+{
+  listcoupon?.length === 0 ? (
+    <p className="text-gray-500 text-sm">No coupon history found</p>
+  ) : (
+    listcoupon?.map((item, index) => (
+      <div
+        key={index}
+        className="CouponsSection_mainD flex flex-col gap-0 w-70"
+      >
+        <div className="flex items-center justify-between">
+          <span className="CouponsSection_couponCodeTitle">
+            <h6 className="font-bold text-purple-500">
+              {item?.code}
+            </h6>
+          </span>
 
-                    <div className="CouponsSection_mainD flex flex-col gap-0 w-70">
-                      <div className=" flex items-center justify-between  ">
-                        <span className="CouponsSection_couponCodeTitle">
-                          <h6 className="font-bold text-purple-500">
-                            {" "}
-                            DHWAST10{" "}
-                          </h6>
-                        </span>
-                        <button
-                          onClick={() => apply_coupon("XYQ", 50)}
-                          className="flex px-2 cursor-pointer py-1 rounded-full border border-gray-300 bg-purple-400 text-sm text-white"
-                          data-coupon="DHWAST10"
-                        >
-                          Apply
-                        </button>
-                      </div>
-                      <div className="text-sm font-semibold">
-                        {" "}
-                        Cashback of ₹ 10{" "}
-                      </div>
-                      <small> Expires on : 31st December 2025 </small>
-                    </div>
+          <button
+            onClick={() => apply_coupon(item?.code, item?.percentage,item?.id)}
+            className="flex px-2 cursor-pointer py-1 rounded-full border border-gray-300 bg-purple-400 text-sm text-white"
+            data-coupon={item?.code}
+          >
+            Apply
+          </button>
+        </div>
+
+        <div className="text-sm font-semibold">
+          Cashback of ₹ {item?.percentage}
+        </div>
+
+        <small>Expires on: {formatDate(item?.end_date)}</small>
+      </div>
+    ))
+  )
+}
+
+
+
+                 
+
 
                   </div>
                 </div>
@@ -176,13 +200,16 @@ export default function CartPage({ rechargedata }) {
             <hr />
             <div className="flex justify-between text-lg font-bold">
               <span className="text-sm font-medium">Total Payable Amount</span>
-              <span className="text-sm">{total}</span>
+              <span className="text-sm"> ₹ {total}</span>
             </div>
           </div>
         </div>
         <PayOPT
           amount={rechargedata?.package_amount}
           oriamount={rechargedata?.package_amount}
+          coupon_id={coupon?.coupon_id || 0}
+          couponprice={coupon?.couponprice || 0}
+        
         />
       </div>
     </div>

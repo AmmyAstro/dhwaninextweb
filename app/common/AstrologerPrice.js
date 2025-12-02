@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { useLanguage } from "../context/LangContext";
+import { cookieHelper } from "@/src/helpers/cookieHelper";
+
 
 
  function AstrologerPrice({ mode, astro }) {
@@ -13,10 +15,16 @@ import { useLanguage } from "../context/LangContext";
 
   const [auth, setAuth] = useState(false);
 
-  useEffect(() => {
+    const {token}= useSelector((state=>state.auth));
+    
+       useEffect(() => {
+        const cookieToken = cookieHelper.get("access_token"); 
+      if (token || cookieToken) {
+         setAuth((prevAuth) => (prevAuth !== true ? true : prevAuth));
+        }
+      }, [token,dispatch]);
 
-    setAuth((prevAuth) => (prevAuth !== loading ? loading : prevAuth));
-  }, [loading]);
+
 
   return (
     <>

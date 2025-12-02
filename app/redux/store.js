@@ -40,6 +40,7 @@ import AstrologerDetail from "./reducer/astrologer/AstrologerDetail.js";
 import sendCallRequestSlice from "./reducer/call/sendCallRequestSlice.js";
 import reviewSlice from "./reducer/auth/reviewSlice.js";
 import giftSlice from "./reducer/giftSlice/giftSlice.js";
+import getCouponList from "./reducer/coupon/getCouponList.js";
 
 
 
@@ -119,6 +120,7 @@ const rootReducer = combineReducers({
  send_request_call:sendCallRequestSlice,
  review:reviewSlice,
  gift:giftSlice,
+ getcoupon:getCouponList,
 
   [astrologyApi.reducerPath]: astrologyApi.reducer
 });
