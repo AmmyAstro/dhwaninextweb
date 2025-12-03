@@ -33,7 +33,7 @@ const loadIcon = (name) =>
   dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
 
 const FaCheckDouble = loadIcon("FaCheckDouble");
-const FaUpload = loadIcon("FaUpload");
+
 
 const UserChat = ({
   room_Id,
@@ -47,7 +47,7 @@ const UserChat = ({
 }) => {
   const router = useRouter();
   const dispatch = useDispatch();
-  const { statusCode } = useSelector((state) => state.recharge_payment);
+  const { statusCode,loading:rechargeloading } = useSelector((state) => state.recharge_payment);
 
   const { responseData, chatCode, loading: chatloading } = useSelector(
     (state) => state.chat_completed
@@ -746,6 +746,7 @@ const UserChat = ({
             const paymentId = order.payment_id;
             const totalamount = amount;
             const method = order.paymentmethod;
+                  setLoading(false);
 
             dispatch(
               sendPaymentDetail({ userId, paymentId, totalamount, method })
@@ -764,7 +765,7 @@ const UserChat = ({
         },
       };
 
-      setLoading(false);
+
 
       const razor = new window.Razorpay(options);
       razor.open();
@@ -773,6 +774,19 @@ const UserChat = ({
     } finally {
     }
   }
+
+  const isLoading = chatloading || tempLoading || reviewloading || loading || rechargeloading;
+
+let loadingMessage = "";
+if (chatloading) loadingMessage = "Loading chat...";
+else if (tempLoading) loadingMessage = "Please Wait...";
+else if (reviewloading) loadingMessage = "Loading review...";
+else if (loading) loadingMessage = "Loading...";
+else if (rechargeloading) loadingMessage = "Processing payment...";
+
+
+
+
 
   return (
     <div className="flex items-center justify-center h-full w-full ">
@@ -1267,9 +1281,11 @@ const UserChat = ({
           </div>
         )}
       </div>
-      <AlertLoading show={chatloading} title="Please Waiting..." />
-      <AlertLoading show={tempLoading} title="Please Waiting..." />
-      <AlertLoading show={reviewloading} title="Please Waiting ..." />
+
+
+
+      <AlertLoading show={isLoading} title={loadingMessage} />
+
 
     </div>
   );

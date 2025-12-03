@@ -4,7 +4,7 @@ import PayOPT from "../Smcompo/Paycomp/PayOPT";
 import { formatDate, gst, rechargepercentage, totalAmount } from "../../app/helper/helper";
 import { MdCancel, RiCoupon2Fill } from "../../app/icons/icons";
 import { useDispatch, useSelector } from "react-redux";
-import {sendRequestCoupon} from "../../app/redux/reducer/coupon/getCouponList";
+import { sendRequestCoupon } from "../../app/redux/reducer/coupon/getCouponList";
 
 
 
@@ -17,28 +17,28 @@ export default function CartPage({ rechargedata }) {
 
   const [gstamount, setGstAmount] = useState(gst(rechargedata?.package_amount));
   const total = totalAmount(gstamount, rechargedata?.package_amount);
-  const {loading,couponlist,error}= useSelector((state)=>state.getcoupon);
+  const { loading, couponlist, error } = useSelector((state) => state.getcoupon);
 
 
 
 
-  const listcoupon= useMemo(()=>{
-  return couponlist?.data;
-  },[couponlist])
+  const listcoupon = useMemo(() => {
+    return couponlist?.data;
+  }, [couponlist])
 
 
 
 
 
-  
 
-const dispatch= useDispatch();
+
+  const dispatch = useDispatch();
 
 
   const [coupon, setCoupon] = useState({
     couponname: null,
     couponprice: 0,
-    coupon_id:0,
+    coupon_id: 0,
   });
   useEffect(() => {
     if (searchParams.get("showProDetail") === "false") {
@@ -53,13 +53,13 @@ const dispatch= useDispatch();
     setOpenCoup(false);
   };
 
-  const apply_coupon = (coupon, price,id) => {
+  const apply_coupon = (coupon, price, id) => {
 
-    const percentage=rechargepercentage(rechargedata?.package_amount,price);
-     setCoupon({
+    const percentage = rechargepercentage(rechargedata?.package_amount, price);
+    setCoupon({
       couponname: coupon,
       couponprice: percentage || 0,
-      coupon_id:id,
+      coupon_id: id,
     });
     setOpenCoup(false);
   };
@@ -68,14 +68,16 @@ const dispatch= useDispatch();
     setOpenCoup(true);
   };
 
-  useEffect(()=>{
+  useEffect(() => {
     dispatch(sendRequestCoupon());
 
-  },[dispatch])
+  }, [dispatch])
 
-  // const noCoupon = () => {
-  //   coupon?.couponname = null;
-  // };
+  const coupnclose = () => {
+   setCoupon(false);
+   setOpenCoup(false);
+
+  };
 
   return (
     <div className="text-gray-500 lg:w-[80%] w-full   md:p-4 p-2 bg-white rounded-xl shadow-md flex flex-col gap-3 my-2 md:my-8 place-self-center">
@@ -145,52 +147,52 @@ const dispatch= useDispatch();
                     </button>
                   </div>
                   <div className="flex flex-col items-center justify-center gap-2  p-5">
-                    <div className="CouponsSection_mainD flex items-center justify-between w-70">
-                      <span  >Continue without Coupon</span>     
-                      <button 
+                    <div className="coup-css flex items-center justify-between w-70">
+                      <span className="text-xs"  >Continue without Coupon</span>
+                      <button onClick={coupnclose}
                         className="flex px-2 cursor-pointer py-0.5 rounded-full border border-gray-300 bg-purple-400 text-[12px] text-white">
                         Click
                       </button>
                     </div>
 
-{
-  listcoupon?.length === 0 ? (
-    <p className="text-gray-500 text-sm">No coupon history found</p>
-  ) : (
-    listcoupon?.map((item, index) => (
-      <div
-        key={index}
-        className="CouponsSection_mainD flex flex-col gap-0 w-70"
-      >
-        <div className="flex items-center justify-between">
-          <span className="CouponsSection_couponCodeTitle">
-            <h6 className="font-bold text-purple-500">
-              {item?.code}
-            </h6>
-          </span>
+                    {
+                      listcoupon?.length === 0 ? (
+                        <p className="text-gray-500 text-sm">No coupon history found</p>
+                      ) : (
+                        listcoupon?.map((item, index) => (
+                          <div
+                            key={index}
+                            className="coup-css flex flex-col gap-0 w-70"
+                          >
+                            <div className="flex items-center justify-between">
+                              <span className="CouponsSection_couponCodeTitle">
+                                <h6 className="font-bold text-purple-500">
+                                  {item?.code}
+                                </h6>
+                              </span>
 
-          <button
-            onClick={() => apply_coupon(item?.code, item?.percentage,item?.id)}
-            className="flex px-2 cursor-pointer py-1 rounded-full border border-gray-300 bg-purple-400 text-sm text-white"
-            data-coupon={item?.code}
-          >
-            Apply
-          </button>
-        </div>
+                              <button
+                                onClick={() => apply_coupon(item?.code, item?.percentage, item?.id)}
+                                className="flex px-2 cursor-pointer py-1 rounded-full border border-gray-300 bg-purple-400 text-sm text-white"
+                                data-coupon={item?.code}
+                              >
+                                Apply
+                              </button>
+                            </div>
 
-        <div className="text-sm font-semibold">
-          Cashback of ₹ {item?.percentage}
-        </div>
+                            <div className="text-sm font-semibold">
+                              Cashback of ₹ {item?.percentage}
+                            </div>
 
-        <small>Expires on: {formatDate(item?.end_date)}</small>
-      </div>
-    ))
-  )
-}
+                            <small>Expires on: {formatDate(item?.end_date)}</small>
+                          </div>
+                        ))
+                      )
+                    }
 
 
 
-                 
+
 
 
                   </div>
@@ -209,7 +211,7 @@ const dispatch= useDispatch();
           oriamount={rechargedata?.package_amount}
           coupon_id={coupon?.coupon_id || 0}
           couponprice={coupon?.couponprice || 0}
-        
+
         />
       </div>
     </div>

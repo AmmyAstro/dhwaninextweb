@@ -1385,7 +1385,7 @@ body {
 
 
 /* coupon css */
-.CouponsSection_mainD{    padding: 10px;
+.coup-css{    padding: 10px;
     background: #dfc7fd6b;
     border-radius: 8px;
     -webkit-border-radius: 8px;
@@ -1394,7 +1394,7 @@ body {
     position: relative;
 }
 
-.CouponsSection_mainD::before {
+.coup-css::before {
     left: -19px;
     top: 45%;
     border-radius: 50%;

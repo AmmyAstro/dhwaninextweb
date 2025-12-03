@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState,memo } from "react";
+import React, { useEffect, useState, memo } from "react";
 import { createPortal } from "react-dom";
 
 import toast from "react-hot-toast";
@@ -27,7 +27,7 @@ const variantClasses = {
     "bg-gradient-to-r from-[#6a4dbc] to-[#f2994a] shadow-lg px-3 py-1.5 hover:scale-102 rounded-full text-white text-sm ",
 };
 
- function CustomButton({
+function CustomButton({
   type = "button",
   onClick,
   className = "",
@@ -43,21 +43,21 @@ const variantClasses = {
 
 
 
-  const {token}= useSelector((state=>state.auth));
+  const { token } = useSelector((state => state.auth));
 
-   useEffect(() => {
-    const cookieToken = cookieHelper.get("access_token"); 
+  useEffect(() => {
+    const cookieToken = cookieHelper.get("access_token");
     if (token || cookieToken) {
       setIsMounted(true);
     }
   }, [token]);
 
   const loginpopup = () => {
-    
-          
+
+
     toast.error(`${t?.pop?.pop1 || "You Are Offline. Please Connect to Login"}`);
-        
-   
+
+
   };
 
   return (
