@@ -595,7 +595,7 @@ const UserChat = ({
         socket.emit("send_message", {
           sender_id,
           room_id: roomId,
-          received_id,
+          received_id: parseInt(received_id),
           message: messageToSend,
           sender: "user",
           image: imageBase64,
