@@ -7,12 +7,14 @@ const CHAT_MICRO = process.env.NEXT_PUBLIC_CHAT_MICRO || "http://localhost:8001/
 const ASTROLOGY_API_BASE_URL = process.env.NEXT_PUBLIC_ASTROLOGY_API_BASE_URL || "https://json.astrologyapi.com/";
 export const customer_url =  process.env.customer_url || "https://customer-dashboard-1-1piy.onrender.com/dashboard";
 
+export const graphqlEndpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "http://localhost:5002/graphql";
+
 export const API_ENDPOINTS = {
   CHAT_HISTORY: `${API_BASE_URL}expertchathistory?expert_id=1191`,
   CALL_HISTORY: `${API_BASE_URL}call-history`,
   LOGIN_DASHBOARD: `${API_BASE_URL}login`,
   CUSTOMER_LOGIN: `${API_AUTH_URL}auth/login`,
-  ASTROLOGER_LIST: `${API_BASE_URL}astrologer/list`,
+  ASTROLOGER_LIST: ``,
   CUSTOMER_INTAKE_DATA: `${API_AUTH_URL}user/intake_data`,
   RECHARGE_PACKAGE: `${PAYMENT_MICRO}recharge/pack`,
   PAYMENT_DETAIL: `${PAYMENT_MICRO}payment/detail`,
@@ -39,6 +41,9 @@ export const API_ENDPOINTS = {
   USERNAME_UPDATE : `${API_AUTH_URL}auth/username`,
   COUPON_LIST:`${PAYMENT_MICRO}couponlist`
 };
+
+
+
 
 
 export const getAuthHeaders = () => {
