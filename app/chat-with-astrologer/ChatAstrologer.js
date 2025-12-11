@@ -12,6 +12,9 @@ import {
 
 
 export default function ChatAstrologer({ serverdata }) {
+   
+
+
      const { messages: t } = useLanguage();
      const dispatch = useDispatch();
      const [search, setSearch] = useState("");
@@ -21,9 +24,11 @@ export default function ChatAstrologer({ serverdata }) {
      const debounceTimeout = useRef(null);
  
      const { data = {}, loading } = useSelector((state) => state.astrologerReducer);
+
+
  
      // eslint-disable-next-line react-hooks/exhaustive-deps
-     const allAstrologers = Array.isArray(data.sortedAstrologers) ? data.sortedAstrologers : [];
+     const allAstrologers = Array.isArray(data?.sortedAstrologers) ? data?.sortedAstrologers : [];
  
  
  
@@ -69,12 +74,13 @@ export default function ChatAstrologer({ serverdata }) {
      const loadAstrologers = useCallback(() => {
          if (
              page === 1 &&
-             serverdata?.sortedAstrologers?.length > 0 &&
+             serverdata?.data?.length > 0 &&
              allAstrologers.length === 0
          ) {
+            console.log("Using serverdata for initial load");
              dispatch(
                  fetchAstrologersSuccess({
-                     sortedAstrologers: serverdata?.sortedAstrologers,
+                     sortedAstrologers: serverdata?.data || [],
                      total: serverdata?.total,
                      page: 1,
                  })

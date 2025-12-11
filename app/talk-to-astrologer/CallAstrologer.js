@@ -73,12 +73,12 @@ export default function CallAstrologer({ serverdata }) {
     const loadAstrologers = useCallback(() => {
         if (
             page === 1 &&
-            serverdata?.sortedAstrologers?.length > 0 &&
+            serverdata?.data?.length > 0 &&
             allAstrologers.length === 0
         ) {
             dispatch(
                 fetchAstrologersSuccess({
-                    sortedAstrologers: serverdata?.sortedAstrologers,
+                    sortedAstrologers: serverdata?.data || [],
                     total: serverdata?.total,
                     page: 1,
                 })
