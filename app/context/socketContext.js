@@ -18,12 +18,14 @@ export const SocketProvider = ({ children }) => {
  const token = cookieHelper.get("access_token")
    const socketInstance = io(SOCKET_URL, { 
     transports: ['websocket', 'polling'],
-    // auth: {
-    //   token: token  
-    // }
+    auth: {
+      token: token  
+    }
   });
 
     socketInstance.on('connect', () => {
+
+      console.log('Socket connected:', socketInstance.id);
       setLoading(false); 
     });
 
