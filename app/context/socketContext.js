@@ -6,9 +6,9 @@ import React, { createContext, useState, useEffect } from 'react';
 import { io } from 'socket.io-client';
 
 const SocketContext = createContext();
-const SOCKET_URL = "https://chatmicroservice.onrender.com";
+// const SOCKET_URL = "https://chatmicroservice.onrender.com";
 
-// const SOCKET_URL = "http://localhost:8001";
+const SOCKET_URL = "http://localhost:8001";
 
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
@@ -18,9 +18,9 @@ export const SocketProvider = ({ children }) => {
  const token = cookieHelper.get("access_token")
    const socketInstance = io(SOCKET_URL, { 
     transports: ['websocket', 'polling'],
-    auth: {
-      token: token  
-    }
+    // auth: {
+    //   token: token  
+    // }
   });
 
     socketInstance.on('connect', () => {
