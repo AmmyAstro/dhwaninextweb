@@ -33,6 +33,7 @@ import { useLanguage } from "../app/context/LangContext";
 import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Astronewcard() {
+    const busySet = new Set();
   const { messages: t } = useLanguage();
 
   useScrollZoom(".setup-wrap");
@@ -112,15 +113,17 @@ export default function Astronewcard() {
       return;
     }
 
-    socket.on("astrologer_request_busy", (data) => {
-      setBusyAstros((prev) => {
-        const id = parseInt(data.astro_id);
-        if (!prev.includes(id)) {
-          return [...prev, id];
-        }
-        return prev;
-      });
-    });
+ socket.on("astrologer_request_busy", (data) => {
+  const id = Number(data?.astro_id);
+
+  if (busySet.has(id)) {
+    console.log(`Astrologer ID ${id} is already marked as busy.`);
+    return;
+  }
+
+  busySet.add(id);
+  setBusyAstros([...busySet]);
+});
 
     const handleFree = (data) => {
       const id = parseInt(data.astro_id);

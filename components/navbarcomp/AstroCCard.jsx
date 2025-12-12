@@ -18,6 +18,7 @@ const FaStarHalfAlt = loadIcon("FaStarHalfAlt");
 
 
 function AstroCCard({ mode = "chat", data = [], loading }) {
+     const busySet = new Set();
   const { messages: t } = useLanguage();
   const socket = useContext(SocketContext);
   const [busyAstros, setBusyAstros] = useState([]);
@@ -51,15 +52,19 @@ function AstroCCard({ mode = "chat", data = [], loading }) {
       return;
     }
 
-    socket.on("astrologer_request_busy", (data) => {
-      setBusyAstros((prev) => {
-        const id = parseInt(data.astro_id);
-        if (!prev.includes(id)) {
-          return [...prev, id];
-        }
-        return prev;
-      });
-    });
+socket.on("astrologer_request_busy", (data) => {
+  const id = Number(data?.astro_id);
+
+  if (busySet.has(id)) {
+    console.log(`Astrologer ID ${id} is already marked as busy.`);
+    return;
+  }
+
+  busySet.add(id);
+
+  console.log(`Astrologer ID ${id} marked as busy. Current busy astrologers:`, Array.from(busySet));
+  setBusyAstros([...busySet]);
+});
 
     const handleFree = (data) => {
 
@@ -225,7 +230,7 @@ function AstroCCard({ mode = "chat", data = [], loading }) {
                         >
                           <h5 className="text-white">{buttonLabel}</h5>
                         </CustomButton>
-                      ) : busyAstros.includes(astro?.id) ? (
+                      ) : Number(busyAstros.includes(Number(astro?.id))) ? (
                         <CustomButton aria-label={`Astrologer ${astro.full_name} is busy`} variant="yellow" onClick={astrologerbusy}>
                           <h5 className="text-white">{t?.astrocard?.busy || ""}</h5>
                         </CustomButton>
