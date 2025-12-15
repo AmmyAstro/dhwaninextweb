@@ -1,6 +1,6 @@
 import Banner from "./Banner";
 import Astronewcard from "./Astronewcard";
-
+import SpinnerHome from "./Custom/SpinnerHome";
 
 // Lazy islands
 import ProblembaseLazy from "./Custom/Problembase.lazy";
@@ -21,7 +21,7 @@ export default function Mainhomecom() {
       {/* SERVER (fast!) */}
       <Banner />
       <Astronewcard />
-
+<SpinnerHome/>
 
       {/* CLIENT lazy islands */}
       <ProblembaseLazy />

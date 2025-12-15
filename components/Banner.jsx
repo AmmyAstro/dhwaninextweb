@@ -17,9 +17,9 @@ const slides = [
 const SwiperStyles = dynamic(() => import("./Custom/SwiperStyles"), { ssr: false });
 
 export default function Banner() {
-  
+
   return (
-    <div className="slider-banner-home w-full overflow-hidden">
+    <div className="slider-banner-home w-full overflow-hidden ">
       <SwiperStyles />
 
       <Swiper
@@ -56,6 +56,7 @@ export default function Banner() {
           </SwiperSlide>
         ))}
       </Swiper>
+    
     </div>
   );
 }
