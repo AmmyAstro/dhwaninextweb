@@ -9,10 +9,10 @@ import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokun
 import Myday from "@/components/Kundli/Kundliinter/Myday/Myday";
 import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
 import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
-import Sadhesati from "@/components/Kundli/Kundliinter/Sadhesati/Sadhesati";
 import Suggestion from "@/components/Kundli/Kundliinter/Suggestion/Suggestion";
 import Ascendant from "@/components/Kundli/Kundliinter/Ascendant/Ascendant";
 import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
+// import Sadhesati from "@/components/Kundli/Kundliinter/Sadhesati/Sadhesati";
 
 export default function Kundlipage() {
   const params = useParams();
@@ -36,7 +36,7 @@ export default function Kundlipage() {
     mydaytoday: Myday,
     nakshatra: Nakshatra,
     lalkitab: Lalkitab,
-    sadhesati: Sadhesati,
+    // sadhesati: Sadhesati,
     suggestion: Suggestion,
     ascendant: Ascendant,
     charyogini: Charyogd,

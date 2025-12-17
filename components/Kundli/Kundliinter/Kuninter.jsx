@@ -11,6 +11,7 @@ export default function Kuninter() {
   useScrollZoom(".head-wrap");
   const router = useRouter();
   const formData = useSelector((state) => state.daUserForm, shallowEqual) || {};
+  // console.log("uuuuuuuuuuuuuuuuuuuuuuu", formData);
 
   const kundlicards = [
     {
@@ -43,12 +44,12 @@ export default function Kuninter() {
       named: "Kundli Milan (Guna Milan)",
       href: "/inKundli/getKundlipage/matchkundli",
     },
-  {
-    name: "Numerology",
-    img: "/ds-img/num.webp",
-    named: "Your Lucky number is...",
-    href: "/inKundli/getKundlipage/numerokundli",
-  },
+    {
+      name: "Numerology",
+      img: "/ds-img/num.webp",
+      named: "Your Lucky number is...",
+      href: "/inKundli/getKundlipage/numerokundli",
+    },
     {
       name: "My Day Today",
       img: "/ds-img/k5.webp",
@@ -105,26 +106,60 @@ export default function Kuninter() {
     },
   ];
 
+
+  const buildQueryString = (data) => {
+    const params = new URLSearchParams({
+      day: data.day,
+      month: data.month,
+      year: data.year,
+      hour: data.hour,
+      min: data.min,
+      lat: data.lat,
+      lon: data.lon,
+      tzone: data.tzone,
+    });
+
+    return params.toString();
+  };
+
+
   const handleCardClick = (href) => {
-    const requiredFields = ['day', 'month', 'year', 'hour', 'min', 'lat', 'lon', 'tzone', "birthplace"];
+    const requiredFields = [
+      "day",
+      "month",
+      "year",
+      "hour",
+      "min",
+      "lat",
+      "lon",
+      "tzone",
+    ];
 
     const missingFields = requiredFields.filter(
       (field) => formData?.[field] === undefined || formData?.[field] === null
     );
 
     if (missingFields.length > 0) {
-      // console.warn('Missing Fields:', missingFields);
-      alert('Please fill all required form inputs in Kundalimain form first!');
+      alert("Please fill all required form inputs in Kundalimain form first!");
       return;
     }
- window.scrollTo({ top: 0, behavior: "smooth" });
-    router.push(href);
-  };
+
+     console.log("CLIENT Redux formData:", formData);
+
+  const queryString = buildQueryString(formData);
+  console.log("CLIENT queryString:", queryString);
+  console.log("CLIENT final URL:", `${href}?${queryString}`);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+
+    router.push(`${href}?${queryString}`);
+  };  
+
 
   return (
     <section className="w-full flex flex-col items-center justify-between  md:p-5 p-2 gap-8">
       <div className="w-full grid md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4">
-      
+
         {kundlicards.map((kunca, index) => (
 
           <button aria-label={`Navigate to ${kunca.name}`} key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-black shadow-lg rounded-2xl hover:scale-102 gap-2 md:p-3 p-2 flex flex-col items-center justify-center">

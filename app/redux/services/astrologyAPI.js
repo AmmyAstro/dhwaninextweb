@@ -216,29 +216,29 @@ export const astrologyApi = createApi({
       }),
     }),
 
-    getSadheSati: builder.mutation({
-      query: (body) => ({
-        url: 'sadhesati_current_status',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getSadheSati: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'sadhesati_current_status',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getSadheReme: builder.mutation({
-      query: (body) => ({
-        url: 'sadhesati_remedies',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getSadheReme: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'sadhesati_remedies',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getSadheDetails: builder.mutation({
-      query: (body) => ({
-        url: 'sadhesati_life_details',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getSadheDetails: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'sadhesati_life_details',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
     getPujaSugg: builder.mutation({
       query: (body) => ({

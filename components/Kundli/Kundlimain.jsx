@@ -7,7 +7,7 @@ import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Kundlioth from "../Smcompo/Kundlioth";
-import Bestsell from "../Smcompo/Bestsell";
+import Bestsell from "../Smcompo/Bestsell/Bestsell";
 import Sidebanner from "../Smcompo/Sidebanner";
 import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
@@ -102,7 +102,18 @@ const Kundlimain = () => {
       await getBirthDetails(payload).unwrap();
 
 
-      router.push("/inKundli/getKundlipage");
+   router.push(
+  `/inKundli/getKundlipage` +
+  `?day=${day}` +
+  `&month=${month}` +
+  `&year=${year}` +
+  `&hour=${hour}` +
+  `&min=${min}` +
+  `&lat=${formData.lat}` +
+  `&lon=${formData.lon}` +
+  `&tzone=${formData.tzone}`
+);
+
       setAlert(false);
 
     } catch (err) {
@@ -167,6 +178,7 @@ const Kundlimain = () => {
             <div className=" w-full relative  col-span-4 p-4 bg-purple-200 shadow-lg rounded-2xl place-self-center">
               <h2 className="text-xl mt-3 font-semibold mb-5 text-center text-purple-700">
                 {t?.kform?.head || "Get Personalized Kundli - Enter Your Details"}              </h2>
+
               <form
                 onSubmit={handleSubmit}
                 className="max-w-md mx-auto flex flex-col gap-4 px-4"

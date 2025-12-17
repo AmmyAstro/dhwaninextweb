@@ -1,3 +1,5 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Sonsie+One&display=swap');
 @import 'flowbite';
 @source "../node_modules/flowbite-datepicker";
 @import "tailwindcss";
@@ -30,6 +32,65 @@
 }
 
 
+/* snow conatiner  */
+.snowflake {
+  position: fixed;
+  top: -20px;
+  color: rgb(255, 255, 255);
+  z-index: 999999999;
+  pointer-events: none;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}
+
+.snow-container {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: transparent !important;
+    pointer-events: none;
+    display: block;
+}
+
+
+
+element.style {
+    font-size: 22.7431px;
+    left: 58.3453vw;
+    animation-duration: 9.46637s;
+    transform: translateX(-14.7723px);
+    color: rgb(255, 255, 255);
+}
+.snowflake {
+    position: absolute;
+    top: -30px;
+    opacity: 0.5;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+
+@keyframes fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.5;
+  }
+}
+
+
+
 /* Popup */
 .popup-overlay {
   position: fixed;
@@ -43,8 +104,8 @@
 
 .popup-content {
   background: white;
-  width: 330px;
-  height: 380px;
+  width: 650px;
+  height: 400px;
   border-radius: 20px;
   padding: 20px;
   position: relative;
@@ -59,6 +120,7 @@
   height: 260px;
   transition: transform 5s cubic-bezier(0.22, 0.61, 0.36, 1);
   margin: auto;
+      bottom: 90px;
 }
 
 /* Arrow */
@@ -71,9 +133,26 @@
   position: absolute;
   top: 8px;
   left: 50%;
-  transform: translateX(-50%);
-}
+  /* transform: translateX(-50%); */
+  transform: rotate(180deg) translateX(50%);
+  z-index: 100;
 
+}
+.text-spin {
+  font-family: "Sonsie One", system-ui;
+   font-weight: 600;
+  font-size: 1.2rem;
+}
+.arr-img{
+  transform: rotate(180deg) translateX(-290%);
+  position: absolute;
+  height: 12vh;
+  z-index: 9;
+}
+.path-gr{
+  background: #2a9b7b !important;
+  background: radial-gradient(circle,rgba(42, 155, 123, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(165, 237, 83, 0.99) 100%);
+}
 /* Button */
 .spin-btn {
   margin-top: 20px;
