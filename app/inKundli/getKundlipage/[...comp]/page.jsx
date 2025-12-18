@@ -3,7 +3,7 @@
 import { useParams } from "next/navigation";
 import Basichart from "@/components/Kundli/Kundliinter/Basichart";
 import General from "@/components/Kundli/Kundliinter/Generallife/General";
-import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
+// import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
 import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/KundliMilanPage";
 import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 import Myday from "@/components/Kundli/Kundliinter/Myday/Myday";
@@ -30,7 +30,7 @@ export default function Kundlipage() {
   const kundliinteral = {
     kundlibasic1: Basichart,
     generalpred: General,
-    doshakundli: Doshas, 
+    // doshakundli: Doshas, 
     matchkundli: Matchkuinter, 
     numerokundli: Numerokundli,
     mydaytoday: Myday,

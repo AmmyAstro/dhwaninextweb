@@ -1,17 +1,9 @@
-'use client';
+"use client";
 
 import { useState } from "react";
 import Image from "next/image";
-import { useSelector } from "react-redux";
-import {
-    useGetKalDoshaMutation,
-    useGetManglikDoshaMutation,
-    useGetPitraDoshaMutation,
-    useGetSadeSatiDoshaMutation,
-} from "@/app/redux/services/astrologyAPI";
 import CustomButton from "@/components/Custom/CustomButton";
 import { useRouter } from "next/navigation";
-import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
 
 const DOSHAS = [
     { id: "manglik", name: "Manglik Dosha", img: "/ds-img/mars.gif" },
@@ -20,83 +12,67 @@ const DOSHAS = [
     { id: "sade", name: "Sade Sati", img: "/ds-img/uranus.gif" },
 ];
 
-export default function Doshas() {
-    const daUserForm = useSelector((state) => state.daUserForm);
+export default function Doshas({
+    manglikData,
+    kalSharpData,
+    pitraDoshaData,
+    satiData,
+}) {
+    console.log("CLIENT Doshas PROPS:", {
+        manglikData,
+        kalSharpData,
+        pitraDoshaData,
+        satiData,
+    });
+
     const [active, setActive] = useState("manglik");
-    const [show, setShow] = useState(true);
+    const router = useRouter();
 
-   
-    const [getManglik] = useGetManglikDoshaMutation();
-    const [getKal] = useGetKalDoshaMutation();
-    const [getPitra] = useGetPitraDoshaMutation();
-    const [getSade] = useGetSadeSatiDoshaMutation();
-
-
-    const { mainData, extraData, loading, error } = useAPIFetchMHook(
-        getManglik,      
-        daUserForm,      
-        null,            
-        true,            
-        "",               
-        [getKal, getPitra, getSade] 
-    );
-
-   
     const dataMap = {
-        manglik: mainData,
-        kal: extraData[0],
-        pitra: extraData[1],
-        sade: extraData[2],
-    };
-
-    const handleTabChange = (id) => {
-        setShow(false);
-        setTimeout(() => {
-            setActive(id);
-            setShow(true);
-        }, 150);
+        manglik: manglikData,
+        kal: kalSharpData,
+        pitra: pitraDoshaData,
+        sade: satiData,
     };
 
     const Info = ({ label, value, block }) => (
         <div className="mb-2 text-sm text-black">
             <strong>{label}:</strong>{" "}
-            {block ? <div dangerouslySetInnerHTML={{ __html: value }} /> : <span>{value}</span>}
+            {block ? (
+                <div dangerouslySetInnerHTML={{ __html: value }} />
+            ) : (
+                <span>{String(value)}</span>
+            )}
         </div>
     );
 
-    const router = useRouter();
     const goToRem = () => {
         router.push(`/inKundli/getKundlipage/suggestion`);
         window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     const renderDetails = () => {
-        if (loading) {
+        const dosha = dataMap[active];
+
+        if (!dosha) {
             return (
-                <div className="flex justify-center flex-col gap-4 items-center h-32">
-                    <span className="loader-all"></span>
-                    <span className="ml-3 text-purple-600 font-medium">
-                        Loading Reports...
-                    </span>
-                </div>
+                <p className="text-center text-gray-500">
+                    No data available for this dosha.
+                </p>
             );
         }
-
-        if (!dataMap[active]) {
-            return <p className="text-center text-gray-500">No data available for this dosha.</p>;
-        }
-
-        const dosha = dataMap[active];
-        
 
         switch (active) {
             case "manglik":
                 return (
                     <>
-                        <Info label="Manglik Dosha Present" value={dosha.is_present ?? dosha.present ? "Yes" : "No"} />
+                        <Info label="Manglik Dosha Present" value={dosha.is_present ? "Yes" : "No"} />
                         <Info label="Manglik Status" value={dosha.manglik_status} />
                         <Info label="Percentage" value={`${dosha.percentage_manglik_present}%`} />
-                        <Info label="After Cancellation" value={`${dosha.percentage_manglik_after_cancellation}%`} />
+                        <Info
+                            label="After Cancellation"
+                            value={`${dosha.percentage_manglik_after_cancellation}%`}
+                        />
                         <Info label="Report" value={dosha.manglik_report} block />
                     </>
                 );
@@ -104,7 +80,7 @@ export default function Doshas() {
             case "kal":
                 return (
                     <>
-                        <Info label="Kalsharp Dosha Present" value={dosha.is_present ?? dosha.present ? "Yes" : "No"} />
+                        <Info label="Kalsharp Dosha Present" value={dosha.present ? "Yes" : "No"} />
                         <Info label="Type" value={dosha.type} />
                         <Info label="Name" value={dosha.name} />
                         <Info label="House Affected" value={dosha.report?.house_id} />
@@ -116,23 +92,26 @@ export default function Doshas() {
             case "pitra":
                 return (
                     <>
-                        <Info label="Pitra Dosha Present" value={dosha.is_pitri_dosha_present?? dosha.is_pitri_dosha_present ? "Yes" : "No"} />
+                        <Info
+                            label="Pitra Dosha Present"
+                            value={dosha.is_pitri_dosha_present ? "Yes" : "No"}
+                        />
                         <Info label="What is it?" value={dosha.what_is_pitri_dosha} block />
                         <Info label="Causes" value={dosha.rules_matched} block />
                         <Info label="Conclusion" value={dosha.conclusion} block />
-                        <Info label="Pitra Dosha Effects" value={dosha.effects} block />
+                        <Info label="Effects" value={dosha.effects} block />
                     </>
                 );
 
             case "sade":
                 return (
                     <>
-                        <Info label="SadeSati Present" value={dosha.sadhesati_status ?? dosha.sadhesati_status ? "Yes" : "No"} />
-                        <Info label="Saturn Retrograde" value={dosha.is_saturn_retrograde} />
+                        <Info label="Sade Sati Present" value={dosha.sadhesati_status ? "Yes" : "No"} />
+                        <Info label="Saturn Retrograde" value={dosha.is_saturn_retrograde ? "Yes" : "No"} />
                         <Info label="Saturn Sign" value={dosha.saturn_sign} />
                         <Info label="Moon Sign" value={dosha.moon_sign} />
-                        <Info label="Undergoing Sade Sati" value={dosha.is_undergoing_sadhesati} />
-                        <Info label="What is Sade Sati" value={dosha.what_is_sadhesati} />
+                        <Info label="Is Undergoing Sade Sati" value={dosha.is_undergoing_sadhesati ? "Yes" : "No"} />
+                        <Info label="What is Sadhesati?" value={dosha.what_is_sadhesati} block />
                     </>
                 );
 
@@ -147,38 +126,38 @@ export default function Doshas() {
                 • Dosha in Kundli •
             </h2>
 
-            <div className="grid grid-cols-4 justify-center gap-4 mb-6">
-                {DOSHAS.map((d, index) => {
+            <div className="grid grid-cols-4 gap-4 mb-6">
+                {DOSHAS.map((d) => {
                     const doshaData = dataMap[d.id];
-             const isPresent = doshaData && ("is_present" in doshaData ? doshaData.is_present : "present" in doshaData ? doshaData.present : "is_saturn_retrograde" in doshaData ? doshaData.is_saturn_retrograde :"is_pitri_dosha_present" in doshaData ? doshaData.is_pitri_dosha_present : undefined );
+                    const isPresent =
+                        doshaData?.is_present ??
+                        doshaData?.present ??
+                        doshaData?.is_pitri_dosha_present ??
+                        doshaData?.sadhesati_status;
 
                     return (
                         <div
                             key={d.id}
-                            className="bg-linear-to-r from-[#c54e5a6b] to-[#7042ac98] w-full justify-self-center rounded-xl gap-1 shadow-lg p-3 py-3 text-center flex flex-col items-center justify-center"
+                            className="bg-linear-to-r from-[#c54e5a6b] to-[#7042ac98] rounded-xl shadow-lg p-3 text-center flex flex-col items-center"
                         >
                             <Image
                                 src={d.img}
                                 alt={d.name}
-                                width={30}
-                                height={30} unoptimized
-                                className="w-10 h-10 sm:w-14 sm:h-14 mb-0 rounded-full"
+                                width={40}
+                                height={40}
+                                unoptimized
+                                className="rounded-full"
                             />
-                            <span className="sm:text-xs xl:text-base text-[12px] text-white font-semibold w-full rounded-full px-3 py-0">
+                            <span className="text-white font-semibold text-sm mt-1">
                                 {d.name}
                             </span>
-                            <span className="w-[70%] text-xs bg-white rounded-full px-2 py-1 text-gray-800">
-                                Present: <span className="font-semibold text-xs"> {isPresent === undefined ? "Loading..." : isPresent ? "Yes" : "No"} </span>
+                            <span className="text-xs bg-white text-black rounded-full px-2 py-1 mt-1">
+                                Present: <b>{isPresent ? "Yes" : "No"}</b>
                             </span>
-                            <button aria-label={`View details for ${d.name}`}
-                                onClick={() => handleTabChange(d.id)}
-                                className={`flex items-center gap-2 border rounded-full px-4 py-1 text-xs font-semibold transition-all duration-300 ${
-                                    active === d.id
-                                        ? "bg-purple-600 text-white shadow-md border-purple-200"
-                                        : "bg-white text-purple-600 border-purple-200 hover:bg-purple-100"
-                                }`}
-                            >
-                                Click
+                            <button
+                                onClick={() => setActive(d.id)}
+                                className={`mt-2 px-4 py-1 text-xs font-semibold rounded-full ${active === d.id ? "bg-purple-600 text-white" : "bg-[#fff8] text-purple-600"}`} >
+                                View
                             </button>
                         </div>
                     );
@@ -187,9 +166,9 @@ export default function Doshas() {
 
             <div className="p-4 bg-purple-50 shadow-md rounded-lg border-2 border-violet-300">
                 {renderDetails()}
-                <CustomButton aria-label="Check Remedies and Suggestions"
+                <CustomButton
                     onClick={goToRem}
-                    className="px-4 py-1 bg-purple-400 text-white hover:bg-purple-500 text-sm place-self-center rounded-full"
+                    className="mt-4 bg-purple-400 px-3 py-1 text-white hover:bg-purple-500 text-sm rounded-full"
                 >
                     Click to check Remedies and Suggestions
                 </CustomButton>

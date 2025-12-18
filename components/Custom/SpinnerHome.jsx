@@ -49,59 +49,7 @@ export default function SpinnerHome() {
                             height={90}
                             className="arr-img" />
 
-                        {/* <Image
-                            src="/ds-img/ors.png"
-                            alt="spinner"
-                            width={90}
-                            height={90}
-                            className="-mt-1"
-                        />
-
-                        <div
-                            className="wheel-svg"
-                            style={{ transform: `rotate(${angle}deg)` }}>
-                            <svg width="260" height="260" viewBox="0 0 260 260">
-
-                                <circle cx="130" cy="130" r="130" fill="white" />
-
-                                <defs>
-                                    <path id="arc1" d="M130,30 A100,100 0 0,1 217.32,180" />
-                                    <path id="arc2" d="M217.32,180 A100,100 0 0,1 42.67,180" />
-                                    <path id="arc3" d="M42.67,180 A100,100 0 0,1 130,30" />
-                                </defs>
-
-
-                                <path d="M130 130 L130 30 A100 100 0 0 1 217.32 180 Z" fill="#80d8ff" />
-
-
-                                <path d="M130 130 L217.32 180 A100 100 0 0 1 42.67 180 Z" fill="#ffd180" />
-
-
-                                <path d="M130 130 L42.67 180 A100 100 0 0 1 130 30 Z" fill="#ff8a80" />
-
-
-                                <text fontSize="16" fontWeight="600" fill="#000">
-                                    <textPath href="#arc1" startOffset="50%" textAnchor="middle">
-                                        Free Chat
-                                    </textPath>
-                                </text>
-
-                                <text fontSize="16" fontWeight="600" fill="#000">
-                                    <textPath href="#arc2" startOffset="50%" textAnchor="middle">
-                                        Cashback
-                                    </textPath>
-                                </text>
-
-                                <text fontSize="16" fontWeight="600" fill="#000">
-                                    <textPath href="#arc3" startOffset="50%" textAnchor="middle">
-                                        Try Again
-                                    </textPath>
-                                </text>
-
-                            </svg>
-
-
-                        </div> */}
+                     
 
                         <div className="content-wrapper-spin-im">
                             <div className="spinn-app-img head-wrap overflow-hidden">
@@ -109,7 +57,7 @@ export default function SpinnerHome() {
                                 <div
                                     className="wheel-svg mob-app-image"
                                     style={{ transform: `rotate(${angle}deg)` }}>
-                                    <svg width="260" height="260" viewBox="0 0 260 260">
+                                    <svg width="230" height="230" viewBox="0 0 260 260">
 
                                         <circle cx="130" cy="130" r="130" fill="white" />
 

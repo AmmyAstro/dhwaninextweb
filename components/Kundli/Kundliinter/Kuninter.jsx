@@ -36,7 +36,7 @@ export default function Kuninter() {
       name: "Dosha in Kundli",
       img: "/ds-img/k3.png",
       named: "Do you have any Kundli Dosh?",
-      href: "/inKundli/getKundlipage/doshakundli",
+      href: "/inKundli/getKundlipage/doshas",
     },
     {
       name: "Match Horoscope",

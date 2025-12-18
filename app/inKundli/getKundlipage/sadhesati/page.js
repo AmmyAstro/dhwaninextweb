@@ -9,7 +9,7 @@ import {
 import Sadhesati from "@/components/Kundli/Kundliinter/Sadhesati/Sadhesati";
 
 export default async function Page({ searchParams }) {
-  console.log("✅ SERVER searchParams:", searchParams);
+  console.log("✅ SERVER sadhesati searchParams:", searchParams);
 
   const formData = {
     day: Number(searchParams.day),
@@ -22,7 +22,7 @@ export default async function Page({ searchParams }) {
     tzone: Number(searchParams.tzone),
   };
 
-  console.log("✅ SERVER formData:", formData);
+  console.log("✅ SERVER sadhesati formData:", formData);
 
   const [satiData, remeData, detailsData] = await Promise.all([
     fetchSadheSati(formData),
@@ -30,7 +30,7 @@ export default async function Page({ searchParams }) {
     fetchSadheDetails(formData),
   ]);
 
-  console.log("✅ SERVER API RESPONSE:", {
+  console.log("✅ SERVER API sadhesati RESPONSE:", {
     satiData,
     remeData,
     detailsData,

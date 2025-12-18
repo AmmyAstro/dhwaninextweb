@@ -2,12 +2,12 @@
 
 import { useSelector } from "react-redux";
 import { useEffect } from "react";
-import { useGetManglikDoshaMutation } from "@/app/redux/services/astrologyAPI";
+// import { useGetManglikDoshaMutation } from "@/app/redux/services/astrologyAPI";
 
 export default function Manglik() {
   const formData = useSelector((state) => state.daUserForm); 
-  const [fetchManglik, { data: manglik, isLoading, isError }] =
-    useGetManglikDoshaMutation();
+  // const [fetchManglik, { data: manglik, isLoading, isError }] =
+  //   useGetManglikDoshaMutation();
 
 
 useEffect(() => {

@@ -88,37 +88,37 @@ export const astrologyApi = createApi({
       }),
     }),
 
-    getKalDosha: builder.mutation({
-      query: (body) => ({
-        url: 'kalsarpa_details',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getKalDosha: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'kalsarpa_details',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getManglikDosha: builder.mutation({
-      query: (body) => ({
-        url: 'manglik',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getManglikDosha: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'manglik',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getPitraDosha: builder.mutation({
-      query: (body) => ({
-        url: 'pitra_dosha_report',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getPitraDosha: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'pitra_dosha_report',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getSadeSatiDosha: builder.mutation({
-      query: (body) => ({
-        url: 'sadhesati_current_status',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getSadeSatiDosha: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'sadhesati_current_status',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
     getGenPred: builder.mutation({
       query: (body) => ({
@@ -465,10 +465,10 @@ export const {
   useGetPlanetsMutation,
   useGetVimAllMutation,
   useGetGenPredMutation,
-  useGetKalDoshaMutation,
-  useGetManglikDoshaMutation,
-  useGetPitraDoshaMutation,
-  useGetSadeSatiDoshaMutation,
+  // useGetKalDoshaMutation,
+  // useGetManglikDoshaMutation,
+  // useGetPitraDoshaMutation,
+  // useGetSadeSatiDoshaMutation,
   useGetNumeroDetMutation,
   useGetNumeroRepoMutation,
   useGetNumeroFavMutation,
@@ -483,9 +483,9 @@ export const {
   useGetLalDebtMutation,
   useGetLalHousesMutation,
   useGetLalPlanetMutation,
-  useGetSadheSatiMutation,
-  useGetSadheRemeMutation,
-  useGetSadheDetailsMutation,
+  // useGetSadheSatiMutation,
+  // useGetSadheRemeMutation,
+  // useGetSadheDetailsMutation,
   useGetPujaSuggMutation,
   useGetGemSuggMutation,
   useGetRudraSuggMutation,

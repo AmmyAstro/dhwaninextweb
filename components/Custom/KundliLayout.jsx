@@ -156,7 +156,7 @@ export default function KundliLayout({ children }) {
                     </div>
 
                     <div className="kundli-side flex flex-col gap-10 items-center justify-start ">
-                        <Ytvideo />
+                        {/* <Ytvideo /> */}
                         <Bestsell />
                         <Sidebanner />
                     </div>
