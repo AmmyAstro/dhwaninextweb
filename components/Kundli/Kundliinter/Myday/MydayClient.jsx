@@ -1,59 +1,11 @@
 "use client";
 
-import { useSelector } from "react-redux";
-import { useAPIFetchMHook } from "@/Hooks/useAPIFetchMHook";
-import {
-  useGetDailyPredMutation,
-  useGetNumeroPredMutation,
-} from "@/app/redux/services/astrologyAPI";
 import useScrollZoom from "@/Hooks/scrollZoom";
 
-export default function Myday() {
+export default function MydayClient({ daily, numero }) {
   useScrollZoom(".head-wrap");
 
-  const formData = useSelector((state) => state.daUserForm);
-
-  const [getDailyPred] = useGetDailyPredMutation();
-  const [getNumeroPred] = useGetNumeroPredMutation();
-
-  const {
-    mainData,
-    extraData,
-    loading,
-    error,
-  } = useAPIFetchMHook(getDailyPred, formData, null, true, "", [
-    getNumeroPred,
-  ]);
-
-  if (
-    !formData?.day ||
-    !formData?.month ||
-    !formData?.year ||
-    !formData?.hour ||
-    !formData?.min ||
-    !formData?.lat ||
-    !formData?.lon ||
-    !formData?.tzone
-  ) {
-    return <p className="text-center text-gray-400">Waiting for user data...</p>;
-  }
-
-  if (loading) {
-    return (
-      <div className="flex justify-center flex-col gap-4 items-center h-32">
-        <span className="loader-all"></span>
-        <span className="ml-3 text-purple-600 font-medium">
-          Loading Reports...
-        </span>
-      </div>
-    );
-  }
-
-  if (error) {
-    return <p className="text-center text-red-500">{error}</p>;
-  }
-
-  if (!mainData && !extraData?.[0]) {
+  if (!daily && !numero) {
     return (
       <p className="text-center text-red-500">
         Failed to fetch My Day predictions.
@@ -61,19 +13,17 @@ export default function Myday() {
     );
   }
 
-  const daily = { ...mainData };
-  const numero = extraData?.[0] || {};
-
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4 text-[#000]">
-      <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
+      <h5 className="text-sm md:text-xl place-self-center font-semibold">
         <span className="text-red-500">Prediction :</span> of the Day
       </h5>
 
       <section className="basic-details-main w-full flex flex-col gap-6">
         <div className="head-wrap flex flex-col gap-10">
-          {numero?.prediction && (
-            <div className="p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg border border-orange-300">
+
+           {numero?.prediction && (
+            <div className="p-5 rounded-2xl bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg border border-orange-300">
               <h3 className="text-lg text-center font-bold text-black mb-2">
                 Today's Prediction - {numero?.prediction_date}
               </h3>
@@ -82,11 +32,11 @@ export default function Myday() {
               <div className="flex flex-col justify-center md:flex-row gap-5 text-sm font-semibold">
                 <span className="bg-purple-300 flex justify-between items-center px-5 text-base py-2 w-[30%] rounded-full text-black">
                   <span> Lucky Color:</span>{" "}
-                  <span className="font-bold">{numero?.lucky_color}</span>
+                  <span className="font-semibold">{numero?.lucky_color}</span>
                 </span>
                 <span className="bg-purple-300 flex justify-between items-center px-5 text-base w-[30%] py-2 rounded-full text-black">
                   <span>Lucky Number:</span>{" "}
-                  <span className="font-bold">{numero?.lucky_number}</span>
+                  <span className="font-semibold">{numero?.lucky_number}</span>
                 </span>
               </div>
 
@@ -95,11 +45,11 @@ export default function Myday() {
                   <div className="flex flex-col justify-center md:flex-row gap-5 text-sm font-semibold">
                     <span className="bg-purple-300 px-5 flex w-[30%] justify-between items-center text-base py-2 rounded-full text-black">
                       <span>Moon Sign:</span>{" "}
-                      <span className="font-bold">{daily.birth_moon_sign}</span>
+                      <span className="font-semibold">{daily.birth_moon_sign}</span>
                     </span>
                     <span className="bg-purple-300 px-5 flex w-[30%] justify-between items-center text-base py-2 rounded-full text-black">
                       <span>Nakshatra:</span>{" "}
-                      <span className="font-bold">
+                      <span className="font-semibold">
                         {daily.birth_moon_nakshatra}
                       </span>
                     </span>
@@ -110,15 +60,15 @@ export default function Myday() {
           )}
 
           {daily?.prediction &&
-            Object.entries(daily.prediction).map(([key, value], i) => (
+            Object.entries(daily.prediction).map(([key, value]) => (
               <div
-                key={i}
-                className="shadow p-5 rounded-lg bg-purple-100 text-[#000]"
+                key={key}
+                className="shadow p-5 rounded-lg bg-purple-100"
               >
-                <h3 className="text-lg font-bold text-[#7042ac] capitalize mb-1">
+                <h3 className="text-lg font-bold capitalize mb-1 text-[#7042ac]">
                   {key.replace(/_/g, " ")} :
                 </h3>
-                <p className="text-sm leading-relaxed">{value}</p>
+                <p className="text-sm text-gray-600 leading-relaxed">{value}</p>
               </div>
             ))}
         </div>

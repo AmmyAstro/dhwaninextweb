@@ -50,6 +50,29 @@ async function post(endpoint, body) {
 
 
 
+// My Day Prediction
+export async function fetchMyDay(body) {
+    return post("daily_nakshatra_prediction", body);
+}
+
+export async function fetchNumeroDay(body) {
+    return post("numero_prediction/daily", body);
+}
+
+
+// Nakshatra Prediction 
+export const fetchNakPrev = (body) =>
+    post("daily_nakshatra_prediction/previous", body);
+
+
+export const fetchNakToday = (body) =>
+    post("daily_nakshatra_prediction", body);
+
+
+export const fetchNakTomorrow = (body) =>
+    post("daily_nakshatra_prediction/next", body);
+
+
 // Kundli Doshas
 export const fetchManglik = (body) =>
     post("manglik", body);
@@ -59,6 +82,7 @@ export const fetchKalSharp = (body) =>
 
 export const fetchPitraDosha = (body) =>
     post("pitra_dosha_report", body);
+
 
 // Sadhesati APIs
 export const fetchSadheSati = (body) =>
@@ -70,3 +94,47 @@ export const fetchSadheRemedies = (body) =>
 export const fetchSadheDetails = (body) =>
     post("sadhesati_life_details", body);
 
+// Lalkiatab api 
+export const fetchLalKitab = (body) =>
+    post("lalkitab_horoscope", body);
+
+export const fetchLalDebt = (body) =>
+    post("lalkitab_debts", body);
+
+export const fetchLalHouses = (body) =>
+    post("lalkitab_houses", body);
+
+export const fetchLalPlanet = (body) =>
+    post("lalkitab_planets", body);
+
+
+// Puja gemstone rudraksha suggestions
+export const fetchGemSuggestion = (body) =>
+    post("basic_gem_suggestion", body);
+
+export const fetchPujaSuggestion = (body) =>
+    post("puja_suggestion", body);
+
+export const fetchRudraSuggestion = (body) =>
+    post("rudraksha_suggestion", body);
+
+
+// Ascendant report 
+export const fetchGenAscRep = (body) =>
+    post("general_ascendant_report", body);
+
+export const fetchGenNakRep = (body) =>
+    post("general_nakshatra_report", body);
+
+// Char Yogni dasha 
+export const fetchCharDasha = (body) =>
+    post("major_chardasha", body);
+
+export const fetchCurrentCharDasha = (body) =>
+    post("current_chardasha", body);
+
+export const fetchYoginiDasha = (body) =>
+    post("major_yogini_dasha", body);
+
+export const fetchCurrentYoginiDasha = (body) =>
+    post("current_yogini_dasha", body);

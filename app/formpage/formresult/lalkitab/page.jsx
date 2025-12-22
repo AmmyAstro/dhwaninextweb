@@ -1,4 +1,4 @@
-import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
+import Lalkitab from "@/app/inKundli/getKundlipage/lalkitab/LalkitabClient";
 
 
 export default function Lalktb() {

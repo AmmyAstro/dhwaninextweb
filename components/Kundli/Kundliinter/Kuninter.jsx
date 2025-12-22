@@ -54,7 +54,7 @@ export default function Kuninter() {
       name: "My Day Today",
       img: "/ds-img/k5.webp",
       named: "Get predictions about the day",
-      href: "/inKundli/getKundlipage/mydaytoday",
+      href: "/inKundli/getKundlipage/myday",
     },
     // {
     //   name: "Year Analysis",
@@ -84,7 +84,7 @@ export default function Kuninter() {
       name: "Suggestions And Remedies",
       img: "/ds-img/Remedy.webp",
       named: "Free Remedies Suggestion Report",
-      href: "/inKundli/getKundlipage/suggestion",
+      href: "/inKundli/getKundlipage/suggestions",
     },
     {
       name: "Ascendant Report",
@@ -102,7 +102,7 @@ export default function Kuninter() {
       name: "Char / Yogini Dasha",
       img: "/ds-img/k11.png",
       named: "Timing events based on planets",
-      href: "/inKundli/getKundlipage/charyogini",
+      href: "/inKundli/getKundlipage/charyogdasha",
     },
   ];
 
