@@ -1,49 +1,7 @@
-export const dynamic = "force-dynamic";
+// app/inKundli/getKundlipage/doshas/page.js
 
-import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
-import {
-  fetchSadheSati,
-  fetchManglik,
-  fetchKalSharp, fetchPitraDosha,
-} from "../../../api/astroapi.server.js";
+import DoshaClientWrapper from "./DoshaClientWrapper";
 
-
-export default async function Page({ searchParams }) {
-  console.log("✅ SERVER doshaaaaaaaaaaaaaa param:", searchParams);
-
-  const formData = {
-    day: Number(searchParams.day),
-    month: Number(searchParams.month),
-    year: Number(searchParams.year),
-    hour: Number(searchParams.hour),
-    min: Number(searchParams.min),
-    lat: Number(searchParams.lat),
-    lon: Number(searchParams.lon),
-    tzone: Number(searchParams.tzone),
-  };
-
-  console.log("✅ SERVER doshaaaaaaaaaaaaaa formData:", formData);
-
-  const [manglikData, kalSharpData, pitraDoshaData, satiData] = await Promise.all([
-    fetchManglik(formData),
-    fetchKalSharp(formData),
-    fetchPitraDosha(formData),
-    fetchSadheSati(formData),
-  ]);
-
-  console.log("✅ SERVER API doshaaaaaaaaaaaaaa:", {
-    manglikData,
-    kalSharpData,
-    pitraDoshaData,
-    satiData,
-  });
-
-  return (
-    <Doshas
-      manglikData={manglikData}
-      kalSharpData={kalSharpData}
-      pitraDoshaData={pitraDoshaData}
-      satiData={satiData}
-    />
-  );
+export default function Page({ searchParams }) {
+  return <DoshaClientWrapper hash={searchParams.hash} />;
 }

@@ -17,6 +17,10 @@ import CustomInput from "../Custom/CustomInput";
 import CustomButton from "../Custom/CustomButton";
 import { AlertLoading, LocationSelector } from "@/app/common";
 import { useLanguage } from "@/app/context/LangContext";
+import { createKundliHash } from "@/utils/kundliHash";
+import { saveKundli } from "../../lib/kundliStore"
+
+
 const Kundlimain = () => {
   const { messages: t } = useLanguage();
 
@@ -77,7 +81,6 @@ const Kundlimain = () => {
 
     if (!validateForm()) return;
 
-
     try {
       const [year, month, day] = formData.dob.split("-").map(Number);
       const [hour, min] = formData.birthTime.split(":").map(Number);
@@ -95,34 +98,26 @@ const Kundlimain = () => {
         birthplace: formData.birthplace,
       };
 
-      // console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXX Payload:", payload);
 
       dispatch(setdaUserForm(payload));
+
 
       await getBirthDetails(payload).unwrap();
 
 
-   router.push(
-  `/inKundli/getKundlipage` +
-  `?day=${day}` +
-  `&month=${month}` +
-  `&year=${year}` +
-  `&hour=${hour}` +
-  `&min=${min}` +
-  `&lat=${formData.lat}` +
-  `&lon=${formData.lon}` +
-  `&tzone=${formData.tzone}`
-);
+      const kundliHash = createKundliHash(payload);
+      saveKundli(kundliHash, formData);
 
-      setAlert(false);
+      router.push(`/inKundli/getKundlipage?hash=${kundliHash}`);
 
     } catch (err) {
-      // console.error("XXXXXXXXXXXXXXXXXXXXXXXXXXBirth Details API Error:", err);
+
     } finally {
       setAlert(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
   // if (loading) return <div className="flex justify-center flex-col gap-4 items-center h-32">
   //   <span className="loader-all"></span>
   //   <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>

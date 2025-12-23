@@ -1,5 +1,5 @@
 'use client';
-
+import {createKundliHash} from "../../../utils/kundliHash"
 import { useRouter } from 'next/navigation';
 import { useSelector, shallowEqual } from 'react-redux';
 import Image from 'next/image';
@@ -24,7 +24,7 @@ export default function Kuninter() {
       name: "General Life Prediction",
       img: "/ds-img/fnn.jpg",
       named: "Get to know about your nature",
-      href: "/inKundli/getKundlipage/generalPred",
+      href: "/inKundli/getKundlipage/general",
     },
     // {
     //   name: "Western Horoscope",
@@ -107,53 +107,42 @@ export default function Kuninter() {
   ];
 
 
-  const buildQueryString = (data) => {
-    const params = new URLSearchParams({
-      day: data.day,
-      month: data.month,
-      year: data.year,
-      hour: data.hour,
-      min: data.min,
-      lat: data.lat,
-      lon: data.lon,
-      tzone: data.tzone,
-    });
-
-    return params.toString();
-  };
 
 
-  const handleCardClick = (href) => {
-    const requiredFields = [
-      "day",
-      "month",
-      "year",
-      "hour",
-      "min",
-      "lat",
-      "lon",
-      "tzone",
-    ];
 
-    const missingFields = requiredFields.filter(
-      (field) => formData?.[field] === undefined || formData?.[field] === null
-    );
+const handleCardClick = (href) => {
+  const requiredFields = [
+    "day",
+    "month",
+    "year",
+    "hour",
+    "min",
+    "lat",
+    "lon",
+    "tzone",
+  ];
 
-    if (missingFields.length > 0) {
-      alert("Please fill all required form inputs in Kundalimain form first!");
-      return;
-    }
+  const missingFields = requiredFields.filter(
+    (field) => formData?.[field] === undefined || formData?.[field] === null
+  );
 
-     console.log("CLIENT Redux formData:", formData);
+  if (missingFields.length > 0) {
+    alert("Please fill all required form inputs in Kundalimain form first!");
+    return;
+  }
 
-  const queryString = buildQueryString(formData);
-  console.log("CLIENT queryString:", queryString);
-  console.log("CLIENT final URL:", `${href}?${queryString}`);
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  const kundliHash = createKundliHash(formData);
 
-    router.push(`${href}?${queryString}`);
-  };  
+  console.log("CLIENT Kundli Hash:", kundliHash);
+  console.log("CLIENT Final URL:", `${href}?hash=${kundliHash}`);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  
+  router.push(`${href}?hash=${kundliHash}`);
+};
+
 
 
   return (

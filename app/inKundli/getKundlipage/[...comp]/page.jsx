@@ -2,10 +2,10 @@
 
 import { useParams } from "next/navigation";
 import Basichart from "@/components/Kundli/Kundliinter/Basichart";
-import General from "@/components/Kundli/Kundliinter/Generallife/General";
+// import General from "@/components/Kundli/Kundliinter/Generallife/General";
 // import Doshas from "@/components/Kundli/Kundliinter/Kundlidosha/Doshas";
 import Matchkuinter from "@/components/Kundli/Kundliinter/Matchkundli/KundliMilanPage";
-import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
+// import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
 // import Suggestion from "@/components/Kundli/Kundliinter/Suggestion/Suggestion";
 // import Ascendant from "@/components/Kundli/Kundliinter/Ascendant/Ascendant";
 // import Charyogd from "@/app/inKundli/getKundlipage/charyogdasha/page";
@@ -26,10 +26,10 @@ export default function Kundlipage() {
   // Component references
   const kundliinteral = {
     kundlibasic1: Basichart,
-    generalpred: General,
+    // generalpred: General,
     // doshakundli: Doshas, 
     matchkundli: Matchkuinter, 
-    numerokundli: Numerokundli,
+    // numerokundli: Numerokundli,
     // sadhesati: Sadhesati,
     // suggestion: Suggestion,
     // ascendant: Ascendant,

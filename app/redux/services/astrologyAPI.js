@@ -16,37 +16,37 @@ export const astrologyApi = createApi({
   }),
   endpoints: (builder) => ({
 
-    getLalKitab: builder.mutation({
-      query: (body) => ({
-        url: 'lalkitab_horoscope',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getLalKitab: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'lalkitab_horoscope',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getLalDebt: builder.mutation({
-      query: (body) => ({
-        url: 'lalkitab_debts',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getLalDebt: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'lalkitab_debts',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getLalHouses: builder.mutation({
-      query: (body) => ({
-        url: 'lalkitab_houses',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getLalHouses: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'lalkitab_houses',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getLalPlanet: builder.mutation({
-      query: (body) => ({
-        url: 'lalkitab_planets',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getLalPlanet: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'lalkitab_planets',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
     getBirthDetails: builder.mutation({
       query: (body) => ({
@@ -120,101 +120,101 @@ export const astrologyApi = createApi({
     //   }),
     // }),
 
-    getGenPred: builder.mutation({
-      query: (body) => ({
-        url: 'general_nakshatra_report',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getGenPred: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'general_nakshatra_report',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroDet: builder.mutation({
-      query: (body) => ({
-        url: 'numero_table',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroDet: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_table',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroRepo: builder.mutation({
-      query: (body) => ({
-        url: 'numero_report',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroRepo: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_report',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroFav: builder.mutation({
-      query: (body) => ({
-        url: 'numero_fav_time',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroFav: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_fav_time',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroPlace: builder.mutation({
-      query: (body) => ({
-        url: 'numero_place_vastu',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroPlace: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_place_vastu',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroFast: builder.mutation({
-      query: (body) => ({
-        url: 'numero_fasts_report',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroFast: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_fasts_report',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroLord: builder.mutation({
-      query: (body) => ({
-        url: 'numero_fav_lord',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroLord: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_fav_lord',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroMantra: builder.mutation({
-      query: (body) => ({
-        url: 'numero_fav_mantra',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroMantra: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_fav_mantra',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNumeroPred: builder.mutation({
-      query: (body) => ({
-        url: 'numero_prediction/daily',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNumeroPred: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'numero_prediction/daily',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getDailyPred: builder.mutation({
-      query: (body) => ({
-        url: 'daily_nakshatra_prediction',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getDailyPred: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'daily_nakshatra_prediction',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNakPrev: builder.mutation({
-      query: (body) => ({
-        url: 'daily_nakshatra_prediction/previous',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNakPrev: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'daily_nakshatra_prediction/previous',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getNakNext: builder.mutation({
-      query: (body) => ({
-        url: 'daily_nakshatra_prediction/next',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getNakNext: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'daily_nakshatra_prediction/next',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
     // getSadheSati: builder.mutation({
     //   query: (body) => ({
@@ -240,77 +240,77 @@ export const astrologyApi = createApi({
     //   }),
     // }),
 
-    getPujaSugg: builder.mutation({
-      query: (body) => ({
-        url: 'puja_suggestion',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getPujaSugg: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'puja_suggestion',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getGemSugg: builder.mutation({
-      query: (body) => ({
-        url: 'basic_gem_suggestion',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getGemSugg: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'basic_gem_suggestion',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getRudraSugg: builder.mutation({
-      query: (body) => ({
-        url: 'rudraksha_suggestion',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getRudraSugg: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'rudraksha_suggestion',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getGenAscRep: builder.mutation({
-      query: (body) => ({
-        url: 'general_ascendant_report',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getGenAscRep: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'general_ascendant_report',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getGenNakRep: builder.mutation({
-      query: (body) => ({
-        url: 'general_nakshatra_report',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getGenNakRep: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'general_nakshatra_report',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getCharDasha: builder.mutation({
-      query: (body) => ({
-        url: 'major_chardasha',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getCharDasha: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'major_chardasha',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getCurrentD: builder.mutation({
-      query: (body) => ({
-        url: 'current_chardasha',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getCurrentD: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'current_chardasha',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getYogDasha: builder.mutation({
-      query: (body) => ({
-        url: 'major_yogini_dasha',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getYogDasha: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'major_yogini_dasha',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
-    getCrtYogD: builder.mutation({
-      query: (body) => ({
-        url: 'current_yogini_dasha',
-        method: 'POST',
-        body,
-      }),
-    }),
+    // getCrtYogD: builder.mutation({
+    //   query: (body) => ({
+    //     url: 'current_yogini_dasha',
+    //     method: 'POST',
+    //     body,
+    //   }),
+    // }),
 
     getMatchAsktP: builder.mutation({
       query: (body) => ({

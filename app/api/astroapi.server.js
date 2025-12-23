@@ -13,8 +13,6 @@ function getHeaders() {
 }
 
 async function post(endpoint, body) {
-    console.log("SERVER API INPUT xxxxxxxx:", endpoint, body);
-
     const sanitizedBody = {
         day: Number(body.day),
         month: Number(body.month),
@@ -26,26 +24,29 @@ async function post(endpoint, body) {
         tzone: Number(body.tzone),
     };
 
-    console.log("SERVER API SANITIZED BODY xxxxxxxxxxxxx:", sanitizedBody);
-
     const res = await fetch(`${BASE_URL}${endpoint}`, {
         method: "POST",
         headers: getHeaders(),
         body: JSON.stringify(sanitizedBody),
-        cache: "no-store",
+
+
+        cache: "force-cache",
+        next: {
+            revalidate: 60 * 60,
+            tags: [`astro-${endpoint}`],
+        },
     });
 
     const data = await res.json();
 
-    console.log("SERVER API RESPONSE xxxxxxxxxxxxx:", endpoint, data);
-
     if (!res.ok || data?.error) {
-        console.error("SERVER API ❌ FAILED xxxxxxxxxxxxxxxxxx:", endpoint, data);
+        console.error("SERVER API FAILED:", endpoint, data);
         return null;
     }
 
     return data;
 }
+
 
 
 
@@ -138,3 +139,32 @@ export const fetchYoginiDasha = (body) =>
 
 export const fetchCurrentYoginiDasha = (body) =>
     post("current_yogini_dasha", body);
+
+
+// Numerology Kundli
+export const fetchNumeroPred = (body) =>
+    post("numero_prediction/daily", body);
+
+export const fetchNumeroDet = (body) =>
+    post("numero_table", body);
+
+export const fetchNumeroRepo = (body) =>
+    post("numero_report", body);
+
+export const fetchNumeroFav = (body) =>
+    post("numero_fav_time", body);
+
+export const fetchNumeroPlace = (body) =>
+    post("numero_place_vastu", body);
+
+export const fetchNumeroFast = (body) =>
+    post("numero_fasts_report", body);
+
+export const fetchNumeroLord = (body) =>
+    post("numero_fav_lord", body);
+
+export const fetchNumeroMantra = (body) =>
+    post("numero_fav_mantra", body);
+
+
+

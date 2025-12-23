@@ -33,7 +33,7 @@ export default function Yoginidasha({  yogniData,yognicData,}) {
           {yogniData.map((item, i) => (
             <div
               key={i}
-              className="grid grid-cols-5 bg-purple-200 rounded-lg px-4 py-2 mt-1 text-sm"
+              className="grid grid-cols-5 text-black bg-purple-200 rounded-lg px-4 py-2 mt-1 text-sm"
             >
               <span>{item.dasha_id}</span>
               <span>{item.dasha_name}</span>

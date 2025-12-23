@@ -33,7 +33,7 @@ export default function Chardasha({ charData, charcData }) {
           {charData.map((item, i) => (
             <div
               key={i}
-              className="grid grid-cols-5 bg-purple-200 rounded-lg px-4 py-2 mt-1 text-sm"
+              className="grid grid-cols-5 bg-purple-200 text-black rounded-lg px-4 py-2 mt-1 text-sm"
             >
               <span>{item.sign_id}</span>
               <span>{item.sign_name}</span>
