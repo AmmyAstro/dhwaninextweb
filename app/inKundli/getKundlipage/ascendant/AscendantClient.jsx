@@ -5,7 +5,7 @@ import useScrollZoom from "@/Hooks/scrollZoom";
 export default function AscendantClient({ ascData, nakData }) {
   useScrollZoom(".head-wrap");
 
-  if (!ascData || !nakData) {
+  if (!ascData || !nakData) { 
     return (
       <p className="text-center text-red-500">
         Failed to load report data.
@@ -30,7 +30,7 @@ export default function AscendantClient({ ascData, nakData }) {
             <strong>Ascendant:</strong>
             <span>{ascData.asc_report?.ascendant}</span>
           </div>
-          <p>{ascData.asc_report?.report}</p>
+          <p>{ascData.asc_report?.report}</p>     
         </div>
       </div>
 

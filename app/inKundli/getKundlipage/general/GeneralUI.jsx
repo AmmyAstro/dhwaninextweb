@@ -19,7 +19,7 @@ export default function GeneralUI({ gendata }) {
       </span>
 
       <div className="general-life">
-        <h5 className="md:p-5 p-2 text-center justify-self-center md:text-2xl text-base text-[#000]">
+        <h5 className="md:p-5 p-2 text-center md:text-2xl text-base text-[#000]">
           General Life Reports
         </h5>
 
@@ -27,9 +27,9 @@ export default function GeneralUI({ gendata }) {
           {Object.entries(gendata).map(([key, paras], index) => (
             <div
               key={index}
-              className="basic-card flex bg-purple-50 flex-col items-center justify-center gap-2 border shadow-lg px-4 py-4 rounded-lg"
+              className="basic-card flex bg-purple-50 flex-col items-center gap-2 border shadow-lg px-4 py-4 rounded-lg"
             >
-              <h5 className="text-[#000] text-sm md:text-base font-semibold shadow-2xl bg-purple-200 px-6 py-2 rounded-full capitalize">
+              <h5 className="text-[#000] text-sm md:text-base font-semibold bg-purple-200 px-6 py-2 rounded-full capitalize">
                 {capitalize(key)}
               </h5>
 

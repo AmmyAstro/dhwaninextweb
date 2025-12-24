@@ -49,6 +49,10 @@ async function post(endpoint, body) {
 
 
 
+// moon biorythm
+export const fetchMoonBio = (body) =>
+    post("moon_biorhythm", body);
+
 
 
 // My Day Prediction

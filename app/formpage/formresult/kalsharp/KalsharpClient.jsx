@@ -13,11 +13,11 @@ export default function KalsharpClient({ kalData, kalSarpaPuja }) {
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
       <div className="flex flex-col gap-4 w-full max-w-7xl">
 
-        <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+        <h5 className="text-sm md:text-2xl text-black text-center font-semibold">
           <span className="text-red-500">"Kalsharp Dosha </span> In Kundli"
         </h5>
 
-        {/* ✅ Main Report */}
+      
         <div className="p-4 bg-purple-50 shadow-md rounded-2xl border-2">
           <div className="flex flex-col gap-2 text-base text-black">
             <div>
@@ -49,7 +49,7 @@ export default function KalsharpClient({ kalData, kalSarpaPuja }) {
           </div>
         </div>
 
-        {/* ✅ Kal Sarpa Puja Suggestion */}
+        
         {kalData.present && kalSarpaPuja && (
           <div className="flex flex-col mt-4 gap-3">
             <h1 className="text-[#2f1254] text-md sm:text-2xl text-center font-semibold">

@@ -1,10 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import NakprevClient from "./previous/NakprevClient";
-import NaktodayClient from "./naktoday/NaktodayClient";
-import NaktommClient from "./tomorrow/NaktommClient";
+import dynamic from "next/dynamic";
 
+const NakprevClient = dynamic(() => import("./previous/NakprevClient"), {
+  loading: () => <p className="text-center">Loading previous...</p>,
+});
+
+const NaktodayClient = dynamic(() => import("./naktoday/NaktodayClient"), {
+  loading: () => <p className="text-center">Loading today...</p>,
+});
+
+const NaktommClient = dynamic(() => import("./tomorrow/NaktommClient"), {
+  loading: () => <p className="text-center">Loading tomorrow...</p>,
+});
 
 const TABS = [
   { id: "nakprev", label: "Yesterday Nakshatra Prediction" },
@@ -12,8 +21,13 @@ const TABS = [
   { id: "naktomm", label: "Tomorrow Nakshatra Prediction" },
 ];
 
-export default function NakshatraTabsClient({  prev,  today,  tomorrow,}) {
-  const [activeTab, setActiveTab] = useState("naktoday");
+export default function NakshatraTabsClient({
+  prev,
+  today,
+  tomorrow,
+  defaultTab = "naktoday",
+}) {
+  const [activeTab, setActiveTab] = useState(defaultTab);
 
   return (
     <>

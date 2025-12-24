@@ -46,10 +46,10 @@ export default function Doshas({
         </div>
     );
 
-    const goToRem = () => {
-        router.push(`/inKundli/getKundlipage/suggestion`);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
+const goToRem = () => {
+  router.push(`/inKundli/getKundlipage/suggestion?hash=${searchParams.hash}`);
+};
+
 
     const renderDetails = () => {
         const dosha = dataMap[active];

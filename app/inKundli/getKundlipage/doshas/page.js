@@ -1,7 +1,50 @@
 // app/inKundli/getKundlipage/doshas/page.js
 
-import DoshaClientWrapper from "./DoshaClientWrapper";
+export const revalidate = 60 * 60; // 1 hour ISR
 
-export default function Page({ searchParams }) {
-  return <DoshaClientWrapper hash={searchParams.hash} />;
+import {
+  fetchManglik,
+  fetchKalSharp,
+  fetchPitraDosha,
+  fetchSadheSati,
+} from "@/app/api/astroapi.server";
+
+import { decodeKundliHash } from "@/utils/kundliHash";
+import DoshasClient from "./DoshasClient";
+
+export default async function Page({ searchParams }) {
+  const hash = searchParams.hash;
+
+  if (!hash) {
+    return <p className="text-center text-gray-400">Missing Kundli data</p>;
+  }
+
+  // 🔓 Decode hash → formData
+  const formData = decodeKundliHash(hash);
+
+  if (!formData) {
+    return <p className="text-center text-gray-400">Kundli session expired</p>;
+  }
+
+  // 🔥 SERVER-SIDE PARALLEL FETCH (FAST)
+  const [
+    manglikData,
+    kalSharpData,
+    pitraDoshaData,
+    satiData,
+  ] = await Promise.all([
+    fetchManglik(formData),
+    fetchKalSharp(formData),
+    fetchPitraDosha(formData),
+    fetchSadheSati(formData),
+  ]);
+
+  return (
+    <DoshasClient
+      manglikData={manglikData}
+      kalSharpData={kalSharpData}
+      pitraDoshaData={pitraDoshaData}
+      satiData={satiData}
+    />
+  );
 }

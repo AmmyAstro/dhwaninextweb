@@ -24,7 +24,9 @@ export default function SuggestTabsClient({ pujaData, gemData, rudraData }) {
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
               className={`cursor-pointer px-4 py-1 rounded-full text-sm ${
-                activeTab === tab.id ? "bg-purple-500 text-white" : "text-white"
+                activeTab === tab.id
+                  ? "bg-purple-500 text-white"
+                  : "text-white"
               }`}
             >
               <Image src={tab.src} alt={tab.label} width={20} height={20} />
