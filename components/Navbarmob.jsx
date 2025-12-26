@@ -18,7 +18,7 @@ export default function Navbarmob() {
   const navbaritems = [
     { id: 1, src: "/ds-img/chatx.png", alt: "Chat", ulname: `${t.navbar.n1}`, href: "/chat-with-astrologer" },
     { id: 2, src: "/ds-img/telephonex.png", alt: "Talk", ulname: `${t.navbar.n2}`, href: "/talk-to-astrologer" },
-    { id: 3, src: "/ds-img/calentop.png", alt: "Panchang", ulname: `${t.navbar.n3}`, href: "/panchang" },
+    { id: 3, src: "/ds-img/instagram-live.png", alt: "live", ulname: `${t.navbar.n3}`, href: "" },
     { id: 4, src: "/ds-img/muladharax.png", alt: "Protect", ulname: `${t.navbar.n4}`, href: "https://shop.dhwaniastro.com/collections/kavach" },
     { id: 5, src: "/prblm/healingnw.png", alt: "Heal", ulname: `${t.navbar.n5}`, href: "/inHealing" },
     // { id: 6, src: "/prblm/puja.png", alt: "Puja", ulname: "Online Puja", href: "/online-puja" },
@@ -38,7 +38,7 @@ export default function Navbarmob() {
     { id: 2, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
     { id: 3, name: `${t.navbar.n14}`, src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
     { id: 4, name: `${t.navbar.n15}`, src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
-    { id: 5, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
+    { id: 5, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numerokundli" },
     { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiya", slug: "" },
 
   ];
@@ -47,7 +47,7 @@ export default function Navbarmob() {
     { id: 2, name: `${t.navbar.n16}`, src: "/ds-img/panchang.webp", href: "/panchang", slug: "" },
     { id: 3, name: `${t.navbar.n14}`, src: "/ds-img/kundli.webp", href: "/inKundli", slug: "" },
     { id: 4, name: `${t.navbar.n15}`, src: "/ds-img/menu-match.webp", href: "/inKundli/getKundlipage/matchkundli", slug: "" },
-    { id: 5, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numeroform" },
+    { id: 5, name: `${t.navbar.n13}`, src: "/ds-img/numerology.webp", href: "/formpage", slug: "numerokundli" },
     { id: 6, name: `${t.navbar.n17}`, src: "/ds-img/panchang.webp", href: "/chaughadiya", slug: "" },
 
   ];

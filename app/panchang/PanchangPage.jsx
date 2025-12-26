@@ -126,7 +126,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     []
   );
 
-  // suggestions debounce
+  // suggestions 
   const debouncedSuggestion = useMemo(
     () =>
       debounce(async (query) => {
@@ -159,7 +159,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     setLocationName(item.display_name);
     setSearchText(item.display_name);
     setShowSuggestions(false);
-    // fetch for new coords
+ 
     fetchData(getParams(date, { lat, lon }));
   };
 
@@ -170,12 +170,12 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     setShowSuggestions(false);
   };
 
-  // fill initial date on mount
+
   useEffect(() => {
     setDate(today);
   }, [today]);
 
-  // try to get geolocation (non-blocking)
+  //  get geolocation 
   useEffect(() => {
     if (!("geolocation" in navigator)) return;
     const id = navigator.geolocation.getCurrentPosition(
@@ -183,34 +183,34 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
         const lat = pos.coords.latitude;
         const lon = pos.coords.longitude;
         setCoords({ lat, lon });
-        // if no server-provided data, fetch
+    
         if (!initialPanchang) fetchData(getParams(today, { lat, lon }));
       },
       () => {
-        /* ignore denial */
+  
       }
     );
     return () => {
-      // no cleanup needed for getCurrentPosition
+
     };
   }, [initialPanchang, fetchData, getParams, today]);
 
-  // When date or coords change by user, fetch (but avoid re-fetch if initial provided)
+
   useEffect(() => {
     if (!initialPanchang) {
       fetchData(getParams());
     }
   }, [date, coords, initialPanchang, fetchData, getParams]);
 
-  // tabs
+ 
   const [activeTab, setActiveTab] = useState("chaughadiya");
 
-  // helper to pick nested data safely
+
   const safe = (k) => (panchangData && panchangData[k] ? panchangData[k] : null);
 
   return (
     <div className="w-full md:max-w-7xl flex flex-col gap-5 items-center my-5">
-      {/* header */}
+
       <div className="w-full bg-linear-to-r from-pink-100 to-yellow-100 shadow-md p-5 rounded-lg">
         <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           <Image src="/ds-img/ganeshji.png" alt="ganesh ji" width={100} height={100} className="hidden md:block w-40 h-40 object-contain" />
@@ -223,7 +223,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
         </div>
       </div>
 
-      {/* search */}
+
       <div className="relative md:w-[90%] w-[95%] bg-cover bg-center rounded-2xl p-6 shadow-lg text-white" style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}>
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
           <span className="flex items-center gap-2">{locationName}</span>
@@ -248,10 +248,10 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
         </form>
       </div>
 
-      {/* panchang card */}
+    
       {!loading && panchangData && (
         <div className="bg-white rounded-2xl text-black shadow-lg p-5 md:w-[90%] w-[95%] mt-4">
-          {/* top small stats */}
+      
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center text-black">
             {["sunrise", "sunset", "moonrise", "moonset"].map((k) => (
               <div key={k} className="bg-purple-100 rounded-lg py-3 shadow">
@@ -261,7 +261,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
             ))}
           </div>
 
-          {/* Info blocks (Day + Calendar) */}
+
           <div className="grid sm:grid-cols-2 gap-4 mt-5 text-sm">
             <div className="bg-purple-50 border-gray-300 rounded-lg p-3 shadow-lg">
               <h3 className="font-semibold text-center text-lg text-purple-700 mb-2">Day Information</h3>

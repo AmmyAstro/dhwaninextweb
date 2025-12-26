@@ -15,6 +15,7 @@ import LanguageSwitcher from "../components/Custom/LangSwitcher";
 import { useLanguage } from "../app/context/LangContext";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
 import { logout } from "@/app/redux/reducer/auth/authSlice";
+import Snowfall from "./Custom/Snowfall";
 
 
 
@@ -59,6 +60,8 @@ export default function Header({ openSignInModal }) {
   };
 
   return (
+    <>
+    {/* <Snowfall/> */}
     <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-18">
       {/* Logo */}
       <div className="w-1/3 ml-8 dslogo sm:w-1/2 sm:ml-0">
@@ -186,5 +189,6 @@ export default function Header({ openSignInModal }) {
         </div>
       </div>
     </header>
+    </>
   );
 }

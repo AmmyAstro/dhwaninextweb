@@ -14,7 +14,7 @@ import Kundlioth from "../Smcompo/Kundlioth";
 const Callchatsec = dynamic(() => import("@/components/Smcompo/Callchatsec"), { ssr: false,});
 const FAQue = dynamic(() => import("@/components/FAQue"), { ssr: false });
 const Kuninterimg = dynamic(  () => import("@/components/Kundli/Kundliinter/Kunfreeimg"), { ssr: false });
-const Bestsell = dynamic(() => import("@/components/Smcompo/Bestsell"), {ssr: false,});
+const Bestsell = dynamic(() => import("@/components/Smcompo/Bestsell/Bestsell"), {ssr: false,});
 const Freereport = dynamic(() => import("@/components/Smcompo/Freereport"), {ssr: false,});
 const Recastro = dynamic(() => import("@/components/Smcompo/Recastro"), {ssr: false,});
 const Sidebanner = dynamic(() => import("@/components/Smcompo/Sidebanner"), {ssr: false,});
@@ -156,7 +156,7 @@ export default function KundliLayout({ children }) {
                     </div>
 
                     <div className="kundli-side flex flex-col gap-10 items-center justify-start ">
-                        <Ytvideo />
+                        {/* <Ytvideo /> */}
                         <Bestsell />
                         <Sidebanner />
                     </div>

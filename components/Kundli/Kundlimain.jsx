@@ -7,7 +7,7 @@ import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Kundlioth from "../Smcompo/Kundlioth";
-import Bestsell from "../Smcompo/Bestsell";
+import Bestsell from "../Smcompo/Bestsell/Bestsell";
 import Sidebanner from "../Smcompo/Sidebanner";
 import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
@@ -17,6 +17,10 @@ import CustomInput from "../Custom/CustomInput";
 import CustomButton from "../Custom/CustomButton";
 import { AlertLoading, LocationSelector } from "@/app/common";
 import { useLanguage } from "@/app/context/LangContext";
+import { createKundliHash } from "@/utils/kundliHash";
+import { saveKundli } from "../../lib/kundliStore"
+
+
 const Kundlimain = () => {
   const { messages: t } = useLanguage();
 
@@ -77,7 +81,6 @@ const Kundlimain = () => {
 
     if (!validateForm()) return;
 
-
     try {
       const [year, month, day] = formData.dob.split("-").map(Number);
       const [hour, min] = formData.birthTime.split(":").map(Number);
@@ -95,23 +98,26 @@ const Kundlimain = () => {
         birthplace: formData.birthplace,
       };
 
-      // console.log("XXXXXXXXXXXXXXXXXXXXXXXXXXXXX Payload:", payload);
 
       dispatch(setdaUserForm(payload));
+
 
       await getBirthDetails(payload).unwrap();
 
 
-      router.push("/inKundli/getKundlipage");
-      setAlert(false);
+      const kundliHash = createKundliHash(payload);
+      saveKundli(kundliHash, formData);
+
+      router.push(`/inKundli/getKundlipage?hash=${kundliHash}`);
 
     } catch (err) {
-      // console.error("XXXXXXXXXXXXXXXXXXXXXXXXXXBirth Details API Error:", err);
+
     } finally {
       setAlert(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
+
   // if (loading) return <div className="flex justify-center flex-col gap-4 items-center h-32">
   //   <span className="loader-all"></span>
   //   <span className="ml-3 text-purple-600 font-medium">Loading Reports...</span>
@@ -167,6 +173,7 @@ const Kundlimain = () => {
             <div className=" w-full relative  col-span-4 p-4 bg-purple-200 shadow-lg rounded-2xl place-self-center">
               <h2 className="text-xl mt-3 font-semibold mb-5 text-center text-purple-700">
                 {t?.kform?.head || "Get Personalized Kundli - Enter Your Details"}              </h2>
+
               <form
                 onSubmit={handleSubmit}
                 className="max-w-md mx-auto flex flex-col gap-4 px-4"

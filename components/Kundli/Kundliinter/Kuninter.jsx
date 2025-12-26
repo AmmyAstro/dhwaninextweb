@@ -1,5 +1,5 @@
 'use client';
-
+import {createKundliHash} from "../../../utils/kundliHash"
 import { useRouter } from 'next/navigation';
 import { useSelector, shallowEqual } from 'react-redux';
 import Image from 'next/image';
@@ -11,6 +11,7 @@ export default function Kuninter() {
   useScrollZoom(".head-wrap");
   const router = useRouter();
   const formData = useSelector((state) => state.daUserForm, shallowEqual) || {};
+  // console.log("uuuuuuuuuuuuuuuuuuuuuuu", formData);
 
   const kundlicards = [
     {
@@ -23,7 +24,7 @@ export default function Kuninter() {
       name: "General Life Prediction",
       img: "/ds-img/fnn.jpg",
       named: "Get to know about your nature",
-      href: "/inKundli/getKundlipage/generalPred",
+      href: "/inKundli/getKundlipage/general",
     },
     // {
     //   name: "Western Horoscope",
@@ -35,7 +36,7 @@ export default function Kuninter() {
       name: "Dosha in Kundli",
       img: "/ds-img/k3.png",
       named: "Do you have any Kundli Dosh?",
-      href: "/inKundli/getKundlipage/doshakundli",
+      href: "/inKundli/getKundlipage/doshas",
     },
     {
       name: "Match Horoscope",
@@ -43,17 +44,17 @@ export default function Kuninter() {
       named: "Kundli Milan (Guna Milan)",
       href: "/inKundli/getKundlipage/matchkundli",
     },
-  {
-    name: "Numerology",
-    img: "/ds-img/num.webp",
-    named: "Your Lucky number is...",
-    href: "/inKundli/getKundlipage/numerokundli",
-  },
+    {
+      name: "Numerology",
+      img: "/ds-img/num.webp",
+      named: "Your Lucky number is...",
+      href: "/inKundli/getKundlipage/numerokundli",
+    },
     {
       name: "My Day Today",
       img: "/ds-img/k5.webp",
       named: "Get predictions about the day",
-      href: "/inKundli/getKundlipage/mydaytoday",
+      href: "/inKundli/getKundlipage/myday",
     },
     // {
     //   name: "Year Analysis",
@@ -83,7 +84,7 @@ export default function Kuninter() {
       name: "Suggestions And Remedies",
       img: "/ds-img/Remedy.webp",
       named: "Free Remedies Suggestion Report",
-      href: "/inKundli/getKundlipage/suggestion",
+      href: "/inKundli/getKundlipage/suggestions",
     },
     {
       name: "Ascendant Report",
@@ -101,30 +102,53 @@ export default function Kuninter() {
       name: "Char / Yogini Dasha",
       img: "/ds-img/k11.png",
       named: "Timing events based on planets",
-      href: "/inKundli/getKundlipage/charyogini",
+      href: "/inKundli/getKundlipage/charyogdasha",
     },
   ];
 
-  const handleCardClick = (href) => {
-    const requiredFields = ['day', 'month', 'year', 'hour', 'min', 'lat', 'lon', 'tzone', "birthplace"];
 
-    const missingFields = requiredFields.filter(
-      (field) => formData?.[field] === undefined || formData?.[field] === null
-    );
 
-    if (missingFields.length > 0) {
-      // console.warn('Missing Fields:', missingFields);
-      alert('Please fill all required form inputs in Kundalimain form first!');
-      return;
-    }
- window.scrollTo({ top: 0, behavior: "smooth" });
-    router.push(href);
-  };
+
+
+const handleCardClick = (href) => {
+  const requiredFields = [
+    "day",
+    "month",
+    "year",
+    "hour",
+    "min",
+    "lat",
+    "lon",
+    "tzone",
+  ];
+
+  const missingFields = requiredFields.filter(
+    (field) => formData?.[field] === undefined || formData?.[field] === null
+  );
+
+  if (missingFields.length > 0) {
+    alert("Please fill all required form inputs in Kundalimain form first!");
+    return;
+  }
+
+
+  const kundliHash = createKundliHash(formData);
+
+  console.log("CLIENT Kundli Hash:", kundliHash);
+  console.log("CLIENT Final URL:", `${href}?hash=${kundliHash}`);
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  
+  router.push(`${href}?hash=${kundliHash}`);
+};
+
+
 
   return (
     <section className="w-full flex flex-col items-center justify-between  md:p-5 p-2 gap-8">
       <div className="w-full grid md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4">
-      
+
         {kundlicards.map((kunca, index) => (
 
           <button aria-label={`Navigate to ${kunca.name}`} key={index} onClick={() => handleCardClick(kunca.href)} className="cursor-pointer head-wrap kundli-cards text-black shadow-lg rounded-2xl hover:scale-102 gap-2 md:p-3 p-2 flex flex-col items-center justify-center">

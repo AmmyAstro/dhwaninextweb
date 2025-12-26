@@ -51,11 +51,11 @@ import Disclaimer from "@/components/Homepagecomp/FootPages/Disclaimer";
 import Userchatscr from "@/components/Smcompo/Userchatscr";
 import RequestForm from "../chatrequest/[chatid]/page";
 import AstrowaitPop from "@/components/Smcompo/AstrowaitPop";
-import Lalkitab from "@/components/Kundli/Kundliinter/Lalkitab/Lalkitab";
+import Lalkitab from "@/app/inKundli/getKundlipage/lalkitab/LalkitabClient";
 import CallOptionModal from "@/components/Smcompo/CallOptionModal";
-import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
-import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
-import Charyogd from "@/components/Kundli/Kundliinter/Charyogdasha/Charyogd";
+// import Numerokundli from "@/components/Kundli/Kundliinter/Numerokundli/Numerokundli";
+// import Nakshatra from "@/components/Kundli/Kundliinter/Nakshatra/Nakshatra";
+import Charyogd from "@/app/inKundli/getKundlipage/charyogdasha/page";
 
 
 export default function ServicePage() {
@@ -118,8 +118,8 @@ export default function ServicePage() {
         repack: <RePack />,
         signin: <SignInModal />,
         astrowaitpop: <AstrowaitPop />,
-        numerokundli: <Numerokundli />,
-        nakhome: <Nakshatra />,
+        // numerokundli: <Numerokundli />,
+        // nakhome: <Nakshatra />,
 
         birth: <Heal pageName="birth" />,
         faceread: <Heal pageName="faceread" />,

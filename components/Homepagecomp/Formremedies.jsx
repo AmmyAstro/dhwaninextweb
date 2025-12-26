@@ -11,7 +11,7 @@ import CustomSelect from "../Custom/CustomSelect";
 import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
 
 import Kundlioth from "../Smcompo/Kundlioth";
-import Bestsell from "../Smcompo/Bestsell";
+import Bestsell from "../Smcompo/Bestsell/Bestsell";
 import Sidebanner from "../Smcompo/Sidebanner";
 import Freereport from "../Smcompo/Freereport";
 import Recastro from "../Smcompo/Recastro";
@@ -19,6 +19,8 @@ import FAQue from "../FAQue";
 import Callchatsec from "../Smcompo/Callchatsec";
 import { AlertLoading, LocationSelector } from "@/app/common";
 import { useLanguage } from "@/app/context/LangContext";
+import { createKundliHash } from "@/utils/kundliHash";
+import { saveKundli } from "@/lib/kundliStore";
 
 export default function Formremedies({ slug }) {
   const { messages: t } = useLanguage();
@@ -43,10 +45,10 @@ export default function Formremedies({ slug }) {
 
   const currentYear = new Date().getFullYear();
 
-  // function to create arrays
+
   const range = (n, start = 0) => Array.from({ length: n }, (_, i) => i + start);
 
-  // ✅ Options updated with placeholders at the top
+
   const options = {
     day: ["Day", ...range(31, 1)],
     month: ["Month", ...range(12, 1)],
@@ -67,27 +69,31 @@ export default function Formremedies({ slug }) {
     }));
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setAlert(true);
+ const handleSubmit = (e) => {
+  e.preventDefault();
+  setAlert(true);
 
-    const payload = {
-      name: formData.name,
-      day: Number(formData.day),
-      month: Number(formData.month),
-      year: Number(formData.year),
-      hour: Number(formData.hour),
-      min: Number(formData.min),
-      lat: Number(formData.lat),
-      lon: Number(formData.lon),
-      tzone: Number(formData.tzone),
-      birthplace: formData.birthplace,
-    };
-
-    dispatch(setdaUserForm(payload));
-    router.push(`/formpage/formresult/${slug}`);
-    setAlert(false);
+  const payload = {
+    name: formData.name,
+    day: Number(formData.day),
+    month: Number(formData.month),
+    year: Number(formData.year),
+    hour: Number(formData.hour),
+    min: Number(formData.min),
+    lat: Number(formData.lat),
+    lon: Number(formData.lon),
+    tzone: Number(formData.tzone),
+    birthplace: formData.birthplace,
   };
+
+  const hash = createKundliHash(payload);
+
+  // ✅ SEPARATE RESULT PAGE
+  router.push(`/formpage/formresult/${slug}?hash=${hash}`);
+
+  setAlert(false);
+};
+
 
   return (
     <section className="kundli-main-page py-5">
