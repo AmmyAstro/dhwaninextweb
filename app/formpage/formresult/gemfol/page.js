@@ -14,6 +14,7 @@ export default async function Page({ params, searchParams }) {
 
   
   const formData = decodeKundliHash(hash);
+console.log("klkllklklklklkllklklk",formData);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
