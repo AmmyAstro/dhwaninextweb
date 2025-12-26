@@ -11,14 +11,14 @@ export default async function Page({ searchParams }) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
-  // 🔓 Decode hash → formData
+
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
 
-  // 🔥 SERVER API CALL
+
   const pitraData = await fetchPitraDosha(formData);
 
   if (!pitraData) {

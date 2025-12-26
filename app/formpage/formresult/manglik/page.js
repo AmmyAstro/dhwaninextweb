@@ -1,4 +1,4 @@
-// app/formpage/formresult/manglik/page.js
+
 
 import { fetchManglik } from "@/app/api/astroapi.server";
 import { decodeKundliHash } from "@/utils/kundliHash";
@@ -11,14 +11,14 @@ export default async function Page({ searchParams }) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
-  // 🔓 Decode hash → formData
+
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
 
-  // 🔥 SERVER FETCH
+
   const manglikData = await fetchManglik(formData);
 
   if (!manglikData) {
@@ -29,6 +29,6 @@ export default async function Page({ searchParams }) {
     );
   }
 
-  // ✅ Pass data to client UI
+
   return <ManglikClient manglik={manglikData} />;
 }

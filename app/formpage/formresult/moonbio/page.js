@@ -4,7 +4,7 @@ import { fetchMoonBio } from "../../../api/astroapi.server";
 import { decodeKundliHash } from "@/utils/kundliHash";
 import MoonBioClient from "./MoonBioClient";
 
-export const revalidate = 60 * 60; // 1 hour cache
+export const revalidate = 3600; 
 
 export default async function Page({ searchParams }) {
   const hash = searchParams.hash;

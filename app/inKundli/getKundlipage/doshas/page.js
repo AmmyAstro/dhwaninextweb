@@ -1,6 +1,6 @@
 // app/inKundli/getKundlipage/doshas/page.js
 
-export const revalidate = 60 * 60; // 1 hour ISR
+export const revalidate = 3600; // 1 hour ISR
 
 import {
   fetchManglik,

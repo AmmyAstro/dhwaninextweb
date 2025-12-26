@@ -16,14 +16,14 @@ export default async function Page({ searchParams }) {
     return <p className="text-center text-gray-400">Missing Kundli data</p>;
   }
 
-  // 🔓 decode hash → formData
+
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center text-gray-400">Invalid or expired link</p>;
   }
 
-  // 🔥 SERVER FETCH (parallel)
+
   const [pujaData, gemData, rudraData] = await Promise.all([
     fetchPujaSuggestion(formData),
     fetchGemSuggestion(formData),

@@ -16,14 +16,14 @@ export default async function Page({ params, searchParams }) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
-  // 🔓 Decode hash → formData
+ 
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
 
-  // 🔥 SERVER FETCH (ALL LAL KITAB APIs)
+
   const [kitabData, debtData, houseData, planetData] =
     await Promise.all([
       fetchLalKitab(formData),

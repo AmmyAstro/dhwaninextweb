@@ -8,7 +8,7 @@ import {
 import { decodeKundliHash } from "@/utils/kundliHash";
 import SadeSatiClient from "./SadeSatiClient";
 
-export const revalidate = 60 * 60; // 1 hour cache
+export const revalidate = 3600; // 1 hour cache
 
 export default async function Page({ searchParams }) {
   const hash = searchParams.hash;

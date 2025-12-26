@@ -1,4 +1,4 @@
-// app/inKundli/getKundlipage/numerokundli/page.js
+
 
 import NumerokundliClientWrapper from "./NumerokundliClientWrapper";
 
