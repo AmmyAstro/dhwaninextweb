@@ -4,33 +4,21 @@ import Gemsuggest from "../../../inKundli/getKundlipage/suggestions/gem/Gemsugge
 
 export default async function Page({ params, searchParams }) {
   const { slug } = params;
-  console.log("ppppppppopopopopopo",searchParams);
-    console.log("cccccccccccccccccccccccccccccccc",searchParams.hash);
+  const hash = searchParams.hash;
 
-  
-
-
-    const {hash}=searchParams;
-
- console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",hash);
 
 
   if (!hash) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
-
-
-  console.log("ghghghghghhhghhg",hash);
-  
   
   const formData = decodeKundliHash(hash);
-console.log("klkllklklklklkllklklk",formData);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
-console.log("klkllklklklklkllklklk",formData);
+
 
   const gemData = await fetchGemSuggestion(formData);
 

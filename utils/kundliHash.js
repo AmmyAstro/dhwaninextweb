@@ -1,7 +1,14 @@
 import CryptoJS from "crypto-js";
 
 const SECRET_KEY =
-  process.env.NEXT_PUBLIC_KUNDLI_SECRET || "kundli-secret-key";
+  process.env.NEXT_PUBLIC_KUNDLI_SECRET;
+
+
+
+  if(!SECRET_KEY){
+    throw new error ("nullllllllllllllllllllllllll");
+    
+  }
 
 
 export function createKundliHash(formData) {

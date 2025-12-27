@@ -86,10 +86,11 @@ export default function Formremedies({ slug }) {
     birthplace: formData.birthplace,
   };
 
-  const hash = createKundliHash(payload);
+  // const hash = createKundliHash(payload);
+      dispatch(setdaUserForm(payload));
 
   // ✅ SEPARATE RESULT PAGE
-  router.push(`/formpage/formresult/${slug}?hash=${hash}`);
+  router.push(`/formpage/formresult/${slug}?`);
 
   setAlert(false);
 };
