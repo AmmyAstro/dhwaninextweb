@@ -1,6 +1,10 @@
 import CryptoJS from "crypto-js";
 
-const SECRET_KEY = process.env.NEXT_PUBLIC_KUNDLI_SECRET;
+const SECRET_KEY = process.env.NEXT_PUBLIC_KUNDLI_SECRET ;
+
+
+console.log("keyyyyyyyyyyyyyyyyyyyyyyyyyy", SECRET_KEY);
+
 
 export function createKundliHash(formData) {
   try {

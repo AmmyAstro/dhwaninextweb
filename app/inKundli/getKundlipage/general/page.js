@@ -4,11 +4,11 @@ export const revalidate = 3600;
 
 import { Suspense } from "react";
 import { fetchGenNakRep } from "@/app/api/astroapi.server";
-import { decodeKundliHash } from "@/utils/kundliHash";
 import GeneralUI from "./GeneralUI";
+import { decodeKundliHash } from "@/utils/kundliHash";
 
-export default async function Page({ kundliHash }) {
-  const hash = kundliHash.hash;
+export default async function Page({ searchParams }) {
+  const hash = searchParams.hash;
 
   if (!hash) {
     return <p className="text-center text-gray-400">Missing Kundli data</p>;
