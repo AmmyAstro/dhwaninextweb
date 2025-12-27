@@ -172,3 +172,12 @@ export const fetchNumeroMantra = (body) =>
 
 
 
+// KP APIs
+export const fetchKPPlanets = (body) =>
+  post("kp_planets", body);
+
+export const fetchKPHouses = (body) =>
+  post("kp_house_significator", body);
+
+export const fetchKPPlanetSignificators = (body) =>
+  post("kp_planet_significator", body);

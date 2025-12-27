@@ -19,14 +19,14 @@ export default async function Page({ searchParams }) {
     return <p className="text-center text-gray-400">Missing Kundli data</p>;
   }
 
-  // 🔓 Decode hash → formData
+  
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center text-gray-400">Kundli session expired</p>;
   }
 
-  // 🔥 SERVER-SIDE PARALLEL FETCH
+
   const [
     charData,
     charcData,
