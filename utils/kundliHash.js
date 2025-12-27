@@ -3,9 +3,7 @@ import CryptoJS from "crypto-js";
 const SECRET_KEY =
   process.env.NEXT_PUBLIC_KUNDLI_SECRET || "kundli-secret-key";
 
-/**
- * 🔐 Encode formData → encrypted hash (CLIENT)
- */
+
 export function createKundliHash(formData) {
   try {
     const stablePayload = {
@@ -31,9 +29,6 @@ export function createKundliHash(formData) {
   }
 }
 
-/**
- * 🔓 Decode encrypted hash → formData (SERVER)
- */
 export function decodeKundliHash(hash) {
   try {
     const bytes = CryptoJS.AES.decrypt(
