@@ -72,7 +72,7 @@ export default function Kpcard() {
     <section className="kundli-inter-page w-full flex flex-col items-center justify-center md:p-4 p-2">
       <div className="result-compat text-[#000] flex flex-col gap-4 mt-2 w-full max-w-6xl">
         <h5 className="text-sm md:text-2xl text-[#000] place-self-center font-semibold">
-          <span className="text-red-500">"Krishnamurti </span> Paddhati (KP)"
+          <span className="text-red-500">"Krishnamurti </span> Paddhati (KPvvvvvvvvvvvvvvvvvvv)"
         </h5>
 
         {/* KP Planets */}
