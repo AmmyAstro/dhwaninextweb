@@ -1,10 +1,13 @@
 import CryptoJS from "crypto-js";
 
-const SECRET_KEY = process.env.NEXT_PUBLIC_KUNDLI_SECRET;
+const SECRET_KEY = process.env.KUNDLI_SECRET;
+
 
 export function createKundliHash(formData) {
   try {
-    if (!SECRET_KEY) throw new Error("SECRET_KEY missing");
+   if (!process.env.KUNDLI_SECRET)
+  throw new Error("SECRET_KEY missing");
+
 
     const stablePayload = {
       day: Number(formData.day),
@@ -17,10 +20,11 @@ export function createKundliHash(formData) {
       tzone: Number(formData.tzone),
     };
 
-    const encrypted = CryptoJS.AES.encrypt(
-      JSON.stringify(stablePayload),
-      SECRET_KEY
-    ).toString();
+  const encrypted = CryptoJS.AES.encrypt(
+  JSON.stringify(stablePayload),
+  SECRET_KEY
+).toString();
+
 
     return encodeURIComponent(encrypted);
   } catch (err) {
@@ -35,7 +39,7 @@ export function decodeKundliHash(hash) {
 
     const bytes = CryptoJS.AES.decrypt(
       decodeURIComponent(hash),
-       process.env.NEXT_PUBLIC_KUNDLI_SECRET
+       SECRET_KEY
     );
 
     const decrypted = bytes.toString(CryptoJS.enc.Utf8);
