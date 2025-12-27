@@ -12,6 +12,10 @@ export default async function Page({ params, searchParams }) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
+
+
+  console.log("ghghghghghhhghhg",hash);
+  
   
   const formData = decodeKundliHash(hash);
 console.log("klkllklklklklkllklklk",formData);
@@ -19,7 +23,7 @@ console.log("klkllklklklklkllklklk",formData);
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
-
+console.log("klkllklklklklkllklklk",formData);
 
   const gemData = await fetchGemSuggestion(formData);
 
