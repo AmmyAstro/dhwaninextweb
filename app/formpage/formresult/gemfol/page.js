@@ -21,6 +21,7 @@ export default async function Page({ params, searchParams }) {
 
 
   const gemData = await fetchGemSuggestion(formData);
+console.log("cccccccccccccccccccccccccccccccccccc",gemData);
 
   if (!gemData) {
     return (
