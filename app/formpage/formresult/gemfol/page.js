@@ -4,8 +4,15 @@ import Gemsuggest from "../../../inKundli/getKundlipage/suggestions/gem/Gemsugge
 
 export default async function Page({ params, searchParams }) {
   const { slug } = params;
-  const hash = searchParams.hash;
+  console.log("ppppppppopopopopopo",searchParams);
+    console.log("cccccccccccccccccccccccccccccccc",searchParams.hash);
 
+  
+
+
+    const {hash}=searchParams;
+
+ console.log("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",hash);
 
 
   if (!hash) {
