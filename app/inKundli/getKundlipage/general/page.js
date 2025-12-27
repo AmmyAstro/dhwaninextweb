@@ -7,8 +7,8 @@ import { fetchGenNakRep } from "@/app/api/astroapi.server";
 import { decodeKundliHash } from "@/utils/kundliHash";
 import GeneralUI from "./GeneralUI";
 
-export default async function Page({ searchParams }) {
-  const hash = searchParams.hash;
+export default async function Page({ kundliHash }) {
+  const hash = kundliHash.hash;
 
   if (!hash) {
     return <p className="text-center text-gray-400">Missing Kundli data</p>;
