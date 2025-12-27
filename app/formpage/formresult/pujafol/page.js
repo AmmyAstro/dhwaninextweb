@@ -10,14 +10,12 @@ export default async function Page({ params, searchParams }) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
- 
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
 
- 
   const pujaData = await fetchPujaSuggestion(formData);
 
   if (!pujaData) {
@@ -28,6 +26,6 @@ export default async function Page({ params, searchParams }) {
     );
   }
 
-  // ✅ Render client UI
+
   return <Pujasuggest pujaData={pujaData} />;
 }

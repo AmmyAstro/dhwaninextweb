@@ -19,7 +19,6 @@ export default function AscendantClient({ ascData, nakData }) {
         <span className="text-red-500">General Ascendant: </span> Report
       </h5>
 
-      {/* Ascendant Section */}
       <div className="bg-purple-100 rounded-2xl px-5 py-3 shadow-lg mb-5">
         <h5 className="text-center md:text-xl font-semibold">
           <span className="text-red-500">General Ascendant</span>
