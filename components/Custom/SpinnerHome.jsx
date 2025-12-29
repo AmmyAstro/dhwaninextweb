@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-
+import "../../app/styles/spin-pop.css"
 export default function SpinnerHome() {
     const [open, setOpen] = useState(false);
     const [angle, setAngle] = useState(0);

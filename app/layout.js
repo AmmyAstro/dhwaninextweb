@@ -1,7 +1,3 @@
-
-
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
 import "swiper/css";
 import "swiper/css/navigation";
 
@@ -14,37 +10,42 @@ import { ChatToast } from "./common";
 import ScrollToTop from "../Hooks/ScrollTop";
 import { LanguageProvider } from "./context/LangContext";
 
-const geistSans = Geist({ 
-  variable: "--font-geist-sans", 
+import { Poppins, Sonsie_One } from "next/font/google";
+import "@/app/styles/globals.css";
+
+const poppins = Poppins({
   subsets: ["latin"],
-  display: "swap"        
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-primary",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({ 
-  variable: "--font-geist-mono", 
-  subsets: ["latin"],
-  display: "swap"       
+const sonsie = Sonsie_One({
+  weight: "400",
+  variable: "--font-accent",
+  display: "swap",
 });
 
 export const dynamic = "auto";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html
+      lang="en"
+      className={`scroll-smooth ${poppins.variable} ${sonsie.variable}`}
+    >
       <head>
-        {/* ⭐ Critical font optimization */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-
-        <title>Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro</title>
-        <link rel="icon" href="/favicon.png" />
+        <title>
+          Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro
+        </title>
         <meta
           name="description"
           content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India"
         />
+        <link rel="icon" href="/favicon.png" />
       </head>
 
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body className="antialiased">
         <LanguageProvider>
           <Providers>
             <SocketProvider>

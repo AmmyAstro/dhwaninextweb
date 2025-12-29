@@ -48,15 +48,14 @@ export default function Banner() {
                 src={slide.desktop}
                 alt=""
                 fill
-                priority={i === 0}
-                loading={i === 0 ? "eager" : "lazy"}
+                priority
                 className="object-cover"
               />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
-    
+
     </div>
   );
 }
