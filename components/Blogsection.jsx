@@ -2,12 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-// import styles from "./NavBar.module.css"
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { FaCalendarAlt, FaEye, } from "react-icons/fa";
 import { useLanguage } from "@/app/context/LangContext";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
@@ -83,6 +81,9 @@ export default function Blogsection() {
           // pagination={{ clickable: true }}
           autoplay={false}
           loop={true}
+          resizeObserver={false}
+          observer={false}
+          observeParents={false}
           className="mySiperblog"
           style={{
             "--swiper-navigation-color": "#fff",
@@ -112,18 +113,18 @@ export default function Blogsection() {
             },
           }}
         >
-          {blogcardarray.map((blgsec) => (
+          {blogcardarray.map((blgsec, i) => (
             <SwiperSlide key={blgsec.id} style={{ width: "100%" }}>
               <Link href="#" className="head-wrap">
                 <div className="blog-bx rounded-2xl flex flex-col w-[90%] mx-auto">
                   <Image
                     src={blgsec.src}
                     className="bl-im rounded-2xl"
-                    width={40}
-                    height={40}
+                    width={400}
+                    height={250}
                     alt="blog image"
-                    loading="lazy"
-                    unoptimized
+                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
                   />
 
                   <div className="bl-con px-2  flex flex-col  justify-between">

@@ -1,5 +1,5 @@
-import "swiper/css";
-import "swiper/css/navigation";
+
+import "@/app/styles/globals.css";
 
 import { Toaster } from "react-hot-toast";
 import Providers from "./redux/provider";
@@ -11,22 +11,36 @@ import ScrollToTop from "../Hooks/ScrollTop";
 import { LanguageProvider } from "./context/LangContext";
 
 import { Poppins, Sonsie_One } from "next/font/google";
-import "@/app/styles/globals.css";
+
+/* ---------------- Fonts (Optimized) ---------------- */
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "600"], // ⬅️ reduce weights (BIG win)
   variable: "--font-primary",
   display: "swap",
+  preload: true, // ⬅️ primary font only
 });
 
 const sonsie = Sonsie_One({
+  subsets: ["latin"],
   weight: "400",
   variable: "--font-accent",
   display: "swap",
+  preload: false, // ⬅️ accent font, non-critical
 });
 
-export const dynamic = "auto";
+/* ---------------- Metadata (Better than <head>) ---------------- */
+
+export const metadata = {
+  title:
+    "Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro",
+  description:
+    "Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India",
+  icons: {
+    icon: "/favicon.png",
+  },
+};
 
 export default function RootLayout({ children }) {
   return (
@@ -34,18 +48,7 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`scroll-smooth ${poppins.variable} ${sonsie.variable}`}
     >
-      <head>
-        <title>
-          Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro
-        </title>
-        <meta
-          name="description"
-          content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India"
-        />
-        <link rel="icon" href="/favicon.png" />
-      </head>
-
-      <body className="antialiased">
+      <body className="antialiased font-sans">
         <LanguageProvider>
           <Providers>
             <SocketProvider>
@@ -54,7 +57,7 @@ export default function RootLayout({ children }) {
                   {children}
 
                   {/* Modals */}
-                  <div id="modal-root"></div>
+                  <div id="modal-root" />
                   <ChatToast />
                 </main>
 

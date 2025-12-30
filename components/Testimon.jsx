@@ -7,13 +7,12 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import { SiComma } from "react-icons/si";
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
 import { useLanguage } from "@/app/context/LangContext";
 import useScrollZoom from "@/Hooks/scrollZoom";
 
 export default function Testimon() {
-  const {messages:t} = useLanguage();
+  const { messages: t } = useLanguage();
   useScrollZoom(".head-wrap");
   const testim = [
     {
@@ -56,7 +55,7 @@ export default function Testimon() {
   return (
     <section className="flex w-full flex-col items-center self-center sm:max-w-7xl pt-2  px-3">
       <div className="sm:py-3 py-1">
-        <h1 dangerouslySetInnerHTML={{__html:t?.testimonial?.head || "Frequently Asked Questions"}} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold"/>
+        <h1 dangerouslySetInnerHTML={{ __html: t?.testimonial?.head || "Frequently Asked Questions" }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold" />
 
       </div>
       <div className="slider-astrocard-home  w-full relative">
@@ -78,6 +77,9 @@ export default function Testimon() {
           // pagination={{ clickable: true }}
           autoplay={false}
           loop={true}
+          resizeObserver={false}
+          observer={false}
+          observeParents={false}
           className="mySiperblog"
           style={{
             "--swiper-navigation-color": "#fff",
@@ -108,7 +110,7 @@ export default function Testimon() {
             },
           }}
         >
-          {testim.map((test) => (
+          {testim.map((test, i) => (
             <SwiperSlide key={test.id} className="head-wrap">
               <Link href="#" >
                 <div className="relative  bg-white shadow-lg rounded-lg p-3 text-center">
@@ -118,7 +120,8 @@ export default function Testimon() {
                       alt="Customer image"
                       width={40}
                       height={40}
-                      loading="lazy"
+                      priority={i === 0}
+                      loading={i === 0 ? "eager" : "lazy"}
                       className="w-20 h-20 sm:w-25 sm:h-25 lg:h-30 lg:w-30 rounded-full border-4 border-white shadow-md" />
                   </div>
 
@@ -135,18 +138,17 @@ export default function Testimon() {
                       {test.add}
                     </p>
 
-                    <p className="text-gray-600 mt-3 text-xs sm:text-sm">
-                      <span className="flex "> <SiComma className="text-yellow-400 rotate-180" />   <SiComma className="text-yellow-400 rotate-180" /></span>
+                    <p className="text-gray-600 mt-3 text-xs sm:text-sm">                
 
                       {test.para}
-                      <span className="flex justify-end"> <SiComma className="text-yellow-400" />   <SiComma className="text-yellow-400" /></span>
+             
                     </p>
                   </div>
                 </div>
               </Link>
             </SwiperSlide>
           ))}
-        
+
         </Swiper>
       </div>
     </section>

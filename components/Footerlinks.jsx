@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { IoLocationSharp } from "react-icons/io5";
-import { IoIosMail, IoIosCall } from "react-icons/io";
+
 import Link from "next/link";
 import { useLanguage } from "../app/context/LangContext";
 

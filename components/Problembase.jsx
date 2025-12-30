@@ -16,7 +16,7 @@ export default function Problembase() {
 
   const chathorobox = [
 
-     {
+    {
       id: 7,
       src: "/prblm/marriage.webp",
       alt: "Marriage",
@@ -24,7 +24,7 @@ export default function Problembase() {
       href: "/marriage",
 
     },
-      {
+    {
       id: 6,
       src: "/prblm/educat.webp",
       alt: "Education",
@@ -72,8 +72,8 @@ export default function Problembase() {
       href: "/pregnancy",
 
     },
-  
-   
+
+
   ];
 
 
@@ -97,10 +97,15 @@ export default function Problembase() {
     <section>
       <section className="relative w-full mx-auto py-5 sm:py-10 px-4">
         <div className="absolute inset-0 flex items-center justify-center">
-          <div
-            className="w-3/3 h-full bg-cover bg-center opacity-3"
-            style={{ backgroundImage: "url('/ds-img/ZODIAC-CONSTELL.webp')" }}
-          ></div>
+          <div className="relative">
+            <Image
+              src="/ds-img/ZODIAC-CONSTELL.webp"
+              alt="Background"
+              fill
+              className="object-cover opacity-30"
+              priority={false}
+            />
+          </div>
         </div>
 
         <div className="service-horocope flex flex-col items-center justify-center">
@@ -166,7 +171,7 @@ export default function Problembase() {
                         className="prob-wrap prblm-card-top flex items-center justify-center sm:w-75 sm:h-55 xl:min-w-70 xl:h-60 min-w-40 sm:min-w-55 h-40"
                       >
                         <Image
-                     
+
                           src={chatbox.src}
                           className="prblm-image "
                           width={35}

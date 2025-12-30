@@ -3,7 +3,6 @@ import CustomInput from '@/components/Custom/CustomInput';
 import CustomButton from '@/components/Custom/CustomButton';
 import { useRouter } from 'next/navigation';
 import { usePathname } from 'next/navigation';
-import { IoMdCloseCircle } from "react-icons/io";
 
 import { useDispatch, useSelector } from 'react-redux';
 import { setBookingInput } from '@/app/redux/reducer/Booking/BookingReducer';
@@ -17,20 +16,20 @@ import { encryptData } from '@/app/helper/cryptoHelper';
 
 
 
-export default function Forminp({ formDat, setformDat, onClose ,pagedata,page_name }) {
+export default function Forminp({ formDat, setformDat, onClose, pagedata, page_name }) {
     const router = useRouter();
     const pathname = usePathname();
 
 
 
-const pageContent=pagedata || null;
+    const pageContent = pagedata || null;
 
 
 
-const dispatch= useDispatch();
-  
+    const dispatch = useDispatch();
 
-      const { loading, statusCode, response } = useSelector((state) => state.bookingserver);
+
+    const { loading, statusCode, response } = useSelector((state) => state.bookingserver);
 
     //   console.log("xsaxas",statusCode);
 
@@ -39,65 +38,65 @@ const dispatch= useDispatch();
         setformDat((prev) => ({ ...prev, [name]: value }));
     };
 
-  
-
-      const handleSubmit = (e) => {
-         e.preventDefault();
 
 
+    const handleSubmit = (e) => {
+        e.preventDefault();
 
 
-    if (
-      formDat['name'] === '' ||
-      formDat['dob'] === '' ||
-      formDat['tob'] === ''
-    ) {
-      toast.error('Please fill out Name, Date of Birth, and Time of Birth.');
-    } else if (!validatePhone(formDat['num'])) {
-      toast.error('Please enter a valid phone number.');
-    } else if (!validateEmail(formDat['mail'])) {
-
-      toast.error('Please enter a valid email address.');
-    } else {
-      dispatch(setBookingInput({
-        name: formDat['name'],
-        dob: formDat['dob'],
-        tob: formDat['tob'],
-        mail: formDat['mail'],
-        number: formDat['num'],
-        gender: formDat['gender'],
-        txt: formDat['txt'],
-        bookingid: 0,
-        service_name: page_name,
-        service_price:parseInt(pageContent?.secondSection?.startprice),
-      }));
-
-    }
 
 
-  };
-  useEffect(() => {
-    if (statusCode === 200) {
-      const amount = encryptData(pageContent?.secondSection?.startprice);
-      const orderId = encryptData(response?.Resp?.id);
+        if (
+            formDat['name'] === '' ||
+            formDat['dob'] === '' ||
+            formDat['tob'] === ''
+        ) {
+            toast.error('Please fill out Name, Date of Birth, and Time of Birth.');
+        } else if (!validatePhone(formDat['num'])) {
+            toast.error('Please enter a valid phone number.');
+        } else if (!validateEmail(formDat['mail'])) {
 
-    
+            toast.error('Please enter a valid email address.');
+        } else {
+            dispatch(setBookingInput({
+                name: formDat['name'],
+                dob: formDat['dob'],
+                tob: formDat['tob'],
+                mail: formDat['mail'],
+                number: formDat['num'],
+                gender: formDat['gender'],
+                txt: formDat['txt'],
+                bookingid: 0,
+                service_name: page_name,
+                service_price: parseInt(pageContent?.secondSection?.startprice),
+            }));
 
-      router.push(
-        `/inHealing/${page_name}/paynow?amount=${amount}&orderId=${orderId}`
-      );
-    }
-  }, [statusCode]);
+        }
+
+
+    };
+    useEffect(() => {
+        if (statusCode === 200) {
+            const amount = encryptData(pageContent?.secondSection?.startprice);
+            const orderId = encryptData(response?.Resp?.id);
+
+
+
+            router.push(
+                `/inHealing/${page_name}/paynow?amount=${amount}&orderId=${orderId}`
+            );
+        }
+    }, [statusCode]);
 
     return (
-        <div className={`flex flex-col w-[100%] border border-gray-100 bg-white max-w-5xl shadow-lg rounded-2xl px-4 py-5
+        <div className={`flex flex-col w-full border border-gray-100 bg-white max-w-5xl shadow-lg rounded-2xl px-4 py-5
         ${pathname.startsWith("/inHealing") ? "mt-0 " : "mt-30"} `}>
 
             <div className="flex items-center justify-between ">
                 <h5 className="text-xl place-self-center  font-semibold text-black justify-center text-center py-2">Basic Details :</h5>
                 <div className="flex ">
-                    <button aria-label="Close Form" type="button" onClick={onClose}> 
-                        <IoMdCloseCircle className="text-2xl text-red-500 hover:text-red-700" />
+                    <button aria-label="Close Form" type="button" onClick={onClose}>
+                        <svg fill="#000000" width={25} height={25} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m20.48 3.512c-2.172-2.171-5.172-3.514-8.486-3.514-6.628 0-12.001 5.373-12.001 12.001 0 3.314 1.344 6.315 3.516 8.487 2.172 2.171 5.172 3.514 8.486 3.514 6.628 0 12.001-5.373 12.001-12.001 0-3.314-1.344-6.315-3.516-8.487zm-1.542 15.427c-1.777 1.777-4.232 2.876-6.943 2.876-5.423 0-9.819-4.396-9.819-9.819 0-2.711 1.099-5.166 2.876-6.943 1.777-1.777 4.231-2.876 6.942-2.876 5.422 0 9.818 4.396 9.818 9.818 0 2.711-1.099 5.166-2.876 6.942z" /><path d="m13.537 12 3.855-3.855c.178-.194.287-.453.287-.737 0-.603-.489-1.091-1.091-1.091-.285 0-.544.109-.738.287l.001-.001-3.855 3.855-3.855-3.855c-.193-.178-.453-.287-.737-.287-.603 0-1.091.489-1.091 1.091 0 .285.109.544.287.738l-.001-.001 3.855 3.855-3.855 3.855c-.218.2-.354.486-.354.804 0 .603.489 1.091 1.091 1.091.318 0 .604-.136.804-.353l.001-.001 3.855-3.855 3.855 3.855c.2.218.486.354.804.354.603 0 1.091-.489 1.091-1.091 0-.318-.136-.604-.353-.804l-.001-.001z" /></svg>
                     </button>
                 </div>
             </div>
@@ -113,7 +112,7 @@ const dispatch= useDispatch();
                             value={formDat.name}
                             onChange={handleChange}
                             bgredcolor="white"
-                            
+
                             className="w-[100%] md:w-[80%] "
                         />
                     </div>

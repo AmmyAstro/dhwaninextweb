@@ -9,7 +9,7 @@ import { persistor } from "../app/redux/store";
 import { resetPaymentStatus } from "../app/redux/reducer/auth/userSlice";
 import toast from "react-hot-toast";
 
-// import { RxDashboard } from "react-icons/rx";
+
 import LanguageSwitcher from "../components/Custom/LangSwitcher";
 import { useLanguage } from "../app/context/LangContext";
 import { cookieHelper } from "@/src/helpers/cookieHelper";
