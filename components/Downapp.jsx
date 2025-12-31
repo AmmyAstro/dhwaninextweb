@@ -9,7 +9,6 @@ export default function Downapp() {
   const { messages: t } = useLanguage();
   return (
     <section className=" m-2  rounded-2xl relative">
-
       <div className="absolute inset-0 flex items-center justify-center">
         <div className="w-full h-full bg-cover bg-center opacity-80" style={{ backgroundImage: "url('/ds-img/bg-dsw.webp')" }}>
         </div>
@@ -17,8 +16,7 @@ export default function Downapp() {
       <div className="mobile-app flex flex-col items-center justify-center">
         <h1
           className="text-[#2f1254] head-wrap text-md sm:text-xl lg:text-2xl text-center font-semibold"
-          dangerouslySetInnerHTML={{ __html: t?.download?.heading || "Download Dhwani App" }}
-        />
+          dangerouslySetInnerHTML={{ __html: t?.download?.heading || "Download Dhwani App" }}/>
 
 
         <div className="app-img-content  flex  flex-col sm:flex-row items-center  justify-around ">
@@ -28,7 +26,6 @@ export default function Downapp() {
               <Image className="spin-image-back w-full  h-90 sm:h-120" src="/ds-img/image.png" alt="spin chakra image" unoptimized loading="lazy" width={50} height={50} />
               <Image className="mob-app-image w-45 h-75 sm:w-60 sm:h-100" src="/ds-img/bckmob.webp" alt="app image" loading="lazy" unoptimized width={50} height={50} />
             </div>
-
           </div>
 
           <div className="down-app-scan   rounded-lg p-1 md:p-5  flex flex-col gap-1 items-center justify-between">
@@ -57,13 +54,8 @@ export default function Downapp() {
               </div>
             </div>
           </div>
-
         </div>
-
       </div>
-
     </section>
-
-
   )
 }; 

@@ -60,12 +60,8 @@ export default function Astrostore() {
   return (
     <section className="products_service_new mt-2 self-center sm:max-w-7xl w-full p-4 relative">
       <div className="container">
-        <h1
-          dangerouslySetInnerHTML={{
-            __html: t?.store?.heading || "About Dhwani Shop",
-          }}
-          className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-5 text-center font-semibold"
-        ></h1>
+        <h1 dangerouslySetInnerHTML={{__html: t?.store?.heading || "About Dhwani Shop",}}
+          className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl py-1 sm:py-5 text-center font-semibold"></h1>
 
         <div className="relative w-full">
           <div className="absolute top-[55%] sm:left-[-5px] -left-2.5 lg:left-[-50px] transform -translate-y-1/2 z-10">
@@ -114,9 +110,9 @@ export default function Astrostore() {
                     alt="Astro Store Item"
                   />
                   <div className="flex items-center justify-center absolute bottom-2 w-full left-0">
-                    <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base text-center bg-white/80 backdrop-blur-md shadow-md">
+                    <h2 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base text-center bg-white/80 backdrop-blur-md shadow-md">
                       {astrostr.name}
-                    </h3>
+                    </h2>
                   </div>
                 </Link>
               </SwiperSlide>

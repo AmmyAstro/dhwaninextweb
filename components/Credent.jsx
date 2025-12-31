@@ -62,12 +62,10 @@ export default function Credent() {
       <div className="discuss-expert px-3">
         <div className="astro-paid-consultation flex flex-col gap-2 items-center justify-center">
           <h1 dangerouslySetInnerHTML={{ __html: t?.promise?.heading }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-
           </h1>
           <div className="relative py-3  sm:max-w-7xl w-full grid md:grid-cols-6 grid-cols-3  sm:gap-3 lg:gap-6 gap-4 z-10">
             {creden.map((cred) => (
-              <div
-                key={cred.id} style={{ backgroundColor: cred.clr }}
+              <div key={cred.id} style={{ backgroundColor: cred.clr }}
                 className=" pro-card-top head-wrap flex-col gap-1  rounded-2xl shadow-lg p-3 text-center flex  items-center justify-center">
                 <Image
                   src={cred.src}
@@ -78,9 +76,9 @@ export default function Credent() {
                   loading="lazy"
                   unoptimized
                 />
-                <h3 className="text-xs sm:text-sm lg:text-base text-[#2f1254]  ">
+                <h2 className="text-xs sm:text-sm lg:text-base text-[#2f1254]  ">
                   {cred.ulname}
-                </h3>
+                </h2>
               </div>
             ))}
           </div>
@@ -89,8 +87,7 @@ export default function Credent() {
             {glances.map((glan) => (
               <div
                 key={glan.id}
-                className=" pro-card-top flex-col justify-between gap-1 head-wrap bg-white  rounded-2xl shadow-lg p-2 text-center flex items-center "
-              >
+                className=" pro-card-top flex-col justify-between gap-1 head-wrap bg-white  rounded-2xl shadow-lg p-2 text-center flex items-center ">
                 <Image
                   src={glan.src}
                   className="w-8 sm:w-10 lg:w-13"
@@ -101,8 +98,8 @@ export default function Credent() {
                   unoptimized
                 />
                 <div className="flex flex-col gap-0">
-                  <h3 className=" text-xs sm:text-sm font-semibold lg:text-base text-[#2f1254] ">{glan.exp}</h3>
-                  <span className="text-xs sm:text-sm lg:text-sm text-[#2f1254] ">{glan.ulname}</span>
+                  <h2 className=" text-xs sm:text-sm font-semibold lg:text-base text-[#2f1254] ">{glan.exp}</h2>
+                  <p className="text-xs sm:text-sm lg:text-sm text-[#2f1254] ">{glan.ulname}</p>
                 </div>
               </div>
             ))}

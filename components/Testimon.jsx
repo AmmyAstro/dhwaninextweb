@@ -56,7 +56,6 @@ export default function Testimon() {
     <section className="flex w-full flex-col items-center self-center sm:max-w-7xl pt-2  px-3">
       <div className="sm:py-3 py-1">
         <h1 dangerouslySetInnerHTML={{ __html: t?.testimonial?.head || "Frequently Asked Questions" }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold" />
-
       </div>
       <div className="slider-astrocard-home  w-full relative">
         {/* Custom Navigation Buttons */}
@@ -126,22 +125,20 @@ export default function Testimon() {
                   </div>
 
                   <div className="mt-10 sm:mt-14 lg:mt-18">
-                    <h3 className="text-xs sm:text-lg font-semibold text-gray-800">
+                    <h2 className="text-xs sm:text-lg font-semibold text-gray-800">
                       {test.ulname}
-                    </h3>
+                    </h2>
 
                     <div className="flex justify-center mt-1 text-yellow-400">
                       ★★★★★
                     </div>
 
-                    <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                    <h3 className="text-xs sm:text-sm text-gray-500 mt-1">
                       {test.add}
-                    </p>
+                    </h3>
 
-                    <p className="text-gray-600 mt-3 text-xs sm:text-sm">                
-
+                    <p className="text-gray-600 mt-3 text-xs sm:text-sm">
                       {test.para}
-             
                     </p>
                   </div>
                 </div>

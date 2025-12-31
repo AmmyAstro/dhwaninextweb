@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { useLanguage } from "../app/context/LangContext";
 
-// ⭐ correct imports
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 import useScrollZoom from "@/Hooks/scrollZoom";
@@ -14,31 +13,29 @@ export default function Aboutdirect() {
 
   return (
     <div className="about-director-section py-5 px-4 max-w-7xl flex flex-col gap-4 items-center justify-center self-center">
-      <h1 className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
-        <span dangerouslySetInnerHTML={{ __html: t?.about?.heading || "About Heading" }} />
+      <h1 dangerouslySetInnerHTML={{ __html: t?.about?.heading || "About Heading" }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold">
+
       </h1>
 
       <div className="relative head-wrap py-3 px-0 items-center justify-center grid grid-cols-7 sm:flex-row sm:gap-6 gap-4 z-10">
 
-      
+
         <div className="founder-video-frame  rounded-lg overflow-hidden col-span-2">
           <LiteYouTubeEmbed
             className="w-full h-full"
             id="Z1xtQkosANM"
             title="Founder Video"
             poster="hqdefault"
-            noCookie={true} 
+            noCookie={true}
           />
         </div>
 
         <div className="director-box flex flex-col px-3 py-2 rounded-lg  col-span-5">
-          <p className="text-[#2f1254] text-md sm:text-xl font-semibold">
+          <h2 className="text-[#2f1254] text-md sm:text-xl font-semibold">
             {t?.about?.tagline || "Our tagline here"}
-          </p>
+          </h2>
 
-          <p className="text-sm text-black">
-            <span dangerouslySetInnerHTML={{ __html: t?.about?.paragraph || "About paragraph goes here." }} />
-          </p>
+          <p dangerouslySetInnerHTML={{ __html: t?.about?.paragraph || "About paragraph goes here." }} className="text-sm text-black"></p>
 
           <div className="img-text-legacy flex items-center gap-5">
             <Image
@@ -54,9 +51,9 @@ export default function Aboutdirect() {
               <h4 className="text-[#2f1254] text-sm md:text-base font-semibold">
                 {t?.about?.legacyTitle || "Legacy Title"}
               </h4>
-              <span className="text-[#2f1254] text-sm sm:text-base">
+              <h4 className="text-[#2f1254] text-sm sm:text-base">
                 {t?.about?.legacySubtitle || "Legacy subtitle"}
-              </span>
+              </h4>
             </span>
           </div>
         </div>

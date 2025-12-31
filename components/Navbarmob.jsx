@@ -79,7 +79,7 @@ export default function Navbarmob() {
               <li key={navit.id} className="w-full">
                 <Link href={navit.href} className="flex items-center space-x-3 text-lg text-[#2f1254] hover:text-[#8334e4]" onClick={() => setIsOpen(false)}>
                   <Image priority src={navit.src} width={20} height={20} alt={navit.alt} className="sm:w-15 sm:h-15" />
-                  <span className="text-sm">{navit.ulname}</span>
+                  <h2 className="text-sm">{navit.ulname}</h2>
                 </Link>
               </li>
             ))}
@@ -89,10 +89,10 @@ export default function Navbarmob() {
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
                 onClick={() => setIsDhwaniOpen(!isDhwaniOpen)}
               >
-                <span className="flex items-center space-x-3">
+                <div className="flex items-center space-x-3">
                   <Image src="/prblm/store.png" width={20} height={20} priority alt="Dhwani Store" />
-                  <span className="text-sm">Dhwani Store</span>
-                </span>
+                  <h2 className="text-sm">Dhwani Store</h2>
+                </div>
                 <svg className={`transition-transform ${isDhwaniOpen ? "rotate-180" : ""}`} fill="#000000" width="800px" height="800px" viewBox="0 -6 524 524" xmlns="http://www.w3.org/2000/svg" ><title>down</title><path d="M64 191L98 157 262 320 426 157 460 191 262 387 64 191Z" /></svg>
                 {/* <FaChevronDown  /> */}
               </button>
@@ -102,7 +102,7 @@ export default function Navbarmob() {
                     <li key={item.id}>
                       <Link href={item.href} className="flex items-center space-x-3 text-[#2f1254] hover:text-[#8334e4]">
                         <Image src={item.src} width={20} height={20} priority alt={item.name} />
-                        <span className="text-sm">{item.name}</span>
+                        <h3 className="text-sm">{item.name}</h3>
                       </Link>
                     </li>
                   ))}
@@ -115,10 +115,10 @@ export default function Navbarmob() {
                 className="flex items-center justify-between w-full text-sm text-[#2f1254] hover:text-[#8334e4]"
                 onClick={() => setIsFreeOpen(!isFreeOpen)}
               >
-                <span className="flex items-center space-x-3">
+                <div className="flex items-center space-x-3">
                   <Image src="/prblm/prize.png" width={20} height={20} priority alt="Free Services" />
-                  <span className="text-sm">Free Services</span>
-                </span>
+                  <h2 className="text-sm">Free Services</h2>
+                </div>
                 <svg className={`transition-transform ${isDhwaniOpen ? "rotate-180" : ""}`} fill="#000000" width="800px" height="800px" viewBox="0 -6 524 524" xmlns="http://www.w3.org/2000/svg" ><title>down</title><path d="M64 191L98 157 262 320 426 157 460 191 262 387 64 191Z" /></svg>
 
                 {/* <FaChevronDown className={`transition-transform ${isFreeOpen ? "rotate-180" : ""}`} /> */}
@@ -132,7 +132,7 @@ export default function Navbarmob() {
                         query: { slug: item.slug },
                       }} className="flex items-center space-x-3 text-[#2f1254] hover:text-[#8334e4]">
                         <Image src={item.src} width={20} height={20} priority alt={item.name} />
-                        <span className="text-sm">{item.name}</span>
+                        <h3 className="text-sm">{item.name}</h3>
                       </Link>
                     </li>
                   ))}
@@ -152,7 +152,7 @@ export default function Navbarmob() {
             <li key={navit.id} className="desk-nav-li hover:scale-108">
               <Link href={navit.href} className="flex flex-col head-wrap items-center gap-1">
                 <Image className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9" src={navit.src} width={35} height={35}  alt={navit.alt} />
-                <span className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</span>
+                <h3 className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{navit.ulname}</h3>
               </Link>
             </li>
           ))}
@@ -162,11 +162,10 @@ export default function Navbarmob() {
                 className="img-head-nav sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/store.png"
                 width={35}
-                height={35}
-                
+                height={35}                
                 alt="navbar-image" priority
               />
-              <span className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n18}</span>
+              <h3 className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n18}</h3>
             </Link>
             <ul className="free-service-drop-n">
               <li>
@@ -178,7 +177,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image" priority
                   />
-                  <p className="free-ser-spn text-black text-xs"> {t.navbar.n7}</p>
+                  <h3 className="free-ser-spn text-black text-xs"> {t.navbar.n7}</h3>
                 </Link>
               </li>
               <li>
@@ -190,7 +189,7 @@ export default function Navbarmob() {
                     height="35"
                     alt="free image" priority
                   />
-                  <p className="free-ser-spn text-black text-xs"> {t.navbar.n8}</p>
+                  <h3 className="free-ser-spn text-black text-xs"> {t.navbar.n8}</h3>
                 </Link>
               </li>
               <li>
@@ -202,7 +201,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image" priority
                   />
-                  <p className="free-ser-spn text-black text-xs">{t.navbar.n9}</p>
+                  <h3 className="free-ser-spn text-black text-xs">{t.navbar.n9}</h3>
                 </Link>
               </li>
               <li>
@@ -214,7 +213,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image" priority
                   />
-                  <p className="free-ser-spn text-black text-xs">{t.navbar.n10}</p>
+                  <h3 className="free-ser-spn text-black text-xs">{t.navbar.n10}</h3>
                 </Link>
               </li>
               <li>
@@ -226,7 +225,7 @@ export default function Navbarmob() {
                     height={35}
                     alt="free image" priority
                   />
-                  <p className="free-ser-spn text-black text-xs">{t.navbar.n11}</p>
+                  <h3 className="free-ser-spn text-black text-xs">{t.navbar.n11}</h3>
                 </Link>
               </li>
               <li>
@@ -235,7 +234,7 @@ export default function Navbarmob() {
                   className="free-drp-a a-wh flex items-center px-4 text-black text-[14px] justify-center">
                   {/* <FaArrowRightLong /> */}
                   <svg fill="#000000" width="15px" height="20px" viewBox="0 0 24 24" id="right-arrow" data-name="Flat Color" xmlns="http://www.w3.org/2000/svg" className="icon flat-color"><path id="primary" d="M21.71,11.29l-3-3a1,1,0,0,0-1.42,1.42L18.59,11H3a1,1,0,0,0,0,2H18.59l-1.3,1.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0l3-3A1,1,0,0,0,21.71,11.29Z" ></path></svg>
-                  <span className="text-black text-xs">{t.navbar.n20}</span>
+                  <h3 className="text-black text-xs">{t.navbar.n20}</h3>
                 </Link>
               </li>
             </ul>
@@ -249,11 +248,10 @@ export default function Navbarmob() {
                 className="img-head-nav  sm:w-6 sm:h-6 md:w-7 md:h-7 lg:w-9 lg:h-9"
                 src="/prblm/prize.png"
                 width={35}
-                height={35}
-             
+                height={35}             
                 alt="navbar-image" priority
               />
-              <span className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n19}</span>
+              <h3 className="head-spn text-black text-xs sm:text-[10px] lg:text-[12px]">{t.navbar.n19}</h3>
             </Link>
             <ul className="free-service-drop-n ">
               {serdrop?.map((sdrp) => (
@@ -271,7 +269,7 @@ export default function Navbarmob() {
                       height={35} priority
                       alt="free image"
                     />
-                    <p className="free-ser-spn text-black text-xs">{sdrp.name}</p>
+                    <h3 className="free-ser-spn text-black text-xs">{sdrp.name}</h3>
                   </Link>
                 </li>
               ))

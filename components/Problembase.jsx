@@ -181,9 +181,9 @@ export default function Problembase() {
                           loading="lazy"
                         />
                         <div className="flex items-center justify-center absolute bottom-2 w-full left-0">
-                          <h3 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
+                          <h2 className="prblm-txt w-[90%] rounded-full border justify-self-center self-center place-self-center text-xs sm:text-sm lg:text-base ">
                             {chatbox.ulname}
-                          </h3>
+                          </h2>
                         </div>
                       </Link>
                     </SwiperSlide>
