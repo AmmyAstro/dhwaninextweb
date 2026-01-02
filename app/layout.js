@@ -12,14 +12,14 @@ import { LanguageProvider } from "./context/LangContext";
 
 import { Poppins, Sonsie_One } from "next/font/google";
 
-/* ---------------- Fonts (Optimized) ---------------- */
+
 
 const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "600"], // ⬅️ reduce weights (BIG win)
+  weight: ["400", "600"],
   variable: "--font-primary",
   display: "swap",
-  preload: true, // ⬅️ primary font only
+  preload: true, 
 });
 
 const sonsie = Sonsie_One({
@@ -27,10 +27,10 @@ const sonsie = Sonsie_One({
   weight: "400",
   variable: "--font-accent",
   display: "swap",
-  preload: false, // ⬅️ accent font, non-critical
+  preload: false, 
 });
 
-/* ---------------- Metadata (Better than <head>) ---------------- */
+
 
 export const metadata = {
   title:
@@ -54,20 +54,15 @@ export default function RootLayout({ children }) {
             <SocketProvider>
               <SignInModalWrapper>
                 <main className="flex justify-center w-full pt-12 lg:pt-37 md:pt-37">
-                  {children}
-
-                  {/* Modals */}
+                  {children}                 
                   <div id="modal-root" />
                   <ChatToast />
                 </main>
-
                 <Footerlinks />
               </SignInModalWrapper>
-
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
           </Providers>
-
           <ScrollToTop />
         </LanguageProvider>
       </body>

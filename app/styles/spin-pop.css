@@ -21,11 +21,11 @@ background: radial-gradient(circle, rgba(233, 222, 148, 1) 21%, rgba(141, 81, 24
 
 
 .wheel-svg {
-  width: 260px;
-  height: 260px;
-  transition: transform 5s cubic-bezier(0.22, 0.61, 0.36, 1);
-  margin: auto;
-  bottom: 90px;
+width: 230px;
+    height: 230px;
+    margin: auto;
+    transition: transform 5s cubic-bezier(.22, .61, .36, 1);
+    bottom: 42px;
 }
 
 /* Arrow */
@@ -51,11 +51,11 @@ background: radial-gradient(circle, rgba(233, 222, 148, 1) 21%, rgba(141, 81, 24
 }
 
 .arr-img {
-  transform: rotate(180deg) translateX(-290%);
+  transform: rotate(180deg) translateX(-177%);
   position: absolute;
-  height: 13vh;
+  height: 12vh;
   z-index: 9;
-  top: 28px;
+  top: 21px;
 }
 
 .path-gr {
@@ -66,11 +66,10 @@ background: radial-gradient(circle, rgba(233, 222, 148, 1) 21%, rgba(141, 81, 24
 /* Button */
 .spin-btn {
   margin-top: 20px;
-  padding: 10px 20px;
+  padding: 8px 26px;
   background: #6200ea;
   color: white;
-  border: none;
-  border-radius: 8px;
+ 
   cursor: pointer;
   font-size: 18px;
 }
@@ -80,7 +79,7 @@ background: radial-gradient(circle, rgba(233, 222, 148, 1) 21%, rgba(141, 81, 24
   cursor: not-allowed;
 }
 
-/* Shake Animation */
+
 @keyframes shakeCycle {
   0% {
     transform: translateX(0);
