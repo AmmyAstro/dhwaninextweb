@@ -15,7 +15,7 @@ export default function useScrollZoom(selector, threshold = 0.4) {
         (entries) => {
           entries.forEach((entry) => {
             if (entry.target) {
-              entry.target.classList.toggle("in-view", entry.isIntersecting);
+            entry.target.classList.toggle("in-view", entry.isIntersecting);
             }
           });
         },
