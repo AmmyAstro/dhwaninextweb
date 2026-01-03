@@ -91,6 +91,14 @@ element.style {
 /* Popup */
 
 
+/* consultation css */
+.con-befr {
+  
+
+
+}
+
+
 .shine-text {
   position: relative;
   overflow: hidden;
@@ -680,7 +688,7 @@ body {
 
 /* QR COde Download App  */
 .app-img-content {
-  width: 70%;
+  width: 80%;
   justify-self: center;
 }
 
