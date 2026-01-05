@@ -119,6 +119,11 @@ element.style {
 .yt-lite {
   width: 100% !important;
   height: 100% !important;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  border-radius: 20%;
 }
 
 @keyframes shine-slide {

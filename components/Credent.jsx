@@ -34,7 +34,7 @@ function useInView(options = { threshold: 0.3 }) {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setIsVisible(true);
-        observer.disconnect(); 
+        observer.disconnect();
       }
     }, options);
 

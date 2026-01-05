@@ -77,20 +77,7 @@ export default function Problembase() {
   ];
 
 
-  // const horoscopes = [
-  //   { name: "Aries", img: "/ds-img/ARIESn.webp" },
-  //   { name: "Taurus", img: "/ds-img/Taurusn.webp" },
-  //   { name: "Cancer", img: "/ds-img/cancern.webp" },
-  //   { name: "Leo", img: "/ds-img/LEO.webp" },
-  //   { name: "Virgo", img: "/ds-img/virgon.webp" },
-  //   { name: "Libra", img: "/ds-img/LIBRAn.webp" },
-  //   { name: "Scorpio", img: "/ds-img/Scorpio.webp" },
-  //   { name: "Sagittarius", img: "/ds-img/SAGITTARIUSn.webp" },
-  //   { name: "Capricorn", img: "/ds-img/CAPRICORNn.webp" },
-  //   { name: "Aquarius", img: "/ds-img/Aquariusn.webp" },
-  //   { name: "Gemini", img: "/ds-img/GEMINIn.webp" },
-  //   { name: "Pisces", img: "/ds-img/PISCESn.webp" },
-  // ];
+
 
 
   return (
@@ -194,75 +181,6 @@ export default function Problembase() {
 
           </div>
 
-          {/* <div className="horoscope-swipe sm:max-w-7xl w-full">
-            <div className="horo-text p-2 py-1">
-              <h1 className="text-[#2f1254] text-md sm:text-2xl pt-4 text-center font-semibold">
-                • FREE <strong>HOROSCOPE</strong> •
-              </h1>
-              <p className="text-[#2f1254] text-[12px] sm:text-base text-center">
-                You can solve the universe's riddles with our horoscopes. Our
-                astrological knowledge will assist you in making plans for a
-                better and brighter future.
-              </p>
-            </div>
-
-            <div className="slider-horo-home  w-full ">
-              <Swiper
-                modules={[Navigation, Pagination, Autoplay]}
-                spaceBetween={20}
-                slidesPerView={4}
-                navigation={true}
-                // pagination={{ clickable: true }}
-                autoplay={false}
-                loop={true}
-                className="mySwiperhoro"
-                style={{
-                  "--swiper-navigation-color": "#fff",   
-                  "--swiper-navigation-size": "25px",
-               
-                }}
-                breakpoints={{
-                  320: {
-                    slidesPerView: 4, 
-                    spaceBetween: 10,
-                  },
-                  480: {
-                    slidesPerView: 4, 
-                    spaceBetween: 15,
-                  },
-                  768: {
-                    slidesPerView: 5, 
-                    spaceBetween: 15,
-                  },
-                  1024: {
-                    slidesPerView: 7, 
-                    spaceBetween: 20,
-                  },
-                  1280: {
-                    slidesPerView: 7, 
-                    spaceBetween: 20,
-                  },
-                }}
-              >
-                {horoscopes.map((sign, index) => (
-                  <SwiperSlide key={index}>
-                    <Link href="#">
-                      <Image
-                        className="horo-img-home w-23 h-23 sm:w-28 sm:h-28 xl:w-34 xl:h-36 "
-                        src={sign.img}
-                        height={100}
-                        width={100}
-                        loading="lazy"
-                        alt={`${sign.name} Horoscope Sign`}
-                      />
-                    </Link>
-                  </SwiperSlide>
-                ))}
-            
-              </Swiper>
-
-            </div>
-          </div> */}
 
 
         </div>

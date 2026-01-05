@@ -14,7 +14,6 @@ export default function Remecalc() {
     { id: 3, ulname: `${t.remedies.rem3 || 'Rudraksha'}`, src: "/ds-img/cultural-celebration.png", link: "/formpage", slug: "rudrafol" },
     { id: 4, ulname: `${t.remedies.rem4 || 'Lal Kitab'}`, src: "/ds-img/booklal.png", link: "/formpage", slug: "lalkitab" },
     { id: 5, ulname: `${t.remedies.rem5 || 'Krishnamurti Paddhati'}`, src: "/ds-img/scroll.png", link: "/formpage", slug: "kp" },
-    // { id: 6, ulname: "Chinese Astrology", src: "/ds-img/china.png", link: "/formpage", slug: "chinese" },
 
   ];
   const remdosha = [
@@ -111,18 +110,7 @@ export default function Remecalc() {
                   loading="lazy" unoptimized />
               </Link>
             ))}
-            {/* <Link href="/matchkundl" className="calculator-card-top head-wrap  h-26  bg-gradient-to-r from-orange-100 to-yellow-200 rounded-xl shadow-lg p-3 text-center flex flex-col items-center justify-center">
-              <h3 className="md:text-sm text-xs   text-[#000] ">
-                Kundli Milan
-              </h3>
-              <Image
-                className="w-9 sm:w-10 lg:w-11"
-                src="/ds-img/not-compatible.png"
-                alt="free calculator image"
-                height={15}
-                width={15}
-                loading="lazy" unoptimized />
-            </Link> */}
+
           </div>
 
         </div>

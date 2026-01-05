@@ -5,8 +5,7 @@ import SpinnerHome from "./Custom/SpinnerHome";
 // Lazy islands
 import ProblembaseLazy from "./Custom/Problembase.lazy";
 import RemecalcLazy from "./Custom/Remecalc.lazy";
-import AstrostoreLazy from "./Custom/Astrostore.lazy";
-import DownappLazy from "./Custom/DownappSection";
+import AstrostoreLazy from "./Custom/AstrostoreSection";
 import AboutdirectLazy from "./Custom/AboutDirectorSection";
 import CredentLazy from "./Custom/Credent.lazy";
 import BlogsectionLazy from "./Custom/Blogsection.lazy";
@@ -28,14 +27,13 @@ export default function Mainhomecom() {
       <ProblembaseLazy />
       <RemecalcLazy />
       <AstrostoreLazy />
-      {/* <DownappLazy /> */}
-      <DownappSection/>
+      <DownappSection />
       <AboutdirectLazy />
       <CredentLazy />
       <BlogsectionLazy />
       <FAQueLazy />
       <TestimonLazy />
-      <AboutUsLazy />  
+      <AboutUsLazy />
 
     </div>
   );
