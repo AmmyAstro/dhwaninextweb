@@ -9,7 +9,7 @@ export const callAstroData = [
     expas: 5,
     reve: 4.85,
     ordr: 6600,
-    skill: "Vedic, Tarot, Neumrology",
+    skill: "Vedic, Tarot, Neumrology", 
     lang: "Hindi, English",
     prcl: 20,
     prclf: 30,

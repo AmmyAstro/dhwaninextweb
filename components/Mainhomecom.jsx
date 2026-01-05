@@ -6,13 +6,14 @@ import SpinnerHome from "./Custom/SpinnerHome";
 import ProblembaseLazy from "./Custom/Problembase.lazy";
 import RemecalcLazy from "./Custom/Remecalc.lazy";
 import AstrostoreLazy from "./Custom/Astrostore.lazy";
-import DownappLazy from "./Custom/Downapp.lazy";
-import AboutdirectLazy from "./Custom/Aboutdirect.lazy";
+import DownappLazy from "./Custom/DownappSection";
+import AboutdirectLazy from "./Custom/AboutDirectorSection";
 import CredentLazy from "./Custom/Credent.lazy";
 import BlogsectionLazy from "./Custom/Blogsection.lazy";
 import FAQueLazy from "./Custom/FAQue.lazy";
 import TestimonLazy from "./Custom/Testimon.lazy";
 import AboutUsLazy from "./Custom/AboutUs.lazy";
+import DownappSection from "./Custom/DownappSection";
 
 export default function Mainhomecom() {
   return (
@@ -27,13 +28,14 @@ export default function Mainhomecom() {
       <ProblembaseLazy />
       <RemecalcLazy />
       <AstrostoreLazy />
-      <DownappLazy />
+      {/* <DownappLazy /> */}
+      <DownappSection/>
       <AboutdirectLazy />
       <CredentLazy />
       <BlogsectionLazy />
       <FAQueLazy />
       <TestimonLazy />
-      <AboutUsLazy />
+      <AboutUsLazy />  
 
     </div>
   );

@@ -31,9 +31,9 @@ export default function Banner() {
         autoplay={{ delay: 3000, disableOnInteraction: false }}
 
         // Keep only resize ON
-        resizeObserver={true}
-        updateOnWindowResize={true}
 
+        updateOnWindowResize={true}
+        resizeObserver={false}
         observer={false}
         observeParents={false}
         watchOverflow={false}
@@ -45,18 +45,19 @@ export default function Banner() {
           <SwiperSlide key={i}>
             <div className="relative w-full h-[230px] sm:h-[215px] lg:h-[450px]">
               <Image
+                priority={i === 0}
+                loading={i === 0 ? "eager" : "lazy"}
                 src={slide.desktop}
                 alt=""
                 fill
-                priority={i === 0}
-                loading={i === 0 ? "eager" : "lazy"}
+
                 className="object-cover"
               />
             </div>
           </SwiperSlide>
         ))}
       </Swiper>
-    
+
     </div>
   );
 }

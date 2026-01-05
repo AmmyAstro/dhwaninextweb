@@ -67,9 +67,6 @@ export default function CallAstrologer({ serverdata }) {
         return filtered;
     }, [allAstrologers, search, sortType]);
 
-
-
-
     const loadAstrologers = useCallback(() => {
         if (
             page === 1 &&
@@ -83,8 +80,6 @@ export default function CallAstrologer({ serverdata }) {
                     page: 1,
                 })
             );
-
-
 
             return;
         }
@@ -136,7 +131,7 @@ export default function CallAstrologer({ serverdata }) {
 
 
     //  HANDLE SORT CHANGE
-    
+
     const handleSortChange = (id) => {
         setSortType(id);
     };

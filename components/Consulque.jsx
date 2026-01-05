@@ -1,7 +1,6 @@
 "use client";
 
 import useScrollZoom from "@/Hooks/scrollZoom";
-import Image from "next/image";
 import Link from "next/link";
 // import styles from "./NavBar.module.css"
 
@@ -72,9 +71,9 @@ export default function Consulque() {
               key={conque.id}
               className="relative head-wrap consul-card-top bg-violet-200  rounded-lg sm:rounded-lg lg:rounded-full shadow-lg p-3 text-center flex  items-center justify-center"
             >
-              <h3 className=" absolute text-sm sm:text-base lg:text-lg text-[#2f1254] font-semibold">
+              <h2 className=" absolute text-sm sm:text-base lg:text-lg text-[#2f1254] font-semibold">
                 {conque.ulname}
-              </h3>
+              </h2>
               <div className="consul-box absolute z-40 sm:left-4 left-[-5px] lg:left-32">
                 <span className="font-semibold md:text-sm text-[.7rem] text-black"> Session Starts :  {conque.pri}</span>
               </div>

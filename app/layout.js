@@ -1,9 +1,5 @@
 
-
-import { Geist, Geist_Mono } from "next/font/google";
-import "./globals.css";
-import "swiper/css";
-import "swiper/css/navigation";
+import "@/app/styles/globals.css";
 
 import { Toaster } from "react-hot-toast";
 import Providers from "./redux/provider";
@@ -14,56 +10,59 @@ import { ChatToast } from "./common";
 import ScrollToTop from "../Hooks/ScrollTop";
 import { LanguageProvider } from "./context/LangContext";
 
-const geistSans = Geist({ 
-  variable: "--font-geist-sans", 
+import { Poppins, Sonsie_One } from "next/font/google";
+
+
+
+const poppins = Poppins({
   subsets: ["latin"],
-  display: "swap"        
+  weight: ["400", "600"],
+  variable: "--font-primary",
+  display: "swap",
+  preload: true, 
 });
 
-const geistMono = Geist_Mono({ 
-  variable: "--font-geist-mono", 
+const sonsie = Sonsie_One({
   subsets: ["latin"],
-  display: "swap"       
+  weight: "400",
+  variable: "--font-accent",
+  display: "swap",
+  preload: false, 
 });
 
-export const dynamic = "auto";
+
+
+export const metadata = {
+  title:
+    "Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro",
+  description:
+    "Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India",
+  icons: {
+    icon: "/favicon.png",
+  },
+};
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <head>
-        {/* ⭐ Critical font optimization */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="true" />
-
-        <title>Best Astrologer Near Me | Online Jyotish Consultation by Dhwani Astro</title>
-        <link rel="icon" href="/favicon.png" />
-        <meta
-          name="description"
-          content="Looking for an Online Jyotish consultation in Delhi? Check out Dhwani Astro and contact the best astrologer in India"
-        />
-      </head>
-
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`scroll-smooth ${poppins.variable} ${sonsie.variable}`}
+    >
+      <body className="antialiased font-sans">
         <LanguageProvider>
           <Providers>
             <SocketProvider>
               <SignInModalWrapper>
                 <main className="flex justify-center w-full pt-12 lg:pt-37 md:pt-37">
-                  {children}
-
-                  {/* Modals */}
-                  <div id="modal-root"></div>
+                  {children}                 
+                  <div id="modal-root" />
                   <ChatToast />
                 </main>
-
                 <Footerlinks />
               </SignInModalWrapper>
-
               <Toaster position="top-center" reverseOrder={false} />
             </SocketProvider>
           </Providers>
-
           <ScrollToTop />
         </LanguageProvider>
       </body>

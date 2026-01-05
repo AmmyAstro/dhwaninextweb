@@ -2,14 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-// import styles from "./NavBar.module.css"
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
-import {
-  FaCalendarAlt, FaEye,
-} from "react-icons/fa";
 import { useLanguage } from "@/app/context/LangContext";
 
 import { Navigation, Pagination, Autoplay } from "swiper/modules";
@@ -85,6 +81,9 @@ export default function Blogsection() {
           // pagination={{ clickable: true }}
           autoplay={false}
           loop={true}
+          resizeObserver={false}
+          observer={false}
+          observeParents={false}
           className="mySiperblog"
           style={{
             "--swiper-navigation-color": "#fff",
@@ -114,18 +113,18 @@ export default function Blogsection() {
             },
           }}
         >
-          {blogcardarray.map((blgsec) => (
+          {blogcardarray.map((blgsec, i) => (
             <SwiperSlide key={blgsec.id} style={{ width: "100%" }}>
               <Link href="#" className="head-wrap">
                 <div className="blog-bx rounded-2xl flex flex-col w-[90%] mx-auto">
                   <Image
                     src={blgsec.src}
                     className="bl-im rounded-2xl"
-                    width={40}
-                    height={40}
+                    width={400}
+                    height={250}
                     alt="blog image"
-                    loading="lazy"
-                    unoptimized
+                    priority={i === 0}
+                    loading={i === 0 ? "eager" : "lazy"}
                   />
 
                   <div className="bl-con px-2  flex flex-col  justify-between">
@@ -135,9 +134,11 @@ export default function Blogsection() {
                     <div className="bldate gap-2 py-1  items-center justify-between ">
                       <span className="bldat1 gap-1 flex items-center flex-col xl:flex-row">
                         <span className="bl-d-t flex items-center text-black">
-                          <FaCalendarAlt />&nbsp;
+                          {/* <FaCalendarAlt />&nbsp; */}
+
+                          <svg fill="#000000" width="15px" height="15px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" enableBackground="new 0 0 24 24"><path d="M2,19c0,1.7,1.3,3,3,3h14c1.7,0,3-1.3,3-3v-8H2V19z M19,4h-2V3c0-0.6-0.4-1-1-1s-1,0.4-1,1v1H9V3c0-0.6-0.4-1-1-1S7,2.4,7,3v1H5C3.3,4,2,5.3,2,7v2h20V7C22,5.3,20.7,4,19,4z" /></svg>
                           {blgsec.dat}
-                        </span>
+                        </span> &nbsp; { }
                         <span className="bl-d-c text-black">
                           •&nbsp;&nbsp;Posted By DhwaniAstro{" "}
                         </span>
@@ -149,7 +150,10 @@ export default function Blogsection() {
                   </div>
 
                   <div className="review_upper_image">
-                    <FaEye />
+                    {/* <FaEye /> */}
+                    <svg width="15px" height="15px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                      <path fill="#fff" d="M8,2 C14,2 16,8 16,8 C16,8 14,14 8,14 C2,14 0,8 0,8 C0,8 2,2 8,2 Z M8,4 C5.76219,4 4.27954,5.08865 3.28644,6.28037 C2.78373,6.88363 2.42604,7.49505 2.1951,7.95693 L2.17372,8 L2.1951,8.04307 C2.42604,8.50495 2.78373,9.11637 3.28644,9.71963 C4.27954,10.9113 5.76219,12 8,12 C10.2378,12 11.7205,10.9113 12.7136,9.71963 C13.2163,9.11637 13.574,8.50495 13.8049,8.04307 L13.8263,8 L13.8049,7.95693 C13.574,7.49505 13.2163,6.88363 12.7136,6.28037 C11.7205,5.08865 10.2378,4 8,4 Z M8,5 C8.30747,5 8.60413,5.04625 8.88341,5.13218 C8.36251,5.36736 8,5.89135 8,6.5 C8,7.32843 8.67157,8 9.5,8 C10.1087,8 10.6326,7.63749 10.8678,7.11659 C10.9537,7.39587 11,7.69253 11,8 C11,9.65685 9.65685,11 8,11 C6.34315,11 5,9.65685 5,8 C5,6.34315 6.34315,5 8,5 Z" />
+                    </svg>
                     <span>
                       &nbsp;{blgsec.vw}&nbsp;
                     </span>

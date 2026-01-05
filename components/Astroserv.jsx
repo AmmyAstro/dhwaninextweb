@@ -1,4 +1,4 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client"; 
 
 import useScrollZoom from "@/Hooks/scrollZoom";
 import Image from "next/image";
