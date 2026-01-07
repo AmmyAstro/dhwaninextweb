@@ -8,17 +8,11 @@ import toast from "react-hot-toast";
 import { AlertLoading, AstrologerPrice, IntentRechage } from "@/app/common";
 import SocketContext from "@/app/context/socketContext";
 import { useLanguage } from "../../app/context/LangContext";
-import dynamic from "next/dynamic";
 
-
-const loadIcon = (name) =>
-  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
-
-const FaStarHalfAlt = loadIcon("FaStarHalfAlt");
 
 
 function AstroCCard({ mode = "chat", data = [], loading }) {
-     const busySet = new Set();
+  const busySet = new Set();
   const { messages: t } = useLanguage();
   const socket = useContext(SocketContext);
   const [busyAstros, setBusyAstros] = useState([]);
@@ -52,19 +46,19 @@ function AstroCCard({ mode = "chat", data = [], loading }) {
       return;
     }
 
-socket.on("astrologer_request_busy", (data) => {
-  const id = Number(data?.astro_id);
+    socket.on("astrologer_request_busy", (data) => {
+      const id = Number(data?.astro_id);
 
-  if (busySet.has(id)) {
-    console.log(`Astrologer ID ${id} is already marked as busy.`);
-    return;
-  }
+      if (busySet.has(id)) {
+        console.log(`Astrologer ID ${id} is already marked as busy.`);
+        return;
+      }
 
-  busySet.add(id);
+      busySet.add(id);
 
-  console.log(`Astrologer ID ${id} marked as busy. Current busy astrologers:`, Array.from(busySet));
-  setBusyAstros([...busySet]);
-});
+      console.log(`Astrologer ID ${id} marked as busy. Current busy astrologers:`, Array.from(busySet));
+      setBusyAstros([...busySet]);
+    });
 
     const handleFree = (data) => {
 
@@ -198,17 +192,17 @@ socket.on("astrologer_request_busy", (data) => {
             <div className="relative w-full   bg-center bg-cover  shadow-lg h-75 md:h-51 sm:p-1 back-astro-image">
               <div className="relative h-full p-2 overflow-hidden flex rounded-lg justify-center items-center text-white 	bg-linear-to-r from-purple-100 via-indigo-100 to-purple-100">
                 {
-!astro?.astro_tag ?
-<></>
-:
+                  !astro?.astro_tag ?
+                    <></>
+                    :
 
-     <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
-                  <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
-                    {astro?.astro_tag}
-                  </span>
-                </div>               
+                    <div className="celeb-tag absolute -rotate-45 top-2 left-[-35px] z-20">
+                      <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
+                        {astro?.astro_tag}
+                      </span>
+                    </div>
                 }
-              
+
 
                 <div className="flex flex-col items-center justify-between w-full gap-2 astro-image-price-box md:flex-row md:gap-3">
                   <div className="md:w-[30%] flex flex-col items-center justify-between gap-1 md:pt-5 astro-image-name place-self-center sm:gap-2">
@@ -284,13 +278,12 @@ socket.on("astrologer_request_busy", (data) => {
                         </span>
                         <p className="text-[11px]  text-black border border-purple-300 rounded-lg md:py-1 px-1 w-fit flex items-center gap-2">
                           {astro.rating}
-                          <FaStarHalfAlt className="text-xs text-yellow-500" />
-                          <FaStarHalfAlt className="text-xs text-yellow-500" />
+                          <svg width={18} height={18} viewBox="0 0 640 640"><path d="M320.1 417.6C330.1 417.6 340 419.9 349.1 424.6L423.5 462.5L410.5 380C407.3 359.8 414 339.3 428.4 324.8L487.4 265.7L404.9 252.6C384.7 249.4 367.2 236.7 357.9 218.5L319.9 144.1L319.9 417.7zM489.4 553C482.1 558.3 472.4 559.1 464.4 555L320.1 481.6L175.8 555C167.8 559.1 158.1 558.3 150.8 553C143.5 547.7 139.8 538.8 141.2 529.8L166.4 369.9L52 255.4C45.6 249 43.4 239.6 46.2 231C49 222.4 56.3 216.1 65.3 214.7L225.2 189.3L298.8 45.1C302.9 37.1 311.2 32 320.2 32C329.2 32 337.5 37.1 341.6 45.1L415 189.3L574.9 214.7C583.8 216.1 591.2 222.4 594 231C596.8 239.6 594.5 249 588.2 255.4L473.7 369.9L499 529.8C500.4 538.7 496.7 547.7 489.4 553z" /></svg>
+                          <svg width={18} height={18} viewBox="0 0 640 640"><path d="M320.1 417.6C330.1 417.6 340 419.9 349.1 424.6L423.5 462.5L410.5 380C407.3 359.8 414 339.3 428.4 324.8L487.4 265.7L404.9 252.6C384.7 249.4 367.2 236.7 357.9 218.5L319.9 144.1L319.9 417.7zM489.4 553C482.1 558.3 472.4 559.1 464.4 555L320.1 481.6L175.8 555C167.8 559.1 158.1 558.3 150.8 553C143.5 547.7 139.8 538.8 141.2 529.8L166.4 369.9L52 255.4C45.6 249 43.4 239.6 46.2 231C49 222.4 56.3 216.1 65.3 214.7L225.2 189.3L298.8 45.1C302.9 37.1 311.2 32 320.2 32C329.2 32 337.5 37.1 341.6 45.1L415 189.3L574.9 214.7C583.8 216.1 591.2 222.4 594 231C596.8 239.6 594.5 249 588.2 255.4L473.7 369.9L499 529.8C500.4 538.7 496.7 547.7 489.4 553z" /></svg>
 
-                          <FaStarHalfAlt className="text-xs text-yellow-500" />
 
-                          <FaStarHalfAlt className="text-xs text-yellow-500" />
-                        </p>
+                          <svg width={18} height={18} viewBox="0 0 640 640"><path d="M320.1 417.6C330.1 417.6 340 419.9 349.1 424.6L423.5 462.5L410.5 380C407.3 359.8 414 339.3 428.4 324.8L487.4 265.7L404.9 252.6C384.7 249.4 367.2 236.7 357.9 218.5L319.9 144.1L319.9 417.7zM489.4 553C482.1 558.3 472.4 559.1 464.4 555L320.1 481.6L175.8 555C167.8 559.1 158.1 558.3 150.8 553C143.5 547.7 139.8 538.8 141.2 529.8L166.4 369.9L52 255.4C45.6 249 43.4 239.6 46.2 231C49 222.4 56.3 216.1 65.3 214.7L225.2 189.3L298.8 45.1C302.9 37.1 311.2 32 320.2 32C329.2 32 337.5 37.1 341.6 45.1L415 189.3L574.9 214.7C583.8 216.1 591.2 222.4 594 231C596.8 239.6 594.5 249 588.2 255.4L473.7 369.9L499 529.8C500.4 538.7 496.7 547.7 489.4 553z" /></svg>
+                          <svg width={18} height={18} viewBox="0 0 640 640"><path d="M320.1 417.6C330.1 417.6 340 419.9 349.1 424.6L423.5 462.5L410.5 380C407.3 359.8 414 339.3 428.4 324.8L487.4 265.7L404.9 252.6C384.7 249.4 367.2 236.7 357.9 218.5L319.9 144.1L319.9 417.7zM489.4 553C482.1 558.3 472.4 559.1 464.4 555L320.1 481.6L175.8 555C167.8 559.1 158.1 558.3 150.8 553C143.5 547.7 139.8 538.8 141.2 529.8L166.4 369.9L52 255.4C45.6 249 43.4 239.6 46.2 231C49 222.4 56.3 216.1 65.3 214.7L225.2 189.3L298.8 45.1C302.9 37.1 311.2 32 320.2 32C329.2 32 337.5 37.1 341.6 45.1L415 189.3L574.9 214.7C583.8 216.1 591.2 222.4 594 231C596.8 239.6 594.5 249 588.2 255.4L473.7 369.9L499 529.8C500.4 538.7 496.7 547.7 489.4 553z" /></svg>                        </p>
                       </span>
                     </div>
 

@@ -7,7 +7,7 @@ export default function AboutP() {
 
     return (
         <div className="w-full flex flex-col items-center">
-            <section className="horo-icons-zod relative w-full mx-auto py-5 mt-[6px] h-[9rem] sm:py-5 px-4 rounded-b-xl  overflow-hidden">
+            <section className="horo-icons-zod relative w-full mx-auto py-5 mt-1.5 h-36 sm:py-5 px-4 rounded-b-xl  overflow-hidden">
                 <div className="absolute inset-0 flex items-center justify-center">
                     <div
                         className="w-3/3 h-full bg-cover  bg-center"

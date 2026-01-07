@@ -1,7 +1,6 @@
 'use client';
 
 import CustomInput from "../Custom/CustomInput";
-import { IoFilterOutline, IoSearch } from "react-icons/io5";
 import { useLanguage } from "@/app/context/LangContext";
 export default function Searchtop({
     searchValue,
@@ -23,7 +22,7 @@ export default function Searchtop({
                             value={searchValue}
                             onChange={onSearchChange}
                         />
-                        <IoSearch className="text-[#000]" />
+                      <svg fill="#000000" width={18} height={18} viewBox="0 0 24 24" ><path d="M21.71,20.29,18,16.61A9,9,0,1,0,16.61,18l3.68,3.68a1,1,0,0,0,1.42,0A1,1,0,0,0,21.71,20.29ZM11,18a7,7,0,1,1,7-7A7,7,0,0,1,11,18Z"/></svg>
                     </span>
                 </form>
                 <span className="uproline w-full hidden sm:flex"></span>

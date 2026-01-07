@@ -6,13 +6,9 @@ import Image from "next/image";
 import { useState } from "react";
 import CustomButton from "../Custom/CustomButton";
 import dynamic from "next/dynamic";
-const loadfi = (name) =>
-  dynamic(() => import("react-icons/fi").then((mod) => mod[name]));
-const loadmd = (name) =>
-  dynamic(() => import("react-icons/md").then((mod) => mod[name]));
-const FiSend = loadfi("FiSend");
+
+const loadmd = (name) =>    dynamic(() => import("react-icons/md").then((mod) => mod[name]));
 const MdDoneAll = loadmd("MdDoneAll");
-const MdAttachment = loadmd("MdAttachment");
 export default function Userchatscr() {
     const [message, setMessage] = useState("");
     const [isLoading, setIsLoading] = useState(false);
@@ -161,7 +157,9 @@ export default function Userchatscr() {
                     />
                     <div className="flex items-center gap-5 right-items">
                         <Image src="/chatimg/kundli.webp" width={20} height={20} className="w-4 h-4 md:w-7 md:h-7" alt="" />
-                        <MdAttachment className="text-purple-300 rotate-140" size={22} />
+                        <svg width={18} height={18} viewBox="0 0 17 17" version="1.1" >
+                            <path d="M12.021 4.234v8.498h-1v-8.498c0-1.091-0.799-2.266-2.554-2.266-1.941 0-2.459 1.424-2.459 2.266v8.121h0.007v1.457c0 0.62 0.693 1.206 1.426 1.206 0.844 0 1.567-0.683 1.567-1.241v-0.27h-0.003l0.008-7.617c0-0.874-0.247-0.874-0.466-0.874-0.369 0-0.547 0.035-0.547 0.823v5.146h-1v-5.146c0-0.451 0-1.823 1.547-1.823 0.669 0 1.466 0.325 1.466 1.875l-0.007 6.43h0.002v1.457c0 1.173-1.224 2.241-2.567 2.241-1.292 0-2.426-1.031-2.426-2.206v-0.074h-0.007v-9.505c0-1.573 1.082-3.266 3.459-3.266 2.333 0.001 3.554 1.643 3.554 3.266z" fill="#000000" />
+                        </svg>
                     </div>
                 </div>
                 <button aria-label="Send Message"
@@ -169,7 +167,7 @@ export default function Userchatscr() {
                     onClick={handleSend}
                     disabled={isLoading}
                 >
-                    <FiSend className="text-white" size={18} />
+                    <svg width={18} height={18} viewBox="0 0 64 64" stroke-width="3" stroke="#000000" fill="none"><path d="M38.61,54.93,27.94,35.57,9.08,25.38a1,1,0,0,1,.2-1.8L54.08,8.64a1,1,0,0,1,1.27,1.27L40.41,54.73A1,1,0,0,1,38.61,54.93Z" /><line x1="55.13" y1="8.91" x2="27.94" y2="35.57" stroke-linecap="round" /></svg>
                 </button>
             </div>
 

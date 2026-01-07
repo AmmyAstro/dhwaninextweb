@@ -13,7 +13,7 @@ export default function CustomSelect({ ...props }) {
         value={value}
         onChange={onChange}
         required={required}
-        className={`${className} ${variantClasses[variant]} ${error ? 'border-red-500' : ''}`}
+        className={`${className} ${variantClasses[variant]} ${error ? 'border-red-500' : ''} `}
       >
         {options.map((opt, idx) => (
           <option

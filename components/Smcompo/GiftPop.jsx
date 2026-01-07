@@ -8,12 +8,6 @@ import { addGiftRequest, clearGiftState } from "@/app/redux/reducer/giftSlice/gi
 import { useRouter } from 'next/navigation';
 import Script from "next/script";
 import { sendPaymentDetail, resetStatusCode } from "@/app/redux/reducer/payment/rechargeSlice";
-import dynamic from "next/dynamic";
-
-const loadioo = (name) =>
-  dynamic(() => import("react-icons/io5").then((mod) => mod[name]));
-
-const IoClose = loadioo("IoClose");
 
 
 const gifts = [
@@ -195,7 +189,7 @@ console.log("aSAs",error?.message);
           onClick={onClose}
           className="absolute top-4 right-4 text-gray-800 hover:text-red-600 transition-all"
         >
-          <IoClose size={28} />
+        <svg fill="#000000" width={18} height={18} viewBox="-6 -6 24 24" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMin" class="jam jam-close"><path d='M7.314 5.9l3.535-3.536A1 1 0 1 0 9.435.95L5.899 4.485 2.364.95A1 1 0 1 0 .95 2.364l3.535 3.535L.95 9.435a1 1 0 1 0 1.414 1.414l3.535-3.535 3.536 3.535a1 1 0 1 0 1.414-1.414L7.314 5.899z' /></svg>
         </button>
 
         <h2 className="text-xl font-bold text-center text-[#2f1254] mb-4 drop-shadow">

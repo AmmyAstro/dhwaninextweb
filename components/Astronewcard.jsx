@@ -302,7 +302,7 @@ export default function Astronewcard() {
                             className=""
                             onClick={() => callredirect(astro?.id)}
                           >
-                            {/* <IoCall className="text-xl" /> */}
+                      
 
                             <svg width={20} height={20} viewBox="0 0 16 16" version="1.1" className="si-glyph si-glyph-call">
 

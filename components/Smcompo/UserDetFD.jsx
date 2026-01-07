@@ -3,7 +3,6 @@
 import React from "react";
 import CustomInput from "../Custom/CustomInput";
 import { LocationSelector } from "@/app/common";
-import { FaClock } from "react-icons/fa6";
 import { useLanguage } from "@/app/context/LangContext";
 const UserDetFD = ({
   title = "Your Details",
@@ -66,7 +65,9 @@ const UserDetFD = ({
               />
 
               <span className="absolute left-45 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
-                <FaClock />
+                <svg width={18} height={18} viewBox="0 0 15 15" fill="none" >
+                  <path d="M7.5 7.5H7C7 7.63261 7.05268 7.75979 7.14645 7.85355L7.5 7.5ZM7.5 14C3.91015 14 1 11.0899 1 7.5H0C0 11.6421 3.35786 15 7.5 15V14ZM14 7.5C14 11.0899 11.0899 14 7.5 14V15C11.6421 15 15 11.6421 15 7.5H14ZM7.5 1C11.0899 1 14 3.91015 14 7.5H15C15 3.35786 11.6421 0 7.5 0V1ZM7.5 0C3.35786 0 0 3.35786 0 7.5H1C1 3.91015 3.91015 1 7.5 1V0ZM7 3V7.5H8V3H7ZM7.14645 7.85355L10.1464 10.8536L10.8536 10.1464L7.85355 7.14645L7.14645 7.85355Z" fill="#000000" />
+                </svg>
               </span>
             </div>
           </div>
