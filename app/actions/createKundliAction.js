@@ -18,7 +18,7 @@ export async function createKundliAction(formData) {
     birthplace: formData.get("birthplace"),
   };
 
-  // basic validation (important for interviews)
+ 
   if (
     !payload.name ||
     !payload.day ||

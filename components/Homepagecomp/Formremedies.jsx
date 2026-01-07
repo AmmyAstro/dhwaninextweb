@@ -81,7 +81,7 @@ export default function Formremedies({ slug }) {
         <div className="col-span-5">
           <div className="grid grid-cols-6 gap-5">
             {/* LEFT */}
-            <div className="col-span-2 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5 text-center">
+            <div className="col-span-2 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5 text-center text-black">
               <Image
                 src="/ds-img/ganeshji.png"
                 width={100}
@@ -96,13 +96,13 @@ export default function Formremedies({ slug }) {
             </div>
 
             {/* FORM */}
-            <div className="col-span-4 bg-[#dfc7fd6e] shadow-lg rounded-2xl p-6">
+            <div className="col-span-4 bg-[#dfc7fd6e] shadow-lg rounded-2xl p-6 text-black">
               <h2 className="text-xl font-semibold text-center text-purple-700 mb-5">
                 {t?.kform?.head || "Enter Your Details"}
               </h2>
 
               <form action={createKundliAction} className="flex flex-col gap-3">
-                {/* hidden fields */}
+
                 <input type="hidden" name="slug" value={slug} />
                 <input type="hidden" name="lat" value={formData.lat} />
                 <input type="hidden" name="lon" value={formData.lon} />
@@ -121,32 +121,40 @@ export default function Formremedies({ slug }) {
                   required
                 />
 
-                <label className="text-sm font-medium">Date of Birth</label>
-                <div className="flex gap-3">
-                  {["day", "month", "year"].map((field) => (
-                    <CustomSelect
-                      key={field}
-                      name={field}
-                      value={formData[field]}
-                      onChange={handleChange}
-                      options={options[field]}
-                      required
-                    />
-                  ))}
+                <div className="flex flex-col gap-1">
+                  <label className="text-sm font-medium">Date of Birth</label>
+                  <div className="flex items-center">
+                    {["day", "month", "year"].map((field) => (
+                      <CustomSelect
+                        key={field}
+                        name={field}
+                        value={formData[field]}
+                        onChange={handleChange}
+                        options={options[field]}
+                        required
+                        className="border border-gray-200 bg-white px-5 py-1 rounded-full ring-0 focus:outline-none focus:ring-0"
+                      />
+                    ))}
+                  </div>
                 </div>
 
-                <label className="text-sm font-medium">Time of Birth</label>
-                <div className="flex gap-3">
-                  {["hour", "min"].map((field) => (
-                    <CustomSelect
-                      key={field}
-                      name={field}
-                      value={formData[field]}
-                      onChange={handleChange}
-                      options={options[field]}
-                      required
-                    />
-                  ))}
+                <div className="flex flex-col gap-1">
+                  <label className="text-sm font-medium">Time of Birth</label>
+                  <div className="flex items-center">
+
+                    {["hour", "min"].map((field) => (
+                      <CustomSelect
+                        key={field}
+                        name={field}
+                        value={formData[field]}
+                        onChange={handleChange}
+                        options={options[field]}
+                        required
+                        className="border border-gray-200 bg-white px-5 py-1 rounded-full ring-0 focus:outline-none focus:ring-0"
+
+                      />
+                    ))}
+                  </div>
                 </div>
 
                 <LocationSelector
@@ -154,7 +162,7 @@ export default function Formremedies({ slug }) {
                   onSelect={handleLocationSelect}
                 />
 
-                <CustomButton type="submit" className="mt-4">
+                <CustomButton variant={"purple"} type="submit" className="mt-4">
                   SUBMIT
                 </CustomButton>
               </form>
@@ -168,12 +176,12 @@ export default function Formremedies({ slug }) {
           <Bestsell />
           <Sidebanner />
         </div>
-      </div>
+      </div >
 
       <Freereport />
       <Recastro />
       <FAQue />
       <Callchatsec />
-    </section>
+    </section >
   );
 }
