@@ -7,7 +7,6 @@ import { setdaUserForm } from "@/app/redux/services/daUserFormSlice";
 import { useGetBirthDetailsMutation } from "@/app/redux/services/astrologyAPI";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ImBackward } from "../../app/icons/icons";
 import Kundlioth from "../Smcompo/Kundlioth";
 
 // LAZY LOADED COMPONENTS
@@ -127,7 +126,7 @@ export default function KundliLayout({ children }) {
                         href={"/inKundli/getKundlipage"}
                         className="text-2xl mb-2 flex items-center gap-2 font-bold text-[#2f1254]"
                     >
-                        <ImBackward />
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M236.3 107.1C247.9 96 265 92.9 279.7 99.2C294.4 105.5 304 120 304 136L304 272.3L476.3 107.2C487.9 96 505 92.9 519.7 99.2C534.4 105.5 544 120 544 136L544 504C544 520 534.4 534.5 519.7 540.8C505 547.1 487.9 544 476.3 532.9L304 367.7L304 504C304 520 294.4 534.5 279.7 540.8C265 547.1 247.9 544 236.3 532.9L44.3 348.9C36.5 341.3 32 330.9 32 320C32 309.1 36.5 298.7 44.3 291.1L236.3 107.1z"/></svg>
                         <small className="text-xs font-extralight">Go to main page</small>
                     </Link>  {children}
                 </div>
@@ -148,7 +147,7 @@ export default function KundliLayout({ children }) {
                             href={"/inKundli/getKundlipage"}
                             className="text-2xl flex items-center gap-2 font-bold text-[#2f1254]"
                         >
-                            <ImBackward />
+                    <svg width={18} height={18}  viewBox="0 0 640 640"><path d="M236.3 107.1C247.9 96 265 92.9 279.7 99.2C294.4 105.5 304 120 304 136L304 272.3L476.3 107.2C487.9 96 505 92.9 519.7 99.2C534.4 105.5 544 120 544 136L544 504C544 520 534.4 534.5 519.7 540.8C505 547.1 487.9 544 476.3 532.9L304 367.7L304 504C304 520 294.4 534.5 279.7 540.8C265 547.1 247.9 544 236.3 532.9L44.3 348.9C36.5 341.3 32 330.9 32 320C32 309.1 36.5 298.7 44.3 291.1L236.3 107.1z"/></svg>
                             <small className="text-xs font-extralight">Go to main page</small>
                         </Link>
                         {children}

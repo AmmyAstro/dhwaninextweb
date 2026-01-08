@@ -5,7 +5,6 @@ import React, {
   useCallback,
   useContext,
 } from "react";
-import { FaHeart, FaReplyAll, HiEllipsisVertical, ImAttachment, IoEllipsisHorizontal, IoIosArrowDown, MdDelete } from "../icons/icons";
 import SocketContext from "../context/socketContext";
 import { AlertLoading } from "../common";
 import Script from "next/script";
@@ -29,10 +28,7 @@ import Image from "next/image";
 import { createReviewRequest, resetReviewState } from "../redux/reducer/auth/reviewSlice";
 import dynamic from "next/dynamic";
 
-const loadIcon = (name) =>
-  dynamic(() => import("react-icons/fa").then((mod) => mod[name]));
 
-const FaCheckDouble = loadIcon("FaCheckDouble");
 
 
 const UserChat = ({
@@ -957,7 +953,7 @@ else if (rechargeloading) loadingMessage = "Processing payment...";
                         }
                         className="absolute -top-2 -right-1 cursor-pointer">
                         <span className="relative text-black text-base font-bold">
-                          <IoEllipsisHorizontal />
+                       <svg width={18} height={18} viewBox="0 0 640 640"><path d="M96 320C96 289.1 121.1 264 152 264C182.9 264 208 289.1 208 320C208 350.9 182.9 376 152 376C121.1 376 96 350.9 96 320zM264 320C264 289.1 289.1 264 320 264C350.9 264 376 289.1 376 320C376 350.9 350.9 376 320 376C289.1 376 264 350.9 264 320zM488 264C518.9 264 544 289.1 544 320C544 350.9 518.9 376 488 376C457.1 376 432 350.9 432 320C432 289.1 457.1 264 488 264z"/></svg>
                         </span>
                       </button>
                     )}
@@ -965,20 +961,17 @@ else if (rechargeloading) loadingMessage = "Processing payment...";
                     {openEllipsisIndex === index && (
                       <div className="absolute -top-10 right-0 bg-white shadow-lg rounded-lg p-2 flex gap-3 z-50 elip-opt">
                         <button onClick={() => applyHeart(index)} className="cursor-pointer">
-                          <FaHeart />
+                         <svg width={18} height={18} viewBox="0 0 640 640"><path d="M305 151.1L320 171.8L335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1L576 231.7C576 343.9 436.1 474.2 363.1 529.9C350.7 539.3 335.5 544 320 544C304.5 544 289.2 539.4 276.9 529.9C203.9 474.2 64 343.9 64 231.7L64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1z"/></svg>
                         </button>
                         <button onClick={() => handleReply(msg)} className="cursor-pointer">
-                          <FaReplyAll />
+                        <svg width={18} height={18} viewBox="0 0 640 640"><path d="M364.2 82.4C376.2 87.4 384 99 384 112L384 192L432 192C529.2 192 608 270.8 608 368C608 481.3 526.5 531.9 507.8 542.1C505.3 543.5 502.5 544 499.7 544C488.8 544 480 535.1 480 524.3C480 516.8 484.3 509.9 489.8 504.8C499.2 496 512 478.4 512 448.1C512 395.1 469 352.1 416 352.1L384 352.1L384 432.1C384 445 376.2 456.7 364.2 461.7C352.2 466.7 338.5 463.9 329.3 454.8L169.3 294.8C156.8 282.3 156.8 262 169.3 249.5L329.3 89.5C338.5 80.3 352.2 77.6 364.2 82.6zM237.6 87.1C247 96.5 247 111.7 237.6 121L86.6 272L237.6 422.9C247 432.3 247 447.5 237.6 456.8C228.2 466.1 213 466.2 203.7 456.8L42 295.2C35.6 289.2 32 280.8 32 272C32 263.2 35.6 254.8 42 248.8L203.6 87.1C213 77.7 228.2 77.7 237.5 87.1z"/></svg>
                         </button>
-
-
                         {
                           deleteMessage[index] ?
                             <></>
-
                             :
                             <button onClick={() => handleDelete(index)} className="cursor-pointer">
-                              <MdDelete />
+                        <svg width={18} height={18} viewBox="0 0 640 640"><path d="M232.7 69.9L224 96L128 96C110.3 96 96 110.3 96 128C96 145.7 110.3 160 128 160L512 160C529.7 160 544 145.7 544 128C544 110.3 529.7 96 512 96L416 96L407.3 69.9C402.9 56.8 390.7 48 376.9 48L263.1 48C249.3 48 237.1 56.8 232.7 69.9zM512 208L128 208L149.1 531.1C150.7 556.4 171.7 576 197 576L443 576C468.3 576 489.3 556.4 490.9 531.1L512 208z"/></svg>
                             </button>
 
                         }
@@ -1023,7 +1016,7 @@ else if (rechargeloading) loadingMessage = "Processing payment...";
 
                         {likedMessages[index] && (
                           <span className="absolute -bottom-1 right-1 text-[10px] text-red-500">
-                            <FaHeart />
+                         <svg width={18} height={18} viewBox="0 0 640 640"><path d="M305 151.1L320 171.8L335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1L576 231.7C576 343.9 436.1 474.2 363.1 529.9C350.7 539.3 335.5 544 320 544C304.5 544 289.2 539.4 276.9 529.9C203.9 474.2 64 343.9 64 231.7L64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1z"/></svg>
                           </span>
                         )}
 
@@ -1045,7 +1038,7 @@ else if (rechargeloading) loadingMessage = "Processing payment...";
                       {msg.time}
                     </span>
                     <span className="text-gray-500 text-[10px]">
-                      <FaCheckDouble size={8} style={{ color: "#32CD32" }} />
+                    <svg width={18} height={18} viewBox="0 0 640 640"><path d="M377.9 130.8C388.3 116.5 385.1 96.5 370.8 86.1C356.5 75.7 336.5 78.9 326.1 93.2L220.1 238.9L182.6 201.4C170.1 188.9 149.8 188.9 137.3 201.4C124.8 213.9 124.8 234.2 137.3 246.7L201.3 310.7C207.9 317.3 217.1 320.7 226.4 320C235.7 319.3 244.3 314.5 249.8 306.9L377.8 130.9zM505.9 266.8C516.3 252.5 513.1 232.5 498.8 222.1C484.5 211.7 464.5 214.9 454.1 229.2L284.1 462.9L214.6 393.4C202.1 380.9 181.8 380.9 169.3 393.4C156.8 405.9 156.8 426.2 169.3 438.7L265.3 534.7C271.9 541.3 281.1 544.7 290.4 544C299.7 543.3 308.3 538.5 313.8 530.9L505.8 266.9z"/></svg>
                     </span>
                   </div>
 
@@ -1138,7 +1131,7 @@ else if (rechargeloading) loadingMessage = "Processing payment...";
               id="image-upload" />
             <label htmlFor="image-upload" className="cursor-pointer">
               {/* <FaUpload /> */}
-              <ImAttachment size={18} style={{ color: "#2f1254" }} />
+            <svg width={18} height={18} viewBox="0 0 640 640"><path d="M288.6 76.8C344.8 20.6 436 20.6 492.2 76.8C548.4 133 548.4 224.2 492.2 280.4L328.2 444.4C293.8 478.8 238.1 478.8 203.7 444.4C169.3 410 169.3 354.3 203.7 319.9L356.5 167.3C369 154.8 389.3 154.8 401.8 167.3C414.3 179.8 414.3 200.1 401.8 212.6L249 365.3C239.6 374.7 239.6 389.9 249 399.2C258.4 408.5 273.6 408.6 282.9 399.2L446.9 235.2C478.1 204 478.1 153.3 446.9 122.1C415.7 90.9 365 90.9 333.8 122.1L169.8 286.1C116.7 339.2 116.7 425.3 169.8 478.4C222.9 531.5 309 531.5 362.1 478.4L492.3 348.3C504.8 335.8 525.1 335.8 537.6 348.3C550.1 360.8 550.1 381.1 537.6 393.6L407.4 523.6C329.3 601.7 202.7 601.7 124.6 523.6C46.5 445.5 46.5 318.9 124.6 240.8L288.6 76.8z"/></svg>
             </label>
           </div>
           <button aria-label="Send Message"

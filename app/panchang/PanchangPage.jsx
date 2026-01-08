@@ -3,7 +3,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import { SlCalender } from "../icons/icons"; 
 import { fetchAdvPanchang } from "../api/astroFetch";
 
 const ChaughadiyaPage = dynamic(() => import("../chaughadiya/ChaughadiyaPage"), { ssr: false });
@@ -159,7 +158,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     setLocationName(item.display_name);
     setSearchText(item.display_name);
     setShowSuggestions(false);
- 
+
     fetchData(getParams(date, { lat, lon }));
   };
 
@@ -183,11 +182,11 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
         const lat = pos.coords.latitude;
         const lon = pos.coords.longitude;
         setCoords({ lat, lon });
-    
+
         if (!initialPanchang) fetchData(getParams(today, { lat, lon }));
       },
       () => {
-  
+
       }
     );
     return () => {
@@ -202,7 +201,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     }
   }, [date, coords, initialPanchang, fetchData, getParams]);
 
- 
+
   const [activeTab, setActiveTab] = useState("chaughadiya");
 
 
@@ -227,7 +226,8 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
       <div className="relative md:w-[90%] w-[95%] bg-cover bg-center rounded-2xl p-6 shadow-lg text-white" style={{ backgroundImage: "url('/ds-img/cho.jpg')" }}>
         <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
           <span className="flex items-center gap-2">{locationName}</span>
-          <span className="flex items-center gap-2"><SlCalender /> {new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</span>
+          <span className="flex items-center gap-2">
+            <svg width={18} height={18} viewBox="0 0 640 640"><path d="M224 64C241.7 64 256 78.3 256 96L256 128L384 128L384 96C384 78.3 398.3 64 416 64C433.7 64 448 78.3 448 96L448 128L480 128C515.3 128 544 156.7 544 192L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 192C96 156.7 124.7 128 160 128L192 128L192 96C192 78.3 206.3 64 224 64zM160 304L160 336C160 344.8 167.2 352 176 352L208 352C216.8 352 224 344.8 224 336L224 304C224 295.2 216.8 288 208 288L176 288C167.2 288 160 295.2 160 304zM288 304L288 336C288 344.8 295.2 352 304 352L336 352C344.8 352 352 344.8 352 336L352 304C352 295.2 344.8 288 336 288L304 288C295.2 288 288 295.2 288 304zM432 288C423.2 288 416 295.2 416 304L416 336C416 344.8 423.2 352 432 352L464 352C472.8 352 480 344.8 480 336L480 304C480 295.2 472.8 288 464 288L432 288zM160 432L160 464C160 472.8 167.2 480 176 480L208 480C216.8 480 224 472.8 224 464L224 432C224 423.2 216.8 416 208 416L176 416C167.2 416 160 423.2 160 432zM304 416C295.2 416 288 423.2 288 432L288 464C288 472.8 295.2 480 304 480L336 480C344.8 480 352 472.8 352 464L352 432C352 423.2 344.8 416 336 416L304 416zM416 432L416 464C416 472.8 423.2 480 432 480L464 480C472.8 480 480 472.8 480 464L480 432C480 423.2 472.8 416 464 416L432 416C423.2 416 416 423.2 416 432z" /></svg>          {new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</span>
         </div>
 
         <form onSubmit={handleSearch} className="mt-5 flex flex-col sm:flex-row items-center gap-4">
@@ -248,10 +248,10 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
         </form>
       </div>
 
-    
+
       {!loading && panchangData && (
         <div className="bg-white rounded-2xl text-black shadow-lg p-5 md:w-[90%] w-[95%] mt-4">
-      
+
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center text-black">
             {["sunrise", "sunset", "moonrise", "moonset"].map((k) => (
               <div key={k} className="bg-purple-100 rounded-lg py-3 shadow">

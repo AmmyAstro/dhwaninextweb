@@ -153,20 +153,20 @@ export default function ProfileAstro({ serverData, serverreviewdata }) {
     <div className="w-full p-3 pt-5 md:pt-5">
       <div className="max-w-7xl p-3 mx-auto rounded-lg shadow-md  md:p-6">
         <div className="flex items-start relative overflow-hidden justify-evenly bg-linear-to-r from-yellow-100 p-3 rounded-2xl md:p-6 via-yellow-50 to-yellow-100 flex-col gap-5 sm:flex-row md:gap-10">
-         
+
 
 
           {
-!astrologerdetail?.astro_tag ?
-<></>
-:
+            !astrologerdetail?.astro_tag ?
+              <></>
+              :
 
-    <div className="celeb-tag absolute -rotate-45 top-4 left-[-35px] z-20">
-            <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
-              {astrologerdetail?.astro_tag}
-            </span>
-          </div>               
-                }
+              <div className="celeb-tag absolute -rotate-45 top-4 left-[-35px] z-20">
+                <span className="bg-[#ffd70a] p-1 text-[9px] text-black w-30 inline-block text-center  px-8">
+                  {astrologerdetail?.astro_tag}
+                </span>
+              </div>
+          }
 
 
 
