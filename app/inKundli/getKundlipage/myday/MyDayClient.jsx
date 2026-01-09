@@ -11,11 +11,11 @@ export default function MydayClient({ daily, numero }) {
 
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-4 items-center">
-      <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+      <h5 className="text-sm md:text-2xl text-black text-center font-semibold">
         <span className="text-red-500">"My Day </span> Prediction"
       </h5>
 
-      {/* Daily Prediction */}
+
       <div className="p-5 rounded-lg bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg text-black border">
         <h3 className="text-lg font-bold mb-2">
           Today’s Prediction
@@ -23,7 +23,7 @@ export default function MydayClient({ daily, numero }) {
         <p className="text-sm leading-relaxed">{daily?.prediction}</p>
       </div>
 
-      {/* Numerology */}
+
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full mt-4">
         {Object.entries(numero || {}).map(([key, value]) => (
           <div

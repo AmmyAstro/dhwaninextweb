@@ -80,7 +80,7 @@ export default function Formremedies({ slug }) {
       <div className="kundli-page mt-5 md:max-w-7xl grid grid-cols-7 gap-5 p-2">
         <div className="col-span-5">
           <div className="grid grid-cols-6 gap-5">
-            {/* LEFT */}
+           
             <div className="col-span-2 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5 text-center text-black">
               <Image
                 src="/ds-img/ganeshji.png"
@@ -95,7 +95,7 @@ export default function Formremedies({ slug }) {
               <p className="text-sm">Get accurate birth chart analysis.</p>
             </div>
 
-            {/* FORM */}
+        
             <div className="col-span-4 bg-[#dfc7fd6e] shadow-lg rounded-2xl p-6 text-black">
               <h2 className="text-xl font-semibold text-center text-purple-700 mb-5">
                 {t?.kform?.head || "Enter Your Details"}

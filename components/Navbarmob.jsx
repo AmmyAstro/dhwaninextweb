@@ -66,7 +66,7 @@ export default function Navbarmob() {
               <span className="text-sm font-bold text-black">Hello User</span>
             </div>
             <button aria-label="Close Menu" className=" text-[#8334e4]" onClick={() => setIsOpen(false)}>
-              {/* <FaTimes size={20} /> */}
+      
               <svg width="800px" height="800px" viewBox="0 0 15 15" version="1.1" id="cross" xmlns="http://www.w3.org/2000/svg">
                 <path d="M2.64,1.27L7.5,6.13l4.84-4.84C12.5114,1.1076,12.7497,1.0029,13,1c0.5523,0,1,0.4477,1,1&#xA;&#x9;c0.0047,0.2478-0.093,0.4866-0.27,0.66L8.84,7.5l4.89,4.89c0.1648,0.1612,0.2615,0.3796,0.27,0.61c0,0.5523-0.4477,1-1,1&#xA;&#x9;c-0.2577,0.0107-0.508-0.0873-0.69-0.27L7.5,8.87l-4.85,4.85C2.4793,13.8963,2.2453,13.9971,2,14c-0.5523,0-1-0.4477-1-1&#xA;&#x9;c-0.0047-0.2478,0.093-0.4866,0.27-0.66L6.16,7.5L1.27,2.61C1.1052,2.4488,1.0085,2.2304,1,2c0-0.5523,0.4477-1,1-1&#xA;&#x9;C2.2404,1.0029,2.4701,1.0998,2.64,1.27z" />
               </svg>
@@ -93,7 +93,7 @@ export default function Navbarmob() {
                   <h2 className="text-sm">Dhwani Store</h2>
                 </div>
                 <svg className={`transition-transform ${isDhwaniOpen ? "rotate-180" : ""}`} fill="#000000" width="800px" height="800px" viewBox="0 -6 524 524" xmlns="http://www.w3.org/2000/svg" ><title>down</title><path d="M64 191L98 157 262 320 426 157 460 191 262 387 64 191Z" /></svg>
-                {/* <FaChevronDown  /> */}
+             
               </button>
               {isDhwaniOpen && (
                 <ul className="pl-8 mt-2 space-y-2">
@@ -120,7 +120,6 @@ export default function Navbarmob() {
                 </div>
                 <svg className={`transition-transform ${isDhwaniOpen ? "rotate-180" : ""}`} fill="#000000" width="800px" height="800px" viewBox="0 -6 524 524" xmlns="http://www.w3.org/2000/svg" ><title>down</title><path d="M64 191L98 157 262 320 426 157 460 191 262 387 64 191Z" /></svg>
 
-                {/* <FaChevronDown className={`transition-transform ${isFreeOpen ? "rotate-180" : ""}`} /> */}
               </button>
               {isFreeOpen && (
                 <ul className="pl-8 mt-2 space-y-2">
@@ -231,7 +230,6 @@ export default function Navbarmob() {
                 <Link
                   href="https://shop.dhwaniastro.com/" target="_"
                   className="free-drp-a a-wh flex items-center px-4 text-black text-[14px] justify-center">
-                  {/* <FaArrowRightLong /> */}
                   <svg fill="#000000" width="15px" height="20px" viewBox="0 0 24 24" id="right-arrow" data-name="Flat Color" xmlns="http://www.w3.org/2000/svg" className="icon flat-color"><path id="primary" d="M21.71,11.29l-3-3a1,1,0,0,0-1.42,1.42L18.59,11H3a1,1,0,0,0,0,2H18.59l-1.3,1.29a1,1,0,0,0,0,1.42,1,1,0,0,0,1.42,0l3-3A1,1,0,0,0,21.71,11.29Z" ></path></svg>
                   <h3 className="text-black text-xs">{t.navbar.n20}</h3>
                 </Link>

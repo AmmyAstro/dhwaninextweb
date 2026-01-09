@@ -18,15 +18,8 @@ export async function createKundliAction(formData) {
     birthplace: formData.get("birthplace"),
   };
 
- 
-  if (
-    !payload.name ||
-    !payload.day ||
-    !payload.month ||
-    !payload.year ||
-    !payload.lat ||
-    !payload.lon
-  ) {
+
+  if (Number.isNaN(payload.lat) || Number.isNaN(payload.lon)) {
     throw new Error("Invalid form submission");
   }
 

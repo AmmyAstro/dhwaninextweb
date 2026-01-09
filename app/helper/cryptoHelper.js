@@ -10,7 +10,7 @@ export const encryptData = (data) => {
     ).toString();
     return encodeURIComponent(encrypted);
   } catch (error) {
-    // console.error('Encryption failed:', error);
+    // console.error(' failed:', error);
     return null;
   }
 };

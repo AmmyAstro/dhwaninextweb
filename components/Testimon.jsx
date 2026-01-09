@@ -58,7 +58,6 @@ export default function Testimon() {
         <h1 dangerouslySetInnerHTML={{ __html: t?.testimonial?.head || "Frequently Asked Questions" }} className="relative head-wrap text-[#2f1254] text-md sm:text-xl lg:text-2xl text-center font-semibold" />
       </div>
       <div className="slider-astrocard-home  w-full relative">
-        {/* Custom Navigation Buttons */}
         <div className="absolute top-1/2 sm:-left-0px -left-2 lg:left-[-50px] transform -translate-y-1/2 z-10">
           <button aria-label="Previous Testimonial" className="swiper-button-prev-tst">‹</button>
         </div>

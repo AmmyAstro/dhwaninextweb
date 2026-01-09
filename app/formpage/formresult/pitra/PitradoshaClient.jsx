@@ -12,7 +12,7 @@ export default function PitradoshaClient({ pitraData }) {
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-2 items-center">
       <div className="container w-full max-w-7xl">
-        <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+        <h5 className="text-sm md:text-2xl text-black text-center font-semibold">
           <span className="text-red-500">"Pitra Dosha </span> In Kundli"
         </h5>
 

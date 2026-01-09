@@ -11,11 +11,11 @@ export default function Sadhesati(props) {
   }
   return (
     <div className="px-4 py-6 max-w-7xl mx-auto">
-      <h5 className="text-xl md:text-2xl text-[#000] font-semibold text-center mb-4">
+      <h5 className="text-xl md:text-2xl text-black font-semibold text-center mb-4">
         <span className="text-red-500">Sadhesati </span> Report
       </h5>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-2xl bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full p-5 rounded-2xl bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg text-black border border-orange-300">
         <Card label="Is Present" value={satiData.sadhesati_status ? "Yes" : "No"} />
         <Card label="Saturn Sign" value={satiData.saturn_sign || "—"} />
         <Card label="Saturn Retrograde" value={satiData.is_saturn_retrograde ? "Yes" : "No"} />
@@ -71,7 +71,7 @@ export default function Sadhesati(props) {
     </div>
   );
 }
-/* ===== Reusable Card ===== */
+
 
 function Card({ label, value }) {
   return (

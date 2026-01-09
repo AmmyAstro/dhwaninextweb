@@ -56,7 +56,7 @@ export default function Yearly() {
                                 width={100}
                                 height={100}
                                 unoptimized
-                                className="w-[8rem] rounded-lg h-[8rem]"
+                                className="w-32 rounded-lg h-32"
                             />
                             <div className="flex flex-col gap-2 text-black text-sm items-start">
                                 <span className='flex flex-col md:flex-row justify-between items-start w-full'>
@@ -92,7 +92,7 @@ export default function Yearly() {
                                     width={100}
                                     height={100}
                                     unoptimized
-                                    className="w-[25rem] rounded-lg md:h-[25rem] h-[16rem]"
+                                    className="w-100 rounded-lg md:h-100 h-64"
                                 />
                             </div>
 

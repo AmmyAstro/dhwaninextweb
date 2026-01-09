@@ -7,7 +7,7 @@ export const perserdata = [
                 popnm: "Muhurata Consultation",
                 dura: "Duration : 20min",
                 fee: "RS 200 / min",
-                popdesc:"This is the service which can be taken in cases where any important work needs to be started.",
+                popdesc: "This is the service which can be taken in cases where any important work needs to be started.",
             },
             secondSection: {
                 src: "/prblm/muhuimage.png",
@@ -95,8 +95,8 @@ export const perserdata = [
     },
 
     {
-        health:{
-               firstSection: {
+        health: {
+            firstSection: {
                 src: "/ds-img/Medical.jpg",
                 popnm: "Health Consultation",
                 dura: "Duration : 20min",
@@ -123,15 +123,15 @@ export const perserdata = [
                 wli3: " You suffer from a lack of mental or emotional strength.",
                 wli4: "You are susceptible to catching diseases quickly.",
                 wli5: " You frequently fall sick and want to improve your immunity.",
-                wli6:" You have limited resources and need to choose the most optimal option to cure the disease.",
+                wli6: " You have limited resources and need to choose the most optimal option to cure the disease.",
 
                 why2: " What You Will Receive in Health Consultation:",
                 wlii: "Health Analysis Through Birth Chart",
                 wlii2: "lanetary Influences on Body & Mind",
-                wlii3:"Prediction of unfavorable time periods when you are more prone to illness or accidents.",
+                wlii3: "Prediction of unfavorable time periods when you are more prone to illness or accidents.",
                 wlii4: "Vedic rituals or pujas to strengthen weak planets causing health issues.",
                 wlii5: " Diet and Lifestyle Recommendations",
-                wlii6:"ersonalized remedies such as mantras, yantras, gemstones, fasting, or donations to reduce malefic planetary effects.",
+                wlii6: "ersonalized remedies such as mantras, yantras, gemstones, fasting, or donations to reduce malefic planetary effects.",
             },
             fifthSection: {
                 provide: " We provide remedies and solutions for health related issues through astrology.",

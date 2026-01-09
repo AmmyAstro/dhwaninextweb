@@ -24,7 +24,7 @@ export default function NumerokundliUI({ data }) {
     mantra,
   } = data;
 
-  // Merge main + detail data (same logic as before)
+
   const daily = { ...main, ...(det || {}) };
 
   const gridItems = [
@@ -66,7 +66,7 @@ export default function NumerokundliUI({ data }) {
       <section className="basic-details-main w-full flex items-center justify-start flex-col gap-6">
         <div className="head-wrap flex flex-col gap-10">
 
-          {/* Prediction Card */}
+       
           <div className="p-5 rounded-lg bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg text-black border border-orange-300">
             <h3 className="text-lg text-center font-bold text-black mb-2">
               Today's Prediction : {daily?.prediction_date}
@@ -91,7 +91,7 @@ export default function NumerokundliUI({ data }) {
             </div>
           </div>
 
-          {/* Grid */}
+      
           <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 md:gap-4 text-black">
             {gridItems.map(({ label, value }, i) => (
               <div
@@ -108,7 +108,7 @@ export default function NumerokundliUI({ data }) {
             ))}
           </div>
 
-          {/* Favorites */}
+        
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             {favItems.map(({ label, value }, i) => (
               <div
@@ -125,7 +125,7 @@ export default function NumerokundliUI({ data }) {
             ))}
           </div>
 
-          {/* Description Blocks */}
+   
           <div className="flex flex-col gap-3">
             {descriptionBlocks.map(
               (item, i) =>

@@ -31,7 +31,7 @@ export default function Pujahome() {
       </div>
 
       <div className="puja-section-main-home flex flex-col items-center justify-center">
-        <h1 className="relative text-[#fff] bg-[#00000880] rounded-lg p-3 text-md sm:text-4xl mx-4 sm:mx-0 text-center font-semibold">
+        <h1 className="relative text-white bg-[#00000880] rounded-lg p-3 text-md sm:text-4xl mx-4 sm:mx-0 text-center font-semibold">
           •
           <strong>
             Experience Hindu Pujas & Rituals with Dhwani Astro 🛕🕉️
@@ -54,7 +54,7 @@ export default function Pujahome() {
                 loading="lazy"
                 unoptimized
               />
-              <h3 className="text-[10px] sm:text-base font-semibold text-[#fff]">
+              <h3 className="text-[10px] sm:text-base font-semibold text-white">
                 {pujali.ulname}
               </h3>
             </div>

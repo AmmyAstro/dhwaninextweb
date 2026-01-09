@@ -60,9 +60,9 @@ export default function Header({ openSignInModal }) {
 
   return (
     <>
-      {/* <Snowfall/> */}
+    {/* <Snowfall/>  */}
       <header className="z-50 flex items-center justify-between w-full p-1 px-2 shadow-lg head-top bg-gradient-to-r from-purple-900 via-purple-800 to-purple-900 md:px-18">
-        {/* Logo */}
+    
         <div className="w-1/3 ml-8 dslogo sm:w-1/2 sm:ml-0">
           <Link href="/">
             <Image
@@ -76,7 +76,7 @@ export default function Header({ openSignInModal }) {
           </Link>
         </div>
 
-        {/* Middle image */}
+      
         <div className="items-center justify-center hidden w-1/3 sm:hidden">
           <Image
             src="/ds-img/ganeshji.webp"
@@ -88,7 +88,7 @@ export default function Header({ openSignInModal }) {
           />
         </div>
 
-        {/* Desktop nav */}
+       
         <div className="items-center justify-end hidden w-1/3 gap-4 sm:flex sm:gap-2 sm:w-1/2">
           <LanguageSwitcher />
           <Link

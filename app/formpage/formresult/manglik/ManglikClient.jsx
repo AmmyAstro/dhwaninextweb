@@ -14,11 +14,11 @@ export default function ManglikClient({ manglik }) {
   return (
     <div className="basic-kundli-charts col-span-4 flex flex-col gap-4 items-center">
       <div className="flex flex-col gap-3 w-full max-w-7xl">
-        <h5 className="text-sm md:text-2xl text-[#000] text-center font-semibold">
+        <h5 className="text-sm md:text-2xl text-black text-center font-semibold">
           <span className="text-red-500">"Manglik Dosha </span> In Kundli"
         </h5>
 
-        {/* Main Report */}
+  
         <div className="rounded-2xl border-2 border-violet-300 p-4 bg-purple-100 shadow-sm flex flex-col gap-2">
           <div className="text-sm text-black">
             <strong>Effectiveness of Manglik Dosha: </strong>

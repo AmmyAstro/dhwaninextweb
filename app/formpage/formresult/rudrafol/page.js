@@ -28,6 +28,6 @@ export default async function Page({ params, searchParams }) {
     );
   }
 
-  // ✅ Render client UI
+
   return <Rudrasuggest rudraData={rudraData} />;
 }

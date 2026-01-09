@@ -125,7 +125,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     []
   );
 
-  // suggestions 
+
   const debouncedSuggestion = useMemo(
     () =>
       debounce(async (query) => {
@@ -174,7 +174,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
     setDate(today);
   }, [today]);
 
-  //  get geolocation 
+
   useEffect(() => {
     if (!("geolocation" in navigator)) return;
     const id = navigator.geolocation.getCurrentPosition(
@@ -286,7 +286,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
             </div>
           </div>
 
-          {/* special sections (rahukaal, yamghant_kaal, guliKaal, abhijit) */}
+        
           <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4 mt-6">
             {panchangData.rahukaal && <SectionBlock title="Rahukaal" obj={panchangData.rahukaal} />}
             {panchangData.yamghant_kaal && <SectionBlock title="Yamghant Kaal" obj={panchangData.yamghant_kaal} />}
@@ -294,7 +294,7 @@ export default function PanchangPage({ initialPanchang, initialChaughadiya, init
             {panchangData.abhijit_muhurta && <SectionBlock title="Abhijit Muhurta" obj={panchangData.abhijit_muhurta} />}
           </div>
 
-          {/* detailed items (tithi, nakshatra, yog, karan) */}
+
           <div className="grid sm:grid-cols-2 gap-6 mt-6">
             {panchangData.tithi?.details && <SectionBlock title="Tithi Details" obj={{ ...panchangData.tithi.details, end_time: panchangData.tithi.end_time, end_time_ms: panchangData.tithi.end_time_ms }} />}
             {panchangData.nakshatra?.details && <SectionBlock title="Nakshatra Details" obj={{ ...panchangData.nakshatra.details, end_time: panchangData.nakshatra.end_time, end_time_ms: panchangData.nakshatra.end_time_ms }} />}

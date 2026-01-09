@@ -22,7 +22,7 @@ export default function KpClient({ kp, houseData, planetSigData }) {
           <span className="text-red-500">Krishnamurti</span> Paddhati (KP)
         </h2>
 
-        {/* KP Planets */}
+      
         <Section title="KP Planets ">
           <div className="overflow-x-auto text-black">
             <div className="min-w-[60rem]">
@@ -66,7 +66,7 @@ export default function KpClient({ kp, houseData, planetSigData }) {
           </div>
         </Section>
 
-        {/* Houses */}
+
         <Section title="KP Houses Significators">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-black">
             {houseData.map((h) => (
@@ -80,7 +80,6 @@ export default function KpClient({ kp, houseData, planetSigData }) {
           </div>
         </Section>
 
-        {/* Planet Significators */}
         <Section title="KP Planet Significators">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 text-black">
             {planetSigData.map((p) => (

@@ -40,7 +40,7 @@ export default async function Page({ params, searchParams }) {
     );
   }
 
-  // ✅ Render client UI
+
   return (
     <LalkitabClient
       kitabData={kitabData}

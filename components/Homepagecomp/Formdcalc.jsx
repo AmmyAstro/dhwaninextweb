@@ -33,34 +33,34 @@ export default function Formdcalc({ slug }) {
   };
 
 
-const handleBoyLocationSelect = (loc) => {
-  dispatch(
-    setMatchData({
-      boyData: {
-        ...(matchData?.boyData || {}),
-        birthplace: loc?.label || "",
-        lat: loc?.lat || 0,
-        lon: loc?.lon || 0,
-      },
-      girlData: matchData?.girlData || {},
-    })
-  );
-  
-};
+  const handleBoyLocationSelect = (loc) => {
+    dispatch(
+      setMatchData({
+        boyData: {
+          ...(matchData?.boyData || {}),
+          birthplace: loc?.label || "",
+          lat: loc?.lat || 0,
+          lon: loc?.lon || 0,
+        },
+        girlData: matchData?.girlData || {},
+      })
+    );
 
-const handleGirlLocationSelect = (loc) => {
-  dispatch(
-    setMatchData({
-      boyData: matchData?.boyData || {},
-      girlData: {
-        ...(matchData?.girlData || {}),
-        birthplace: loc?.label || "",
-        lat: loc?.lat || 0,
-        lon: loc?.lon || 0,
-      },
-    })
-  );
-};
+  };
+
+  const handleGirlLocationSelect = (loc) => {
+    dispatch(
+      setMatchData({
+        boyData: matchData?.boyData || {},
+        girlData: {
+          ...(matchData?.girlData || {}),
+          birthplace: loc?.label || "",
+          lat: loc?.lat || 0,
+          lon: loc?.lon || 0,
+        },
+      })
+    );
+  };
 
 
   const handleSubmit = (e) => {
@@ -84,7 +84,7 @@ const handleGirlLocationSelect = (loc) => {
 
     router.push(`/doubleform/doubleresult/${slug}`);
   };
-console.log("Current matchData:", matchData);
+  console.log("Current matchData:", matchData);
 
   return (
     <div className="basic-kundli-charts pt-3 max-w-7xl flex flex-col gap-3 md:col-span-4 items-center">

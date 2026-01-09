@@ -22,7 +22,7 @@ export default function LalkitabClient({
         <span className="text-red-500">Lal Kitab</span> Prediction & Remedies
       </h5>
 
-      {/* 🔮 Lal Kitab Table */}
+
       <Section title="Lal Kitab Predictions">
         <div className="overflow-x-auto text-sm basic-box flex flex-col gap-1 w-160 md:w-full">
           <div className="grid grid-cols-5 bg-purple-400 text-white font-semibold px-4 py-2 rounded-t-lg">
@@ -45,7 +45,7 @@ export default function LalkitabClient({
         </div>
       </Section>
 
-      {/* 💳 Debts */}
+
       <Section title="Lal Kitab Debts mt-2" className="space-y-2">
         {debtData.map((d, i) => (
           <Card key={i} title={d.debt_name} className="border border-purple-300 p-4 rounded-2xl shadow-sm bg-purple-50">
@@ -55,7 +55,7 @@ export default function LalkitabClient({
         ))}
       </Section>
 
-      {/* 🏠 Houses */}
+ 
       <Section title="Lal Kitab Houses">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {houseData.map((h, i) => (
@@ -74,7 +74,7 @@ export default function LalkitabClient({
         </div>
       </Section>
 
-      {/* 🪐 Planets */}
+
       <Section title="Lal Kitab Planets">
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
           {planetData.map((p, i) => (
@@ -90,7 +90,7 @@ export default function LalkitabClient({
   );
 }
 
-/* ---------- helpers ---------- */
+
 
 function Section({ title, children }) {
   return (

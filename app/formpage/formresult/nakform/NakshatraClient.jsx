@@ -15,15 +15,15 @@ export default function NakshatraClient({ daily }) {
 
   return (
     <div className="basic-kundli-charts flex flex-col md:col-span-4">
-      <h5 className="text-sm md:text-xl text-[#000] place-self-center font-semibold">
+      <h5 className="text-sm md:text-xl text-black place-self-center font-semibold">
         <span className="text-red-500">"Nakshatra Prediction </span>"
       </h5>
 
       <section className="basic-details-main w-full flex flex-col gap-6">
         <div className="head-wrap flex flex-col gap-5">
 
-          {/* Moon & Nakshatra Info */}
-          <div className="p-5 rounded-lg bg-gradient-to-r from-pink-100 to-yellow-100 shadow-lg text-[#000] border border-orange-300">
+      
+          <div className="p-5 rounded-lg bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg text-black border border-orange-300">
             <div className="flex flex-col md:flex-row gap-5 text-sm items-center justify-center font-semibold">
               <span className="bg-purple-300 px-5 flex w-full md:w-[45%] justify-between items-center text-base py-2 rounded-full text-black">
                 <span>Moon Sign:</span>
@@ -41,11 +41,11 @@ export default function NakshatraClient({ daily }) {
             </div>
           </div>
 
-          {/* Predictions */}
+  
           {Object.entries(daily.prediction).map(([key, value], index) => (
             <div
               key={index}
-              className="shadow p-5 rounded-lg bg-purple-100 text-[#000]"
+              className="shadow p-5 rounded-lg bg-purple-100 text-black"
             >
               <h3 className="text-lg font-bold text-[#7042ac] capitalize mb-1">
                 {key.replace(/_/g, " ")}:

@@ -30,7 +30,7 @@ export default function AbhijitPage({ initialPanchang = null, inputParams = null
     getParams,
   } = usePanchHook();
 
-  // Normalize initial Abhijit from server data
+
   const initialAbhijit =
     (initialPanchang && (initialPanchang.abhijit_muhurta || initialPanchang.data?.abhijit_muhurta)) ||
     null;
@@ -51,7 +51,7 @@ export default function AbhijitPage({ initialPanchang = null, inputParams = null
     }
   }, []);
 
-  // geolocation - update coords and fetch if not server provided
+
   useEffect(() => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
@@ -65,10 +65,10 @@ export default function AbhijitPage({ initialPanchang = null, inputParams = null
         () => { }
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
-  // fetch when date/coords change and no server data
+
   useEffect(() => {
     if (!initialAbhijit && date && coords.lat) {
       getAbhijitData(getParams(date));

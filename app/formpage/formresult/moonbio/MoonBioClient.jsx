@@ -26,7 +26,7 @@ export default function MoonBioClient({ daily }) {
   return (
     <div className="basic-kundli-charts pt-3 flex flex-col gap-2 md:col-span-4 items-center">
 
-      {/* Header */}
+
       <div className="h-f-par flex flex-col gap-2 items-center justify-center place-self-center w-[95%] md:w-full bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-lg p-5">
         <h5 className="text-base md:text-xl text-black font-semibold">
           <span className="text-red-500">Moon Biorhythm </span> – Prediction Calculator
@@ -36,13 +36,13 @@ export default function MoonBioClient({ daily }) {
         </span>
       </div>
 
-      {/* Main Content */}
+
       <div className="md:w-full w-[95%] place-self-center mt-3 p-4 bg-white rounded-2xl shadow space-y-4 text-black">
         <h2 className="md:text-2xl text-xl font-bold text-purple-600">
           🌙 Moon Bio
         </h2>
 
-        {/* Basic Info */}
+   
         <div className="grid grid-cols-2 gap-2 text-sm md:text-base">
           <p><strong>Birth Pakshi:</strong> {birth_pakshi}</p>
           <p><strong>Considered Date:</strong> {considered_date}</p>
@@ -50,7 +50,7 @@ export default function MoonBioClient({ daily }) {
           <p><strong>Direction:</strong> {details?.direction}</p>
         </div>
 
-        {/* Pakshi Details */}
+
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
             ["📝 Name Letters", details?.name_letter],
@@ -76,7 +76,7 @@ export default function MoonBioClient({ daily }) {
           )}
         </div>
 
-        {/* Day Activities */}
+
         <div>
           <h3 className="text-xl font-semibold mt-4">🌞 Day Activities</h3>
           <div className="grid grid-cols-2 gap-3 mt-2">
@@ -94,7 +94,7 @@ export default function MoonBioClient({ daily }) {
           </div>
         </div>
 
-        {/* Night Activities */}
+
         <div>
           <h3 className="text-xl font-semibold mt-4">🌜 Night Activities</h3>
           <div className="grid grid-cols-2 gap-3 mt-2">

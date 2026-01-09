@@ -93,13 +93,13 @@ const Kundlimain = () => {
         birthplace: formData.birthplace,
       };
 
-      /* Redux store (optional, kept as-is) */
+     
       dispatch(setdaUserForm(payload));
 
-      /* RTK Query API call */
+
       await getBirthDetails(payload).unwrap();
 
-      /* 🔥 Send to Server Action */
+    
       const fd = new FormData();
       Object.entries(payload).forEach(([key, value]) =>
         fd.append(key, value)
@@ -114,7 +114,7 @@ const Kundlimain = () => {
     }
   };
 
-  /* ---------------- UI ---------------- */
+ 
 
   return (
     <section className="kundli-main-page py-5">
@@ -132,7 +132,7 @@ const Kundlimain = () => {
       <div className="kundli-page mt-5 md:max-w-7xl grid grid-cols-7 gap-5 p-2">
         <div className="col-span-5 flex flex-col gap-5">
           <div className="grid grid-cols-6 gap-5 text-black">
-            {/* LEFT */}
+        
             <div className="col-span-2 bg-linear-to-r from-pink-100 to-yellow-100 shadow-lg rounded-2xl p-5 text-center">
               <Image
                 src="/ds-img/ganeshji.png"
@@ -149,7 +149,7 @@ const Kundlimain = () => {
               </p>
             </div>
 
-            {/* FORM */}
+           
             <div className="col-span-4 bg-purple-200 shadow-lg rounded-2xl p-6">
               <h2 className="text-xl font-semibold text-center text-purple-700 mb-5">
                 {t?.kform?.head || "Enter Your Birth Details"}

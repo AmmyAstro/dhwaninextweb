@@ -40,7 +40,7 @@ export default function Rudrasuggest({ rudraData }) {
   );
 }
 
-/* ===== Helper ===== */
+
 function Info({ label, value }) {
   return (
     <div className="flex flex-col bg-purple-100 rounded-lg px-4 py-1">

@@ -12,7 +12,7 @@ import "swiper/css/pagination";
 export default function ProblembaseSwiper({ chathorobox }) {
   return (
     <div className="slider-horo-home w-full">
-      {/* navigation buttons (unchanged) */}
+
       <div className="absolute top-[50%] sm:left-[-45px] left-[5px] -lg:left-[45px] transform -translate-y-1/2 z-10">
         <button
           aria-label="Previous Problem"

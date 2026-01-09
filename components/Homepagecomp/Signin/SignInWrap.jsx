@@ -19,7 +19,7 @@ export default function SignInModalWrapper({ children }) {
 
       {showSignInModal &&
         createPortal(
-          <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/1">
+          <div className="fixed inset-0 z-9999 flex items-center justify-center bg-black/1">
             <SignInModal onClose={() => setShowSignInModal(false)} />
           </div>,
           document.body

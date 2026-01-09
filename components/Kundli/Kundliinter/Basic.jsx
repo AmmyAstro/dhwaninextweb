@@ -16,7 +16,7 @@ export default function Basic() {
   const [getAstroDetails] = useGetAstroDetailsMutation();
   const [getBasicPanchang] = useGetBasicPanchangMutation();
 
-  // ✅ Extra triggers as an object
+
   const extraTriggersMap = useMemo(() => ({
     astro: getAstroDetails,
     panchang: getBasicPanchang,
@@ -29,7 +29,7 @@ export default function Basic() {
     error,
   } = useAPIFetchMHook(getBirthDetails, formData, null, false, "", extraTriggersMap);
 
-  // ✅ Access extraData via keys
+
   const astroData = extraData?.astro;
   const bpData = extraData?.panchang;
 

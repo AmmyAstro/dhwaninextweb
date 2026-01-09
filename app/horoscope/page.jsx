@@ -25,7 +25,7 @@ export const metadata = {
   },
 };
 
-// ✅ Runs on the server
+
 export default async function HoroscopePage() {
   const horoscopezod = [
     { name: "Aries", img: "/ds-img/ARIESn.webp", indate: "Mar 21 - Apr 19" },

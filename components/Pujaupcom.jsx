@@ -1,4 +1,4 @@
-"use client"; // Required for interactive UI in Next.js 13+
+"use client"; 
 
 import Image from "next/image";
 import Link from "next/link";

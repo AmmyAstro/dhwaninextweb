@@ -11,14 +11,14 @@ export default async function Page({ searchParams }) {
     return <p className="text-center">Missing Kundli data</p>;
   }
 
-  // 🔓 Decode hash → formData
+
   const formData = decodeKundliHash(hash);
 
   if (!formData) {
     return <p className="text-center">Invalid or expired link</p>;
   }
 
-  // 🔥 SERVER API CALLS
+
   const [kalData, pujaData] = await Promise.all([
     fetchKalSharp(formData),
     fetchPujaSuggestion(formData),
@@ -32,7 +32,7 @@ export default async function Page({ searchParams }) {
     );
   }
 
-  // ✅ Extract ONLY KAL_SARPA puja
+
   const kalSarpaPuja =
     pujaData?.suggestions?.find(
       (s) => s.puja_id === "KAL_SARPA"

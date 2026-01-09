@@ -14,7 +14,7 @@ import TestimonLazy from "./Custom/Testimon.lazy";
 import AboutUsLazy from "./Custom/AboutUs.lazy";
 import DownappSection from "./Custom/DownappSection";
 
-export default function Mainhomecom() {
+export default function  Mainhomecom() {
   return (
     <div className="flex flex-col gap-5 pt-0 main_body-content w-full">
 

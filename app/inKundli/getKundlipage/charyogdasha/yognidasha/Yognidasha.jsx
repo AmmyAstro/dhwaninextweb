@@ -15,7 +15,7 @@ export default function Yoginidasha({  yogniData,yognicData,}) {
 
   return (
     <section className="kundli-inter-page w-full flex flex-col items-center md:p-2 p-2">
-      {/* MAJOR YOGINI DASHA */}
+  
       <div className="w-full mb-6">
         <h5 className="text-sm md:text-xl text-black font-semibold text-center mb-2">
           <span className="text-red-500">Major Yogini Dasha</span> Report
@@ -45,7 +45,7 @@ export default function Yoginidasha({  yogniData,yognicData,}) {
         </div>
       </div>
 
-      {/* CURRENT YOGINI DASHA */}
+
       <div className="w-full bg-purple-100 rounded-xl shadow p-4 text-black">
         <h5 className="text-xl font-semibold text-center mb-3">
           <span className="text-red-500">Current Yogini Dasha</span> Report

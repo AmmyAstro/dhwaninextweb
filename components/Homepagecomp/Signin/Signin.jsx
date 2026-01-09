@@ -22,7 +22,7 @@ const loadrx = (name) =>
   dynamic(() => import("react-icons/rx").then((mod) => mod[name]));
 
 const RxCrossCircled = loadrx("RxCrossCircled");
-  
+
 const SignInModal = ({ onClose }) => {
   const { messages: t } = useLanguage();
   const dispatch = useDispatch();
@@ -191,7 +191,7 @@ const SignInModal = ({ onClose }) => {
 
 
           <div className="flex w-full bg-white shadow-lg">
-            {/* Left Side */}
+  
             <div className="bg-[#3f1069] text-white w-2/5 flex flex-col items-center justify-start p-8">
               <Image
                 src="/ds-img/logo.webp"
@@ -205,7 +205,7 @@ const SignInModal = ({ onClose }) => {
               <h2 className="text-xl font-bold text-center">OTP (for dev): {otpnumber} </h2>
             </div>
 
-            {/* Right Side */}
+ 
 
             {
               otpSent === 1 &&
@@ -306,7 +306,7 @@ const SignInModal = ({ onClose }) => {
 
       {
         type === 1 &&
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[999999]">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-999999">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-[90%] max-w-md text-center relative">
 
 
@@ -330,7 +330,7 @@ const SignInModal = ({ onClose }) => {
       }
       {
         type === 3 &&
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-[999999]">
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-999999">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-[90%] max-w-md text-center relative">
             <>
               <h2 className="text-2xl font-bold text-purple-700 mb-3">
@@ -345,13 +345,13 @@ const SignInModal = ({ onClose }) => {
                 placeholder="Enter your name"
                 value={userName}
                 onChange={(e) => setUserName(e.target.value)}
-              /> 
+              />
               <button aria-label="Submit Name"
                 onClick={() => {
                   handleupdatename()
 
                 }}
-                    disabled={nameloading}
+                disabled={nameloading}
                 className="bg-yellow-400 hover:bg-yellow-500 text-black font-semibold px-6 py-2 rounded-full"
               >
                 Submit
@@ -361,7 +361,7 @@ const SignInModal = ({ onClose }) => {
         </div>
       }
 
-     
+
     </div>
   );
 };

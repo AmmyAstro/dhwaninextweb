@@ -106,7 +106,6 @@ export default function Problembase() {
               />
             </div>
 
-            {/* 🔒 HEIGHT RESERVED (KEY FIX FOR CLS) */}
             <div className="problem-base-card py-2.5">
               <div className="relative w-full h-[180px] sm:h-[220px] lg:h-[260px]">
                 {!showSwiper && (

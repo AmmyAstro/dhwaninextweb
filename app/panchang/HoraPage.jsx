@@ -29,7 +29,7 @@ export default function HoraPage({ initialHora = null }) {
     handleSuggestionClick,
     getParams,
   } = usePanchHook();
-  // testing
+
   const [horaData, setHoraData] = useState(initialHora?.hora ? initialHora : initialHora?.data || initialHora);
   const [loading, setLoading] = useState(false);
 
@@ -56,7 +56,7 @@ export default function HoraPage({ initialHora = null }) {
         () => { }
       );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+
   }, []);
 
   useEffect(() => {
@@ -68,7 +68,7 @@ export default function HoraPage({ initialHora = null }) {
       const d = new Date(prev);
       d.setDate(d.getDate() + offset);
       const newDate = d.toISOString().split("T")[0];
-      // trigger fetch after state update via effect above
+
       return newDate;
     });
   };
@@ -80,7 +80,7 @@ export default function HoraPage({ initialHora = null }) {
     const now = dayjs();
     const entries = [...(horaData.hora.day || []), ...(horaData.hora.night || [])];
     for (const item of entries) {
-      // item.time like "06:00 - 07:00" or similar
+   
       const [start, , end] = item.time.split(" ");
       const startTime = dayjs(`${date} ${start}`, "YYYY-MM-DD HH:mm");
       const endTime = dayjs(`${date} ${end}`, "YYYY-MM-DD HH:mm");

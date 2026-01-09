@@ -14,12 +14,12 @@ export default function Planets() {
   const [getPlanets] = useGetPlanetsMutation();
   const [getVimAll] = useGetVimAllMutation();
 
-  // ✅ Extra triggers as an object
+
   const extraTriggersMap = useMemo(() => ({
     vim: getVimAll,
   }), [getVimAll]);
 
-  // Custom hook: mainData for planets, extraData for vimshottari
+
   const {
     mainData: planetsData,
     extraData = {},
@@ -70,10 +70,10 @@ export default function Planets() {
         Planet Positions
       </h2>
 
-      {/* Planet Details */}
+
       <div className="basic-det w-full flex flex-col border rounded-lg shadow-lg p-2 border-purple-100">
-        <div className="overflow-x-auto w-[22rem] md:w-full text-[#000] text-xs md:text-sm">
-          <div className="basic-box flex flex-col gap-1 w-[40rem] md:w-full">
+        <div className="overflow-x-auto w-88 md:w-full text-black text-xs md:text-sm">
+          <div className="basic-box flex flex-col gap-1 w-160 md:w-full">
             <div className="pl-ul grid grid-cols-9 bg-purple-400 rounded-lg px-5 py-2 text-nowrap">
               {[
                 "Planet",
@@ -111,8 +111,8 @@ export default function Planets() {
 
         {/* Vimshottari Dasha */}
         <div className="vimh-det mt-6 w-full">
-          <h5 className="p-5 text-center text-2xl text-[#000]">Vimshottari Dasha</h5>
-          <div className="basic-box flex flex-col gap-3 text-[#000]">
+          <h5 className="p-5 text-center text-2xl text-black">Vimshottari Dasha</h5>
+          <div className="basic-box flex flex-col gap-3 text-black">
             <div className="pl-ul grid grid-cols-4 bg-purple-400 rounded-lg px-5 py-2">
               {["Planet", "Start Date", "End Date", "Next"].map((head, i) => (
                 <h5 key={i} className="md:text-sm text-xs font-semibold">{head}</h5>

@@ -5,7 +5,7 @@ import { useGetChartKundliMutation } from '@/app/redux/services/astrologyAPI';
 // import { useAPIFetchMHook } from '@/Hooks/useAPIFetchMHook';
 import Basicdetail from './Basicdetail';
 
-// --- Helper to colorize planets/numbers in SVG ---
+
 function colorizeKundliSvg(svg) {
   const colorMap = {
     Su: "#ff6f00", Mo: "#800080", Ma: "#ff00fe", Me: "#0000ff",
@@ -27,7 +27,7 @@ function colorizeKundliSvg(svg) {
   );
 }
 
-// --- Beautify SVG for display ---
+
 function beautifyKundliSvg(svg) {
   svg = colorizeKundliSvg(svg);
   svg = svg.replace(

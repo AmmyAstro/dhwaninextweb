@@ -29,6 +29,6 @@ export default async function Page({ searchParams }) {
     );
   }
 
-  // ✅ Pass data to client UI
+  
   return <PitradoshaClient pitraData={pitraData} />;
 }

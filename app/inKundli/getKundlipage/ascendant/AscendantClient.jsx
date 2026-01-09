@@ -33,7 +33,7 @@ export default function AscendantClient({ ascData, nakData }) {
         </div>
       </div>
 
-      {/* Nakshatra Section */}
+
       <div className="bg-purple-100 rounded-2xl px-5 py-3 shadow-lg">
         <h5 className="text-center md:text-xl font-semibold mb-3">
           <span className="text-red-500">General Nakshatra</span> Report

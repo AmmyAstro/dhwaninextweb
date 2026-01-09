@@ -9,7 +9,7 @@ export default function YouTubeLite({ videoId, title = "YouTube Video" }) {
       <LiteYouTubeEmbed
         id={videoId}
         title={title}
-        poster="hqdefault" // good quality thumbnail
+        poster="hqdefault" 
       />
     </div>
   );

@@ -11,7 +11,7 @@ const Index = ({ pageName, subcategoryName }) => {
     return <div>Page  found</div>;
   }
 
-  const pageContent = categoryData[pageName]; 
+  const pageContent = categoryData[pageName];
 
   if (!pageContent) {
     return <div>No content available</div>;
@@ -33,7 +33,7 @@ const Index = ({ pageName, subcategoryName }) => {
     );
   }
 
-  // Else render all subcategories
+
   return (
     <section className="healing_service_new mt-0 justify-self-center sm:max-w-7xl w-full p-4">
       <div className="container flex flex-col gap-8">
