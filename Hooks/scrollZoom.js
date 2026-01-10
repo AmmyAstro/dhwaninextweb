@@ -23,6 +23,7 @@ export default function useScrollZoom(selector, threshold = 0.4) {
       );
 
       elements.forEach((el) => observer.observe(el));
+      
     };
 
     // Wait for DOM to be fully ready (prevents hydration errors)

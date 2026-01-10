@@ -5,14 +5,14 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import toast from "react-hot-toast";
 import AlertLoading from "./AlertLoading";
-import {  resetCallingCode,  StartCalling,} from "../redux/reducer/Calling/CallingSlice";
-import {  getCallingRequest,  resetCallingState,} from "../redux/reducer/Calling/CallingResponse";
+import { resetCallingCode, StartCalling, } from "../redux/reducer/Calling/CallingSlice";
+import { getCallingRequest, resetCallingState, } from "../redux/reducer/Calling/CallingResponse";
 import {
   callCode_Reset,
   sendRequestCall,
 } from "../redux/reducer/Calling/callCompletSlice";
 import { resetCode } from "../redux/reducer/chat/sendRequestSlice";
-import {  phonecallStarted,  resetPhonecode,} from "../redux/reducer/Calling/phonecallSlice";
+import { phonecallStarted, resetPhonecode, } from "../redux/reducer/Calling/phonecallSlice";
 import SocketContext from "../context/socketContext";
 
 export default function ChooseMethod({ onSelect, sessionId, expert_id, astro_amount }) {
@@ -20,7 +20,7 @@ export default function ChooseMethod({ onSelect, sessionId, expert_id, astro_amo
   const router = useRouter();
   const intervalRef = useRef(null);
 
-  const socket=useContext(SocketContext);
+  const socket = useContext(SocketContext);
 
   const { loading, response, callingCode } = useSelector((state) => state.callingreducer);
   const { dataphonecall, phonecallloading, phonecode } = useSelector((state) => state.phonecall);
@@ -56,7 +56,7 @@ export default function ChooseMethod({ onSelect, sessionId, expert_id, astro_amo
     if (hangupCause === "ANSWERED") {
       chatstatus = 5;
       message = "Call Completed Successfully";
-socket.emit("allastrologerfree", { astro_id: expert_id });
+      socket.emit("allastrologerfree", { astro_id: expert_id });
 
     } else if (hangupCause === "AGENT_NO_ANSWER") {
       chatstatus = 4;
@@ -68,8 +68,8 @@ socket.emit("allastrologerfree", { astro_id: expert_id });
     dispatch(resetCallingState());
     toast.success(message);
     if (intervalRef.current) clearInterval(intervalRef.current);
-   return () => socket.off("allastrologerfree");
-  }, [callstatus?.callstatus, dispatch, sessionId, astro_amount, expert_id, userData?.user_status,socket]);
+    return () => socket.off("allastrologerfree");
+  }, [callstatus?.callstatus, dispatch, sessionId, astro_amount, expert_id, userData?.user_status, socket]);
 
   useEffect(() => {
     if (phonecode === 200) {
@@ -77,17 +77,17 @@ socket.emit("allastrologerfree", { astro_id: expert_id });
       dispatch(callCode_Reset());
       dispatch(resetCode());
       dispatch(resetCallingCode());
-      if (onSelect) 
+      if (onSelect)
         onSelect();
       router.push("/talk-to-astrologer");
     }
 
-    
-  }, [phonecode, dispatch, router, onSelect]);
-  
 
-  
-  
+  }, [phonecode, dispatch, router, onSelect]);
+
+
+
+
 
   useEffect(() => {
     const callId = response?.success?.call_id;

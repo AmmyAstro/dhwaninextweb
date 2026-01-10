@@ -81,7 +81,7 @@ export default function WebCallComponent() {
         }
         if (prev === 20) setLowAlert(true);
         if (prev === 2) completeChat();
-        return prev - 1;
+        return [prev - 1, clearInterval(timerRef.current)];
       });
     }, 1000);
   }, [completeChat]);

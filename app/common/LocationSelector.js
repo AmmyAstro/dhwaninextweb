@@ -77,6 +77,7 @@ const SearchLocation = ({ placeholder, onSelect }) => {
         placeholder={placeholder}
         className="w-full text-black border-gray-300"
         required
+        autofill="birthplace"
         onChange={handleSearch}
       />
 

@@ -119,6 +119,7 @@ export default function Formremedies({ slug }) {
                   value={formData.name}
                   onChange={handleChange}
                   required
+                  autofill="name"
                 />
 
                 <div className="flex flex-col gap-1">
@@ -132,6 +133,7 @@ export default function Formremedies({ slug }) {
                         onChange={handleChange}
                         options={options[field]}
                         required
+                        autofill={field}
                         className="border border-gray-200 bg-white px-5 py-1 rounded-full ring-0 focus:outline-none focus:ring-0"
                       />
                     ))}
@@ -150,6 +152,7 @@ export default function Formremedies({ slug }) {
                         onChange={handleChange}
                         options={options[field]}
                         required
+                        autofill={field}
                         className="border border-gray-200 bg-white px-5 py-1 rounded-full ring-0 focus:outline-none focus:ring-0"
 
                       />

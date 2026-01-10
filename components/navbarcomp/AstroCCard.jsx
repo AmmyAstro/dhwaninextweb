@@ -97,6 +97,7 @@ function AstroCCard({ mode = "chat", data = [], loading }) {
       if (entry.isIntersecting && visibleCount < data.length) {
         setVisibleCount((prev) => prev + 4);
       }
+      
     });
 
     if (loaderRef.current) {
@@ -106,6 +107,7 @@ function AstroCCard({ mode = "chat", data = [], loading }) {
     return () => {
       if (loaderRef.current) observer.unobserve(loaderRef.current);
     };
+    
   }, [visibleCount, data.length]);
 
   const handleClick = (id, price) => {
