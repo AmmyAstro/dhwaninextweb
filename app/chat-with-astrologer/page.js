@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { graphqlEndpoint } from "@/app/redux/config/apiConfig";
 import ChatAstrologer from "./ChatAstrologer";
 import Astroskelton from "@/components/Smcompo/Astroskelton";
+export const dynamic = "force-dynamic";
 
 export default function AstrologerPage() {
   return (
