@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
 import { useZodiac } from "../../../../app/context/ZodiacContext";
-import Today from "@/components/navbarcomp/Horoscope/Zodyester/Today";
-import Tomorrow from "@/components/navbarcomp/Horoscope/Zodyester/Tomorrow";
-import Yesterday from "@/components/navbarcomp/Horoscope/Zodyester/Yesterday";
+import Today from "@/components/navbarcomp/Horoscope/Zodhoro/Today";
+import Tomorrow from "@/components/navbarcomp/Horoscope/Zodhoro/Tomorrow";
+import Yesterday from "@/components/navbarcomp/Horoscope/Zodhoro/Yesterday";
 import useScrollZoom from "@/Hooks/scrollZoom";
 
 const tabs = [
@@ -23,6 +23,7 @@ export default function Zodhoro() {
         {zodiac ? `${zodiac}` : "Select Zodiac"}
       </h5>
       <section className="zod-days w-[90%] m-5 justify-self-center">
+
         <ul className="flex justify-center bg-linear-to-r from-[#8d5c9cec] to-[#5b35b3f9] rounded-2xl w-full p-3 flex-wrap gap-5">
           {tabs.map((tab) => (
             <li

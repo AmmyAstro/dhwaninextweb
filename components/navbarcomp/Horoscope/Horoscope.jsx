@@ -96,7 +96,7 @@ const HoroscopeClient = ({ horoscopezod }) => {
         </div>
       </section>
 
-      {/* Horoscope Details */}
+
       <div ref={zodhoroRef}>
         <Zodhoro />
       </div>
